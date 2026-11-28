@@ -92,7 +92,11 @@ def test_files():
     check("the breakdown has its essence, look, silhouette, height and a palette of hex colours",
           all(b.get(k) for k in ("essence", "look", "silhouette", "height_m")) and all(p["hex"].startswith("#") and len(p["hex"]) == 7 for p in b["palette"]))
     check("it says what makes it read as cards, in bold ink and in Pixels, both", all(b.get(k) for k in ("reads_as_cards", "reads_in_bold_ink", "reads_in_pixels_both")))
-    check("there are canon options to choose from, and none is chosen", len(role["canon_options"]) >= 3 and role.get("canon_choice") is None)
+    ids = {o["id"] for o in role["canon_options"]}
+    choice = role.get("canon_choice")
+    picks = [] if choice is None else [choice] if isinstance(choice, str) else list(choice.values())
+    check("there are canon options to choose from, and any choice is one of them (one, or one per candidate)",
+          len(ids) >= 3 and all(p in ids for p in picks) and (isinstance(choice, (str, type(None))) or all(os.path.isdir(os.path.join(casting.CASTING, "robot", "candidates", c)) for c in choice)))
     check("every look is a whole character brief, drawn in a T-pose", all(l["brief"]["character"] and "T-pose" in l["brief"]["subject"] and l["brief"]["size_m"] > 1 for l in role["looks"]),
           ", ".join(l["id"] for l in role["looks"]))
     check("every look's gear is listed as the pipeline lists it", all(g["kind"] in ("worn", "attached", "held") for l in role["looks"] for g in l["brief"].get("gear") or []))
