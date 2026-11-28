@@ -12,6 +12,15 @@
       "made": "2026-11-26",
       "how": "From the headshot.",
       "answers": []
+    },
+    {
+      "n": 2,
+      "run": "2026-11-26T23-31-40-builder-robot-safety-orange",
+      "made": "2026-11-28",
+      "how": "The same run, its block-out rebuilt from an edited recipe (the visor narrowed to the flat of the face, its ends drawn in), and everything after it made again, for note 1.",
+      "answers": [
+        1
+      ]
     }
   ],
   "notes": [
@@ -21,7 +30,7 @@
       "about": "look",
       "text": "The model came out a bit wonky: the face plate juts out (a flat board wider than the round head behind it, so its corners stick out).",
       "at": "2026-11-28 11:30",
-      "answered_by": null
+      "answered_by": 2
     }
   ],
   "colourway": "safety-orange",

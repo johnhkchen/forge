@@ -12,6 +12,15 @@
       "made": "2026-11-26",
       "how": "From the headshot.",
       "answers": []
+    },
+    {
+      "n": 2,
+      "run": "2026-11-26T23-36-00-tin-toy-robot",
+      "made": "2026-11-28",
+      "how": "The same run, its block-out rebuilt from an edited recipe (the face plate laid on the head's own outline, the eyes and grille set on it, the shoulder wedges gone), and everything after it made again, for note 1.",
+      "answers": [
+        1
+      ]
     }
   ],
   "notes": [
@@ -21,7 +30,7 @@
       "about": "look",
       "text": "The model came out a bit wonky: the face plate juts out (a flat plate wider than the rounded head behind it, so its edges stick out like fins).",
       "at": "2026-11-28 11:30",
-      "answered_by": null
+      "answered_by": 2
     }
   ],
   "screen_run": "2026-11-26T23-36-00-tin-toy-robot"

@@ -1,0 +1,90 @@
+{
+  "seams": {
+    "comic": {
+      "dark": 9.2,
+      "open": 11.5,
+      "holes": 3.1,
+      "frames": 26
+    },
+    "pixel-both": {
+      "dark": 13.0,
+      "open": 8.9,
+      "holes": 3.3,
+      "frames": 26
+    },
+    "joe": {
+      "dark": 5.8,
+      "open": 15.0,
+      "holes": 3.2,
+      "frames": 26
+    }
+  },
+  "joints": {
+    "joe": {
+      "shoulder": {
+        "likeness": 0.548,
+        "blots": 0.094,
+        "joints": 26
+      },
+      "all": {
+        "likeness": 0.664,
+        "blots": 0.065,
+        "joints": 104
+      },
+      "elbow": {
+        "likeness": 0.639,
+        "blots": 0.041,
+        "joints": 22
+      },
+      "hip": {
+        "likeness": 0.674,
+        "blots": 0.079,
+        "joints": 30
+      },
+      "knee": {
+        "likeness": 0.791,
+        "blots": 0.042,
+        "joints": 26
+      }
+    },
+    "pixel-both": {
+      "shoulder": {
+        "likeness": 0.574,
+        "blots": 0.094,
+        "joints": 26
+      },
+      "all": {
+        "likeness": 0.616,
+        "blots": 0.08,
+        "joints": 104
+      },
+      "elbow": {
+        "likeness": 0.519,
+        "blots": 0.087,
+        "joints": 22
+      },
+      "hip": {
+        "likeness": 0.657,
+        "blots": 0.068,
+        "joints": 30
+      },
+      "knee": {
+        "likeness": 0.694,
+        "blots": 0.073,
+        "joints": 26
+      }
+    }
+  },
+  "faces": null,
+  "looks": {
+    "comic": "Comic",
+    "pixel-baked": "Pixels, baked",
+    "pixel-both": "Pixels, both",
+    "joe": "Bold ink"
+  },
+  "made": "2026-11-28 11:55",
+  "role": "right",
+  "face_recipe": false,
+  "joint_pieces": true,
+  "why": null
+}
