@@ -24,6 +24,9 @@ would do and cost without doing it. They write only casting/<role>/candidates/
 every word. Nothing here starts a paid step. Everything else that is not a GET is refused.
 """
 import argparse
+import collections
+import email.utils
+import gzip
 import json
 import mimetypes
 import os
@@ -31,6 +34,7 @@ import re
 import subprocess
 import socket
 import sys
+import threading
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
@@ -46,6 +50,29 @@ DIORAMAS = os.path.join(ROOT, "dioramas")
 VIDEOS = os.environ.get("FORGE_VIDEOS") or os.path.join(ROOT, "videos")
 EXPORTS = os.path.join(ROOT, "exports")  # what goes out to an AI restyle and what comes back (scripts/video/omni.py); kept out of git
 MARBLE = os.path.join(WORLD, "marble")  # worlds from World Labs Marble as they were handed over: big, and kept out of git
+# Squeezed on the way out when the browser takes it: models and text shrink by about half, pictures and films
+# are squeezed already. Kept in memory once squeezed, until the file changes, so a big model costs that once.
+SQUEEZE = {"model/gltf-binary", "model/gltf+json", "application/json", "application/javascript", "text/javascript",
+           "text/css", "text/html", "text/plain", "image/svg+xml", "application/octet-stream"}
+SQUEEZED_BYTES = 256 << 20
+_squeezed, _squeezed_lock = collections.OrderedDict(), threading.Lock()
+
+
+def squeezed(path, stamp):
+    """The file gzipped, from memory when it has not changed since."""
+    with _squeezed_lock:
+        if _squeezed.get(path, (None,))[0] == stamp:
+            _squeezed.move_to_end(path)
+            return _squeezed[path][1]
+    with open(path, "rb") as f:
+        body = gzip.compress(f.read(), compresslevel=6, mtime=0)
+    with _squeezed_lock:
+        _squeezed[path] = (stamp, body)
+        while sum(len(b) for _, b in _squeezed.values()) > SQUEEZED_BYTES and len(_squeezed) > 1:
+            _squeezed.popitem(last=False)
+    return body
+
+
 sys.path.insert(0, os.path.join(ROOT, "scripts", "diorama"))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "video"))
 import diorama as diorama_file  # noqa: E402  (what a diorama is, and its card for the front page)
@@ -431,6 +458,7 @@ def all_comics():
 
 
 class Handler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # one connection carries many files; every answer below says how long it is
     def log_message(self, fmt, *args):
         pass  # quiet; the terminal shows the address and that's enough
 
@@ -439,6 +467,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "application/json")
         self.send_header("Cache-Control", "no-store")
+        if len(body) > 1024 and "gzip" in (self.headers.get("Accept-Encoding") or ""):
+            body = gzip.compress(body, compresslevel=5)
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -449,7 +481,37 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         kind = mimetypes.guess_type(path)[0] or "application/octet-stream"
-        size = os.path.getsize(path)
+        if path.endswith(".glb"):
+            kind = "model/gltf-binary"
+        known = os.stat(path)
+        size = known.st_size
+        # Asked again with what it already has: if the file has not changed, say so and send nothing. "no-cache"
+        # means the browser always asks, so a model rebuilt a minute ago is never stale; it just isn't sent twice.
+        stamp = "%x-%x" % (known.st_mtime_ns, size)
+        squeeze = (kind in SQUEEZE and size > 1024 and not self.headers.get("Range")
+                   and "gzip" in (self.headers.get("Accept-Encoding") or ""))
+        tag = '"%s%s"' % (stamp, "-gz" if squeeze else "")
+        if tag in [t.strip() for t in (self.headers.get("If-None-Match") or "").split(",")]:
+            self.send_response(HTTPStatus.NOT_MODIFIED)
+            self.send_header("ETag", tag)
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Vary", "Accept-Encoding")
+            self.end_headers()
+            return
+        if squeeze:
+            body = squeezed(path, stamp)
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("ETag", tag)
+            self.send_header("Last-Modified", email.utils.formatdate(known.st_mtime, usegmt=True))
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Vary", "Accept-Encoding")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            return
         # A phone's video player asks for a film a piece at a time ("Range: bytes=0-1"), and will not play without an answer in kind.
         first, last = 0, size - 1
         asked = re.match(r"^bytes=(\d*)-(\d*)$", self.headers.get("Range") or "")
@@ -461,6 +523,7 @@ class Handler(SimpleHTTPRequestHandler):
             if first > last:
                 self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
                 self.send_header("Content-Range", "bytes */%d" % size)
+                self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
             self.send_response(HTTPStatus.PARTIAL_CONTENT)
@@ -470,7 +533,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(last - first + 1 if size else 0))
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("ETag", tag)
+        self.send_header("Last-Modified", email.utils.formatdate(known.st_mtime, usegmt=True))
         self.send_header("Cache-Control", "no-cache")
+        self.send_header("Vary", "Accept-Encoding")
         self.end_headers()
         if self.command == "HEAD":
             return
