@@ -133,7 +133,10 @@
       "touches": "Gives the stage and the casting office someone who belongs there, and the ninja, who only watches, someone to talk to. In a headshot it holds nothing: the slate, the cue cards and the reel are props, made on their own afterwards, as the breakdown says of anything held."
     }
   ],
-  "canon_choice": null,
+  "canon_choice": {
+    "builder-2-safety-orange": "square-deal",
+    "tin-toy-2": "crew"
+  },
   "looks": [
     {
       "id": "tin-toy",
@@ -872,5 +875,6 @@
       "2026-11-20T14-02-45-roosevelt-wrestler-1890s",
       "2026-11-20T13-52-46-stocky-pirate-deckhand"
     ]
-  }
+  },
+  "canon_chosen": "2026-11-28, by you: two robots, two arrivals. The safety-orange builder is the Square Deal crew's first hire; tin toy 2 is the ninja's stagehand. Neither is in canon/CANON.md until a strip shows it."
 }

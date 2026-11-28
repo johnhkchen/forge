@@ -14,7 +14,16 @@
       "answers": []
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": 1,
+      "take": 1,
+      "about": "look",
+      "text": "The model came out a bit wonky: the face plate juts out (a flat board wider than the round head behind it, so its corners stick out).",
+      "at": "2026-11-28 11:30",
+      "answered_by": null
+    }
+  ],
   "colourway": "safety-orange",
   "screen_run": "2026-11-26T23-31-40-builder-robot-safety-orange"
 }

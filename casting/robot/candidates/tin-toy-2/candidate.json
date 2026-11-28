@@ -14,6 +14,15 @@
       "answers": []
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": 1,
+      "take": 1,
+      "about": "look",
+      "text": "The model came out a bit wonky: the face plate juts out (a flat plate wider than the rounded head behind it, so its edges stick out like fins).",
+      "at": "2026-11-28 11:30",
+      "answered_by": null
+    }
+  ],
   "screen_run": "2026-11-26T23-36-00-tin-toy-robot"
 }

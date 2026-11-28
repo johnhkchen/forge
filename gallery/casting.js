@@ -102,12 +102,20 @@ function breakdown(role, h) {
 
 function canonOptions(role, h) {
   if (!role.canon_options.length) return null;
+  // canon_choice is one option's id, or {candidate: option id} when a role is cast more than once.
+  const choice = role.canon_choice;
+  const picks = !choice ? {} : typeof choice === "string" ? { "": choice } : choice;
+  const nameOf = (id) => role.canon_options.find((o) => o.id === id)?.name || id;
+  const whoFor = (cid) => role.candidates.find((c) => c.id === cid)?.name || cid;
+  const chosenFor = (id) => Object.keys(picks).filter((cid) => picks[cid] === id);
+  const said = Object.entries(picks).map(([cid, id]) => cid ? `${nameOf(id)} for ${whoFor(cid)}` : nameOf(id)).join("; ");
   return h("div", { class: "casting-canon" },
-    h("h3", {}, "How it could arrive: yours to choose"),
-    h("p", { class: "about" }, role.canon_choice ? `Chosen: ${role.canon_choice}.` : "None of these is canon. Pick one (or none) and it goes in canon/CANON.md when a strip shows it."),
+    h("h3", {}, choice ? "How it arrives" : "How it could arrive: yours to choose"),
+    h("p", { class: "about" }, choice ? `Chosen: ${said}. It goes in canon/CANON.md when a strip shows it.` : "None of these is canon. Pick one (or none) and it goes in canon/CANON.md when a strip shows it."),
     h("div", { class: "casting-grid" }, role.canon_options.map((o) =>
-      h("div", { class: `clay-surface casting-panel${role.canon_choice === o.id ? " chosen" : ""}` },
+      h("div", { class: `clay-surface casting-panel${chosenFor(o.id).length ? " chosen" : ""}` },
         h("h4", {}, o.name),
+        chosenFor(o.id).filter(Boolean).length ? h("p", { class: "casting-suits" }, `Chosen for ${chosenFor(o.id).map(whoFor).join(" and ")}`) : null,
         h("p", {}, o.pitch),
         h("p", { class: "about" }, h("b", {}, "Who paid: "), o.who_paid),
         h("p", { class: "about" }, h("b", {}, "Where it lives: "), o.where),
