@@ -1409,7 +1409,7 @@ From 1 m the bare pixels fall by nine tenths in every look, and for the pirate's
 
 - **More directions baked: 62 a part for 26** (`layers-ways62.json`). The sheet goes from 32.7 MB to 76.9 (8.3 MB to fetch becomes 19.8). From 1 m: bare 240 to 167, what sticks out 17,680 to 17,208 (three in a hundred less). From 2 m: bare 302 to 236. Not worth 44 MB a character.
 - **The layer behind gathered from many more eyes** (`bake_impostor.py --eyes 15,30,45,60 --eyes-round 12`: 48 eyes out to 60 degrees, where the pages' sheets have 12 out to 40; `layers-eyes48.json`). The sheet grows by a thirtieth and the counts do not move: 240 to 240 bare from 1 m, 302 to 302 from 2 m, 71.3 to 70.7 through the crew camera. The eye is never more than about 30 degrees off the picture it is shown, so what can only be seen from further round is never asked for.
-- **The next two directions drawn as well, behind the nearest, to fill what it never saw** (`impostor.py`: AROUND, which the pages do not do; `layers-around.json`, `around-right-18-close-joe.png`). Bare from 1 m 462 to 197, holes 209 to 142; but a tenth more sticks out (14,232 to 15,644), the second pictures speckle through the first on the face, and it is three cards drawn for one.
+- **The next two directions drawn as well, behind the nearest, to fill what it never saw** (`impostor.py`: AROUND, which the pages did not do then and now do for every part but the head: "No floor through the body"; `layers-around.json`, `around-right-18-close-joe.png`). Bare from 1 m 462 to 197, holes 209 to 142; but a tenth more sticks out (14,232 to 15,644), the second pictures speckle through the first on the face, and it is three cards drawn for one.
 - **The head as a cloud of dots** (`gallery/dots.js`, `impostor.py`: dots_of, draw_dots; `layers-dots.json`, `dots-right-18-close-joe.png`, the third column of `sides-18-<role>.png`). Every pixel of all 26 pictures of the head, and of the layer behind, is a place on its surface. They are gathered into one cloud, one dot kept for each 5 mm box (the one its picture saw most square-on), and each is drawn as a small flat disc lying on the surface. The pirate's head is 56,525 dots, 1.5 MB, where its pictures are 3.8 MB of his 32.7 MB sheet; Lincoln's 13,050; Roosevelt's 18,892. Counted against cards with the fan on: about the same. From 1 m, bare round the head 310 to 194 and sticking out 3,697 to 3,811; from 2 m, 49 to 60 and 824 to 800. To look at, in bold ink, it is the cleaner of the two close up: nothing swaps as the eye moves, and the hat loses the stipple and stepped edges a searched picture has. It loses the folds bold ink draws into each picture (they have to be left out, or one fold seen by 26 eyes is a scatter of black dots), so the face is softer. It is on the watch page for looking at (`?head=dots`), heads only, and is not what the pages draw.
 
 So the pictures already held the surface. What was wrong was how they were read, and with that right, a card finds nearly all the model has: from 1 m, 485 pixels of a figure of 160,000 are bare.
@@ -1875,6 +1875,59 @@ Pictures (`evidence/motion/page-*-before-after.png`, the cards page itself, befo
 - **The extra pictures are bought for every part alike**, and it is the limbs that need them. The trunk and the head are most of a sheet. Giving the new rings to the limbs only would cost perhaps a fifth more, not a half.
 - **Roosevelt was baked with today's cut**, which he had not been since "Shoulders that hold". So some of what the crew's shoulders gained is that, and not the pictures.
 - **No phone has run it**, and 42 pictures a part were not timed on one.
+
+## No floor through the body
+
+After "Cards that hold together", seen from above with his head down, the builder still had the floor showing through him: round his belt and lower chest, and down his side between the arm and the trunk. Now every part but the head is also drawn from the next two pictures round, behind the nearest, and what the nearest never saw is filled.
+
+```
+just gallery                                                   # the pages draw this way; ?around=off (before the #) draws them as they were
+just impostor-motion runs/<character> after evidence/motion --eyes above,high,quarter,front --clips screen-stand-easy,walk,rom --stills holes
+just impostor-motion runs/<character> before evidence/motion --around 0 ...      # the same sheets, the nearest picture alone
+```
+
+**What it was** (`evidence/motion/page-builder-stand-easy-5.5s-from-above-*-before-after.png`: "Stand easy" at 5.5 s from 30 degrees up, the moment in the complaint). A part's card shows the one picture taken from nearest the eye, and the eye is up to 30 degrees off it. From 30 degrees up, the nearest picture of his hips is the one taken from 45 degrees up, and from there his belt and pouches hide the top of his thighs and the hand hides his hip. Where the eye now looks in under the belt, that picture has only the belt's side, which the card rightly will not stretch over the gap; so it shows nothing, and the floor is behind it. The picture taken level saw all of it.
+
+- **Not the views.** The 42 have the same three rings between level and 45 degrees as the 26; 62 pictures a part closed these no better than they closed anything ("Cards that hold together").
+- **Not the search at a grazing angle, nor the alpha cut.** The search finds the belt's side and refuses it, as it should: the surface is 4 cm and more below where the line went in.
+- **Not what a card borrows, nor the pieces in the joints.** The same holes are there with `?joints=cards`, and the holes are in the middle of the hips' card, not at its edge.
+- **The pixel looks make it plain.** A slit two screen pixels wide is a whole big pixel of floor at 270 rows.
+
+**What was done** (`gallery/impostor-math.js`: AROUND, around; `impostor.js`: CARD_FRAGMENT's fillOnly, fillCards, setFills; `watch.js`; `scripts/impostor/impostor.py`: AROUND is now 2, AROUND_SKIP). `impostor.py` has had this since "From more angles", where it was counted on the pirate's head from 1 m and set down: the second pictures speckled through his face. So it is now what the pages do for every part but a head. Each part gets two more cards, showing the next two pictures round the eye (none more than 50 degrees off), each standing 8 mm behind where it would, so the nearest picture wins wherever it has anything. A filler is believed only where its line comes down on the surface itself (within 1.2 cm, where the first picture is given 4); it fills nothing near a joint, draws no ball and no ink line, and steps aside for a piece of the model as its part's own card does. No sheet was baked again.
+
+**What it mends** (`evidence/motion/motion-<who>-fill-before.json` and `-after.json`: four clips, four eyes, twice a second, the comic sheets; shares of the body in the picture, a mean frame and the worst):
+
+| who | holes below the head | ... worst frame | all holes | bare | sticks out | wrong colour |
+|---|---|---|---|---|---|---|
+| builder | 0.08 to 0.04 | 0.37 to 0.32 | 0.46 to 0.41 | 2.23 to 2.13 | 1.01 to 1.04 | 11.29 to 11.41 |
+| tin toy 2 | 0.14 to 0.09 | 0.66 to 0.35 | 0.74 to 0.68 | 4.03 to 3.92 | 0.72 to 0.75 | 6.95 to 7.02 |
+| Lincoln | 0.30 to 0.20 | 0.89 to 0.62 | 0.41 to 0.31 | 4.16 to 3.97 | 1.83 to 1.87 | 8.31 to 8.33 |
+
+"Holes" are body the cards leave uncovered three pixels or more inside the model's outline; "below the head" leaves out a disc about the head. They are small numbers because the holes are slits, and a slit is what a pixel look turns into a block of floor. Holes below the head fall by a third to a half; what sticks out and what is the wrong colour go up by a few hundredths of a point.
+
+The seam judge counts the same thing in the crew's dance, closer (`crew-seams-after.log` to `crew-seams-fill.log`: Lincoln and Roosevelt, pixels a picture):
+
+| look, seen from | see-through | holes shut in | dark line | sticks out |
+|---|---|---|---|---|
+| Comic, crew camera | 90.7 to 65.5 | 55.4 to 40.0 | 187 to 113 | 204 to 211 |
+| Comic, 2 m | 363 to 280 | 170 to 108 | 439 to 316 | 1,051 to 1,079 |
+| Pixels, both, crew camera | 3.9 to 1.2 | 0.3 to 0.1 | 65.8 to 45.0 | 50.8 to 61.6 |
+| Pixels, both, 2 m | 94.4 to 17.7 | 4.3 to 0.1 | 111 to 77.8 | 342 to 412 |
+| Bold ink, crew camera | 38.5 to 28.9 | 3.9 to 1.9 | 102 to 96.7 | 66.8 to 76.5 |
+| Bold ink, 2 m | 289 to 230 | 14.3 to 7.5 | 275 to 268 | 328 to 363 |
+| Walk: comic | 67.2 to 37.2 | 32.8 to 21.8 | 294 to 226 | 280 to 287 |
+
+- **See-through is down in every row**, by a quarter in the comic look and four fifths in "Pixels, both" close up, and the dark line with it (a slit's far side is a card's ink shell).
+- **More sticks out in every row**: 3 in a hundred in the comic look, 15 in bold ink, 21 in "Pixels, both". A filler read from 40 degrees round lands a pixel off at the figure's edge. One filler for two, or none further round than 35 degrees, each gave back about a third of that and some of what was filled with it; believing a filler only within 6 mm gave back next to nothing (`crew-seams-fill-one.log`, `-deg35.log`, `-wall6.log`). The numbers stay as `impostor.py` had them.
+- **The joints close up** (`crew-joints-fill.log`): likeness within 0.016 of where it was, down more often than up (elbows 0.570 to 0.554 in "Pixels, both"); bare at a joint down (elbows 9.0 to 5.2 pixels), sticking out up (37 to 44). **The dancer's shoulders**: within 0.006.
+
+**What it costs.** Three cards drawn for one, for fifteen of sixteen parts. On this Mac the cards page's frame goes from 0.2 to 0.7 ms and the watch page's, with two of the crew, from 0.3 to 0.7. Nothing more to fetch or hold. No phone has run it; `?around=1` draws one filler a part and `?around=off` none.
+
+**What it does not do.**
+
+- **A head is not filled**, and most of the holes the judge counts are in heads: under the builder's hat brim, and across the top of the tin toy's box of a head when it tips forward. Filled too, the holes the judge counts fall much further (the builder 0.46 to 0.10 of his body, the tin toy 0.74 to 0.19, Lincoln 0.41 to 0.28), with no more sticking out. It was tried on faces first (`judge_faces.py`, Lincoln and Roosevelt in the dance): Lincoln's face kept more in bold ink (0.24 to 0.30 through the crew camera) and less or the same in "Pixels, both" (0.30 to 0.26), and Roosevelt's a little less everywhere (0.68 to 0.67, 0.83 to 0.82). A head also goes on a finer grid of its own in "Pixels, both". So heads are left for now; a hat or a box of a head wants it and a face does not.
+- **The tag field is not filled**: a crowd far off, drawn all at once, and each of its cards would be three.
+- **What no picture saw is still a hole**: the inside of a thing, or a place only a picture further than 50 degrees round could see.
 
 ## Fabric
 

@@ -2,8 +2,8 @@
 real model those cards were pictured from.
 
     Blender -b --factory-startup -P scripts/impostor/judge_motion.py -- <run> --out <folder> [--tag before]
-        [--clips rom,screen-reach-up] [--sheets comic-layered-necked] [--model detailed] [--eyes front,quarter]
-        [--every 0.5] [--stills worst|2.0,3.0] [--only chest,upper_arm_r] [--views 62] [--no-depth] [--around 2]
+        [--clips rom,screen-reach-up] [--sheets comic-layered-necked] [--model detailed] [--eyes front,quarter,above,high]
+        [--every 0.5] [--stills worst|2.0,3.0] [--only chest,upper_arm_r] [--views 62] [--no-depth] [--around 0] [--around-heads]
 
 judge_joints.py and judge_seams.py look closely at the joints, in the crew's dance. Neither says what a part's
 card does a long way from where it was cut: an arm raised across the face, a bow, a kick. A card is a picture of
@@ -19,13 +19,17 @@ body in the picture:
     wrong   body both cover, where the cards' colour is far from the model's (60 of 255, both blurred a little so
             a line a pixel off is not counted): one part's scrap lying on another, a smear
     torn    the three together: how much of the figure is not right
+    holes   the part of `bare` that is inside the figure, three pixels in from its outline or more: where the floor
+            shows through the body. "body_holes" are those outside a disc about the head: a head's card is not
+            filled from the pictures next round as the others are (impostor.py: AROUND_SKIP)
 
 and `outline` (how much of the two outlines is shared: 1 is the same shape). Each is given as the middle frame's,
 the mean and the worst frame's, with the moment of the worst. --stills worst writes the worst frame of every clip
-and eye as cards, model, and where they differ (bare red, over blue, wrong grey); --stills 2.0,3.0 those moments.
+and eye as cards, model, and where they differ (bare red, a hole purple, over blue, wrong grey); --stills holes the frame with most holes; --stills 2.0,3.0 those moments.
 --only draws just those parts' cards (and the model whole): what one card holds. To tell causes apart: --views
-reads another of the sheet's view sets, --no-depth lays every picture flat on its card, and --around draws that
-many of the next directions round behind the nearest (impostor.py: AROUND).
+reads another of the sheet's view sets, --no-depth lays every picture flat on its card, --around draws that many of
+the next directions round behind the nearest (impostor.py: AROUND; 0 is the nearest alone, as the pages drew before
+"No floor through the body"), and --around-heads fills a head from them too, which the pages do not.
 
 Writes <out>/motion[-tag].json. Never touches an open Blender.
 """
@@ -47,8 +51,9 @@ SIZE = (480, 540)
 FOV = 30.0
 AWAY = 4.4      # how far the eye stands from the character (m), as judge_impostor.py has it
 AIM_UP = 0.95
-EYES = {"front": (0.0, 5.0), "quarter": (35.0, 12.0), "other": (-35.0, 12.0), "side": (90.0, 5.0), "back": (160.0, 10.0), "high": (35.0, 45.0)}
+EYES = {"front": (0.0, 5.0), "quarter": (35.0, 12.0), "other": (-35.0, 12.0), "side": (90.0, 5.0), "back": (160.0, 10.0), "high": (35.0, 45.0), "above": (-35.0, 30.0)}
 FAR = 60        # colours this far apart (of 255, the channel that differs most) are not the same thing
+RIM = 3         # pixels in from the model's outline before uncovered body counts as a hole (its ink line is two wide here)
 PAPER = (250, 248, 245)
 
 
@@ -69,21 +74,30 @@ def soft(picture):
     return out / 9.0
 
 
-def compare(real, cards):
-    """(the numbers for one frame, the picture of where the two differ)."""
+def compare(real, cards, head=None):
+    """(the numbers for one frame, the picture of where the two differ). head: where the head is in the picture
+    (True inside a disc about it), for the holes that are not the head's."""
     a, b = real[..., 3] > 127, cards[..., 3] > 127
     both = a & b
     apart = np.abs(soft(real[..., :3]) - soft(cards[..., :3])).max(axis=-1)
     wrong = both & (apart > FAR)
     body = max(1, int(a.sum()))
+    inside = a.copy()  # the body less its rim (the model's ink line, and a pixel of give): bare in there is a hole in the figure
+    for _ in range(RIM):
+        inside[1:] &= inside[:-1].copy()
+        inside[:-1] &= inside[1:].copy()
+        inside[:, 1:] &= inside[:, :-1].copy()
+        inside[:, :-1] &= inside[:, 1:].copy()
     row = {"bare": 100.0 * (a & ~b).sum() / body, "over": 100.0 * (b & ~a).sum() / body, "wrong": 100.0 * wrong.sum() / body,
-           "outline": float(both.sum()) / max(1, int((a | b).sum()))}
+           "holes": 100.0 * (inside & ~b).sum() / body, "outline": float(both.sum()) / max(1, int((a | b).sum()))}
+    row["body_holes"] = row["holes"] if head is None else 100.0 * (inside & ~b & ~head).sum() / body
     row["torn"] = row["bare"] + row["over"] + row["wrong"]
     differ = np.empty(a.shape + (3,), dtype=np.uint8)
     differ[:] = PAPER
     differ[both] = (232, 228, 222)
     differ[wrong] = (120, 116, 110)
     differ[a & ~b] = (200, 60, 50)
+    differ[inside & ~b] = (150, 0, 160)
     differ[b & ~a] = (68, 103, 155)
     return row, differ
 
@@ -111,9 +125,12 @@ def main():
     only = flag("--only", "").split(",") if flag("--only", "") else None
     relief = "--no-depth" not in args                             # to try: every picture laid flat on its card
     impostor.AROUND = int(flag("--around", str(impostor.AROUND)))  # to try: the next directions round drawn behind the nearest
+    if "--around-heads" in args:
+        impostor.AROUND_SKIP = ()
     character = impostor.Character(folder, flag("--views", None))  # to try: another of the sheet's view sets
     card = character.card
     real = judge_seams.Real(os.path.join(profiles, card["source"]), card, pieces=False)
+    head_part = next((p for p in card["parts"] if p["name"] == "head"), None)
     report = {"run": os.path.basename(run), "folder": os.path.basename(folder), "size": list(SIZE), "every_s": every, "clips": {}}
     began = time.time()
     everything = []
@@ -132,31 +149,40 @@ def main():
                 real.pose(pose)
                 truth = real.draw(eye, card.get("ink_m", 0.014))
                 cards = impostor.draw(character, pose, eye, relief=relief, only=only)[0]
-                row, differ = compare(truth, cards)
+                where = None
+                if head_part is not None and head_part["bone"] in pose:  # a disc about the head, as big as its card reaches
+                    bone = np.asarray(pose[head_part["bone"]], dtype=np.float64)
+                    middle = bone[:3, 3] + bone[:3, :3] @ np.asarray(head_part["center"], dtype=np.float64)
+                    at, _ = eye.to_pixels(middle[None])
+                    ys, xs = np.mgrid[0:SIZE[1], 0:SIZE[0]]
+                    where = (xs + 0.5 - at[0][0]) ** 2 + (ys + 0.5 - at[0][1]) ** 2 < (head_part.get("reach_m", 0.3) / eye.m_per_px(middle)) ** 2
+                row, differ = compare(truth, cards, where)
                 row["t"] = round(t, 2)
                 rows.append(row)
                 kept[row["t"]] = np.concatenate([over_paper(cards), over_paper(truth), differ], axis=1)
             said = {"frames": len(rows)}
-            for key in ("torn", "bare", "over", "wrong"):
+            for key in ("torn", "bare", "over", "wrong", "holes", "body_holes"):
                 col = np.array([r[key] for r in rows])
                 said[key] = {"middle": round(float(np.median(col)), 2), "mean": round(float(col.mean()), 2), "worst": round(float(col.max()), 2), "worst_at_s": rows[int(col.argmax())]["t"]}
             col = np.array([r["outline"] for r in rows])
             said["outline"] = {"mean": round(float(col.mean()), 4), "worst": round(float(col.min()), 4), "worst_at_s": rows[int(col.argmin())]["t"]}
             entry["eyes"][eye_name] = said
             everything += rows
-            print("MOTION %s|%s|torn %.1f%% of the body at a middle frame, %.1f%% at worst (%.2f s): bare %.1f, over %.1f, wrong %.1f at a mean frame; outline %.3f, worst %.3f" % (
-                clip, eye_name, said["torn"]["middle"], said["torn"]["worst"], said["torn"]["worst_at_s"], said["bare"]["mean"], said["over"]["mean"], said["wrong"]["mean"], said["outline"]["mean"], said["outline"]["worst"]), flush=True)
-            wanted = [said["torn"]["worst_at_s"]] if stills == "worst" else [min(kept, key=lambda k: abs(k - float(s))) for s in stills.split(",") if s]
+            print("MOTION %s|%s|torn %.1f%% of the body at a middle frame, %.1f%% at worst (%.2f s): bare %.1f, over %.1f, wrong %.1f at a mean frame; holes %.2f, worst %.2f (%.2f s); outline %.3f, worst %.3f" % (
+                clip, eye_name, said["torn"]["middle"], said["torn"]["worst"], said["torn"]["worst_at_s"], said["bare"]["mean"], said["over"]["mean"], said["wrong"]["mean"], said["holes"]["mean"], said["holes"]["worst"], said["holes"]["worst_at_s"], said["outline"]["mean"], said["outline"]["worst"]), flush=True)
+            wanted = [said["torn"]["worst_at_s"]] if stills == "worst" else [said["holes"]["worst_at_s"]] if stills == "holes" else [min(kept, key=lambda k: abs(k - float(s))) for s in stills.split(",") if s]
             for t in wanted:
                 path = os.path.join(out, "%s%s-%s-%s-%.2f.png" % (tag and tag + "-", os.path.basename(run)[20:28].strip("-"), clip, eye_name, t))
                 impostor.write_png(path, kept[t])
                 print("MOTION still", path, flush=True)
-    for key in ("torn", "bare", "over", "wrong"):
+    for key in ("torn", "bare", "over", "wrong", "holes", "body_holes"):
         col = np.array([r[key] for r in everything])
         report[key] = {"middle": round(float(np.median(col)), 2), "mean": round(float(col.mean()), 2), "p90": round(float(np.percentile(col, 90)), 2), "worst": round(float(col.max()), 2)}
     report["outline"] = {"mean": round(float(np.mean([r["outline"] for r in everything])), 4), "worst": round(float(np.min([r["outline"] for r in everything])), 4)}
     report["seconds"] = round(time.time() - began, 1)
     print("MOTION all|torn %(middle).1f%% middle, %(mean).1f%% mean, %(p90).1f%% nine frames in ten are under, %(worst).1f%% worst" % report["torn"], flush=True)
+    print("MOTION all|holes %(middle).2f%% middle, %(mean).2f%% mean, %(p90).2f%% nine frames in ten are under, %(worst).2f%% worst" % report["holes"], flush=True)
+    print("MOTION all|holes below the head %(middle).2f%% middle, %(mean).2f%% mean, %(p90).2f%% nine frames in ten are under, %(worst).2f%% worst" % report["body_holes"], flush=True)
     with open(os.path.join(out, "motion%s.json" % (tag and "-" + tag)), "w") as f:
         json.dump(report, f, indent=1)
     print("RESULT " + json.dumps({"out": out, "seconds": report["seconds"], "torn": report["torn"], "outline": report["outline"]}))

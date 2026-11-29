@@ -44,6 +44,28 @@ export function choose(dirs, v, held, holdDeg, blendDeg) {
   return { first, second, share: Math.min(1, 0.5 + (0.5 * (a2 - a1)) / blendDeg), off: a1 };
 }
 
+// What the nearest picture never saw. A picture holds what its own eye could see, and the eye now is up to 30
+// degrees off it: under a belt, between an arm and the body, behind a pouch, there is surface the picture's eye had
+// something in front of, and the card has nothing to show there but the floor behind the figure. The next pictures
+// round did see it. So a part is drawn from AROUND.many more directions, the next nearest to the eye's own and none
+// further off than AROUND.deg, each standing AROUND.backM behind where it would, so the nearest picture wins
+// wherever it has anything. Such a card is believed only where its line comes down on the surface itself, within
+// AROUND.wallM; nothing in it is filled or guessed, no ball is drawn and its ink line is left out (CARD_FRAGMENT:
+// fillOnly). Not for a head (AROUND.skip): on a face the second pictures speckle through the first (README: "From
+// more angles"). "?around=off" in the page's address draws the nearest alone, "?around=1" one more.
+// (impostor.py: AROUND, AROUND_DEG, AROUND_BACK_M, AROUND_WALL_M, AROUND_SKIP.)
+const asked = new URLSearchParams(globalThis.location?.search || "").get("around");
+export const AROUND = { many: asked === "off" ? 0 : asked === null || Number.isNaN(Number(asked)) ? 2 : Math.max(0, Math.min(4, Math.round(Number(asked)))), deg: 50, backM: 0.008, wallM: 0.012, skip: ["head"] };
+// The views to fill from: the nearest to direction v after `first`, nearest first.
+export function around(dirs, v, first, many = AROUND.many, deg = AROUND.deg) {
+  const near = [];
+  for (let i = 0; i < dirs.length; i++) {
+    const a = angle(dirs[i], v);
+    if (i !== first && a < deg) near.push([a, i]);
+  }
+  return near.sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, many).map((p) => p[1]);
+}
+
 // Where one part's card stands, and how its picture is read, for one view. The card is a flat sheet through the
 // bone's head, square on to the eye. A place on it is two numbers P (metres at the bone's own size): across,
 // along e2, and up, along e1; e1 is the bone itself as it shows from here.

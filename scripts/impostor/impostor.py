@@ -43,7 +43,8 @@ MARCH_MAX = 32       # ... and never more steps than this (a longer search takes
 REFINE = 5           # ... then the place found is halved in on this many times
 WALL_M = 0.04        # a pixel found this far below the surface it landed on is looking at nothing the picture saw
 FAN = True           # a pixel's line through a picture fans out from the eye, as the eye's own does (False: every line of a card runs the same way, as if the eye were far off: a brim 25 cm in front of its card is then a tenth too small from 2 m)
-AROUND = 0           # a part is drawn from this many directions more than its nearest: the next nearest round the eye, each standing a little behind the first, so what the first picture never saw from where it was taken is filled by one that did (0: the nearest alone)
+AROUND = 2           # a part is drawn from this many directions more than its nearest: the next nearest round the eye, each standing a little behind the first, so what the first picture never saw from where it was taken (under a belt, between an arm and the body) is filled by one that did, and the floor does not show through (0: the nearest alone, as the pages drew before "No floor through the body"; gallery/impostor-math.js: AROUND)
+AROUND_SKIP = ("head",)  # ... but not for these parts: on a face the second pictures speckle through the first (README: "From more angles")
 AROUND_DEG = 50.0    # ... none of them further than this from the eye's own direction
 AROUND_BACK_M = 0.008  # ... each standing this far behind where it would, so the nearest picture wins wherever it has something
 AROUND_WALL_M = 0.012  # ... and believed only where its line comes down on the surface itself, within this (the first picture is given WALL_M): a guess from further round is worse than a hole the next card may fill
@@ -1292,7 +1293,7 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
         off = math.degrees(math.acos(max(-1.0, min(1.0, float(character.dirs[first] @ v)))))
         said[name] = {"view": first, "next": second, "share": share, "off_deg": off}
         showing = [(first, None, False)] if not blend or share >= 1.0 else [(first, share, False), (second, share, False)]
-        if AROUND and relief and not within and not (forced and name in forced):
+        if AROUND and relief and not within and not (forced and name in forced) and name not in AROUND_SKIP:
             # the next directions round the eye, each a little behind the first: what the nearest picture never saw
             order, angles = nearest_views(character.dirs, v)
             showing += [(int(k), None, True) for k, a in zip(order, angles) if int(k) != first and a < AROUND_DEG][:AROUND]

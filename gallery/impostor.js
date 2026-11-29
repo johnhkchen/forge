@@ -14,7 +14,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, FILL, partBalls, ownTint, tintPlace, inBone, ballBack, jointNumber, behindOf, deepest, MARCH_MORE } from "./impostor-math.js";
+import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, FILL, partBalls, ownTint, tintPlace, inBone, ballBack, jointNumber, behindOf, deepest, MARCH_MORE, AROUND, around } from "./impostor-math.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen } from "./looks.js";
 
 const PAPER = 0xebe6dc;
@@ -73,6 +73,10 @@ void main() {
 // crown's own begins, both in the first layer. So where the first layer's surface has dropped by more than a wall
 // since the last step and the line is now only just under it, that counts as coming down on it.
 //
+// A card that fills what the nearest picture never saw (impostor-math.js: AROUND) has fillOnly 1: it stands
+// aroundBackM behind where it would, shows only what its line comes down on (its wallM is the tighter one), fills
+// nothing near a joint, draws no ball and leaves its ink line out.
+//
 // The ink line round the part is marked in the data sheet (both of the facing's numbers are 0) and painted here.
 // `line` says what becomes of it (looks.js: cardLine): over 0, it stands that many metres behind the surface, so
 // the part next door covers it where two parts meet; under 0, it is left out, because the look draws one line
@@ -118,6 +122,8 @@ uniform vec2 zone[4];
 uniform float zoneBackM;
 uniform float fillBackM;
 uniform float ballBackM;
+uniform float fillOnly;
+uniform float aroundBackM;
 varying vec2 vSheet;
 varying vec3 vView;
 // A pixel's own line through the picture (impostor-math.js: fan): where it starts and how it leans, and how far
@@ -212,7 +218,7 @@ void main() {
         if (readAt(inPicture(sheetP - b * leanP), height, data) && height - b < wallM + (top - bottom) / float(steps) / 32.0) { below = b; found = true; }
       }
       // under the surface with no surface found, and inside a joint's ball: the first such place is kept for the filling
-      if (under && !found && !filled && inBall(spot, at)) { filled = true; fillAt = at; }
+      if (under && !found && !filled && fillOnly < 0.5 && inBall(spot, at)) { filled = true; fillAt = at; }
       if (layered) {
         float last = top + (bottom - top) * float(i - 1) / float(steps);
         if (under && was && thereWas && heightWas - heightNow > wallM && heightNow - at < wallM) { // down past an edge onto what is below it
@@ -262,7 +268,7 @@ void main() {
     ok = readAt(xy, height, data);
   }
   bool inked = ok && line != 0.0 && data.x + data.y < 0.5 / 255.0;
-  if (inked && line < 0.0) ok = false;
+  if (inked && (line < 0.0 || fillOnly > 0.5)) ok = false;
   vec4 colour = vec4(0.0);
   vec4 cellNow = behind ? cellB : cell;      // the picture the pixel shown is read from: the first layer's, or the one behind
   vec2 anchorNow = behind ? anchorB : anchor;
@@ -273,7 +279,7 @@ void main() {
     if (colour.a < 0.5) ok = false;
   }
   if (!ok) discard;
-  float out_ = outAt(xy, height - (inked ? line : 0.0));
+  float out_ = outAt(xy, height - (inked ? line : 0.0)) - (fillOnly > 0.5 ? aroundBackM : 0.0);
   // inside a joint's zone the piece of the model there is what shows: the card keeps only what is near its own
   // bone's line, and stands that back
   float surfaceOut = out_;
@@ -296,7 +302,7 @@ void main() {
   for (int k = 0; k < 4; k++) {
     float inner = TINT(k).a, along = dot(ray, balls[k].xyz), back_ = fract(abs(balls[k].w)) * 2.0 * ballBackM;
     float root = along * along - dot(balls[k].xyz, balls[k].xyz) + inner * inner;
-    if (inner <= 0.0 || root < 0.0) continue;
+    if (inner <= 0.0 || root < 0.0 || fillOnly > 0.5) continue;
     float far = along - sqrt(root) + back_;
     if (far > back_ && far < nearest) { nearest = far; ball = k; stoodBack = back_; }
   }
@@ -350,6 +356,7 @@ export function setBehind(quad, cell, behind) {
 }
 // What every card's shader needs about the sheet's ink line, to go in with a material's other uniforms.
 export const lineUniforms = () => ({ fan: { value: new THREE.Vector3() }, cellB: { value: new THREE.Vector4() }, anchorB: { value: new THREE.Vector2() }, lowB: { value: 0 }, line: { value: 0 }, who: { value: 1 }, lineInk: { value: new THREE.Color(0x1c1721) }, headPass: { value: 0 }, fineHead: { value: 0 }, nudge: { value: new THREE.Vector2() }, keepDark: { value: 0 },
+  fillOnly: { value: 0 }, aroundBackM: { value: AROUND.backM },
   balls: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, ballTint: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, fillBackM: { value: FILL.backM }, ballBackM: { value: FILL.ballBackM },
   zone: { value: [0, 1, 2, 3].map(() => new THREE.Vector2()) }, zoneBackM: { value: FILL.zoneBackM } });
 // For every part of a baked character, its joints for the filling (impostor-math.js: partBalls), each with
@@ -411,6 +418,53 @@ export function setBalls(quad, joints, center, world, camera, at, size = 1, zone
     u.zone.value[k].set(joint.zone * size, joint.core * size);
     u.ballTint.value[k].set(tint[0], tint[1], tint[2], joint.inner * size);
   }
+}
+// The cards that fill what a part's nearest picture never saw (impostor-math.js: AROUND). `make()` gives one more
+// card of the part, made as the page makes its others; this marks each as a filler. None for a head.
+export function fillCards(card, part, make) {
+  if (AROUND.skip.includes(part.name)) return [];
+  return Array.from({ length: AROUND.many }, () => {
+    const quad = make();
+    quad.material.uniforms.fillOnly.value = 1;
+    quad.material.uniforms.wallM.value = Math.min(AROUND.wallM, card.march.wall_m);
+    quad.visible = false;
+    return quad;
+  });
+}
+// Put a part's fillers where its bone is now: each shows one of the next pictures round after `first`, the one
+// the part's own card is showing. `balls(quad, size)` tells a card its joints, as the page tells its others (so a
+// filler steps aside for a piece of the model as they do). With `on` false they are put away.
+const fillToEye = new THREE.Matrix4();
+export function setFills(fills, card, sheet, part, world, camera, first, balls, on = true) {
+  const eye = [camera.position.x, camera.position.y, camera.position.z];
+  const views = on && fills.length ? around(sheet.dirs, eyeInBone(world, part.center, eye), first, fills.length) : [];
+  fills.forEach((quad, n) => {
+    quad.visible = n < views.length;
+    if (!quad.visible) return;
+    const view = views[n], cell = sheet.cells[part.name][view];
+    if (!(cell[2] > 0)) { quad.visible = false; return; }
+    const where = place(sheet.views[view], world, part.center, eye);
+    const spots = corners(where, setBehind(quad, cell, behindOf(sheet, part.name, view)), density(card, part), true);
+    const at = quad.geometry.attributes.position, uv = quad.geometry.attributes.uv;
+    spots.world.forEach((p, i) => at.setXYZ(i, p[0], p[1], p[2]));
+    spots.sheet.forEach((p, i) => uv.setXY(i, p[0], p[1]));
+    at.needsUpdate = uv.needsUpdate = true;
+    const u = quad.material.uniforms;
+    u.cell.value.set(cell[0], cell[1], cell[2], cell[3]);
+    u.anchor.value.set(cell[4], cell[5]);
+    u.heights.value.set(cell[6], cell[7]);
+    u.back.value.set(...where.back);
+    u.lean.value.set(...where.lean);
+    u.fan.value.set(...fanOf(where));
+    u.deep.value.set(...where.deep);
+    u.size.value = where.size;
+    u.steps.value = marchSteps(where, cell, density(card, part), card.march);
+    fillToEye.multiplyMatrices(camera.matrixWorldInverse, fillToEye.fromArray(world));
+    u.facingToEye.value.setFromMatrix4(fillToEye).multiplyScalar(1 / where.size);
+    u.share.value = 1;
+    u.mix_.value = 0;
+    balls(quad, where.size);
+  });
 }
 // Tell a head's card whether it goes on the finer grid this frame, and how far it is slid there (looks.js: headGrid).
 // `at` is the bone's head in the world, as place() gives it.
@@ -767,7 +821,7 @@ class CardViewer {
     const line = new THREE.LineBasicMaterial({ color: 0x44679b, depthTest: false });
     const joints = sheetBalls(card, sheet);
     this.parts = card.parts.map((part, p) => {
-      const quads = [0, 1].map(() => {
+      const makeQuad = () => {
         const shape = new THREE.BufferGeometry();
         shape.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
         shape.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(8), 2));
@@ -788,12 +842,14 @@ class CardViewer {
         if (part.name === "head") { quad.layers.enable(1); paint.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
         this.cards.add(quad);
         return quad;
-      });
+      };
+      const quads = [0, 1].map(makeQuad);
+      const fills = fillCards(card, part, makeQuad); // what the nearest picture never saw, from the next ones round
       const outline = new THREE.LineLoop(quads[0].geometry, line);
       outline.frustumCulled = false;
       outline.renderOrder = 5;
       this.edges.add(outline);
-      return { ...part, quads, joints: joints[p] };
+      return { ...part, quads, fills, joints: joints[p] };
     });
     this.setLine();
   }
@@ -801,7 +857,7 @@ class CardViewer {
   // Tell every card what this look does with the sheet's ink line.
   setLine() {
     const told = cardLine(this.card, this.look);
-    (this.parts || []).forEach((part, p) => part.quads.forEach((quad) => {
+    (this.parts || []).forEach((part, p) => [...part.quads, ...part.fills].forEach((quad) => {
       quad.material.uniforms.line.value = told.line;
       quad.material.uniforms.who.value = told.ids ? cardNumber(0, p) : 1;
     }));
@@ -865,7 +921,7 @@ class CardViewer {
     let swapped = 0;
     for (const part of this.parts) {
       const bone = this.bones[part.bone];
-      if (!bone) continue;
+      if (!bone) { part.fills.forEach((quad) => { quad.visible = false; }); continue; }
       const world = bone.matrixWorld.elements;
       const v = eyeInBone(world, part.center, eye);
       const pick = choose(sheet.dirs, v, state.soften ? null : this.held[part.name], card.hold_deg, card.blend_deg);
@@ -900,6 +956,7 @@ class CardViewer {
         setBalls(quad, part.joints, part.center, world, camera, this.jointAt, where.size, Boolean(this.joined));
         if (part.name === "head") setHeadGrid(quad, this.screen, this.look, camera, where.head, this.el.classList.contains("stacked") ? { w: 1, h: 0.5 } : { w: 0.5, h: 1 });
       });
+      setFills(part.fills, card, sheet, part, world, camera, pick.first, (quad, size) => setBalls(quad, part.joints, part.center, world, camera, this.jointAt, size, Boolean(this.joined)), state.relief && !mixing);
     }
     this.joined?.set(camera, this.look, card);
     return swapped;

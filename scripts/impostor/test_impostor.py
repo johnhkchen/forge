@@ -141,6 +141,12 @@ def some_bone(rng, size=1.0):
     return m
 
 
+# The made-up cards below are one picture shown from every direction, so a part filled from the next pictures round
+# (impostor.AROUND) would be the same picture laid three times a little askew. Every case here is about one picture;
+# the fill is switched off for them, and the page's is held against impostor.py's in test_page.
+FILL_AROUND, impostor.AROUND = impostor.AROUND, 0
+
+
 def test_views():
     for name, count in (("26", 26), ("42", 42), ("62", 62), ("114", 114)):
         views = impostor.views_of(name)
@@ -312,25 +318,28 @@ def test_page():
                       "cell": [10, 20, int(rng.integers(20, 90)), int(rng.integers(20, 90)), int(rng.integers(5, 40)), int(rng.integers(5, 40)), -0.05, float(rng.uniform(0.0, 0.2))],
                       "held": int(rng.integers(len(views)))})
     script = """
-      import { eyeInBone, choose, place, corners, marchSteps, fan } from %s;
+      import { eyeInBone, choose, place, corners, marchSteps, fan, around, AROUND } from %s;
       const { views, cases } = JSON.parse(await new Promise((done) => { let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => done(s)); }));
       const dirs = views.map((v) => v.d);
       console.log(JSON.stringify(cases.map((c) => {
         const v = eyeInBone(c.bone, c.center, c.eye);
         const pick = choose(dirs, v, null, %r, %r), kept = choose(dirs, v, c.held, %r, %r);
         const card = place(views[pick.first], c.bone, c.center, c.eye);
-        return { v, pick: [pick.first, pick.second, pick.share], kept: [kept.first, kept.second, kept.share], back: card.back, lean: card.lean, deep: card.deep, foot: card.foot, far: card.far, fan: fan(card, [0.13, -0.07]),
+        return { v, around: around(dirs, v, pick.first), said: [AROUND.many, AROUND.deg, AROUND.backM, AROUND.wallM, AROUND.skip], pick: [pick.first, pick.second, pick.share], kept: [kept.first, kept.second, kept.share], back: card.back, lean: card.lean, deep: card.deep, foot: card.foot, far: card.far, fan: fan(card, [0.13, -0.07]),
                  corners: corners(card, c.cell, 192).world, flat: corners(card, c.cell, 192, false).world, steps: marchSteps(card, c.cell, 192, { px: %r, max: %r }) };
       })));
     """ % (json.dumps("file://" + os.path.join(REPO, "gallery", "impostor-math.js")), impostor.HOLD_DEG, impostor.BLEND_DEG, impostor.HOLD_DEG, impostor.BLEND_DEG, impostor.MARCH_PX, impostor.MARCH_MAX)
     out = subprocess.run([node, "--input-type=module", "-e", script], input=json.dumps({"views": views, "cases": cases}), capture_output=True, text=True)
     if out.returncode:
         raise AssertionError("node could not run gallery/impostor-math.js:\n" + out.stderr[-800:])
-    worst, same = 0.0, True
+    worst, same, filled = 0.0, True, True
     for case, js in zip(cases, json.loads(out.stdout)):
         bone = np.array(case["bone"]).reshape(4, 4).T
         v = impostor.eye_in_bone(bone, case["center"], case["eye"])
         pick, kept = impostor.choose(np.array(dirs), v), impostor.choose(np.array(dirs), v, held=case["held"])
+        order, angles = impostor.nearest_views(np.array(dirs), v)  # what fills a part from the next pictures round (impostor.draw)
+        filled &= js["around"] == [int(k) for k, a in zip(order, angles) if int(k) != pick[0] and a < impostor.AROUND_DEG][:FILL_AROUND]
+        filled &= js["said"] == [FILL_AROUND, impostor.AROUND_DEG, impostor.AROUND_BACK_M, impostor.AROUND_WALL_M, list(impostor.AROUND_SKIP)]
         card = impostor.place(views[pick[0]], bone, case["center"], case["eye"])
         same &= list(pick[:2]) == js["pick"][:2] and list(kept[:2]) == js["kept"][:2] and impostor.march_steps(card, case["cell"], 192.0) == js["steps"]
         for mine, theirs in ((v, js["v"]), (card["back"].reshape(-1), js["back"]), (card["lean"], js["lean"]), (card["deep"], js["deep"]), ([pick[2], kept[2]], [js["pick"][2], js["kept"][2]]), (card["foot"], js["foot"]), ([card["far"]], [js["far"]]),
@@ -338,6 +347,7 @@ def test_page():
                              (impostor.corners(card, case["cell"], 192.0), js["corners"]), (impostor.corners(card, case["cell"], 192.0, False), js["flat"])):
             worst = max(worst, float(np.abs(np.asarray(mine) - np.asarray(theirs)).max()))
     check("the page picks the same views and takes the same number of steps as impostor.py (60 cases)", same)
+    check("... and fills each part from the same next pictures round, as far round, as far back and as strictly, and not a head", filled and FILL_AROUND == 2)
     check("... and puts every card's corners in the same place, and reads its picture the same way", worst < 1e-9, "worst %.2g" % worst)
     # A pixel's line fans out from the eye (impostor.fan). From 1 m, a point of a picture that stands well off its
     # card is seen through the card at one place; that place's own line must pass through the point at the point's

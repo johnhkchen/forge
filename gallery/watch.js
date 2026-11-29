@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, behindOf } from "./impostor-math.js";
-import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes } from "./impostor.js";
+import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes, fillCards, setFills } from "./impostor.js";
 import { DOTS, dotsOf, dotsMesh } from "./dots.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, withoutHeads } from "./looks.js";
 import { faceFolderOf, faceMarks } from "./face-marks.js";
@@ -220,7 +220,7 @@ class TakeViewer {
     const model = (models.find((m) => m.id === "detailed") || models[0]).id; // the detailed model's cards when there are some
     const folder = `runs/${encodeURIComponent(actor.run.id)}/${bakedFor(actor.run, this.look, model).folder}`;
     // what this look does with the sheet's ink line: a shell behind the surface, or one line on the finished picture
-    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => { quad.material.uniforms.line.value = told.line; quad.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; }); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
+    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => [quad, ...(actor.fills?.[p] || [])].forEach((one) => { one.material.uniforms.line.value = told.line; one.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; })); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
     if (folder === actor.folder) { line(); return; }
     actor.folder = folder;
     const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());
@@ -234,7 +234,7 @@ class TakeViewer {
     actor.joints = sheetBalls(card, actor.sheet);
     actor.jointAt = (name) => { const e = actor.bones[name]?.matrixWorld.elements; return e && [e[12], e[13], e[14]]; };
     actor.cards.clear();
-    actor.quads = card.parts.map((part) => {
+    const makeQuad = (part) => {
       const shape = new THREE.BufferGeometry();
       shape.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
       shape.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(8), 2));
@@ -248,7 +248,9 @@ class TakeViewer {
       if (part.name === "head") { quad.layers.enable(1); quad.material.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
       actor.cards.add(quad);
       return quad;
-    });
+    };
+    actor.quads = card.parts.map(makeQuad);
+    actor.fills = card.parts.map((part) => fillCards(card, part, () => makeQuad(part))); // what each part's nearest picture never saw, from the next ones round
     // "?head=dots": the head as a cloud of dots gathered from all its pictures, in place of its card (dots.js)
     actor.dots?.geometry.dispose();
     actor.dots?.material.dispose();
@@ -299,7 +301,8 @@ class TakeViewer {
     const eye = this.camera.position.toArray();
     const toEye = new THREE.Matrix4();
     card.parts.forEach((part, p) => {
-      const bone = actor.bones[part.bone], quad = actor.quads[p];
+      const bone = actor.bones[part.bone], quad = actor.quads[p], fills = actor.fills?.[p] || [];
+      if (!bone || (actor.dots && actor.dots.userData.part === p)) fills.forEach((fill) => { fill.visible = false; });
       if (!bone) { quad.visible = false; return; }
       if (actor.dots && actor.dots.userData.part === p) { // this part is drawn as dots, not a card
         quad.visible = false;
@@ -331,6 +334,7 @@ class TakeViewer {
       u.facingToEye.value.setFromMatrix4(toEye.multiplyMatrices(this.camera.matrixWorldInverse, bone.matrixWorld)).multiplyScalar(1 / where.size);
       setBalls(quad, actor.joints[p], part.center, world, this.camera, actor.jointAt, where.size, Boolean(actor.joined));
       if (part.name === "head") setHeadGrid(quad, this.screen, this.look, this.camera, where.head);
+      setFills(fills, card, sheet, part, world, this.camera, pick.first, (fill, size) => setBalls(fill, actor.joints[p], part.center, world, this.camera, actor.jointAt, size, Boolean(actor.joined)));
     });
     actor.joined?.set(this.camera, this.look, card, this.cast.indexOf(actor));
   }
