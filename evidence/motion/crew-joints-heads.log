@@ -1,0 +1,132 @@
+JOINTS 1|joe|any|60 and over                         25 joints: likeness 0.692 (worst 0.285), blots  2.3%, colour off 18.3, bare 159.0 px, over 1834.3 px
+JOINTS 1|joe|elbow|90 and over                        4 joints: likeness 0.734 (worst 0.600), blots  2.2%, colour off 21.6, bare 130.9 px, over 684.5 px
+JOINTS 1|joe|elbow|all                                4 joints: likeness 0.734 (worst 0.600), blots  2.2%, colour off 21.6, bare 130.9 px, over 684.5 px
+JOINTS 1|joe|elbow|asked                              4 joints: likeness 0.734 (worst 0.600), blots  2.2%, colour off 21.6, bare 130.9 px, over 684.5 px
+JOINTS 1|joe|hip|30 to 60                             5 joints: likeness 0.650 (worst 0.440), blots  0.2%, colour off 12.7, bare  60.1 px, over 684.6 px
+JOINTS 1|joe|hip|60 to 90                             6 joints: likeness 0.535 (worst 0.285), blots  1.8%, colour off 16.1, bare   7.8 px, over 1504.3 px
+JOINTS 1|joe|hip|90 and over                          1 joints: likeness 0.715 (worst 0.715), blots  0.6%, colour off 10.7, bare 474.2 px, over 18450.0 px
+JOINTS 1|joe|hip|all                                 12 joints: likeness 0.598 (worst 0.285), blots  1.1%, colour off 14.2, bare  68.4 px, over 2574.9 px
+JOINTS 1|joe|hip|asked                                4 joints: likeness 0.477 (worst 0.285), blots  1.2%, colour off 13.5, bare 118.7 px, over 6099.1 px
+JOINTS 1|joe|knee|30 to 60                            1 joints: likeness 0.945 (worst 0.945), blots  0.4%, colour off  9.0, bare 150.0 px, over 391.8 px
+JOINTS 1|joe|knee|60 to 90                            3 joints: likeness 0.738 (worst 0.597), blots  1.9%, colour off 17.7, bare 181.9 px, over 853.5 px
+JOINTS 1|joe|knee|90 and over                         4 joints: likeness 0.706 (worst 0.589), blots  2.4%, colour off 18.5, bare 224.9 px, over 1639.6 px
+JOINTS 1|joe|knee|all                                 8 joints: likeness 0.748 (worst 0.589), blots  2.0%, colour off 17.0, bare 199.4 px, over 1188.8 px
+JOINTS 1|joe|knee|asked                               8 joints: likeness 0.748 (worst 0.589), blots  2.0%, colour off 17.0, bare 199.4 px, over 1188.8 px
+JOINTS 1|joe|shaft|shaft                             20 joints: likeness 0.690 (worst 0.489), blots  2.0%, colour off 16.9, bare  51.0 px, over 577.1 px
+JOINTS 1|joe|shoulder|30 to 60                        1 joints: likeness 0.622 (worst 0.622), blots  6.2%, colour off 25.0, bare  74.0 px, over 963.5 px
+JOINTS 1|joe|shoulder|60 to 90                        2 joints: likeness 0.746 (worst 0.649), blots  5.0%, colour off 21.1, bare 167.9 px, over 542.1 px
+JOINTS 1|joe|shoulder|90 and over                     5 joints: likeness 0.783 (worst 0.670), blots  2.3%, colour off 18.9, bare 229.7 px, over 1087.9 px
+JOINTS 1|joe|shoulder|all                             8 joints: likeness 0.754 (worst 0.622), blots  3.4%, colour off 20.2, bare 194.8 px, over 935.9 px
+JOINTS 1|joe|shoulder|asked                           4 joints: likeness 0.793 (worst 0.670), blots  2.4%, colour off 18.8, bare 251.2 px, over 1180.5 px
+JOINTS 1|pixel-both|any|60 and over                  25 joints: likeness 0.719 (worst 0.291), blots  1.7%, colour off 15.6, bare  52.3 px, over 2459.4 px
+JOINTS 1|pixel-both|elbow|90 and over                 4 joints: likeness 0.666 (worst 0.523), blots  2.0%, colour off 15.5, bare  17.9 px, over 1214.8 px
+JOINTS 1|pixel-both|elbow|all                         4 joints: likeness 0.666 (worst 0.523), blots  2.0%, colour off 15.5, bare  17.9 px, over 1214.8 px
+JOINTS 1|pixel-both|elbow|asked                       4 joints: likeness 0.666 (worst 0.523), blots  2.0%, colour off 15.5, bare  17.9 px, over 1214.8 px
+JOINTS 1|pixel-both|hip|30 to 60                      5 joints: likeness 0.499 (worst 0.339), blots  0.6%, colour off 12.9, bare   8.7 px, over 962.3 px
+JOINTS 1|pixel-both|hip|60 to 90                      6 joints: likeness 0.639 (worst 0.291), blots  1.1%, colour off 14.7, bare   0.5 px, over 1868.0 px
+JOINTS 1|pixel-both|hip|90 and over                   1 joints: likeness 0.789 (worst 0.789), blots  1.0%, colour off 11.3, bare 114.0 px, over 20081.0 px
+JOINTS 1|pixel-both|hip|all                          12 joints: likeness 0.593 (worst 0.291), blots  0.9%, colour off 13.7, bare  13.4 px, over 3008.4 px
+JOINTS 1|pixel-both|hip|asked                         4 joints: likeness 0.635 (worst 0.291), blots  0.9%, colour off 12.8, bare  28.5 px, over 6715.5 px
+JOINTS 1|pixel-both|knee|30 to 60                     1 joints: likeness 0.799 (worst 0.799), blots  1.3%, colour off 18.3, bare  17.2 px, over 1194.8 px
+JOINTS 1|pixel-both|knee|60 to 90                     3 joints: likeness 0.793 (worst 0.755), blots  1.8%, colour off 14.1, bare  67.0 px, over 1790.2 px
+JOINTS 1|pixel-both|knee|90 and over                  4 joints: likeness 0.714 (worst 0.635), blots  3.2%, colour off 16.3, bare 142.6 px, over 2536.2 px
+JOINTS 1|pixel-both|knee|all                          8 joints: likeness 0.754 (worst 0.635), blots  2.4%, colour off 15.7, bare  98.6 px, over 2088.8 px
+JOINTS 1|pixel-both|knee|asked                        8 joints: likeness 0.754 (worst 0.635), blots  2.4%, colour off 15.7, bare  98.6 px, over 2088.8 px
+JOINTS 1|pixel-both|shaft|shaft                      20 joints: likeness 0.627 (worst 0.390), blots  1.3%, colour off 15.3, bare  10.3 px, over 1038.3 px
+JOINTS 1|pixel-both|shoulder|30 to 60                 1 joints: likeness 0.709 (worst 0.709), blots  1.1%, colour off 19.0, bare  21.0 px, over 1149.2 px
+JOINTS 1|pixel-both|shoulder|60 to 90                 2 joints: likeness 0.799 (worst 0.690), blots  1.1%, colour off 16.5, bare  36.6 px, over 1047.2 px
+JOINTS 1|pixel-both|shoulder|90 and over              5 joints: likeness 0.771 (worst 0.555), blots  1.3%, colour off 17.6, bare  54.7 px, over 1545.4 px
+JOINTS 1|pixel-both|shoulder|all                      8 joints: likeness 0.770 (worst 0.555), blots  1.2%, colour off 17.5, bare  46.0 px, over 1371.3 px
+JOINTS 1|pixel-both|shoulder|asked                    4 joints: likeness 0.751 (worst 0.555), blots  1.4%, colour off 18.4, bare  67.3 px, over 1564.7 px
+JOINTS 2|joe|any|60 and over                         25 joints: likeness 0.673 (worst 0.300), blots  3.2%, colour off 19.3, bare  42.4 px, over 494.5 px
+JOINTS 2|joe|elbow|90 and over                        4 joints: likeness 0.729 (worst 0.572), blots  3.3%, colour off 23.1, bare  31.5 px, over 176.6 px
+JOINTS 2|joe|elbow|all                                4 joints: likeness 0.729 (worst 0.572), blots  3.3%, colour off 23.1, bare  31.5 px, over 176.6 px
+JOINTS 2|joe|elbow|asked                              4 joints: likeness 0.729 (worst 0.572), blots  3.3%, colour off 23.1, bare  31.5 px, over 176.6 px
+JOINTS 2|joe|hip|30 to 60                             5 joints: likeness 0.644 (worst 0.424), blots  0.3%, colour off 16.1, bare  23.6 px, over 114.8 px
+JOINTS 2|joe|hip|60 to 90                             6 joints: likeness 0.549 (worst 0.300), blots  2.1%, colour off 15.7, bare   8.0 px, over 457.1 px
+JOINTS 2|joe|hip|90 and over                          1 joints: likeness 0.705 (worst 0.705), blots  0.6%, colour off 11.7, bare 211.0 px, over 4662.8 px
+JOINTS 2|joe|hip|all                                 12 joints: likeness 0.601 (worst 0.300), blots  1.2%, colour off 15.5, bare  31.4 px, over 665.0 px
+JOINTS 2|joe|hip|asked                                4 joints: likeness 0.494 (worst 0.300), blots  1.3%, colour off 14.0, bare  57.1 px, over 1638.5 px
+JOINTS 2|joe|knee|30 to 60                            1 joints: likeness 0.948 (worst 0.948), blots  0.2%, colour off  9.3, bare  38.5 px, over  91.2 px
+JOINTS 2|joe|knee|60 to 90                            3 joints: likeness 0.737 (worst 0.560), blots  2.6%, colour off 18.4, bare  42.6 px, over 219.2 px
+JOINTS 2|joe|knee|90 and over                         4 joints: likeness 0.607 (worst 0.414), blots  3.9%, colour off 20.5, bare  53.3 px, over 503.1 px
+JOINTS 2|joe|knee|all                                 8 joints: likeness 0.699 (worst 0.414), blots  2.9%, colour off 18.3, bare  47.4 px, over 345.1 px
+JOINTS 2|joe|knee|asked                               8 joints: likeness 0.699 (worst 0.414), blots  2.9%, colour off 18.3, bare  47.4 px, over 345.1 px
+JOINTS 2|joe|shaft|shaft                             20 joints: likeness 0.666 (worst 0.432), blots  2.8%, colour off 17.8, bare  16.1 px, over 142.9 px
+JOINTS 2|joe|shoulder|30 to 60                        1 joints: likeness 0.665 (worst 0.665), blots  5.5%, colour off 26.0, bare  10.2 px, over 166.5 px
+JOINTS 2|joe|shoulder|60 to 90                        2 joints: likeness 0.755 (worst 0.627), blots  5.5%, colour off 21.6, bare  27.4 px, over 197.0 px
+JOINTS 2|joe|shoulder|90 and over                     5 joints: likeness 0.754 (worst 0.641), blots  3.9%, colour off 20.9, bare  56.1 px, over 237.4 px
+JOINTS 2|joe|shoulder|all                             8 joints: likeness 0.743 (worst 0.627), blots  4.5%, colour off 21.7, bare  43.2 px, over 218.5 px
+JOINTS 2|joe|shoulder|asked                           4 joints: likeness 0.759 (worst 0.641), blots  4.1%, colour off 21.2, bare  61.7 px, over 242.4 px
+JOINTS 2|pixel-both|any|60 and over                  25 joints: likeness 0.689 (worst 0.280), blots  3.2%, colour off 16.0, bare   7.3 px, over 756.7 px
+JOINTS 2|pixel-both|elbow|90 and over                 4 joints: likeness 0.630 (worst 0.441), blots  4.9%, colour off 15.8, bare   0.3 px, over 362.6 px
+JOINTS 2|pixel-both|elbow|all                         4 joints: likeness 0.630 (worst 0.441), blots  4.9%, colour off 15.8, bare   0.3 px, over 362.6 px
+JOINTS 2|pixel-both|elbow|asked                       4 joints: likeness 0.630 (worst 0.441), blots  4.9%, colour off 15.8, bare   0.3 px, over 362.6 px
+JOINTS 2|pixel-both|hip|30 to 60                      5 joints: likeness 0.317 (worst 0.037), blots  0.9%, colour off 14.1, bare   4.1 px, over 226.0 px
+JOINTS 2|pixel-both|hip|60 to 90                      6 joints: likeness 0.625 (worst 0.280), blots  1.4%, colour off 14.8, bare   0.0 px, over 639.1 px
+JOINTS 2|pixel-both|hip|90 and over                   1 joints: likeness 0.718 (worst 0.718), blots  1.3%, colour off 12.2, bare  61.0 px, over 5135.0 px
+JOINTS 2|pixel-both|hip|all                          12 joints: likeness 0.504 (worst 0.037), blots  1.2%, colour off 14.3, bare   6.8 px, over 841.6 px
+JOINTS 2|pixel-both|hip|asked                         4 joints: likeness 0.605 (worst 0.280), blots  1.2%, colour off 13.2, bare  15.2 px, over 1867.5 px
+JOINTS 2|pixel-both|knee|30 to 60                     1 joints: likeness 0.806 (worst 0.806), blots  3.1%, colour off 18.3, bare   0.0 px, over 420.2 px
+JOINTS 2|pixel-both|knee|60 to 90                     3 joints: likeness 0.771 (worst 0.733), blots  3.5%, colour off 14.5, bare   6.4 px, over 584.2 px
+JOINTS 2|pixel-both|knee|90 and over                  4 joints: likeness 0.650 (worst 0.428), blots  5.0%, colour off 16.8, bare  22.7 px, over 841.9 px
+JOINTS 2|pixel-both|knee|all                          8 joints: likeness 0.715 (worst 0.428), blots  4.2%, colour off 16.1, bare  13.7 px, over 692.6 px
+JOINTS 2|pixel-both|knee|asked                        8 joints: likeness 0.715 (worst 0.428), blots  4.2%, colour off 16.1, bare  13.7 px, over 692.6 px
+JOINTS 2|pixel-both|shaft|shaft                      20 joints: likeness 0.591 (worst 0.267), blots  2.2%, colour off 15.5, bare   1.0 px, over 336.2 px
+JOINTS 2|pixel-both|shoulder|30 to 60                 1 joints: likeness 0.684 (worst 0.684), blots  3.6%, colour off 20.3, bare   2.0 px, over 242.5 px
+JOINTS 2|pixel-both|shoulder|60 to 90                 2 joints: likeness 0.801 (worst 0.678), blots  2.2%, colour off 16.7, bare   1.1 px, over 433.1 px
+JOINTS 2|pixel-both|shoulder|90 and over              5 joints: likeness 0.745 (worst 0.523), blots  3.0%, colour off 18.3, bare   1.6 px, over 502.1 px
+JOINTS 2|pixel-both|shoulder|all                      8 joints: likeness 0.751 (worst 0.523), blots  2.9%, colour off 18.2, bare   1.5 px, over 452.4 px
+JOINTS 2|pixel-both|shoulder|asked                    4 joints: likeness 0.723 (worst 0.523), blots  3.2%, colour off 19.2, bare   1.9 px, over 504.5 px
+JOINTS crew|joe|any|60 and over                      65 joints: likeness 0.571 (worst 0.077), blots  6.5%, colour off 22.1, bare   7.6 px, over  99.1 px
+JOINTS crew|joe|elbow|30 to 60                        3 joints: likeness 0.591 (worst 0.255), blots 13.3%, colour off 27.9, bare   8.1 px, over  37.4 px
+JOINTS crew|joe|elbow|60 to 90                        6 joints: likeness 0.515 (worst 0.115), blots 16.1%, colour off 31.3, bare   6.4 px, over  69.2 px
+JOINTS crew|joe|elbow|90 and over                     8 joints: likeness 0.628 (worst 0.082), blots  7.0%, colour off 25.0, bare   5.7 px, over  65.8 px
+JOINTS crew|joe|elbow|all                            36 joints: likeness 0.591 (worst 0.082), blots 10.3%, colour off 26.5, bare   5.2 px, over  44.3 px
+JOINTS crew|joe|elbow|asked                           4 joints: likeness 0.675 (worst 0.394), blots  4.8%, colour off 24.3, bare   8.1 px, over  41.2 px
+JOINTS crew|joe|elbow|under 30                       19 joints: likeness 0.599 (worst 0.090), blots  9.5%, colour off 25.3, bare   4.1 px, over  28.5 px
+JOINTS crew|joe|hip|30 to 60                         13 joints: likeness 0.519 (worst 0.350), blots  0.6%, colour off 14.3, bare  14.8 px, over  99.1 px
+JOINTS crew|joe|hip|60 to 90                         12 joints: likeness 0.377 (worst 0.187), blots  2.4%, colour off 16.5, bare   2.9 px, over 177.5 px
+JOINTS crew|joe|hip|90 and over                       2 joints: likeness 0.516 (worst 0.429), blots  1.7%, colour off 12.5, bare  12.7 px, over 511.1 px
+JOINTS crew|joe|hip|all                              36 joints: likeness 0.489 (worst 0.187), blots  1.3%, colour off 14.2, bare   9.9 px, over 142.7 px
+JOINTS crew|joe|hip|asked                             4 joints: likeness 0.392 (worst 0.187), blots  2.0%, colour off 14.9, bare   5.9 px, over 248.5 px
+JOINTS crew|joe|hip|under 30                          9 joints: likeness 0.590 (worst 0.427), blots  0.6%, colour off 11.2, bare  11.6 px, over  77.3 px
+JOINTS crew|joe|knee|30 to 60                        13 joints: likeness 0.769 (worst 0.564), blots  2.6%, colour off 15.9, bare  11.9 px, over  36.2 px
+JOINTS crew|joe|knee|60 to 90                        11 joints: likeness 0.698 (worst 0.485), blots  3.9%, colour off 19.7, bare   9.0 px, over  48.0 px
+JOINTS crew|joe|knee|90 and over                      8 joints: likeness 0.601 (worst 0.400), blots  4.5%, colour off 18.2, bare   7.8 px, over  87.8 px
+JOINTS crew|joe|knee|all                             36 joints: likeness 0.699 (worst 0.400), blots  3.4%, colour off 17.6, bare  10.2 px, over  49.6 px
+JOINTS crew|joe|knee|asked                            8 joints: likeness 0.670 (worst 0.400), blots  3.7%, colour off 19.3, bare  10.4 px, over  67.3 px
+JOINTS crew|joe|knee|under 30                         4 joints: likeness 0.673 (worst 0.615), blots  2.1%, colour off 16.0, bare  12.6 px, over  21.1 px
+JOINTS crew|joe|shaft|shaft                          72 joints: likeness 0.601 (worst 0.000), blots  6.9%, colour off 20.6, bare   6.5 px, over  24.6 px
+JOINTS crew|joe|shoulder|30 to 60                    17 joints: likeness 0.638 (worst 0.336), blots  9.3%, colour off 26.5, bare  13.3 px, over  35.8 px
+JOINTS crew|joe|shoulder|60 to 90                     8 joints: likeness 0.506 (worst 0.077), blots 10.7%, colour off 27.8, bare  10.8 px, over  80.3 px
+JOINTS crew|joe|shoulder|90 and over                 10 joints: likeness 0.688 (worst 0.110), blots  7.6%, colour off 24.1, bare  10.1 px, over  47.8 px
+JOINTS crew|joe|shoulder|all                         36 joints: likeness 0.625 (worst 0.077), blots  9.0%, colour off 26.0, bare  12.2 px, over  50.0 px
+JOINTS crew|joe|shoulder|asked                        4 joints: likeness 0.719 (worst 0.588), blots  5.9%, colour off 22.6, bare  11.3 px, over  55.6 px
+JOINTS crew|joe|shoulder|under 30                     1 joints: likeness 0.722 (worst 0.722), blots  4.1%, colour off 21.3, bare  23.5 px, over  69.2 px
+JOINTS crew|pixel-both|any|60 and over               65 joints: likeness 0.551 (worst 0.122), blots  6.2%, colour off 17.6, bare   0.1 px, over 196.0 px
+JOINTS crew|pixel-both|elbow|30 to 60                 3 joints: likeness 0.698 (worst 0.529), blots  8.5%, colour off 20.1, bare   0.1 px, over 140.8 px
+JOINTS crew|pixel-both|elbow|60 to 90                 6 joints: likeness 0.486 (worst 0.197), blots 10.5%, colour off 18.0, bare   0.0 px, over 178.7 px
+JOINTS crew|pixel-both|elbow|90 and over              8 joints: likeness 0.534 (worst 0.251), blots  7.5%, colour off 17.8, bare   0.0 px, over 131.2 px
+JOINTS crew|pixel-both|elbow|all                     36 joints: likeness 0.554 (worst 0.094), blots  8.2%, colour off 18.4, bare   0.0 px, over 118.0 px
+JOINTS crew|pixel-both|elbow|asked                    4 joints: likeness 0.464 (worst 0.251), blots  7.7%, colour off 17.2, bare   0.0 px, over 114.7 px
+JOINTS crew|pixel-both|elbow|under 30                19 joints: likeness 0.561 (worst 0.094), blots  7.7%, colour off 18.6, bare   0.0 px, over  89.7 px
+JOINTS crew|pixel-both|hip|30 to 60                  13 joints: likeness 0.454 (worst 0.149), blots  1.6%, colour off 13.0, bare   2.7 px, over 192.8 px
+JOINTS crew|pixel-both|hip|60 to 90                  12 joints: likeness 0.446 (worst 0.167), blots  2.3%, colour off 14.8, bare   0.0 px, over 267.0 px
+JOINTS crew|pixel-both|hip|90 and over                2 joints: likeness 0.494 (worst 0.430), blots  2.2%, colour off 12.6, bare   0.0 px, over 596.9 px
+JOINTS crew|pixel-both|hip|all                       36 joints: likeness 0.435 (worst 0.105), blots  1.9%, colour off 13.5, bare   1.2 px, over 237.5 px
+JOINTS crew|pixel-both|hip|asked                      4 joints: likeness 0.488 (worst 0.181), blots  1.7%, colour off 13.7, bare   0.0 px, over 309.5 px
+JOINTS crew|pixel-both|hip|under 30                   9 joints: likeness 0.378 (worst 0.105), blots  1.7%, colour off 12.8, bare   0.8 px, over 183.0 px
+JOINTS crew|pixel-both|knee|30 to 60                 13 joints: likeness 0.712 (worst 0.621), blots  4.7%, colour off 15.8, bare   0.4 px, over 155.5 px
+JOINTS crew|pixel-both|knee|60 to 90                 11 joints: likeness 0.696 (worst 0.605), blots  5.6%, colour off 15.0, bare   0.0 px, over 182.9 px
+JOINTS crew|pixel-both|knee|90 and over               8 joints: likeness 0.461 (worst 0.122), blots  6.7%, colour off 20.0, bare   0.3 px, over 186.3 px
+JOINTS crew|pixel-both|knee|all                      36 joints: likeness 0.643 (worst 0.122), blots  5.3%, colour off 16.3, bare   0.3 px, over 164.8 px
+JOINTS crew|pixel-both|knee|asked                     8 joints: likeness 0.621 (worst 0.176), blots  6.1%, colour off 17.0, bare   0.3 px, over 187.9 px
+JOINTS crew|pixel-both|knee|under 30                  4 joints: likeness 0.639 (worst 0.365), blots  3.8%, colour off 14.0, bare   0.6 px, over 102.2 px
+JOINTS crew|pixel-both|shaft|shaft                   72 joints: likeness 0.504 (worst 0.000), blots  5.4%, colour off 17.7, bare   0.8 px, over  85.9 px
+JOINTS crew|pixel-both|shoulder|30 to 60             17 joints: likeness 0.683 (worst 0.357), blots  8.9%, colour off 22.4, bare   0.1 px, over 123.0 px
+JOINTS crew|pixel-both|shoulder|60 to 90              8 joints: likeness 0.545 (worst 0.264), blots  6.0%, colour off 20.7, bare   0.1 px, over 170.7 px
+JOINTS crew|pixel-both|shoulder|90 and over          10 joints: likeness 0.657 (worst 0.392), blots  8.2%, colour off 20.3, bare   0.0 px, over 135.4 px
+JOINTS crew|pixel-both|shoulder|all                  36 joints: likeness 0.643 (worst 0.264), blots  8.0%, colour off 21.4, bare   0.1 px, over 138.8 px
+JOINTS crew|pixel-both|shoulder|asked                 4 joints: likeness 0.611 (worst 0.392), blots  7.1%, colour off 20.5, bare   0.0 px, over 157.0 px
+JOINTS crew|pixel-both|shoulder|under 30              1 joints: likeness 0.616 (worst 0.616), blots  5.8%, colour off 22.5, bare   0.0 px, over 188.5 px

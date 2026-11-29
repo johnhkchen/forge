@@ -334,7 +334,10 @@ class TakeViewer {
       u.facingToEye.value.setFromMatrix4(toEye.multiplyMatrices(this.camera.matrixWorldInverse, bone.matrixWorld)).multiplyScalar(1 / where.size);
       setBalls(quad, actor.joints[p], part.center, world, this.camera, actor.jointAt, where.size, Boolean(actor.joined));
       if (part.name === "head") setHeadGrid(quad, this.screen, this.look, this.camera, where.head);
-      setFills(fills, card, sheet, part, world, this.camera, pick.first, (fill, size) => setBalls(fill, actor.joints[p], part.center, world, this.camera, actor.jointAt, size, Boolean(actor.joined)));
+      setFills(fills, card, sheet, part, world, this.camera, pick.first, (fill, size) => {
+        setBalls(fill, actor.joints[p], part.center, world, this.camera, actor.jointAt, size, Boolean(actor.joined));
+        if (part.name === "head") setHeadGrid(fill, this.screen, this.look, this.camera, [world[12], world[13], world[14]]); // (on the finer grid with the head's own card)
+      });
     });
     actor.joined?.set(this.camera, this.look, card, this.cast.indexOf(actor));
   }

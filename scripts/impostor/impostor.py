@@ -44,7 +44,7 @@ REFINE = 5           # ... then the place found is halved in on this many times
 WALL_M = 0.04        # a pixel found this far below the surface it landed on is looking at nothing the picture saw
 FAN = True           # a pixel's line through a picture fans out from the eye, as the eye's own does (False: every line of a card runs the same way, as if the eye were far off: a brim 25 cm in front of its card is then a tenth too small from 2 m)
 AROUND = 2           # a part is drawn from this many directions more than its nearest: the next nearest round the eye, each standing a little behind the first, so what the first picture never saw from where it was taken (under a belt, between an arm and the body) is filled by one that did, and the floor does not show through (0: the nearest alone, as the pages drew before "No floor through the body"; gallery/impostor-math.js: AROUND)
-AROUND_SKIP = ("head",)  # ... but not for these parts: on a face the second pictures speckle through the first (README: "From more angles")
+AROUND_SKIP = ()     # ... but not for these parts (("head",): heads left out, as they were at first for fear of speckled faces; README: "A head filled too")
 AROUND_DEG = 50.0    # ... none of them further than this from the eye's own direction
 AROUND_BACK_M = 0.008  # ... each standing this far behind where it would, so the nearest picture wins wherever it has something
 AROUND_WALL_M = 0.012  # ... and believed only where its line comes down on the surface itself, within this (the first picture is given WALL_M): a guess from further round is worse than a hole the next card may fill
@@ -1232,7 +1232,7 @@ def cut_levels(picture, levels):
     return out
 
 
-def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, forced=None, line="shell", who=None, figure=0, lines=None, paint=None, keep_dark=False):
+def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, forced=None, line="shell", who=None, figure=0, lines=None, paint=None, keep_dark=False, square=None):
     """The character as cards, in one pose, through one eye.
 
     pose    {bone name: 4x4 matrix in the world}
@@ -1246,6 +1246,8 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
             the part's place in the list; 0 where there is none), for the lines drawn on the finished picture
     lines   an HxW array of True and False to fill in: where the picture shows a part's own ink line
     paint   one of PAINTS, for a look's own tones, strength of colour and rim light (None: the comic look's tones)
+    square  an HxW array of numbers to fill in: how squarely the picture each pixel shows saw the surface there (1:
+            face on; 0: edge on; the surface's facing along the picture's own eye)
     keep_dark  the head's card keeps the darkest of what a pixel covers when it is shown small (card_pixels)
 
     Returns (picture: rows from the bottom up, HxWx4 uint8; distance in front HxW, inf where empty;
@@ -1316,6 +1318,8 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
                 lit = np.where(inked[..., None], to_linear(np.array(INK, dtype=np.float32)), lit)
             colour[y0:y0 + h, x0:x0 + w][keep] = lit[keep]
             depth[y0:y0 + h, x0:x0 + w][keep] = ahead[keep]
+            if square is not None:
+                square[y0:y0 + h, x0:x0 + w][keep] = (normal @ np.asarray(character.dirs[view], dtype=np.float32))[keep]
             if who is not None:
                 who[y0:y0 + h, x0:x0 + w][keep] = 1 + PARTS_A_FIGURE * (figure % 15) + index % PARTS_A_FIGURE
             if lines is not None:

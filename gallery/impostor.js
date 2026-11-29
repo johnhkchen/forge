@@ -420,7 +420,7 @@ export function setBalls(quad, joints, center, world, camera, at, size = 1, zone
   }
 }
 // The cards that fill what a part's nearest picture never saw (impostor-math.js: AROUND). `make()` gives one more
-// card of the part, made as the page makes its others; this marks each as a filler. None for a head.
+// card of the part, made as the page makes its others; this marks each as a filler.
 export function fillCards(card, part, make) {
   if (AROUND.skip.includes(part.name)) return [];
   return Array.from({ length: AROUND.many }, () => {
@@ -956,7 +956,11 @@ class CardViewer {
         setBalls(quad, part.joints, part.center, world, camera, this.jointAt, where.size, Boolean(this.joined));
         if (part.name === "head") setHeadGrid(quad, this.screen, this.look, camera, where.head, this.el.classList.contains("stacked") ? { w: 1, h: 0.5 } : { w: 0.5, h: 1 });
       });
-      setFills(part.fills, card, sheet, part, world, camera, pick.first, (quad, size) => setBalls(quad, part.joints, part.center, world, camera, this.jointAt, size, Boolean(this.joined)), state.relief && !mixing);
+      setFills(part.fills, card, sheet, part, world, camera, pick.first, (quad, size) => {
+        setBalls(quad, part.joints, part.center, world, camera, this.jointAt, size, Boolean(this.joined));
+        // (a head's fillers go on the finer grid with its card, slid as it is)
+        if (part.name === "head") setHeadGrid(quad, this.screen, this.look, camera, [world[12], world[13], world[14]], this.el.classList.contains("stacked") ? { w: 1, h: 0.5 } : { w: 0.5, h: 1 });
+      }, state.relief && !mixing);
     }
     this.joined?.set(camera, this.look, card);
     return swapped;

@@ -51,11 +51,12 @@ export function choose(dirs, v, held, holdDeg, blendDeg) {
 // further off than AROUND.deg, each standing AROUND.backM behind where it would, so the nearest picture wins
 // wherever it has anything. Such a card is believed only where its line comes down on the surface itself, within
 // AROUND.wallM; nothing in it is filled or guessed, no ball is drawn and its ink line is left out (CARD_FRAGMENT:
-// fillOnly). Not for a head (AROUND.skip): on a face the second pictures speckle through the first (README: "From
-// more angles"). "?around=off" in the page's address draws the nearest alone, "?around=1" one more.
+// fillOnly). A head is filled as any part is (AROUND.skip names the parts that are not: none; "?around=body" in the
+// page's address leaves heads out, as they were at first, for fear of speckled faces: README, "A head filled too").
+// "?around=off" draws the nearest alone, "?around=1" one more.
 // (impostor.py: AROUND, AROUND_DEG, AROUND_BACK_M, AROUND_WALL_M, AROUND_SKIP.)
 const asked = new URLSearchParams(globalThis.location?.search || "").get("around");
-export const AROUND = { many: asked === "off" ? 0 : asked === null || Number.isNaN(Number(asked)) ? 2 : Math.max(0, Math.min(4, Math.round(Number(asked)))), deg: 50, backM: 0.008, wallM: 0.012, skip: ["head"] };
+export const AROUND = { many: asked === "off" ? 0 : asked === null || Number.isNaN(Number(asked)) ? 2 : Math.max(0, Math.min(4, Math.round(Number(asked)))), deg: 50, backM: 0.008, wallM: 0.012, skip: asked === "body" ? ["head"] : [] };
 // The views to fill from: the nearest to direction v after `first`, nearest first.
 export function around(dirs, v, first, many = AROUND.many, deg = AROUND.deg) {
   const near = [];

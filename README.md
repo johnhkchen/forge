@@ -1925,9 +1925,76 @@ The seam judge counts the same thing in the crew's dance, closer (`crew-seams-af
 
 **What it does not do.**
 
-- **A head is not filled**, and most of the holes the judge counts are in heads: under the builder's hat brim, and across the top of the tin toy's box of a head when it tips forward. Filled too, the holes the judge counts fall much further (the builder 0.46 to 0.10 of his body, the tin toy 0.74 to 0.19, Lincoln 0.41 to 0.28), with no more sticking out. It was tried on faces first (`judge_faces.py`, Lincoln and Roosevelt in the dance): Lincoln's face kept more in bold ink (0.24 to 0.30 through the crew camera) and less or the same in "Pixels, both" (0.30 to 0.26), and Roosevelt's a little less everywhere (0.68 to 0.67, 0.83 to 0.82). A head also goes on a finer grid of its own in "Pixels, both". So heads are left for now; a hat or a box of a head wants it and a face does not.
+- **A head is not filled**, and most of the holes the judge counts are in heads: under the builder's hat brim, and across the top of the tin toy's box of a head when it tips forward. Filled too, the holes the judge counts fall much further (the builder 0.46 to 0.10 of his body, the tin toy 0.74 to 0.19, Lincoln 0.41 to 0.28), with no more sticking out. It was tried on faces first (`judge_faces.py`, Lincoln and Roosevelt in the dance): Lincoln's face kept more in bold ink (0.24 to 0.30 through the crew camera) and less or the same in "Pixels, both" (0.30 to 0.26), and Roosevelt's a little less everywhere (0.68 to 0.67, 0.83 to 0.82). A head also goes on a finer grid of its own in "Pixels, both". So heads were left then; they are filled now ("A head filled too, and what the patches were").
 - **The tag field is not filled**: a crowd far off, drawn all at once, and each of its cards would be three.
 - **What no picture saw is still a hole**: the inside of a thing, or a place only a picture further than 50 degrees round could see.
+
+## A head filled too, and what the patches were
+
+After "No floor through the body", from three quarters behind, the builder's cards still looked patchy beside the real model: no visor, a blotchy chest with a smeared dial, streaky orange, ragged edges. The thought was that the cards were missing faces their pictures had seen nearly edge on. That was measured, and it is a small part of it. Most of what differs in that picture is not the cards.
+
+```
+just impostor-motion runs/<character> after evidence/motion --eyes side,rear,rear_other,quarter,above    # now says how much of the body the picture shown saw edge on
+just impostor runs/<robot> lowpoly --views 42          # a robot's cards pictured from its own low-poly model (then --look pixel --px 96, --look joe, and just impostor-joints <run> lowpoly)
+#/cards/<robot>                                         # "Pictured from": the low-poly model, or the detailed one
+```
+
+**Seen edge on, measured** (`judge_motion.py`: thin, thin_wrong, square_wrong; `impostor.draw`'s `square`). For every pixel of the cards the judge now knows how squarely the picture shown there saw the surface (the surface's facing along that picture's own eye), and calls it edge on under 0.35: 70 degrees off face on. Three clips, five eyes (from the side, three quarters behind on both sides, a quarter, above):
+
+| who | of the body, shown from a picture that saw it edge on | wrong colour there | wrong colour elsewhere |
+|---|---|---|---|
+| builder | 10.0% | 14.9% | 10.7% |
+| tin toy 2 | 6.6% | 13.7% | 9.2% |
+| Lincoln | 6.3% | 11.1% | 7.0% |
+| Roosevelt | 5.9% | 3.5% | 2.9% |
+
+So a place its picture saw edge on is wrong about half as often again as any other, and it is a tenth of the body or less: four tenths of a point of the builder's eleven. **Choosing, pixel by pixel, the picture that saw the place most squarely** (each of a part's three pictures stood back by up to 3 cm, the more the less squarely it saw; tried in `impostor.py` and taken out) halved the share shown edge on, 10.3% of the builder to 4.6%, and moved nothing else: wrong colour 10.34 to 10.32, the same holes, and no picture that looked better (the dial on his chest came out doubled). The search already slides a picture's pixels to where the surface is, so a face seen at 70 degrees is short of pixels but not out of place, which may be why swapping it for a squarer picture shows so little.
+
+**What the patches in that picture are** (`evidence/motion/page-builder-stand-easy-1.0s-three-quarter-rear-*-before-after.png`).
+
+- **The cards are pictures of the detailed scan, and the "real model" beside them is the low-poly.** They are two models. From the side the scan's visor is sunk in the head and cannot be seen; the low-poly's wraps round. The scan's orange is mottled paint; the low-poly's is one flat colour. The scan's shoulder is a crumple where its faces are stretched between the chest and the arm; the low-poly's is a clean ball. The judge, which holds the cards against the scan they were pictured from, finds them alike there (`heads-after-builder-screen-stand-easy-side-1.00.png`: cards, scan, difference).
+- **The dial is the grazing case**: it faces forward, the nearest picture of the chest from there is the one taken side on, and the dial is a sliver in it.
+- **The speckle at his shoulder** is the scan's own crumple, pictured as it is, and the piece of the model in that joint.
+
+**What was done.**
+
+- **A robot's cards are pictured from its low-poly model as well** (`just impostor <run> lowpoly`, in the three looks, with joint pieces). A hard character keeps the flat colours of its block-out ("colors": "as built"): that model, not the scan, is what it looks like. The cards page lists a character's own model first, so a robot's page now opens on those cards, with "Detailed model" beside them. From three quarters behind they are the real model's twin. No code changed for this; they had not been baked.
+- **A head is filled from the next pictures round as every other part is** (`impostor.py`: AROUND_SKIP is empty; `impostor-math.js`: AROUND.skip; a head's fillers go on its finer grid with it in "Pixels, both"). `?around=body` leaves heads out, as they were.
+- **The judge counts what the picture shown saw edge on**, and has eyes from the side and from three quarters behind.
+
+**What it mends** (`evidence/motion/motion-<who>-heads-before.json` and `-after.json`: three clips, five eyes, once a second, the cards pictured from the scan; shares of the body, a mean frame, then the worst):
+
+| who | holes | ... worst frame | bare | sticks out | wrong colour | torn, worst frame |
+|---|---|---|---|---|---|---|
+| builder | 0.38 to 0.11 | 1.74 to 0.45 | 2.38 to 2.06 | 0.99 to 0.99 | 10.84 to 10.34 | 20.6 to 17.8 |
+| tin toy 2 | 3.08 to 0.27 | 13.96 to 1.54 | 6.43 to 3.51 | 0.71 to 0.71 | 8.82 to 8.41 | 29.4 to 17.9 |
+| Lincoln | 0.22 to 0.20 | 0.77 to 0.64 | 3.27 to 3.24 | 2.22 to 2.22 | 6.97 to 6.94 | 18.2 to 17.9 |
+| Roosevelt | 0.14 to 0.12 | 0.55 to 0.40 | 4.13 to 4.11 | 1.46 to 1.46 | 2.77 to 2.61 | 12.7 to 12.7 |
+
+- **The tin toy's head was the worst hole there was**: tipped forward and seen from above, the top of his box of a head was missing, 14% of him in the worst frame. It is there now. The builder's is the hat behind its brim.
+- **Nothing more sticks out**, in any of the four: a head's fillers land inside its own outline.
+- **The robots' cards pictured from the low-poly, against the low-poly** (`motion-<robot>-lowpoly.json`): the builder torn 10.9 where the scan's cards are 13.4 against the scan, wrong colour 5.9 for 10.3, holes 0.09; the tin toy 11.8 for 12.6, wrong colour 7.1 for 8.4, holes 0.12. More of the builder's sticks out (3.1 for 1.0).
+
+Faces and joints with heads filled (`crew-faces-fill.log` to `crew-faces-fill-heads.log`, how much of a face is kept, the cards the face judge reads; `crew-joints-heads.log`, `crew-seams-heads.log`, `dancer-shoulders-heads.log`):
+
+| who | bold ink: crew camera, 2 m, 1 m | "Pixels, both": crew camera, 2 m, 1 m |
+|---|---|---|
+| Lincoln | 0.24 to 0.30, 0.15 to 0.29, 0.19 to 0.29 | 0.30 to 0.26, 0.32 to 0.31, 0.22 to 0.32 |
+| Roosevelt | 0.68 to 0.67, 0.75 to 0.75, 0.75 to 0.74 | 0.73 to 0.73, 0.83 to 0.82, 0.83 to 0.82 |
+
+- **Lincoln's face keeps more in bold ink** and is mixed in "Pixels, both"; **Roosevelt's gives up a hundredth**. To look at (`page-faces-*-heads-unfilled-then-filled.png`: each pair is unfilled, then filled) the two men's faces are the same; the speckle that set this down on the pirate's head is not there.
+- **Joints**: Lincoln's and Roosevelt's are the same to the third place. **The dancer's neck** is nearer (0.780 to 0.803 in bold ink through the crew camera, 0.842 to 0.858 in "Pixels, both"), with less bare under her jaw (16 to 11 pixels) and more sticking out there (38 to 45).
+- **Seams**: see-through down a little again (comic, crew camera, 65.5 to 55.8 pixels a picture), what sticks out level (211.1 to 211.2).
+
+**What it costs.** Two more cards for the head. On this Mac, with the judges running beside it: the cards page's frame 0.2 ms with no fillers, 0.5 with the body's, 0.6 with the head's too; the watch page with six of the cast 0.8, 1.7 and 1.9 ms.
+
+**What it does not do.**
+
+- **The watch page and the casting judges still read a robot's detailed cards.** Which model a robot is watched as is not this change's to say.
+- **The low-poly cards in "Pixels, both"** take their colours from the pixel sheet's few: the builder's grey belt comes out blue-grey and his hat stippled.
+- **The low-poly cards stick out more against their own model** (3.1% of the body for 1.0): the low-poly has faces stretched between hard parts too, long thin shards, and a card is thicker than a shard.
+- **A face seen edge on by every picture within 50 degrees is still a smear.** More pictures round the bone's side (12 for 8) would see the builder's dial from 30 degrees off, not 45; 62 pictures a part were counted in "Cards that hold together" and cost twice the memory.
+- **Bold ink shows a few dark specks at the rim of a robot's eye** with the head filled (`page-faces-*`), where a filler's edge and the card's meet.
 
 ## Fabric
 

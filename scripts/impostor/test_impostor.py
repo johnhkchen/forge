@@ -347,7 +347,7 @@ def test_page():
                              (impostor.corners(card, case["cell"], 192.0), js["corners"]), (impostor.corners(card, case["cell"], 192.0, False), js["flat"])):
             worst = max(worst, float(np.abs(np.asarray(mine) - np.asarray(theirs)).max()))
     check("the page picks the same views and takes the same number of steps as impostor.py (60 cases)", same)
-    check("... and fills each part from the same next pictures round, as far round, as far back and as strictly, and not a head", filled and FILL_AROUND == 2)
+    check("... and fills each part from the same next pictures round, as far round, as far back and as strictly, heads too", filled and FILL_AROUND == 2)
     check("... and puts every card's corners in the same place, and reads its picture the same way", worst < 1e-9, "worst %.2g" % worst)
     # A pixel's line fans out from the eye (impostor.fan). From 1 m, a point of a picture that stands well off its
     # card is seen through the card at one place; that place's own line must pass through the point at the point's
