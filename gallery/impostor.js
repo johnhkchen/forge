@@ -73,8 +73,18 @@ void main() {
 // crown's own begins, both in the first layer. So where the first layer's surface has dropped by more than a wall
 // since the last step and the line is now only just under it, that counts as coming down on it.
 //
-// Borrowed skin (impostor-math.js: LENT): a pixel the colour sheet marks as the part next door's stands lentBackM
-// behind where it is, so any part's own skin covers it.
+// Borrowed skin (impostor-math.js: LENT), and nothing drawn twice. What a part's pictures hold of the part next door
+// is right only while the joint between them is as it was cut; carried off by the wrong bone it lands beside the real
+// thing, and a dial, a buckle or a stripe shows twice. So a card of a sheet that marks its borrowed pixels is drawn in
+// four goes (skinPasses, below; `skinPass` says which a material is):
+//   1  its own skin;
+//   2  after every card's own skin, its borrowed skin, held lentBackM further off than it is while it is tried
+//      against what is there: any own skin at that place, or up to that far behind it, wins. It marks the stencil;
+//   3  the same pixels again, only where the stencil is marked, writing how far off they really are and no colour:
+//      the lines a look draws from depth, and whatever is drawn after, find borrowed skin where it is;
+//   4  its ink line, last, behind its surface as it always stood.
+// Borrowed skin then shows only where no part's own skin is near: in the gap a bent joint opens, which is what it is
+// for. skinPass 0 is everything at once, by depth alone: a sheet that marks nothing, and the tag field's crowd.
 //
 // A card that fills what the nearest picture never saw (impostor-math.js: AROUND) has fillOnly 1: it stands
 // aroundBackM behind where it would, shows only what its line comes down on (its wallM is the tighter one), fills
@@ -128,7 +138,7 @@ uniform float ballBackM;
 uniform float fillOnly;
 uniform float aroundBackM;
 uniform float lentBackM;
-uniform float lentMarked;
+uniform int skinPass;
 varying vec2 vSheet;
 varying vec3 vView;
 // A pixel's own line through the picture (impostor-math.js: fan): where it starts and how it leans, and how far
@@ -287,7 +297,7 @@ void main() {
   // whose skin is this? The one sheet pixel it falls in says (smoothed, a part's own edge would read as borrowed)
   float whose = inked ? 1.0 : texelFetch(colourMap, ivec2(floor(cellNow.xy + xy * pxPerM + anchorNow)), 0).a;
   bool lent = whose < LENT_UNDER_ && whose > 0.5;
-  float out_ = outAt(xy, height - (inked ? line : 0.0)) - (fillOnly > 0.5 ? aroundBackM : 0.0) - (lent || (inked && lentMarked > 0.5) ? lentBackM * size : 0.0); // (a part's ink line goes back with it: borrowed skin is what covered that line where two parts meet)
+  float out_ = outAt(xy, height - (inked ? line : 0.0)) - (fillOnly > 0.5 ? aroundBackM : 0.0) - (lent && skinPass == 2 ? lentBackM * size : 0.0);
   // inside a joint's zone the piece of the model there is what shows: the card keeps only what is near its own
   // bone's line, and stands that back
   float surfaceOut = out_;
@@ -314,6 +324,9 @@ void main() {
     float far = along - sqrt(root) + back_;
     if (far > back_ && far < nearest) { nearest = far; ball = k; stoodBack = back_; }
   }
+  if (skinPass == 1 && ball < 0 && (lent || inked)) discard;
+  if ((skinPass == 2 || skinPass == 3) && (ball >= 0 || !lent)) discard;
+  if (skinPass == 4 && (ball >= 0 || !inked)) discard;
   if (ball >= 0) {
     vec3 at = ray * nearest, seen = normalize(ray * (nearest - stoodBack) - balls[ball].xyz), tint = TINT(ball).rgb;
     float facing = dot(seen, light);
@@ -364,7 +377,7 @@ export function setBehind(quad, cell, behind) {
 }
 // What every card's shader needs about the sheet's ink line, to go in with a material's other uniforms.
 export const lineUniforms = () => ({ fan: { value: new THREE.Vector3() }, cellB: { value: new THREE.Vector4() }, anchorB: { value: new THREE.Vector2() }, lowB: { value: 0 }, line: { value: 0 }, who: { value: 1 }, lineInk: { value: new THREE.Color(0x1c1721) }, headPass: { value: 0 }, fineHead: { value: 0 }, nudge: { value: new THREE.Vector2() }, keepDark: { value: 0 },
-  fillOnly: { value: 0 }, aroundBackM: { value: AROUND.backM }, lentBackM: { value: LENT.backM }, lentMarked: { value: 0 },
+  skinPass: { value: 0 }, fillOnly: { value: 0 }, aroundBackM: { value: AROUND.backM }, lentBackM: { value: LENT.backM },
   balls: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, ballTint: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, fillBackM: { value: FILL.backM }, ballBackM: { value: FILL.ballBackM },
   zone: { value: [0, 1, 2, 3].map(() => new THREE.Vector2()) }, zoneBackM: { value: FILL.zoneBackM } });
 // For every part of a baked character, its joints for the filling (impostor-math.js: partBalls), each with
@@ -433,6 +446,7 @@ export function fillCards(card, part, make) {
   if (AROUND.skip.includes(part.name)) return [];
   return Array.from({ length: AROUND.many }, () => {
     const quad = make();
+    quad.children.filter((more) => more.userData.skinPass === 4).forEach((more) => { quad.remove(more); more.material.dispose(); }); // (a filler has no ink line)
     quad.material.uniforms.fillOnly.value = 1;
     quad.material.uniforms.wallM.value = Math.min(AROUND.wallM, card.march.wall_m);
     quad.visible = false;
@@ -474,6 +488,34 @@ export function setFills(fills, card, sheet, part, world, camera, first, balls, 
     balls(quad, where.size);
   });
 }
+// Draw a card own skin first (CARD_FRAGMENT: skinPass). The card's own mesh becomes the first go; three more meshes
+// of the same shape, sharing every number the card is told, hang from it for the borrowed skin (twice) and the ink
+// line (only when wanted: a filler has none). `figure` is which of the cast it is: the stencil's mark, so one
+// figure's borrowed skin is not mistaken for another's. Call it once the card's material has all its uniforms, and its
+// layers. A sheet that marks no borrowed skin is left as it is. setSkinLine shows or hides the ink line's go: a look
+// that draws no sheet line need not search for one.
+// ("?own=off" in the page's address draws every pixel by depth alone, as before: for a picture of before and after.)
+const OWN_FIRST_OFF = new URLSearchParams(globalThis.location?.search || "").get("own") === "off";
+export function skinPasses(quad, card, figure = 1, ink = true) {
+  if (!card.lent_marked || OWN_FIRST_OFF) return quad;
+  const own = quad.material, mark = ((figure - 1) % 255) + 1;
+  own.uniforms.skinPass = { value: 1 };
+  for (const pass of ink ? [2, 3, 4] : [2, 3]) {
+    const material = new THREE.ShaderMaterial({ vertexShader: own.vertexShader, fragmentShader: own.fragmentShader, side: own.side });
+    material.uniforms = { ...own.uniforms, skinPass: { value: pass } }; // (the same numbers, one of its own)
+    if (pass === 2) Object.assign(material, { stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilRef: mark, stencilZPass: THREE.ReplaceStencilOp });
+    if (pass === 3) Object.assign(material, { stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: mark, colorWrite: false });
+    const more = new THREE.Mesh(quad.geometry, material);
+    more.frustumCulled = false;
+    more.matrixAutoUpdate = false;
+    more.renderOrder = pass - 1; // each go after every card's go before it
+    more.layers.mask = quad.layers.mask;
+    more.userData.skinPass = pass;
+    quad.add(more);
+  }
+  return quad;
+}
+export const setSkinLine = (quad, line) => quad.children.forEach((more) => { if (more.userData.skinPass === 4) more.visible = line > 0; });
 // Tell a head's card whether it goes on the finer grid this frame, and how far it is slid there (looks.js: headGrid).
 // `at` is the bone's head in the world, as place() gives it.
 const spot = new THREE.Vector3();
@@ -747,7 +789,7 @@ class CardViewer {
     this.folder = "";
     this.el = stage;
     this.status = stage.querySelector(".status");
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true }); // (the stencil: cards are drawn own skin first, skinPasses)
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(PAPER);
     this.screen = new Screen(this.renderer);
@@ -848,7 +890,7 @@ class CardViewer {
         quad.frustumCulled = false;
         quad.matrixAutoUpdate = false;
         if (part.name === "head") { quad.layers.enable(1); paint.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
-        this.cards.add(quad);
+        this.cards.add(skinPasses(quad, card));
         return quad;
       };
       const quads = [0, 1].map(makeQuad);
@@ -867,7 +909,7 @@ class CardViewer {
     const told = cardLine(this.card, this.look);
     (this.parts || []).forEach((part, p) => [...part.quads, ...part.fills].forEach((quad) => {
       quad.material.uniforms.line.value = told.line;
-      quad.material.uniforms.lentMarked.value = this.card.lent_marked ? 1 : 0;
+      setSkinLine(quad, told.line);
       quad.material.uniforms.who.value = told.ids ? cardNumber(0, p) : 1;
     }));
   }

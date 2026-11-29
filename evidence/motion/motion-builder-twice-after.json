@@ -1,0 +1,1184 @@
+{
+ "run": "2026-11-26T23-31-40-builder-robot-safety-orange",
+ "folder": "detailed-impostor-comic-necked",
+ "size": [
+  480,
+  540
+ ],
+ "every_s": 1.0,
+ "clips": {
+  "screen-stand-easy": {
+   "seconds": 5.97,
+   "eyes": {
+    "front": {
+     "frames": 6,
+     "torn": {
+      "middle": 14.68,
+      "mean": 15.08,
+      "worst": 16.74,
+      "worst_at_s": 4.0
+     },
+     "bare": {
+      "middle": 1.82,
+      "mean": 1.82,
+      "worst": 2.21,
+      "worst_at_s": 4.0
+     },
+     "over": {
+      "middle": 1.62,
+      "mean": 1.62,
+      "worst": 1.82,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 11.33,
+      "mean": 11.63,
+      "worst": 12.76,
+      "worst_at_s": 4.0
+     },
+     "holes": {
+      "middle": 0.05,
+      "mean": 0.1,
+      "worst": 0.24,
+      "worst_at_s": 4.0
+     },
+     "body_holes": {
+      "middle": 0.04,
+      "mean": 0.04,
+      "worst": 0.05,
+      "worst_at_s": 3.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 7.5,
+      "mean": 7.49,
+      "worst": 7.76,
+      "worst_at_s": 2.0
+     },
+     "thin_wrong": {
+      "middle": 14.86,
+      "mean": 15.23,
+      "worst": 17.01,
+      "worst_at_s": 4.0
+     },
+     "square_wrong": {
+      "middle": 11.27,
+      "mean": 11.57,
+      "worst": 12.74,
+      "worst_at_s": 4.0
+     },
+     "outline": {
+      "mean": 0.9661,
+      "worst": 0.9609,
+      "worst_at_s": 4.0
+     }
+    },
+    "quarter": {
+     "frames": 6,
+     "torn": {
+      "middle": 14.26,
+      "mean": 14.34,
+      "worst": 14.81,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 1.8,
+      "mean": 1.78,
+      "worst": 1.91,
+      "worst_at_s": 0.0
+     },
+     "over": {
+      "middle": 1.15,
+      "mean": 1.16,
+      "worst": 1.3,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 11.38,
+      "mean": 11.4,
+      "worst": 11.82,
+      "worst_at_s": 1.0
+     },
+     "holes": {
+      "middle": 0.13,
+      "mean": 0.14,
+      "worst": 0.18,
+      "worst_at_s": 0.0
+     },
+     "body_holes": {
+      "middle": 0.05,
+      "mean": 0.04,
+      "worst": 0.05,
+      "worst_at_s": 4.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 9.35,
+      "mean": 9.28,
+      "worst": 9.67,
+      "worst_at_s": 2.0
+     },
+     "thin_wrong": {
+      "middle": 14.49,
+      "mean": 14.41,
+      "worst": 14.64,
+      "worst_at_s": 3.0
+     },
+     "square_wrong": {
+      "middle": 11.28,
+      "mean": 11.32,
+      "worst": 11.79,
+      "worst_at_s": 1.0
+     },
+     "outline": {
+      "mean": 0.9709,
+      "worst": 0.97,
+      "worst_at_s": 5.0
+     }
+    },
+    "side": {
+     "frames": 6,
+     "torn": {
+      "middle": 12.42,
+      "mean": 12.3,
+      "worst": 12.99,
+      "worst_at_s": 0.0
+     },
+     "bare": {
+      "middle": 1.8,
+      "mean": 1.72,
+      "worst": 2.03,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 0.89,
+      "mean": 0.89,
+      "worst": 1.04,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 9.68,
+      "mean": 9.68,
+      "worst": 10.36,
+      "worst_at_s": 0.0
+     },
+     "holes": {
+      "middle": 0.15,
+      "mean": 0.12,
+      "worst": 0.2,
+      "worst_at_s": 0.0
+     },
+     "body_holes": {
+      "middle": 0.01,
+      "mean": 0.01,
+      "worst": 0.02,
+      "worst_at_s": 1.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 10.43,
+      "mean": 10.43,
+      "worst": 10.71,
+      "worst_at_s": 1.0
+     },
+     "thin_wrong": {
+      "middle": 12.68,
+      "mean": 12.73,
+      "worst": 13.33,
+      "worst_at_s": 0.0
+     },
+     "square_wrong": {
+      "middle": 9.56,
+      "mean": 9.51,
+      "worst": 10.24,
+      "worst_at_s": 0.0
+     },
+     "outline": {
+      "mean": 0.9741,
+      "worst": 0.9719,
+      "worst_at_s": 1.0
+     }
+    },
+    "above": {
+     "frames": 6,
+     "torn": {
+      "middle": 13.77,
+      "mean": 14.02,
+      "worst": 15.68,
+      "worst_at_s": 5.0
+     },
+     "bare": {
+      "middle": 1.99,
+      "mean": 2.0,
+      "worst": 2.17,
+      "worst_at_s": 4.0
+     },
+     "over": {
+      "middle": 1.03,
+      "mean": 1.05,
+      "worst": 1.15,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 10.88,
+      "mean": 10.97,
+      "worst": 12.37,
+      "worst_at_s": 5.0
+     },
+     "holes": {
+      "middle": 0.04,
+      "mean": 0.06,
+      "worst": 0.13,
+      "worst_at_s": 5.0
+     },
+     "body_holes": {
+      "middle": 0.02,
+      "mean": 0.01,
+      "worst": 0.02,
+      "worst_at_s": 3.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 6.89,
+      "mean": 7.52,
+      "worst": 9.33,
+      "worst_at_s": 4.0
+     },
+     "thin_wrong": {
+      "middle": 12.06,
+      "mean": 12.33,
+      "worst": 13.8,
+      "worst_at_s": 5.0
+     },
+     "square_wrong": {
+      "middle": 11.02,
+      "mean": 11.1,
+      "worst": 12.53,
+      "worst_at_s": 5.0
+     },
+     "outline": {
+      "mean": 0.9699,
+      "worst": 0.9673,
+      "worst_at_s": 5.0
+     }
+    }
+   }
+  },
+  "rom": {
+   "seconds": 10.4,
+   "eyes": {
+    "front": {
+     "frames": 11,
+     "torn": {
+      "middle": 10.86,
+      "mean": 11.66,
+      "worst": 14.43,
+      "worst_at_s": 3.0
+     },
+     "bare": {
+      "middle": 1.8,
+      "mean": 1.86,
+      "worst": 2.27,
+      "worst_at_s": 8.0
+     },
+     "over": {
+      "middle": 1.38,
+      "mean": 1.3,
+      "worst": 2.15,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 7.44,
+      "mean": 8.49,
+      "worst": 10.81,
+      "worst_at_s": 3.0
+     },
+     "holes": {
+      "middle": 0.11,
+      "mean": 0.11,
+      "worst": 0.21,
+      "worst_at_s": 1.0
+     },
+     "body_holes": {
+      "middle": 0.03,
+      "mean": 0.04,
+      "worst": 0.1,
+      "worst_at_s": 1.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 6.71,
+      "mean": 7.16,
+      "worst": 10.64,
+      "worst_at_s": 7.0
+     },
+     "thin_wrong": {
+      "middle": 11.39,
+      "mean": 12.41,
+      "worst": 17.06,
+      "worst_at_s": 3.0
+     },
+     "square_wrong": {
+      "middle": 7.33,
+      "mean": 8.37,
+      "worst": 10.54,
+      "worst_at_s": 3.0
+     },
+     "outline": {
+      "mean": 0.9688,
+      "worst": 0.9643,
+      "worst_at_s": 3.0
+     }
+    },
+    "quarter": {
+     "frames": 11,
+     "torn": {
+      "middle": 11.96,
+      "mean": 12.55,
+      "worst": 15.17,
+      "worst_at_s": 7.0
+     },
+     "bare": {
+      "middle": 2.06,
+      "mean": 1.96,
+      "worst": 2.35,
+      "worst_at_s": 5.0
+     },
+     "over": {
+      "middle": 0.99,
+      "mean": 1.01,
+      "worst": 2.04,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 9.48,
+      "mean": 9.58,
+      "worst": 11.19,
+      "worst_at_s": 3.0
+     },
+     "holes": {
+      "middle": 0.06,
+      "mean": 0.09,
+      "worst": 0.31,
+      "worst_at_s": 5.0
+     },
+     "body_holes": {
+      "middle": 0.04,
+      "mean": 0.05,
+      "worst": 0.17,
+      "worst_at_s": 5.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 8.43,
+      "mean": 8.73,
+      "worst": 12.12,
+      "worst_at_s": 7.0
+     },
+     "thin_wrong": {
+      "middle": 13.23,
+      "mean": 12.67,
+      "worst": 15.9,
+      "worst_at_s": 8.0
+     },
+     "square_wrong": {
+      "middle": 9.01,
+      "mean": 9.49,
+      "worst": 11.2,
+      "worst_at_s": 2.0
+     },
+     "outline": {
+      "mean": 0.9706,
+      "worst": 0.9593,
+      "worst_at_s": 7.0
+     }
+    },
+    "side": {
+     "frames": 11,
+     "torn": {
+      "middle": 11.44,
+      "mean": 12.23,
+      "worst": 17.64,
+      "worst_at_s": 2.0
+     },
+     "bare": {
+      "middle": 1.78,
+      "mean": 1.9,
+      "worst": 3.06,
+      "worst_at_s": 9.0
+     },
+     "over": {
+      "middle": 0.62,
+      "mean": 0.8,
+      "worst": 1.37,
+      "worst_at_s": 2.0
+     },
+     "wrong": {
+      "middle": 8.95,
+      "mean": 9.53,
+      "worst": 14.08,
+      "worst_at_s": 2.0
+     },
+     "holes": {
+      "middle": 0.11,
+      "mean": 0.14,
+      "worst": 0.46,
+      "worst_at_s": 9.0
+     },
+     "body_holes": {
+      "middle": 0.01,
+      "mean": 0.02,
+      "worst": 0.14,
+      "worst_at_s": 7.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 10.56,
+      "mean": 10.13,
+      "worst": 11.18,
+      "worst_at_s": 5.0
+     },
+     "thin_wrong": {
+      "middle": 11.13,
+      "mean": 11.27,
+      "worst": 16.5,
+      "worst_at_s": 3.0
+     },
+     "square_wrong": {
+      "middle": 8.66,
+      "mean": 9.55,
+      "worst": 14.31,
+      "worst_at_s": 2.0
+     },
+     "outline": {
+      "mean": 0.9732,
+      "worst": 0.9635,
+      "worst_at_s": 9.0
+     }
+    },
+    "above": {
+     "frames": 11,
+     "torn": {
+      "middle": 9.58,
+      "mean": 10.04,
+      "worst": 13.36,
+      "worst_at_s": 3.0
+     },
+     "bare": {
+      "middle": 1.71,
+      "mean": 1.55,
+      "worst": 2.06,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 0.62,
+      "mean": 0.69,
+      "worst": 1.34,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 6.98,
+      "mean": 7.8,
+      "worst": 11.03,
+      "worst_at_s": 3.0
+     },
+     "holes": {
+      "middle": 0.01,
+      "mean": 0.03,
+      "worst": 0.09,
+      "worst_at_s": 1.0
+     },
+     "body_holes": {
+      "middle": 0.0,
+      "mean": 0.01,
+      "worst": 0.04,
+      "worst_at_s": 8.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 7.15,
+      "mean": 7.17,
+      "worst": 8.08,
+      "worst_at_s": 4.0
+     },
+     "thin_wrong": {
+      "middle": 10.18,
+      "mean": 10.2,
+      "worst": 13.05,
+      "worst_at_s": 2.0
+     },
+     "square_wrong": {
+      "middle": 7.03,
+      "mean": 7.74,
+      "worst": 11.43,
+      "worst_at_s": 3.0
+     },
+     "outline": {
+      "mean": 0.9777,
+      "worst": 0.9741,
+      "worst_at_s": 1.0
+     }
+    }
+   }
+  },
+  "screen-shrug-bow": {
+   "seconds": 5.97,
+   "eyes": {
+    "front": {
+     "frames": 6,
+     "torn": {
+      "middle": 13.15,
+      "mean": 12.0,
+      "worst": 14.3,
+      "worst_at_s": 5.0
+     },
+     "bare": {
+      "middle": 1.91,
+      "mean": 1.91,
+      "worst": 1.99,
+      "worst_at_s": 4.0
+     },
+     "over": {
+      "middle": 0.92,
+      "mean": 0.94,
+      "worst": 1.14,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 10.4,
+      "mean": 9.15,
+      "worst": 11.22,
+      "worst_at_s": 5.0
+     },
+     "holes": {
+      "middle": 0.11,
+      "mean": 0.12,
+      "worst": 0.19,
+      "worst_at_s": 5.0
+     },
+     "body_holes": {
+      "middle": 0.08,
+      "mean": 0.08,
+      "worst": 0.1,
+      "worst_at_s": 1.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 6.35,
+      "mean": 6.26,
+      "worst": 6.82,
+      "worst_at_s": 2.0
+     },
+     "thin_wrong": {
+      "middle": 12.17,
+      "mean": 11.71,
+      "worst": 16.39,
+      "worst_at_s": 5.0
+     },
+     "square_wrong": {
+      "middle": 10.49,
+      "mean": 9.16,
+      "worst": 11.12,
+      "worst_at_s": 5.0
+     },
+     "outline": {
+      "mean": 0.9717,
+      "worst": 0.9695,
+      "worst_at_s": 5.0
+     }
+    },
+    "quarter": {
+     "frames": 6,
+     "torn": {
+      "middle": 14.91,
+      "mean": 13.34,
+      "worst": 15.26,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 1.89,
+      "mean": 1.83,
+      "worst": 2.06,
+      "worst_at_s": 2.0
+     },
+     "over": {
+      "middle": 1.04,
+      "mean": 1.0,
+      "worst": 1.24,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 11.85,
+      "mean": 10.51,
+      "worst": 12.17,
+      "worst_at_s": 1.0
+     },
+     "holes": {
+      "middle": 0.13,
+      "mean": 0.13,
+      "worst": 0.24,
+      "worst_at_s": 5.0
+     },
+     "body_holes": {
+      "middle": 0.04,
+      "mean": 0.04,
+      "worst": 0.06,
+      "worst_at_s": 3.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 7.98,
+      "mean": 7.83,
+      "worst": 8.5,
+      "worst_at_s": 0.0
+     },
+     "thin_wrong": {
+      "middle": 14.41,
+      "mean": 13.79,
+      "worst": 16.7,
+      "worst_at_s": 1.0
+     },
+     "square_wrong": {
+      "middle": 11.88,
+      "mean": 10.44,
+      "worst": 12.08,
+      "worst_at_s": 0.0
+     },
+     "outline": {
+      "mean": 0.972,
+      "worst": 0.9695,
+      "worst_at_s": 1.0
+     }
+    },
+    "side": {
+     "frames": 6,
+     "torn": {
+      "middle": 12.88,
+      "mean": 12.64,
+      "worst": 13.3,
+      "worst_at_s": 5.0
+     },
+     "bare": {
+      "middle": 1.62,
+      "mean": 1.81,
+      "worst": 2.37,
+      "worst_at_s": 4.0
+     },
+     "over": {
+      "middle": 1.09,
+      "mean": 1.0,
+      "worst": 1.13,
+      "worst_at_s": 1.0
+     },
+     "wrong": {
+      "middle": 10.05,
+      "mean": 9.83,
+      "worst": 10.47,
+      "worst_at_s": 5.0
+     },
+     "holes": {
+      "middle": 0.1,
+      "mean": 0.2,
+      "worst": 0.45,
+      "worst_at_s": 4.0
+     },
+     "body_holes": {
+      "middle": 0.02,
+      "mean": 0.02,
+      "worst": 0.04,
+      "worst_at_s": 2.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 9.6,
+      "mean": 9.79,
+      "worst": 10.51,
+      "worst_at_s": 3.0
+     },
+     "thin_wrong": {
+      "middle": 14.83,
+      "mean": 14.34,
+      "worst": 15.58,
+      "worst_at_s": 1.0
+     },
+     "square_wrong": {
+      "middle": 9.72,
+      "mean": 9.53,
+      "worst": 10.15,
+      "worst_at_s": 5.0
+     },
+     "outline": {
+      "mean": 0.9722,
+      "worst": 0.9691,
+      "worst_at_s": 4.0
+     }
+    },
+    "above": {
+     "frames": 6,
+     "torn": {
+      "middle": 11.85,
+      "mean": 10.95,
+      "worst": 13.85,
+      "worst_at_s": 5.0
+     },
+     "bare": {
+      "middle": 1.37,
+      "mean": 1.4,
+      "worst": 1.93,
+      "worst_at_s": 5.0
+     },
+     "over": {
+      "middle": 0.68,
+      "mean": 0.68,
+      "worst": 0.81,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 9.8,
+      "mean": 8.86,
+      "worst": 11.11,
+      "worst_at_s": 5.0
+     },
+     "holes": {
+      "middle": 0.03,
+      "mean": 0.03,
+      "worst": 0.08,
+      "worst_at_s": 5.0
+     },
+     "body_holes": {
+      "middle": 0.01,
+      "mean": 0.01,
+      "worst": 0.02,
+      "worst_at_s": 1.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 6.46,
+      "mean": 6.8,
+      "worst": 7.95,
+      "worst_at_s": 4.0
+     },
+     "thin_wrong": {
+      "middle": 14.74,
+      "mean": 13.13,
+      "worst": 16.0,
+      "worst_at_s": 5.0
+     },
+     "square_wrong": {
+      "middle": 9.62,
+      "mean": 8.7,
+      "worst": 11.01,
+      "worst_at_s": 5.0
+     },
+     "outline": {
+      "mean": 0.9793,
+      "worst": 0.9728,
+      "worst_at_s": 5.0
+     }
+    }
+   }
+  },
+  "screen-reach-up": {
+   "seconds": 5.97,
+   "eyes": {
+    "front": {
+     "frames": 6,
+     "torn": {
+      "middle": 14.89,
+      "mean": 15.05,
+      "worst": 17.38,
+      "worst_at_s": 5.0
+     },
+     "bare": {
+      "middle": 2.91,
+      "mean": 2.83,
+      "worst": 3.18,
+      "worst_at_s": 5.0
+     },
+     "over": {
+      "middle": 0.78,
+      "mean": 0.75,
+      "worst": 0.81,
+      "worst_at_s": 5.0
+     },
+     "wrong": {
+      "middle": 11.22,
+      "mean": 11.47,
+      "worst": 13.4,
+      "worst_at_s": 5.0
+     },
+     "holes": {
+      "middle": 0.43,
+      "mean": 0.4,
+      "worst": 0.52,
+      "worst_at_s": 4.0
+     },
+     "body_holes": {
+      "middle": 0.29,
+      "mean": 0.24,
+      "worst": 0.35,
+      "worst_at_s": 4.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 5.66,
+      "mean": 5.68,
+      "worst": 6.0,
+      "worst_at_s": 1.0
+     },
+     "thin_wrong": {
+      "middle": 15.1,
+      "mean": 16.04,
+      "worst": 20.55,
+      "worst_at_s": 1.0
+     },
+     "square_wrong": {
+      "middle": 11.3,
+      "mean": 11.54,
+      "worst": 13.52,
+      "worst_at_s": 5.0
+     },
+     "outline": {
+      "mean": 0.9645,
+      "worst": 0.9605,
+      "worst_at_s": 5.0
+     }
+    },
+    "quarter": {
+     "frames": 6,
+     "torn": {
+      "middle": 14.88,
+      "mean": 14.94,
+      "worst": 16.49,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 2.45,
+      "mean": 2.41,
+      "worst": 2.79,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 1.04,
+      "mean": 1.07,
+      "worst": 1.2,
+      "worst_at_s": 3.0
+     },
+     "wrong": {
+      "middle": 11.32,
+      "mean": 11.45,
+      "worst": 12.73,
+      "worst_at_s": 1.0
+     },
+     "holes": {
+      "middle": 0.23,
+      "mean": 0.23,
+      "worst": 0.27,
+      "worst_at_s": 4.0
+     },
+     "body_holes": {
+      "middle": 0.04,
+      "mean": 0.05,
+      "worst": 0.1,
+      "worst_at_s": 0.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 7.89,
+      "mean": 7.9,
+      "worst": 8.22,
+      "worst_at_s": 4.0
+     },
+     "thin_wrong": {
+      "middle": 16.71,
+      "mean": 17.44,
+      "worst": 21.77,
+      "worst_at_s": 1.0
+     },
+     "square_wrong": {
+      "middle": 11.16,
+      "mean": 11.24,
+      "worst": 12.35,
+      "worst_at_s": 1.0
+     },
+     "outline": {
+      "mean": 0.9655,
+      "worst": 0.9627,
+      "worst_at_s": 1.0
+     }
+    },
+    "side": {
+     "frames": 6,
+     "torn": {
+      "middle": 13.54,
+      "mean": 13.76,
+      "worst": 14.49,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 1.62,
+      "mean": 1.6,
+      "worst": 1.69,
+      "worst_at_s": 4.0
+     },
+     "over": {
+      "middle": 1.35,
+      "mean": 1.33,
+      "worst": 1.39,
+      "worst_at_s": 2.0
+     },
+     "wrong": {
+      "middle": 10.62,
+      "mean": 10.83,
+      "worst": 11.54,
+      "worst_at_s": 1.0
+     },
+     "holes": {
+      "middle": 0.05,
+      "mean": 0.06,
+      "worst": 0.11,
+      "worst_at_s": 1.0
+     },
+     "body_holes": {
+      "middle": 0.03,
+      "mean": 0.03,
+      "worst": 0.04,
+      "worst_at_s": 2.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 8.55,
+      "mean": 9.09,
+      "worst": 10.56,
+      "worst_at_s": 5.0
+     },
+     "thin_wrong": {
+      "middle": 15.58,
+      "mean": 15.46,
+      "worst": 16.49,
+      "worst_at_s": 4.0
+     },
+     "square_wrong": {
+      "middle": 10.28,
+      "mean": 10.56,
+      "worst": 11.38,
+      "worst_at_s": 1.0
+     },
+     "outline": {
+      "mean": 0.9711,
+      "worst": 0.9702,
+      "worst_at_s": 4.0
+     }
+    },
+    "above": {
+     "frames": 6,
+     "torn": {
+      "middle": 12.95,
+      "mean": 13.05,
+      "worst": 13.75,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 1.81,
+      "mean": 1.82,
+      "worst": 2.02,
+      "worst_at_s": 5.0
+     },
+     "over": {
+      "middle": 0.92,
+      "mean": 0.86,
+      "worst": 1.02,
+      "worst_at_s": 4.0
+     },
+     "wrong": {
+      "middle": 10.15,
+      "mean": 10.37,
+      "worst": 11.24,
+      "worst_at_s": 0.0
+     },
+     "holes": {
+      "middle": 0.06,
+      "mean": 0.07,
+      "worst": 0.1,
+      "worst_at_s": 1.0
+     },
+     "body_holes": {
+      "middle": 0.02,
+      "mean": 0.02,
+      "worst": 0.03,
+      "worst_at_s": 2.0
+     },
+     "doubled": {
+      "middle": 0.0,
+      "mean": 0.0,
+      "worst": 0.0,
+      "worst_at_s": 0.0
+     },
+     "thin": {
+      "middle": 8.44,
+      "mean": 8.54,
+      "worst": 9.73,
+      "worst_at_s": 0.0
+     },
+     "thin_wrong": {
+      "middle": 11.58,
+      "mean": 11.99,
+      "worst": 14.23,
+      "worst_at_s": 1.0
+     },
+     "square_wrong": {
+      "middle": 10.2,
+      "mean": 10.43,
+      "worst": 11.44,
+      "worst_at_s": 0.0
+     },
+     "outline": {
+      "mean": 0.9734,
+      "worst": 0.9716,
+      "worst_at_s": 5.0
+     }
+    }
+   }
+  }
+ },
+ "torn": {
+  "middle": 13.22,
+  "mean": 12.76,
+  "p90": 15.17,
+  "worst": 17.64
+ },
+ "bare": {
+  "middle": 1.85,
+  "mean": 1.88,
+  "p90": 2.42,
+  "worst": 3.18
+ },
+ "over": {
+  "middle": 0.98,
+  "mean": 1.0,
+  "p90": 1.38,
+  "worst": 2.15
+ },
+ "wrong": {
+  "middle": 10.4,
+  "mean": 9.88,
+  "p90": 11.85,
+  "worst": 14.08
+ },
+ "holes": {
+  "middle": 0.09,
+  "mean": 0.12,
+  "p90": 0.26,
+  "worst": 0.52
+ },
+ "body_holes": {
+  "middle": 0.03,
+  "mean": 0.04,
+  "p90": 0.09,
+  "worst": 0.35
+ },
+ "doubled": {
+  "middle": 0.0,
+  "mean": 0.0,
+  "p90": 0.0,
+  "worst": 0.0
+ },
+ "thin": {
+  "middle": 7.98,
+  "mean": 8.14,
+  "p90": 10.51,
+  "worst": 12.12
+ },
+ "thin_wrong": {
+  "middle": 13.46,
+  "mean": 13.13,
+  "p90": 16.29,
+  "worst": 21.77
+ },
+ "square_wrong": {
+  "middle": 10.24,
+  "mean": 9.8,
+  "p90": 11.81,
+  "worst": 14.31
+ },
+ "outline": {
+  "mean": 0.9715,
+  "worst": 0.9593
+ },
+ "seconds": 464.4
+}

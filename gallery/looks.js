@@ -297,8 +297,8 @@ export class Screen {
   finer(wide, tall) {
     if (!this.fine || this.fine.width !== wide || this.fine.height !== tall) {
       this.fine?.dispose();
-      this.fine = new THREE.WebGLRenderTarget(wide, tall, { depthTexture: new THREE.DepthTexture(wide, tall), magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter });
-      this.fine.depthTexture.type = THREE.UnsignedIntType;
+      // (with a stencil, for cards drawn own skin first, impostor.js: skinPasses; the depth beside it is 24 bits, a hundredth of a millimetre at 5 m)
+      this.fine = new THREE.WebGLRenderTarget(wide, tall, { stencilBuffer: true, depthTexture: new THREE.DepthTexture(wide, tall, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat), magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter });
       this.fine.texture.colorSpace = THREE.SRGBColorSpace;
     }
     return this.fine;
@@ -307,8 +307,8 @@ export class Screen {
   target(wide, tall, smooth) {
     if (!this.held || this.held.width !== wide || this.held.height !== tall || this.smooth !== smooth) {
       this.held?.dispose();
-      this.held = new THREE.WebGLRenderTarget(wide, tall, { depthTexture: new THREE.DepthTexture(wide, tall), magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter });
-      this.held.depthTexture.type = THREE.UnsignedIntType;
+      // (with a stencil, for cards drawn own skin first, impostor.js: skinPasses; the depth beside it is 24 bits, a hundredth of a millimetre at 5 m)
+      this.held = new THREE.WebGLRenderTarget(wide, tall, { stencilBuffer: true, depthTexture: new THREE.DepthTexture(wide, tall, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat), magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter });
       this.held.texture.colorSpace = THREE.SRGBColorSpace;
       this.smooth = smooth;
     }

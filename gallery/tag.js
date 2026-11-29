@@ -28,14 +28,16 @@ import { CARD_VERTEX, CARD_FRAGMENT, JOINT_FRAGMENT, TOON_FRAGMENT, INK_FRAGMENT
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, FINE_FROM, withoutHeads } from "./looks.js";
 
 // name: where its poses come from.
-//   glb      a file in the run's folder ("profiles/...") or anywhere the gallery serves ("shots/...")
+//   glb      a file in the run's folder ("profiles/...") or anywhere the gallery serves ("shots/..."); "{plays}" is
+//            the version whose clips the cards play (painted for Roosevelt, lowpoly for a detailed mesh)
 //   from,to  the frames to use, 30 a second (left out: the whole clip)
 //   loop     true: the last frame is the first again;  "find": look for the cleanest loop inside the frames;
 //            left out: played once and held
 //   shot     the clip was cut from a filmed shot, so he is somewhere on a set facing anywhere: he is brought to
 //            the middle and turned to face ahead first (a move that travels: by the way it travels; one that
 //            stays put: by the way his hips face on its first frame), and what travel is left is taken out,
-//            because the game moves the runner
+//            because the game moves the runner. The shot was filmed on one man (painted-tag.json's "character"):
+//            anyone else plays the move named in "or" instead, since its bones stand where his do
 //   speed    metres a second over the ground at normal playing speed; left out for a shot's loop, it is
 //            measured from how far the loop travels
 //   frame    hold this one frame instead of playing
@@ -52,15 +54,18 @@ export const MOVES = {
   tagged: { glb: SHOT, from: 342, to: 392, shot: true, speed: 0, or: "plain_tagged" },
   breath: { glb: SHOT, from: 417, to: 497, shot: true, speed: 0, or: "plain_breath" },
   laugh: { glb: SHOT, from: 522, to: 557, shot: true, speed: 0, or: "plain_laugh" },
-  walk: { glb: "profiles/painted-walk.glb", loop: true, speed: 1.31 },
-  plain_run: { glb: "profiles/painted-run.glb", loop: true, speed: 3.26 },
+  walk: { glb: "profiles/{plays}-walk.glb", loop: true, speed: 1.31 },
+  plain_run: { glb: "profiles/{plays}-run.glb", loop: true, speed: 3.26 },
   plain_tag: { like: "plain_run", frame: 10, speed: 0 },
   plain_tagged: { like: "walk", frame: 6, speed: 0 },
   plain_breath: { like: "walk", frame: 0, speed: 0 },
   plain_laugh: { like: "walk", frame: 13, speed: 0 },
 };
 const LOW = "profiles/lowpoly-walk.glb";   // the same man in his low-poly version: the same skeleton, plain colours on its points
-const BODY = "profiles/painted-walk.glb"; // the meshes, bones and binds every move is played on (the file the cards were cut from)
+// The meshes, bones and binds every move is played on: the walk of the model the cards were pictured from
+// ("<model>-walk.glb": painted-walk for Roosevelt, detailed-walk for a detailed mesh), else of the version it plays.
+const bodyFiles = (model, plays) => [...new Set([`profiles/${model}-walk.glb`, `profiles/${plays}-walk.glb`])];
+const SHOT_INFO = "shots/tag-moves/painted-tag.json";
 const FPS = 30;
 const COLUMNS = 12;       // the pose table's columns a bone: where the bone is (4), its bind for the painted mesh (4), for the low-poly one (4)
 const COUNTS = [10, 50, 100, 250, 500, 1000];
@@ -233,22 +238,35 @@ class Game {
 
 // Every move's poses in one table: a row a frame; in a row, for every bone, where the bone is (4 numbers by 4)
 // and the same times the bone's bind (what a mesh's points are moved by). All measured from the runner's feet.
-async function sampleMoves(loader, runFolder, base, low) {
+async function sampleMoves(loader, runFolder, base, low, plays = "painted", shotFits = true) {
   const names = base.bones.map((b) => b.name);
   const hips = names.indexOf("hips");
   const fetched = new Map();
   const fetch_ = (glb) => {
+    glb = glb.replace("{plays}", plays);
     const url = glb.startsWith("profiles/") ? `${runFolder}/${glb}` : glb;
     if (!fetched.has(url)) fetched.set(url, loader.loadAsync(url).catch(() => null));
     return fetched.get(url);
+  };
+  // a profile's own clip travels as fast as its .json says (each character walks at his own pace); the table's
+  // number is Roosevelt's, kept for when there is no .json
+  const speedOf = async (card) => {
+    if (!card.glb.startsWith("profiles/")) return undefined;
+    const url = `${runFolder}/${card.glb.replace("{plays}", plays).replace(/\.glb$/, ".json")}`;
+    const about = await fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const v = about?.animation?.speed_m_s;
+    return typeof v === "number" && v > 0 ? v : undefined;
   };
   // which entry of the table a move really plays: its own, the one it is like, or the one to fall back on
   const settle = async (name) => {
     let card = MOVES[name], frame = card.frame, speed = card.speed;
     for (let tries = 0; tries < 6; tries++) {
       if (card.like) { card = MOVES[card.like]; continue; }
-      const gltf = await fetch_(card.glb);
-      if (gltf) return { card, gltf, frame, speed: speed ?? card.speed };
+      const gltf = card.shot && !shotFits ? null : await fetch_(card.glb);
+      if (gltf) {
+        const own = await speedOf(card); // a speed the move took from its clip's table entry gives way to the clip's own
+        return { card, gltf, frame, speed: own !== undefined && (speed === undefined || speed === card.speed) ? own : speed ?? card.speed };
+      }
       if (!card.or) break;
       card = MOVES[card.or];
       frame ??= card.frame;
@@ -261,7 +279,7 @@ async function sampleMoves(loader, runFolder, base, low) {
   const done = new Map(); // a clip sampled once, however many moves stand on it
   for (const name of Object.keys(MOVES)) {
     const { card, gltf, frame, speed } = await settle(name);
-    const key = `${card.glb}|${card.from ?? ""}|${card.to ?? ""}|${card.loop}`;
+    const key = `${card.glb.replace("{plays}", plays)}|${card.from ?? ""}|${card.to ?? ""}|${card.loop}`;
     if (!done.has(key)) {
       const clip = gltf.animations[0];
       const mixer = new THREE.AnimationMixer(gltf.scene);
@@ -310,7 +328,7 @@ async function sampleMoves(loader, runFolder, base, low) {
     const got = done.get(key);
     ranges[name] = frame !== undefined ? { ...got, start: got.start + Math.min(frame, got.frames - 1), frames: 1, loop: false } : { ...got };
     ranges[name].speed = speed ?? (got.loop && got.measured ? got.measured : 0);
-    ranges[name].from = card.glb;
+    ranges[name].from = card.glb.replace("{plays}", plays);
   }
   const wide = names.length * COLUMNS;
   const data = new Float32Array(rows.length * wide * 4);
@@ -671,7 +689,12 @@ class Field {
     ground.position.y = -0.03;
     this.scene.add(ground, new THREE.HemisphereLight(0xffffff, 0x8a8f7a, 2.2));
     // the runner himself: the meshes, bones and binds of the first move's file
-    const gltf = await this.loader.loadAsync(`${this.folder}/${BODY}`);
+    const model = this.state.model, plays = this.run.cards.find((c) => c.profile === model)?.plays || model;
+    let gltf = null;
+    for (const file of bodyFiles(model, plays)) if ((gltf = await this.loader.loadAsync(`${this.folder}/${file}`).catch(() => null))) break;
+    if (!gltf) throw new Error(`no walk to play the moves on: none of ${bodyFiles(model, plays).join(", ")}`);
+    const shot = await fetch(SHOT_INFO).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const shotFits = plays === shot?.version && String(shot?.character || "").includes(`/runs/${this.run.id}/`);
     this.source = gltf.scene;
     const keep = [];
     this.source.traverse((o) => { if (o.isSkinnedMesh && !o.userData.under) keep.push(o); });
@@ -682,7 +705,7 @@ class Field {
     lowFile?.scene.traverse((o) => { if (o.isSkinnedMesh && !o.userData.under) this.lowPieces.push(o); });
     this.low = this.lowPieces[0]?.skeleton || null;
     this.lowBone = this.low ? this.low.bones.map((b) => this.base.bones.findIndex((x) => x.name === b.name)) : [];
-    this.table = await sampleMoves(this.loader, this.folder, this.base, this.low);
+    this.table = await sampleMoves(this.loader, this.folder, this.base, this.low, plays, shotFits);
     this.poseTex = new THREE.DataTexture(this.table.data, this.table.wide, this.table.tall, THREE.RGBAFormat, THREE.FloatType);
     this.poseTex.needsUpdate = true;
     this.speeds = Object.fromEntries(Object.entries(this.table.ranges).map(([k, v]) => [k, v.speed]));

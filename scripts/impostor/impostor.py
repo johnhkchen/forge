@@ -64,7 +64,9 @@ ZONE_CORE = 0.6      # inside a joint's zone a card still shows what lies within
 ZONE_BACK_M = 0.03   # ... standing this far back, so the piece covers it wherever the piece is
 BALLS_A_PART = 4     # a part meets at most this many others (a chest: the spine, the head and two arms)
 LENT_UNDER = 0.9     # a pixel of the colour sheet less solid than this (and there at all) is skin the part borrowed from next door (bake_impostor.py: LENT_ALPHA; a sheet baked before "A dial drawn once" marks none)
-LENT_BACK_M = 0.0    # ... and it may be stood this far behind where it is, with the part's ink line, so any part's own skin covers it (0: not at all, which is what the pages do. 0.04 hid the copies of a dial the rig had split between two bones, and cost bold ink half as much line again where cards meet; with the dial on one bone it is not needed. README: "A dial on one bone")
+OWN_FIRST = True     # ... and it is drawn after every card's own skin, giving way to own skin at that place or up to LENT_BACK_M behind it (False: as any other pixel, by depth alone, as the pages drew before "Nothing drawn twice")
+DOUBLED = 60         # borrowed skin showing with own skin right behind it counts as a thing drawn twice when the two differ by this much (of 255, the colour that differs most)
+LENT_BACK_M = 0.04   # ... how far behind borrowed skin a part's own skin may be and still be what shows (it is tried against the own skin as if this much further off; where it shows, it is where it is)
 BLEND_DEG = 7.0      # two views are mixed when the eye is within this of the line between them
 HOLD_DEG = 2.5       # a view is kept until another is nearer by this much (stops flicker on the line)
 INK = (0.11, 0.09, 0.13)  # the ink line's colour, as it looks on screen
@@ -687,7 +689,7 @@ class Character:
             self.skin = Skin(self.folder, self.card["skin"])
 
 
-def card_pixels(character, part, view_index, card, eye, relief=True, line="shell", keep_dark=False, balls=None, within=None, second=False):
+def card_pixels(character, part, view_index, card, eye, relief=True, line="shell", keep_dark=False, balls=None, within=None, second=False, lent_out=None):
     """One card as the eye sees it: (x0, y0, colour HxWx3 as stored, cover HxW 0..1, normal HxWx3 in the bone's
     frame, distance in front HxW, HxW True where the pixel is the part's ink line), or None when it is off the
     picture. The page's fragment shader, slowly.
@@ -699,6 +701,7 @@ def card_pixels(character, part, view_index, card, eye, relief=True, line="shell
     eye or a brow one sheet pixel wide is kept, where reading only the middle would drop it on every other frame.
     balls: this part's joints where they are now (joint_balls): a see-through pixel near one is filled, and each
     has a ball in it, or a zone (the last number of each: joint_balls) inside which the card shows nothing.
+    lent_out: a list to put one thing in: where the pixels returned are skin the part borrowed from next door.
     second: this is a picture from further round than the nearest, drawn to fill what that one never saw (AROUND):
     nothing is filled or guessed in it, no ball is drawn, and its line is left out."""
     cell = character.cells[part["name"]][view_index]
@@ -934,9 +937,10 @@ def card_pixels(character, part, view_index, card, eye, relief=True, line="shell
         inside = inside & (((point - within[0]) ** 2).sum(axis=-1) < within[1] * within[1])
     # borrowed skin stands behind any part's own (LENT_BACK_M): a dial the spine's card borrowed from the chest is
     # hidden by the chest wherever the chest is, however the spine has carried it
-    stood_back = np.where(inside & (whose < LENT_UNDER) & (whose > 0.5) & ~inked, LENT_BACK_M * card["size"], 0.0)
-    if character.card.get("lent_marked"):  # (and a part's ink line stands as much further back: borrowed skin is what covered it where two parts meet)
-        stood_back = np.where(inside & inked, LENT_BACK_M * card["size"], stood_back)
+    borrowed = inside & (whose < LENT_UNDER) & (whose > 0.5) & ~inked
+    stood_back = np.zeros(out.shape)
+    if lent_out is not None:
+        lent_out.append(borrowed)
     for centre, _, _, _, _, (zone, core) in balls:  # inside a joint's zone the piece of the model there is what shows (part_zones)
         if zone > 0.0:
             off = point - centre
@@ -975,6 +979,8 @@ def card_pixels(character, part, view_index, card, eye, relief=True, line="shell
             rgb, normal = np.where(ball[..., None], colour, rgb), np.where(ball[..., None], facing @ card["turn"], normal)
             ahead = np.where(ball, -((-toward_eye * nearest[..., None]) @ eye.turn[:, 2]), ahead)
             cover, inked = np.where(ball, 1.0, cover), inked & ~ball
+            if lent_out:
+                lent_out[0] = lent_out[0] & ~ball
     return int(lo[0]), int(lo[1]), rgb, cover, normal, ahead, inked
 
 
@@ -1239,7 +1245,7 @@ def cut_levels(picture, levels):
     return out
 
 
-def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, forced=None, line="shell", who=None, figure=0, lines=None, paint=None, keep_dark=False, square=None):
+def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, forced=None, line="shell", who=None, figure=0, lines=None, paint=None, keep_dark=False, square=None, doubled=None):
     """The character as cards, in one pose, through one eye.
 
     pose    {bone name: 4x4 matrix in the world}
@@ -1253,6 +1259,8 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
             the part's place in the list; 0 where there is none), for the lines drawn on the finished picture
     lines   an HxW array of True and False to fill in: where the picture shows a part's own ink line
     paint   one of PAINTS, for a look's own tones, strength of colour and rim light (None: the comic look's tones)
+    doubled an HxW array of True and False to fill in: where borrowed skin shows with a part's own skin no more than
+            LENT_BACK_M behind it and of another colour (DOUBLED): a feature drawn twice. With OWN_FIRST there is none
     square  an HxW array of numbers to fill in: how squarely the picture each pixel shows saw the surface there (1:
             face on; 0: edge on; the surface's facing along the picture's own eye)
     keep_dark  the head's card keeps the darkest of what a pixel covers when it is shown small (card_pixels)
@@ -1263,6 +1271,8 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
     colour = np.zeros((tall, wide, 3), dtype=np.float32)
     depth = np.full((tall, wide), np.inf, dtype=np.float32)
     said = {}
+    drawn = []                                    # every card's pixels, to be laid down own skin first
+    owned = np.zeros((tall, wide), dtype=bool)   # where some card's own skin is, at any depth
     pattern = np.tile(BAYER, (tall // 4 + 1, wide // 4 + 1))[:tall, :wide]
     names = [p["name"] for p in character.parts]
     bent = []
@@ -1308,7 +1318,8 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
             showing += [(int(k), None, True) for k, a in zip(order, angles) if int(k) != first and a < AROUND_DEG][:AROUND]
         for n, (view, portion, more) in enumerate(showing):
             card = place(character.views[view], bone, part["center"], eye.at)
-            got = card_pixels(character, part, view, card, eye, relief, "off" if within else line, keep_dark and name == "head", [] if within else joint_balls(character, part, bone, pose, eye.at), within, second=more)
+            lent_out = []
+            got = card_pixels(character, part, view, card, eye, relief, "off" if within else line, keep_dark and name == "head", [] if within else joint_balls(character, part, bone, pose, eye.at), within, second=more, lent_out=lent_out)
             if got is None:
                 continue
             x0, y0, rgb, cover, normal, ahead, inked = got
@@ -1319,18 +1330,48 @@ def draw(character, pose, eye, relief=True, blend=False, held=None, only=None, f
             if portion is not None:
                 grid = pattern[y0:y0 + h, x0:x0 + w]
                 keep &= (grid < portion) if n == 0 else (grid >= portion)
-            keep &= ahead < depth[y0:y0 + h, x0:x0 + w]
             lit = to_linear(rgb) * tones(normal, card["turn"], eye) if paint is None else painted(rgb, normal, card["turn"], eye, paint)
             if paint is not None:  # the ink line is its own colour whatever the paint
                 lit = np.where(inked[..., None], to_linear(np.array(INK, dtype=np.float32)), lit)
-            colour[y0:y0 + h, x0:x0 + w][keep] = lit[keep]
-            depth[y0:y0 + h, x0:x0 + w][keep] = ahead[keep]
+            lent = (lent_out[0] if lent_out else np.zeros_like(keep)) & keep
+            owned[y0:y0 + h, x0:x0 + w] |= keep & ~lent & ~inked
+            drawn.append((x0, y0, h, w, keep, lent, inked, lit, ahead, (normal @ np.asarray(character.dirs[view], dtype=np.float32)) if square is not None else None, 1 + PARTS_A_FIGURE * (figure % 15) + index % PARTS_A_FIGURE))
+    # Own skin first. What a part borrowed from next door is right only while the joint between them is as it was cut;
+    # carried off by the wrong bone it lands beside the real thing, and a dial, a buckle or a stripe is drawn twice.
+    # So borrowed skin is laid down after every card's own, and gives way to own skin at that place or up to
+    # LENT_BACK_M behind it: it shows only where no part's own skin is near, in the gap a bent joint opens, which is
+    # what it is for. Where it shows it is where it is, for the lines drawn from depth. A part's ink line comes last,
+    # behind its surface as it always stood. The pages do the same (gallery/impostor.js: skinPasses).
+    own_depth = None
+    if doubled is not None:  # every card's own skin alone, to hold borrowed skin against
+        skin_depth, skin_lit = np.full((tall, wide), np.inf, dtype=np.float32), np.zeros((tall, wide, 3), dtype=np.float32)
+        for x0, y0, h, w, keep, lent, inked, lit, ahead, facing, number in drawn:
+            mine = keep & ~lent & ~inked & (ahead < skin_depth[y0:y0 + h, x0:x0 + w])
+            skin_depth[y0:y0 + h, x0:x0 + w][mine] = ahead[mine]
+            skin_lit[y0:y0 + h, x0:x0 + w][mine] = lit[mine]
+    for turn in (("own", "lent", "ink") if OWN_FIRST else ("all",)):
+        if turn == "lent":
+            own_depth = depth.copy()
+        for x0, y0, h, w, keep, lent, inked, lit, ahead, facing, number in drawn:
+            there = depth[y0:y0 + h, x0:x0 + w]
+            if turn == "lent":
+                mine = lent & (ahead + LENT_BACK_M < own_depth[y0:y0 + h, x0:x0 + w]) & (ahead < np.where(np.isfinite(there) & (there < own_depth[y0:y0 + h, x0:x0 + w]), there, np.inf))
+            else:
+                mine = (keep if turn == "all" else keep & ~lent & ~inked if turn == "own" else keep & inked) & (ahead < there)
+            if doubled is not None and turn in ("all", "lent"):
+                # borrowed skin that shows with a part's own skin right behind it, and is not the colour of that skin
+                under, under_lit = skin_depth[y0:y0 + h, x0:x0 + w], skin_lit[y0:y0 + h, x0:x0 + w]
+                apart = np.abs(to_screen(lit) - to_screen(under_lit)).max(axis=-1) > DOUBLED / 255.0
+                doubled[y0:y0 + h, x0:x0 + w] &= ~mine  # (covered again by something drawn later)
+                doubled[y0:y0 + h, x0:x0 + w] |= mine & lent & (under - ahead < LENT_BACK_M) & apart
+            colour[y0:y0 + h, x0:x0 + w][mine] = lit[mine]
+            depth[y0:y0 + h, x0:x0 + w][mine] = ahead[mine]
             if square is not None:
-                square[y0:y0 + h, x0:x0 + w][keep] = (normal @ np.asarray(character.dirs[view], dtype=np.float32))[keep]
+                square[y0:y0 + h, x0:x0 + w][mine] = facing[mine]
             if who is not None:
-                who[y0:y0 + h, x0:x0 + w][keep] = 1 + PARTS_A_FIGURE * (figure % 15) + index % PARTS_A_FIGURE
+                who[y0:y0 + h, x0:x0 + w][mine] = number
             if lines is not None:
-                lines[y0:y0 + h, x0:x0 + w][keep] = inked[keep]
+                lines[y0:y0 + h, x0:x0 + w][mine] = inked[mine]
     if getattr(character, "skin", None) is not None:
         draw_skin(character, pose, eye, colour, depth, who, figure, paint, only)
     out = np.zeros((tall, wide, 4), dtype=np.uint8)

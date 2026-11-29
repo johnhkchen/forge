@@ -3,7 +3,7 @@ real model those cards were pictured from.
 
     Blender -b --factory-startup -P scripts/impostor/judge_motion.py -- <run> --out <folder> [--tag before]
         [--clips rom,screen-reach-up] [--sheets comic-layered-necked] [--model detailed] [--eyes front,quarter,above,high,side,rear,rear_other,behind]
-        [--every 0.5] [--stills worst|2.0,3.0] [--only chest,upper_arm_r] [--views 62] [--no-depth] [--around 0] [--around-heads]
+        [--every 0.5] [--stills worst|2.0,3.0] [--only chest,upper_arm_r] [--views 62] [--no-depth] [--around 0] [--around-heads] [--own-first off]
 
 judge_joints.py and judge_seams.py look closely at the joints, in the crew's dance. Neither says what a part's
 card does a long way from where it was cut: an arm raised across the face, a bow, a kick. A card is a picture of
@@ -22,6 +22,10 @@ body in the picture:
     holes   the part of `bare` that is inside the figure, three pixels in from its outline or more: where the floor
             shows through the body. "body_holes" are those outside a disc about the head: a head's card is not
             filled from the pictures next round unless the page is told so (impostor.py: AROUND_SKIP)
+    doubled borrowed skin (what a part's pictures hold of the part next door) that shows with a part's own skin
+            right behind it and of another colour: a dial, a buckle or a stripe drawn twice. Drawn own skin first
+            (impostor.OWN_FIRST, as the pages draw) there is none by construction; "wrong" is the outside check.
+            Yellow in the stills; --stills doubled writes the frame with most of it
     thin    the body the cards show from a picture that saw the surface there nearly edge on (its facing along the
             picture's own eye under 0.35: 70 degrees off face on); "thin_wrong" is how much of that is the wrong
             colour, and "square_wrong" how much of the rest is: whether faces seen from the side are what is wrong
@@ -80,7 +84,7 @@ def soft(picture):
 THIN = 0.35     # a picture that saw a surface less squarely than this (the cosine: 70 degrees off face on) saw it nearly edge on
 
 
-def compare(real, cards, head=None, square=None):
+def compare(real, cards, head=None, square=None, doubled=None):
     """(the numbers for one frame, the picture of where the two differ). head: where the head is in the picture
     (True inside a disc about it), for the holes that are not the head's."""
     a, b = real[..., 3] > 127, cards[..., 3] > 127
@@ -97,6 +101,8 @@ def compare(real, cards, head=None, square=None):
     row = {"bare": 100.0 * (a & ~b).sum() / body, "over": 100.0 * (b & ~a).sum() / body, "wrong": 100.0 * wrong.sum() / body,
            "holes": 100.0 * (inside & ~b).sum() / body, "outline": float(both.sum()) / max(1, int((a | b).sum()))}
     row["body_holes"] = row["holes"] if head is None else 100.0 * (inside & ~b & ~head).sum() / body
+    if doubled is not None:  # borrowed skin showing where a card's own skin is too: a feature drawn twice
+        row["doubled"] = 100.0 * (doubled & b).sum() / body
     if square is not None:  # where the picture shown saw the surface nearly edge on: how much of the body, and how much of it is wrong
         thin = both & (square < THIN)
         row["thin"] = 100.0 * thin.sum() / body
@@ -109,6 +115,8 @@ def compare(real, cards, head=None, square=None):
     differ[wrong] = (120, 116, 110)
     differ[a & ~b] = (200, 60, 50)
     differ[inside & ~b] = (150, 0, 160)
+    if doubled is not None:
+        differ[doubled & b] = (240, 190, 0)
     differ[b & ~a] = (68, 103, 155)
     return row, differ
 
@@ -135,6 +143,7 @@ def main():
     stills = flag("--stills", "")
     only = flag("--only", "").split(",") if flag("--only", "") else None
     relief = "--no-depth" not in args                             # to try: every picture laid flat on its card
+    impostor.OWN_FIRST = flag("--own-first", "on") != "off"       # off: borrowed skin drawn by depth alone, as before "Nothing drawn twice"
     impostor.AROUND = int(flag("--around", str(impostor.AROUND)))  # to try: the next directions round drawn behind the nearest
     if "--around-heads" in args:
         impostor.AROUND_SKIP = ()
@@ -160,7 +169,8 @@ def main():
                 real.pose(pose)
                 truth = real.draw(eye, card.get("ink_m", 0.014))
                 square = np.ones((SIZE[1], SIZE[0]), dtype=np.float32)
-                cards = impostor.draw(character, pose, eye, relief=relief, only=only, square=square)[0]
+                doubled = np.zeros((SIZE[1], SIZE[0]), dtype=bool)
+                cards = impostor.draw(character, pose, eye, relief=relief, only=only, square=square, doubled=doubled)[0]
                 where = None
                 if head_part is not None and head_part["bone"] in pose:  # a disc about the head, as big as its card reaches
                     bone = np.asarray(pose[head_part["bone"]], dtype=np.float64)
@@ -168,12 +178,12 @@ def main():
                     at, _ = eye.to_pixels(middle[None])
                     ys, xs = np.mgrid[0:SIZE[1], 0:SIZE[0]]
                     where = (xs + 0.5 - at[0][0]) ** 2 + (ys + 0.5 - at[0][1]) ** 2 < (head_part.get("reach_m", 0.3) / eye.m_per_px(middle)) ** 2
-                row, differ = compare(truth, cards, where, square)
+                row, differ = compare(truth, cards, where, square, doubled)
                 row["t"] = round(t, 2)
                 rows.append(row)
                 kept[row["t"]] = np.concatenate([over_paper(cards), over_paper(truth), differ], axis=1)
             said = {"frames": len(rows)}
-            for key in ("torn", "bare", "over", "wrong", "holes", "body_holes", "thin", "thin_wrong", "square_wrong"):
+            for key in ("torn", "bare", "over", "wrong", "holes", "body_holes", "doubled", "thin", "thin_wrong", "square_wrong"):
                 col = np.array([r[key] for r in rows])
                 said[key] = {"middle": round(float(np.median(col)), 2), "mean": round(float(col.mean()), 2), "worst": round(float(col.max()), 2), "worst_at_s": rows[int(col.argmax())]["t"]}
             col = np.array([r["outline"] for r in rows])
@@ -182,12 +192,12 @@ def main():
             everything += rows
             print("MOTION %s|%s|torn %.1f%% of the body at a middle frame, %.1f%% at worst (%.2f s): bare %.1f, over %.1f, wrong %.1f at a mean frame; holes %.2f, worst %.2f (%.2f s); outline %.3f, worst %.3f" % (
                 clip, eye_name, said["torn"]["middle"], said["torn"]["worst"], said["torn"]["worst_at_s"], said["bare"]["mean"], said["over"]["mean"], said["wrong"]["mean"], said["holes"]["mean"], said["holes"]["worst"], said["holes"]["worst_at_s"], said["outline"]["mean"], said["outline"]["worst"]), flush=True)
-            wanted = [said["torn"]["worst_at_s"]] if stills == "worst" else [said["holes"]["worst_at_s"]] if stills == "holes" else [min(kept, key=lambda k: abs(k - float(s))) for s in stills.split(",") if s]
+            wanted = [said["torn"]["worst_at_s"]] if stills == "worst" else [said["doubled"]["worst_at_s"]] if stills == "doubled" else [said["holes"]["worst_at_s"]] if stills == "holes" else [min(kept, key=lambda k: abs(k - float(s))) for s in stills.split(",") if s]
             for t in wanted:
                 path = os.path.join(out, "%s%s-%s-%s-%.2f.png" % (tag and tag + "-", os.path.basename(run)[20:28].strip("-"), clip, eye_name, t))
                 impostor.write_png(path, kept[t])
                 print("MOTION still", path, flush=True)
-    for key in ("torn", "bare", "over", "wrong", "holes", "body_holes", "thin", "thin_wrong", "square_wrong"):
+    for key in ("torn", "bare", "over", "wrong", "holes", "body_holes", "doubled", "thin", "thin_wrong", "square_wrong"):
         col = np.array([r[key] for r in everything])
         report[key] = {"middle": round(float(np.median(col)), 2), "mean": round(float(col.mean()), 2), "p90": round(float(np.percentile(col, 90)), 2), "worst": round(float(col.max()), 2)}
     report["outline"] = {"mean": round(float(np.mean([r["outline"] for r in everything])), 4), "worst": round(float(np.min([r["outline"] for r in everything])), 4)}
@@ -195,6 +205,7 @@ def main():
     print("MOTION all|torn %(middle).1f%% middle, %(mean).1f%% mean, %(p90).1f%% nine frames in ten are under, %(worst).1f%% worst" % report["torn"], flush=True)
     print("MOTION all|holes %(middle).2f%% middle, %(mean).2f%% mean, %(p90).2f%% nine frames in ten are under, %(worst).2f%% worst" % report["holes"], flush=True)
     print("MOTION all|seen nearly edge on by the picture shown: %.1f%% of the body at a mean frame; wrong colour there %.0f%%, elsewhere %.0f%%" % (report["thin"]["mean"], report["thin_wrong"]["mean"], report["square_wrong"]["mean"]), flush=True)
+    print("MOTION all|drawn twice (borrowed skin over a card's own) %(middle).2f%% middle, %(mean).2f%% mean, %(worst).2f%% worst" % report["doubled"], flush=True)
     print("MOTION all|holes below the head %(middle).2f%% middle, %(mean).2f%% mean, %(p90).2f%% nine frames in ten are under, %(worst).2f%% worst" % report["body_holes"], flush=True)
     with open(os.path.join(out, "motion%s.json" % (tag and "-" + tag)), "w") as f:
         json.dump(report, f, indent=1)

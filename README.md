@@ -2016,7 +2016,7 @@ The cards page opens on a robot's detailed cards again, with the low-poly ones s
 
 **What was done** (`.claude/skills/tidy-mesh/scripts/rig.py`: piece_weights, `"weights": "rigid"` only). A hard piece that does not reach far along its bone, under a fifth of the character's height measured along the bone nearest its middle, goes wholly to that bone: a dial, a belt, a pouch, a wind-up key. Only a piece that runs along the skeleton (the trunk, an arm, a leg) is still shared out point by point. The builder's dial is now 52 points on the chest and none of its own on the spine (the scan round it 3,615 to 371, the 371 being the trunk's own surface under its lower edge); his belt is all the hips', where 59 points were the spine's; the tin toy's key is all the spine's, where 54 were the hips'. The trunk itself is still cut at the waist and at the chest: he bends there, and the lower edge of the dial lies a few centimetres over the spine's part of it. Soft characters are rigged as before.
 
-**The stand-back is switched off** (`impostor.py`: LENT_BACK_M 0; `impostor-math.js`: LENT; `?lent=4` in a page's address puts it back). With the dial whole it draws once without it (`evidence/motion/page-builder-dial-on-one-bone-*.png`: "Pixels, both" above, comic below; stood back 0, 2 and 4 cm). The sheets still mark borrowed skin. Bold ink's line where cards meet is back where it was (96 pixels a picture through the crew camera, where 4 cm made it 140).
+**The stand-back was switched off** (and "Nothing drawn twice" then found what it had been hiding). With the dial whole it draws once without it (`evidence/motion/page-builder-dial-on-one-bone-*.png`: "Pixels, both" above, comic below; stood back 0, 2 and 4 cm). The sheets still mark borrowed skin. Bold ink's line where cards meet is back where it was (96 pixels a picture through the crew camera, where 4 cm made it 140).
 
 **Numbers** (`motion-<who>-heads-after.json`, before any of this, to `motion-<who>-one-bone.json`; three clips, five eyes, a mean frame and the worst):
 
@@ -2027,6 +2027,39 @@ The cards page opens on a robot's detailed cards again, with the low-poly ones s
 | Lincoln | 6.94 to 6.76 | 0.20 to 0.20 | 2.22 to 2.13 | 3.24 to 3.30 | 17.9 to 17.8 |
 
 Stood back 4 cm, the robots' wrong colour is lower still (the builder 9.30, the tin toy 7.75: `motion-<robot>-one-bone-stood-back.json`), and Lincoln's higher (6.98). That half a point on the robots is what switching it off gives up for bold ink's seams. The tin toy is a little worse than before in wrong colour and in his worst frame, with his key and nothing else changed in the rig; it was not run down.
+
+## Nothing drawn twice
+
+After "A dial on one bone" the builder's dial was still drawn twice whenever he leaned: the ringed dial, and a yellow disc beside it. The still in that section had caught him upright.
+
+**What it was.** Borrowed skin, as in "A dial drawn once": the spine's card holds a copy of the lower chest, and with the stand-back switched off it was drawn at full strength again, wherever the spine had carried it. `?around=off` and `?joints=cards` show it the same. It is not the dial's alone: a belt, a buckle, a stripe, a collar, anything near a joint is in two cards' pictures.
+
+**A count of it** (`judge_motion.py`: doubled; `--stills doubled`; `--own-first off` draws as before). Borrowed skin that shows with a part's own skin no more than 4 cm behind it and of another colour (60 of 255) is a thing drawn twice. Four clips, four eyes, once a second, as a share of the body: the builder 1.11% at a mean frame and 2.95% at worst, the tin toy 0.52 and 1.56, Roosevelt 0.14 and 0.98, the dancer 0.13 and 0.23, Lincoln 0.07 and 0.26.
+
+**What was done: own skin first** (`gallery/impostor.js`: skinPasses, CARD_FRAGMENT's skinPass; `watch.js`; `looks.js`; `scripts/impostor/impostor.py`: OWN_FIRST, draw). A card of a sheet that marks its borrowed pixels is drawn in four goes: its own skin; then, after every card's own skin, its borrowed skin, tried against what is there as if 4 cm further off, so own skin at that place or just behind it wins; then the same pixels again where they did show, writing how far off they really are, so the lines a look draws from depth find them where they are; then its ink line, behind its surface as it always stood. Borrowed skin shows only where no part's own skin is near: in the gap a bent joint opens. Standing it back in the picture itself ("A dial drawn once") did the same and cost bold ink half its seams again; this does not move it. `?own=off` draws as before, `?lent=2` makes the 4 cm 2. Blocking borrowed skin wherever the figure had any own skin at all, by a stencil alone, was tried first: his belt broke up, because the body under a belt is own skin too.
+
+**What it mends** (`evidence/motion/motion-<who>-twice-before.json` and `-after.json`; a mean frame, then the worst):
+
+| who | drawn twice | wrong colour | holes | sticks out | bare |
+|---|---|---|---|---|---|
+| builder | 1.11 to 0, 2.95 to 0 | 10.36 to 9.88 | 0.12 to 0.12 | 1.00 to 1.00 | 1.88 to 1.88 |
+| tin toy 2 | 0.52 to 0, 1.56 to 0 | 8.50 to 8.17 | 0.15 to 0.15 | 0.80 to 0.80 | 3.43 to 3.43 |
+| Lincoln | 0.07 to 0, 0.26 to 0 | 7.28 to 7.30 | 0.22 to 0.22 | 1.87 to 1.87 | 3.66 to 3.66 |
+| Roosevelt | 0.14 to 0, 0.98 to 0 | 2.81 to 2.75 | 0.20 to 0.20 | 1.10 to 1.10 | 4.28 to 4.28 |
+| the dancer | 0.13 to 0, 0.23 to 0 | 14.71 to 14.74 | 0.38 to 0.38 | 0.64 to 0.64 | 6.71 to 6.71 |
+
+"Drawn twice" is nought afterwards by the way it is counted; wrong colour against the model is the check from outside, and holes, what sticks out and what is bare do not move. The crew's joints (`crew-joints-twice.log`): bold ink's hips 0.489 to 0.501, the rest within 0.007; "Pixels, both" the same to the third place. Bold ink's line where cards meet (`crew-seams-twice.log`) 96 to 103 pixels a picture through the crew camera, where standing borrowed skin back made it 140; the comic look's 102 to 109. Faces, by eye, are the same pixel for pixel (`page-faces-own-skin-first-off-then-on-*.png`).
+
+Pictures: `page-builder-dial-at-a-lean-*.png` (the bow at 2 s, close: comic, "Pixels, both", bold ink; before above); `twice-worst-<who>-*.png` (each character's worst moment: cards, model, difference, with what is drawn twice in yellow; before above).
+
+**What it costs.** Up to four searches of a card's picture for one (three where the look draws no sheet line), and the pages' pictures now have a stencil beside a 24-bit depth. On this Mac the watch page with six of the cast went from 1.4 to 2.9 ms a frame; the cards page's middle frame did not move (0.8, 0.7) though its slow frames did (4 to 14 ms). No phone has run it.
+
+**What it does not do.**
+
+- **The tag field** draws its crowd in one go, borrowed skin by depth alone, as before: four goes a card for a hundred runners is not affordable there.
+- **A sheet baked before borrowed skin was marked** is drawn as before; every character has to be baked again.
+- **Borrowed skin more than 4 cm in front of the own skin behind it still shows**, which is right at a bent elbow and wrong if a copy is carried that far.
+- **His belt at a deep bow** is thinner than it was: the spine's own skin, carried forward, now covers the top of it where a borrowed copy of the belt used to hide that.
 
 ## Fabric
 

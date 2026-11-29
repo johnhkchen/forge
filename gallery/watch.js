@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, behindOf } from "./impostor-math.js";
-import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes, fillCards, setFills } from "./impostor.js";
+import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes, fillCards, setFills, skinPasses, setSkinLine } from "./impostor.js";
 import { DOTS, dotsOf, dotsMesh } from "./dots.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, withoutHeads } from "./looks.js";
 import { faceFolderOf, faceMarks } from "./face-marks.js";
@@ -52,7 +52,7 @@ class TakeViewer {
     Object.assign(this, { take, set, runs, loader, state });
     this.el = pane;
     this.status = pane.querySelector(".status");
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true }); // (the stencil: cards are drawn own skin first, impostor.js: skinPasses)
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     const air = set?.world?.color || [0.92, 0.9, 0.86];
     this.renderer.setClearColor(new THREE.Color(air[0], air[1], air[2]).convertLinearToSRGB());
@@ -220,7 +220,7 @@ class TakeViewer {
     const model = (models.find((m) => m.id === "detailed") || models[0]).id; // the detailed model's cards when there are some
     const folder = `runs/${encodeURIComponent(actor.run.id)}/${bakedFor(actor.run, this.look, model).folder}`;
     // what this look does with the sheet's ink line: a shell behind the surface, or one line on the finished picture
-    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => [quad, ...(actor.fills?.[p] || [])].forEach((one) => { one.material.uniforms.line.value = told.line; one.material.uniforms.lentMarked.value = actor.card.lent_marked ? 1 : 0; one.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; })); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
+    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => [quad, ...(actor.fills?.[p] || [])].forEach((one) => { one.material.uniforms.line.value = told.line; setSkinLine(one, told.line); one.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; })); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
     if (folder === actor.folder) { line(); return; }
     actor.folder = folder;
     const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());
@@ -246,7 +246,7 @@ class TakeViewer {
       quad.frustumCulled = false;
       quad.matrixAutoUpdate = false;
       if (part.name === "head") { quad.layers.enable(1); quad.material.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
-      actor.cards.add(quad);
+      actor.cards.add(skinPasses(quad, card, who + 1));
       return quad;
     };
     actor.quads = card.parts.map(makeQuad);
