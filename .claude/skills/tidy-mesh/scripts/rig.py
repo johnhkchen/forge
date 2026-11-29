@@ -722,9 +722,22 @@ def piece_weights(obj, leave=()):
                     continue
                 piece = dict(piece, verts=mine, lo=Vector([min(world[i][k] for i in mine) for k in range(3)]),
                              hi=Vector([max(world[i][k] for i in mine) for k in range(3)]))
+        # A hard piece is a limb's only if one of that limb's bones runs through it, or within a hand's breadth of it.
+        # A dial on a wide chest is nearer the collar bone inside the chest, or the upper arm beside it, than the
+        # spine, and went up over the head with the arm; it is the trunk's, and stays put.
+        limbs = None
+        if rigid:
+            reach = 0.05 * tall
+            limbs = {"trunk", "tail"}
+            for name, a, b, chain in bones:
+                for k in range(9):
+                    at = a.lerp(b, k / 8.0)
+                    if all(piece["lo"][axis] - reach <= at[axis] <= piece["hi"][axis] + reach for axis in range(3)):
+                        limbs.add(chain)
+                        break
         votes = {}
         for i in piece["verts"][::max(1, len(piece["verts"]) // 60)]:
-            chain = chain_of(nearest_bone(world[i], None))
+            chain = chain_of(nearest_bone(world[i], limbs))
             votes[chain] = votes.get(chain, 0) + 1
         home = sorted(votes.items(), key=second)[-1][0]
         piece["limb"] = whole["limb"] = home
@@ -735,6 +748,12 @@ def piece_weights(obj, leave=()):
                 allowed = {"leg_l", "leg_r", "trunk"}
         if rigid and (home == "trunk" or len(allowed or ()) == 3):  # a trunk piece only the trunk's bones, and one around both legs (a belt) too
             allowed = {"trunk"}
+        # ... and one that reaches across the middle is the trunk's whatever the vote said. A wide chest has both
+        # collar bones inside it, most of its points are nearer one of them than the spine, and the vote went to one
+        # arm: that side of the chest, and of the belt under it, then followed that arm up over the head.
+        if rigid and home.startswith("arm") and side_of(piece["lo"], piece["hi"]) == 0:
+            allowed, home = {"trunk"}, "trunk"
+            piece["limb"] = whole["limb"] = home
         size = piece["hi"] - piece["lo"]
         # A face must not bend: the head piece, and whatever sits wholly on it (hair, a hat, glasses, a
         # mustache), goes with the head bone alone. Blended with the neck, a nod squashed the jaw
