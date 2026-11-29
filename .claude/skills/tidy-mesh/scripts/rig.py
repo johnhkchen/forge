@@ -762,7 +762,19 @@ def piece_weights(obj, leave=()):
             for i in piece["verts"]:
                 done[i] = [("head", 1.0)]
             continue
-        if size.length < 0.12 * tall:
+        # A hard piece that does not reach far along its bone moves as one, with the bone nearest its middle: a dial
+        # on the chest, a belt, a pouch, a wind-up key. Point by point, a dial that straddled the line between the
+        # chest's bone and the spine's was half on each, and sheared in two whenever he leaned. Only a piece that runs
+        # along the skeleton (the trunk, an arm, a leg) is shared out between its bones.
+        as_one = False
+        if rigid:
+            middle = (piece["lo"] + piece["hi"]) / 2
+            near = nearest_bone(middle, allowed)
+            start, end = next((a, b) for name, a, b, chain in bones if name == near)
+            along = (end - start).normalized()
+            reach = [(world[i] - middle).dot(along) for i in piece["verts"]]
+            as_one = max(reach) - min(reach) < 0.2 * tall
+        if size.length < 0.12 * tall or as_one:
             one = nearest_bone((piece["lo"] + piece["hi"]) / 2, allowed)
             for i in piece["verts"]:
                 done[i] = [(one, 1.0)]

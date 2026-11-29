@@ -2010,6 +2010,24 @@ Close up from the front, the builder's chest dial was drawn about three times, s
 
 The cards page opens on a robot's detailed cards again, with the low-poly ones second (`looks.js`: modelsOf).
 
+## A dial on one bone
+
+"A dial drawn once" hid the copies of the builder's dial and left it rough. The cause was upstream: the rig had the dial itself on two bones, 28 of its points on the chest's and 28 on the spine's (2,109 and 1,877 of the scan's), so it sheared in two whenever he leaned and each half was on a different card.
+
+**What was done** (`.claude/skills/tidy-mesh/scripts/rig.py`: piece_weights, `"weights": "rigid"` only). A hard piece that does not reach far along its bone, under a fifth of the character's height measured along the bone nearest its middle, goes wholly to that bone: a dial, a belt, a pouch, a wind-up key. Only a piece that runs along the skeleton (the trunk, an arm, a leg) is still shared out point by point. The builder's dial is now 52 points on the chest and none of its own on the spine (the scan round it 3,615 to 371, the 371 being the trunk's own surface under its lower edge); his belt is all the hips', where 59 points were the spine's; the tin toy's key is all the spine's, where 54 were the hips'. The trunk itself is still cut at the waist and at the chest: he bends there, and the lower edge of the dial lies a few centimetres over the spine's part of it. Soft characters are rigged as before.
+
+**The stand-back is switched off** (`impostor.py`: LENT_BACK_M 0; `impostor-math.js`: LENT; `?lent=4` in a page's address puts it back). With the dial whole it draws once without it (`evidence/motion/page-builder-dial-on-one-bone-*.png`: "Pixels, both" above, comic below; stood back 0, 2 and 4 cm). The sheets still mark borrowed skin. Bold ink's line where cards meet is back where it was (96 pixels a picture through the crew camera, where 4 cm made it 140).
+
+**Numbers** (`motion-<who>-heads-after.json`, before any of this, to `motion-<who>-one-bone.json`; three clips, five eyes, a mean frame and the worst):
+
+| who | wrong colour | holes | sticks out | bare | torn, worst frame |
+|---|---|---|---|---|---|
+| builder | 10.34 to 9.86 | 0.11 to 0.12 | 0.99 to 0.85 | 2.06 to 2.19 | 17.8 to 18.3 |
+| tin toy 2 | 8.41 to 8.60 | 0.27 to 0.22 | 0.71 to 0.69 | 3.51 to 3.39 | 17.9 to 18.8 |
+| Lincoln | 6.94 to 6.76 | 0.20 to 0.20 | 2.22 to 2.13 | 3.24 to 3.30 | 17.9 to 17.8 |
+
+Stood back 4 cm, the robots' wrong colour is lower still (the builder 9.30, the tin toy 7.75: `motion-<robot>-one-bone-stood-back.json`), and Lincoln's higher (6.98). That half a point on the robots is what switching it off gives up for bold ink's seams. The tin toy is a little worse than before in wrong colour and in his worst frame, with his key and nothing else changed in the rig; it was not run down.
+
 ## Fabric
 
 Cloth had been mended one case at a time: a piece for the dancer's skirt on her cards, a fix that kept her legs under it for one dance, a collar held back in the neck's piece, and a known fault on the villager's tunic. Now any hanging garment is one of a few kinds, every motion that goes onto a character ends in the same fabric step, and that step simulates the garment as cloth.

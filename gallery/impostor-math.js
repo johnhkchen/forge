@@ -182,7 +182,8 @@ export function corners(card, cell, pxPerM, relief = true) {
 // drawn three times as he leaned. So a borrowed pixel stands LENT.backM behind where it is (CARD_FRAGMENT): wherever
 // any part's own skin is, that shows, and borrowed skin shows only through the gap a bent joint opens, which is what
 // it is for. (impostor.py: LENT_UNDER, LENT_BACK_M; bake_impostor.py: LENT_ALPHA.)
-export const LENT = { under: 0.9, backM: 0.04 }; // (less far back than a part's ink line stands, impostor.py: LINE_BACK_M: borrowed skin is also what covers that line where two parts meet)
+const lentAsked = new URLSearchParams(globalThis.location?.search || "").get("lent"); // "?lent=4" stands borrowed skin 4 cm back; left out, or "?lent=off", not at all
+export const LENT = { under: 0.9, backM: lentAsked === null ? 0 : lentAsked === "off" || Number.isNaN(Number(lentAsked)) ? 0 : Number(lentAsked) / 100 };
 
 // Filling a bent joint. Where two parts meet, a bend opens the figure: each card's picture never saw what lies
 // beyond its own edge there, and the open end of a limb shows as a hollow. Two things mend it, both in the card's

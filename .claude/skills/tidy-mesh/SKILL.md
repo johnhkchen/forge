@@ -459,7 +459,10 @@ an animation made for one fits all:
   bone its points are nearest, and a piece is a limb's only if one of
   that limb's bones runs through it or within a twentieth of the height
   of it: a wide chest has both collar bones inside it and went to one
-  arm, and a dial on its front went with a collar bone. Nothing
+  arm, and a dial on its front went with a collar bone. A piece that
+  does not reach a fifth of the height along its bone goes wholly to the
+  bone nearest its middle (a dial, a belt, a key), so it never shears
+  in two between the chest and the spine. Nothing
   bends inside a part; the crease is at the joint, where the ball covers it.
   `rig_detailed.py` reads the same flag and gives each point of the
   detailed mesh one bone too, so a card of the forearm is the forearm alone.
