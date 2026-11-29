@@ -97,11 +97,15 @@ multiplied in (`bake.py` `"ao": true`) into one 256 px texture: no normal,
 metal or roughness maps. Without `lowpoly.glb` the profile is skipped.
 
 If the brief's `lowpoly_style` asks for flat colors (old-school RuneScape
-and the like), the profile keeps Claude's per-part vertex colors and faceted
+and the like; "flat painted", "vertex colors", "colours painted in", "no
+texture"), the profile keeps Claude's per-part vertex colors and faceted
 shading instead and keeps no texture: the troll is 15 KB. A baked
 texture turns muddy at a few hundred triangles. The colors themselves are
 then set from the detailed mesh, piece by piece (`"repaint"`; see "Clothes
-get their own colors").
+get their own colors"), unless the recipe says `"colors": "as built"`: colours
+painted on purpose (a robot's enamel, from its role's palette) are kept as
+Claude built them, since a small part (a dial, a pupil) set from the scan
+takes whatever colour the scan has where it sits.
 
 ## Mid poly: the block-out, built again denser
 
@@ -445,6 +449,15 @@ an animation made for one fits all:
   belt around both legs stays half with the hips. The sole is all foot
   behind the ball and all toe ahead of it. At most four bones a point.
   `weights` and `why_not_automatic` in the result say what happened.
+- **Hard parts: rigid.** A character built of stiff parts (a robot) has
+  `"rigid": true` in its `lowpoly_build.json`, and every version is bound
+  with `"weights": "rigid"`: by piece as above, but every point follows
+  exactly one bone, the nearest of its own limb or the trunk, and a trunk
+  piece, or a belt around both legs, only the trunk's (a belt beside a
+  hanging hand never follows the arm, nor a stride tear it). Nothing
+  bends inside a part; the crease is at the joint, where the ball covers it.
+  `rig_detailed.py` reads the same flag and gives each point of the
+  detailed mesh one bone too, so a card of the forearm is the forearm alone.
 - **A capsule for each bone.** Every bone with body around it carries
   `capsule_m` [radius, length]: a rod from the bone's head along it, as
   thick as four fifths of the body's points around it. It rides in the .glb

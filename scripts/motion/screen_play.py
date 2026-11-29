@@ -321,11 +321,23 @@ def main(argv=None) -> int:
     if missing_joined(run, versions, library) or args.again:
         print("SCREEN playing every motion in turn, as one clip, on %s" % os.path.basename(run), flush=True)
         play(run, [m for m in have], versions, library, log=os.path.join(run, "profiles", "screen-play.log"), joined=True)
+    thin_clips(run, versions)
     for folder in lineups([m for m in ids if m in have], runs, shots, library, args.set):
         cast = read_json(os.path.join(folder, "cast-screen.json"))
         print("SCREEN watch #/watch/%s: %s%s" % (os.path.basename(folder), ", ".join(cast["roles"]), " (every motion in turn)" if cast.get("chapters") else ""))
     print("SCREEN cards: #/cards/%s plays them as cards (once it has cards: just impostor-detailed)" % os.path.basename(run))
     return 0
+
+
+def thin_clips(run, versions):
+    """The screen clips as the watch page fetches them: a bone's track that never moves kept as one key, not one a
+    frame (scripts/motion/thin_glb.py). It plays the same and is about half the size. Clips already thin are left."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import thin_glb
+    folder = os.path.join(run, "profiles")
+    clips = [os.path.join(folder, f) for f in sorted(os.listdir(folder))
+             if f.endswith(".glb") and any(f.startswith(v + "-screen-") for v in versions)]
+    thin_glb.main(clips)
 
 
 if __name__ == "__main__":

@@ -591,10 +591,13 @@ const TOON_VERTEX = `
 #include <common>
 #include <skinning_pars_vertex>
 uniform float inkM;
+attribute vec4 color;
 varying vec2 vUv;
 varying vec3 vFacing;
+varying vec3 vColor;
 void main() {
   vUv = uv;
+  vColor = color.rgb;
   #include <beginnormal_vertex>
   #include <skinbase_vertex>
   #include <skinnormal_vertex>
@@ -636,6 +639,27 @@ void main() {
   float facing = dot(toEye, light);
   vec3 tone = facing > edges.x ? vec3(1.0) : facing > edges.y ? shadeMid : shadeDark;
   paint = mix(vec3(dot(paint, vec3(0.2126, 0.7152, 0.0722))), paint, punch);
+  gl_FragColor = vec4(paint * tone + rim * pow(1.0 - clamp(toEye.z, 0.0, 1.0), 3.0) * step(edges.x, facing), 1.0);
+  #include <colorspace_fragment>
+}`;
+// A model with no picture wrapped on it, only a colour at each point (a flat-colour low-poly) or one colour
+// (tint): the same tones and rim, on that.
+export const PLAIN_FRAGMENT = `
+uniform vec3 light;
+uniform vec3 shadeMid;
+uniform vec3 shadeDark;
+uniform vec2 edges;
+uniform float punch;
+uniform float rim;
+uniform vec3 tint;
+varying vec3 vFacing;
+varying vec3 vColor;
+void main() {
+  vec3 toEye = normalize(vFacing) * (gl_FrontFacing ? 1.0 : -1.0);
+  float facing = dot(toEye, light);
+  vec3 tone = facing > edges.x ? vec3(1.0) : facing > edges.y ? shadeMid : shadeDark;
+  vec3 own = vColor * tint;
+  vec3 paint = mix(vec3(dot(own, vec3(0.2126, 0.7152, 0.0722))), own, punch) * 1.5;
   gl_FragColor = vec4(paint * tone + rim * pow(1.0 - clamp(toEye.z, 0.0, 1.0), 3.0) * step(edges.x, facing), 1.0);
   #include <colorspace_fragment>
 }`;
@@ -806,10 +830,16 @@ class CardViewer {
       else if (o.isMesh) o.visible = false; // skin that worn gear hides, and the skeleton's own display shape
     });
     for (const mesh of [...this.meshes]) {
-      const map = mesh.material.map;
-      const sharp = /head/i.test(mesh.material.name) ? 512 : 256;
-      mesh.material = new THREE.ShaderMaterial({ vertexShader: TOON_VERTEX, fragmentShader: TOON_FRAGMENT, side: THREE.DoubleSide,
-        uniforms: { ...shade, inkM: { value: 0 }, map: { value: map }, soften: { value: map ? Math.max(0, Math.log2(map.image.width / sharp)) : 0 } } });
+      const was = mesh.material, map = was.map;
+      const sharp = /head/i.test(was.name) ? 512 : 256;
+      mesh.material = map
+        ? new THREE.ShaderMaterial({ vertexShader: TOON_VERTEX, fragmentShader: TOON_FRAGMENT, side: THREE.DoubleSide,
+          uniforms: { ...shade, inkM: { value: 0 }, map: { value: map }, soften: { value: Math.max(0, Math.log2(map.image.width / sharp)) } } })
+        : new THREE.ShaderMaterial({ vertexShader: TOON_VERTEX, fragmentShader: PLAIN_FRAGMENT, side: THREE.DoubleSide, // flat colours, no texture
+          uniforms: { ...shade, inkM: { value: 0 }, tint: { value: mesh.geometry.attributes.color ? new THREE.Color(1, 1, 1) : (was.color || new THREE.Color(0.8, 0.8, 0.8)) } } });
+      if (!mesh.geometry.attributes.color) { // no colour at its points: white, so the map or the tint alone colours it
+        mesh.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(mesh.geometry.attributes.position.count * 4).fill(1), 4));
+      }
       const line = new THREE.SkinnedMesh(mesh.geometry, ink);
       line.bind(mesh.skeleton, mesh.bindMatrix);
       line.frustumCulled = mesh.frustumCulled = false;

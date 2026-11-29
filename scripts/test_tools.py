@@ -2476,6 +2476,10 @@ def test_body_loops(ctx):
     off = {"elbow": abs(rigged["joints"]["forearm_l"][0] - recipe["landmarks"]["elbow"][0]) / tall, "wrist": abs(rigged["joints"]["hand_l"][0] - recipe["landmarks"]["wrist"][0]) / tall,
            "knee": abs(rigged["joints"]["shin_l"][2] - recipe["landmarks"]["knee"][2]) / tall}
     check("and puts the elbow, wrist and knee within 3% of the height of the landmarks", max(off.values()) < 0.03, {k: round(100 * v, 1) for k, v in off.items()})
+    stiff = blender(glb, [("rig.py", {"recipe": recipe["pieces"], "weights": "rigid"})])[0]
+    check("rigid weights (a robot's) put every point on one bone, and the joints where by-piece weights put them",
+          stiff["weights"] == "rigid" and all(s["one_bone_%"] == 100.0 and s["unweighted"] == 0 for s in stiff["skin"].values()) and stiff["joints"] == rigged["joints"],
+          {k: s.get("one_bone_%") for k, s in stiff["skin"].items()})
     # a body from numbers alone, no kept surface: what a body usually has
     marks, girth = found["landmarks"], found["girth"]
     plain = blender(ctx["troll"] + "/final.glb", [("build.py", {"parts": [{"name": "body", "body": {"landmarks": marks, "girth": girth}}], "check": 0})])[0]

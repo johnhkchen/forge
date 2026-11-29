@@ -673,7 +673,7 @@ def wants_flat_colors(run_dir):
     # textured style: matching "flat" and "color" anywhere left its face blank.
     explicit = any(p in style for p in ("flat color", "flat colour", "flat painted", "vertex color", "vertex colour",
                                         "painted per face", "per-face color", "per-face colour", "painted in flat",
-                                        "painted flat", "no texture"))
+                                        "painted flat", "no texture", "colors painted in", "colours painted in"))
     textured = "texture" in style.replace("no texture", "")
     return explicit and not textured
 
@@ -1087,7 +1087,7 @@ def walk(source, out_dir, profile, spec):
         if dressed:  # clothes onto the body (a version draped when it was made is only read), and the faces they hide
             record["drape"] = run_script("drape.py", {"pieces": recipe["pieces"] if recipe else None, "rings": False})
         try:
-            record["rig"] = run_script("rig.py", dict(spec.get("rig", {}), recipe=recipe["pieces"] if recipe else None,
+            record["rig"] = run_script("rig.py", dict(spec.get("rig", {}), **blockout_recipe.rig_weights(recipe), recipe=recipe["pieces"] if recipe else None,
                                                       template=blockout_recipe.wardrobe_template(bpy.data.materials)))  # a painted version's body takes the template's own weights
         except ValueError as why:  # not a T-pose character: nothing to fit a skeleton to
             raise Skip(str(why))
@@ -1294,7 +1294,13 @@ def make(source, out_dir, profile, spec):
     face = paint_face(os.path.dirname(source))
     if face:
         record["face"] = face
+    # Colours painted on purpose (a robot's enamel, from its role's palette: the recipe says "colors": "as built")
+    # stay as built: set from the scan, a small part (a dial, a pupil) took the colour of whatever the scan has there.
+    as_built = record.get("flat_colors") and ((read_recipe(os.path.dirname(source)) or {}).get("colors") == "as built")
     for name, params in spec["steps"]:
+        if name == "bake.py" and as_built:
+            record["steps"].append({"script": name, "result": {"skipped": "the recipe's own colours are kept as built"}})
+            continue
         if name == "autoremesher":
             # The head's box is trusted when the block-out gave it, or when a picture of the face fitted in it.
             sure = face and face.get("box") and (face.get("painted") or face.get("box_by") == "given")

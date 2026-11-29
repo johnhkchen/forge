@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, behindOf } from "./impostor-math.js";
-import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes } from "./impostor.js";
+import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes } from "./impostor.js";
 import { DOTS, dotsOf, dotsMesh } from "./dots.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, withoutHeads } from "./looks.js";
 import { faceFolderOf, faceMarks } from "./face-marks.js";
@@ -45,25 +45,6 @@ void main() {
   transformed += normalize(normal) * inkM;
   #include <skinning_vertex>
   #include <project_vertex>
-}`;
-const PLAIN_FRAGMENT = `
-uniform vec3 light;
-uniform vec3 shadeMid;
-uniform vec3 shadeDark;
-uniform vec2 edges;
-uniform float punch;
-uniform float rim;
-uniform vec3 tint;
-varying vec3 vFacing;
-varying vec3 vColor;
-void main() {
-  vec3 toEye = normalize(vFacing) * (gl_FrontFacing ? 1.0 : -1.0);
-  float facing = dot(toEye, light);
-  vec3 tone = facing > edges.x ? vec3(1.0) : facing > edges.y ? shadeMid : shadeDark;
-  vec3 own = vColor * tint;
-  vec3 paint = mix(vec3(dot(own, vec3(0.2126, 0.7152, 0.0722))), own, punch) * 1.5;
-  gl_FragColor = vec4(paint * tone + rim * pow(1.0 - clamp(toEye.z, 0.0, 1.0), 3.0) * step(edges.x, facing), 1.0);
-  #include <colorspace_fragment>
 }`;
 
 class TakeViewer {
@@ -155,7 +136,12 @@ class TakeViewer {
     this.controls.target.set(centre.x, 0.9, centre.z);
     this.controls.update();
     this.status.textContent = "Bringing the cast on…";
-    for (const role of this.take.roles) this.cast.push(await this.bringOn(role));
+    // Everyone at once, not one after another: over a slow link the files share the line instead of queueing.
+    let on = 0;
+    this.cast.push(...await Promise.all(this.take.roles.map((role) => this.bringOn(role).then((actor) => {
+      this.status.textContent = `Bringing the cast on… ${++on} of ${this.take.roles.length}`;
+      return actor;
+    }))));
     this.length = Math.max(...this.cast.map((c) => c.seconds), 0.1);
     await this.useLook(this.state.look);
     this.useEye(this.state.eye);
@@ -224,57 +210,60 @@ class TakeViewer {
     this.look = lookOf(id);
     this.state.look = this.look.id;
     setPaint(this.paint, this.look);
-    for (const [who, actor] of this.cast.entries()) {
-      if (!actor.run?.cards?.length) continue;
-      const models = modelsOf(actor.run);
-      const model = (models.find((m) => m.id === "detailed") || models[0]).id; // the detailed model's cards when there are some
-      const folder = `runs/${encodeURIComponent(actor.run.id)}/${bakedFor(actor.run, this.look, model).folder}`;
-      // what this look does with the sheet's ink line: a shell behind the surface, or one line on the finished picture
-      const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => { quad.material.uniforms.line.value = told.line; quad.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; }); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
-      if (folder === actor.folder) { line(); continue; }
-      actor.folder = folder;
-      const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());
-      const sheet = card.sets[card.default_views];
-      const [colour, data, skin] = await Promise.all([picture(`${folder}/${sheet.color}`, true, card.nearest), picture(`${folder}/${sheet.data}`, false), skinFor(folder, card, this.loader)]);
-      actor.sheet?.colour.dispose();
-      actor.sheet?.data.dispose();
-      actor.joined?.dispose();
-      actor.skin?.dispose();
-      Object.assign(actor, { card, sheet: { ...sheet, colour, data, dirs: sheet.views.map((v) => v.d) }, held: {} });
-      actor.joints = sheetBalls(card, actor.sheet);
-      actor.jointAt = (name) => { const e = actor.bones[name]?.matrixWorld.elements; return e && [e[12], e[13], e[14]]; };
-      actor.cards.clear();
-      actor.quads = card.parts.map((part) => {
-        const shape = new THREE.BufferGeometry();
-        shape.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
-        shape.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(8), 2));
-        shape.setIndex([0, 1, 2, 0, 2, 3]);
-        const quad = new THREE.Mesh(shape, new THREE.ShaderMaterial({ vertexShader: CARD_VERTEX, fragmentShader: CARD_FRAGMENT, side: THREE.DoubleSide, uniforms: {
-          colourMap: { value: colour }, dataMap: { value: data }, facingToEye: { value: new THREE.Matrix3() }, sheetSize: { value: new THREE.Vector2(...sheet.size) }, pxPerM: { value: density(card, part) },
-          cell: { value: new THREE.Vector4() }, anchor: { value: new THREE.Vector2() }, heights: { value: new THREE.Vector2() }, back: { value: new THREE.Vector4() }, lean: { value: new THREE.Vector2() },
-          deep: { value: new THREE.Vector3() }, size: { value: 1 }, wallM: { value: card.march.wall_m }, steps: { value: 0 }, depthM: { value: part.depth_m }, share: { value: 1 }, mix_: { value: 0 }, ...lineUniforms(), ...this.paint } }));
-        quad.frustumCulled = false;
-        quad.matrixAutoUpdate = false;
-        if (part.name === "head") { quad.layers.enable(1); quad.material.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
-        actor.cards.add(quad);
-        return quad;
-      });
-      // "?head=dots": the head as a cloud of dots gathered from all its pictures, in place of its card (dots.js)
-      actor.dots?.geometry.dispose();
-      actor.dots?.material.dispose();
-      actor.dots = null;
-      const headPart = card.parts.findIndex((part) => part.name === "head");
-      if (DOTS.on && headPart >= 0) {
-        actor.dots = dotsMesh(dotsOf(card, actor.sheet, card.parts[headPart]), this.paint, this.screen.told.headPass);
-        actor.dots.userData.part = headPart;
-        actor.cards.add(actor.dots);
-      }
-      // the pieces of the model in the big joints, riding the same skeleton
-      actor.skin = skin;
-      actor.joined = skinMeshes(skin, actor.bones, this.paint);
-      if (actor.joined) actor.cards.add(actor.joined.group);
-      line();
+    await Promise.all(this.cast.map((actor, who) => this.cardsFor(actor, who))); // each actor's cards at once
+  }
+
+  // One actor's cards for the look in use: fetched only when the folder changes.
+  async cardsFor(actor, who) {
+    if (!actor.run?.cards?.length) return;
+    const models = modelsOf(actor.run);
+    const model = (models.find((m) => m.id === "detailed") || models[0]).id; // the detailed model's cards when there are some
+    const folder = `runs/${encodeURIComponent(actor.run.id)}/${bakedFor(actor.run, this.look, model).folder}`;
+    // what this look does with the sheet's ink line: a shell behind the surface, or one line on the finished picture
+    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => { quad.material.uniforms.line.value = told.line; quad.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; }); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
+    if (folder === actor.folder) { line(); return; }
+    actor.folder = folder;
+    const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());
+    const sheet = card.sets[card.default_views];
+    const [colour, data, skin] = await Promise.all([picture(`${folder}/${sheet.color}`, true, card.nearest), picture(`${folder}/${sheet.data}`, false), skinFor(folder, card, this.loader)]);
+    actor.sheet?.colour.dispose();
+    actor.sheet?.data.dispose();
+    actor.joined?.dispose();
+    actor.skin?.dispose();
+    Object.assign(actor, { card, sheet: { ...sheet, colour, data, dirs: sheet.views.map((v) => v.d) }, held: {} });
+    actor.joints = sheetBalls(card, actor.sheet);
+    actor.jointAt = (name) => { const e = actor.bones[name]?.matrixWorld.elements; return e && [e[12], e[13], e[14]]; };
+    actor.cards.clear();
+    actor.quads = card.parts.map((part) => {
+      const shape = new THREE.BufferGeometry();
+      shape.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
+      shape.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(8), 2));
+      shape.setIndex([0, 1, 2, 0, 2, 3]);
+      const quad = new THREE.Mesh(shape, new THREE.ShaderMaterial({ vertexShader: CARD_VERTEX, fragmentShader: CARD_FRAGMENT, side: THREE.DoubleSide, uniforms: {
+        colourMap: { value: colour }, dataMap: { value: data }, facingToEye: { value: new THREE.Matrix3() }, sheetSize: { value: new THREE.Vector2(...sheet.size) }, pxPerM: { value: density(card, part) },
+        cell: { value: new THREE.Vector4() }, anchor: { value: new THREE.Vector2() }, heights: { value: new THREE.Vector2() }, back: { value: new THREE.Vector4() }, lean: { value: new THREE.Vector2() },
+        deep: { value: new THREE.Vector3() }, size: { value: 1 }, wallM: { value: card.march.wall_m }, steps: { value: 0 }, depthM: { value: part.depth_m }, share: { value: 1 }, mix_: { value: 0 }, ...lineUniforms(), ...this.paint } }));
+      quad.frustumCulled = false;
+      quad.matrixAutoUpdate = false;
+      if (part.name === "head") { quad.layers.enable(1); quad.material.uniforms.headPass = this.screen.told.headPass; } // it may go on the finer grid
+      actor.cards.add(quad);
+      return quad;
+    });
+    // "?head=dots": the head as a cloud of dots gathered from all its pictures, in place of its card (dots.js)
+    actor.dots?.geometry.dispose();
+    actor.dots?.material.dispose();
+    actor.dots = null;
+    const headPart = card.parts.findIndex((part) => part.name === "head");
+    if (DOTS.on && headPart >= 0) {
+      actor.dots = dotsMesh(dotsOf(card, actor.sheet, card.parts[headPart]), this.paint, this.screen.told.headPass);
+      actor.dots.userData.part = headPart;
+      actor.cards.add(actor.dots);
     }
+    // the pieces of the model in the big joints, riding the same skeleton
+    actor.skin = skin;
+    actor.joined = skinMeshes(skin, actor.bones, this.paint);
+    if (actor.joined) actor.cards.add(actor.joined.group);
+    line();
   }
 
   useEye(name) {

@@ -35,6 +35,12 @@ JSON_CHUNK, GLB_MAGIC = 0x4E4F534A, 0x46546C67
 WARDROBE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude", "skills", "tidy-mesh", "wardrobe")
 
 
+def rig_weights(recipe):
+    """How rig.py should weight a character built from this recipe: {"weights": "rigid"} when the recipe says its
+    parts are hard ("rigid": true, a robot: each point follows one bone, nothing bends inside a part), else {}."""
+    return {"weights": "rigid"} if recipe and recipe.get("rigid") else {}
+
+
 def wardrobe_template(materials):
     """The wardrobe template a character's body is (wrap.py marks the material of the template's faces with its
     name), as the path of that template's .glb, which rig.py reads the body's weights from. None for a

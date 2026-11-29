@@ -12,9 +12,44 @@
       "made": "2026-11-26",
       "how": "From the headshot.",
       "answers": []
+    },
+    {
+      "n": 2,
+      "run": "2026-11-26T23-31-40-builder-robot-safety-orange",
+      "made": "2026-11-28",
+      "how": "The same run, its block-out rebuilt from an edited recipe (the visor narrowed to the flat of the face, its ends drawn in), and everything after it made again, for note 1.",
+      "answers": [
+        1
+      ]
+    },
+    {
+      "n": 3,
+      "run": "2026-11-26T23-31-40-builder-robot-safety-orange",
+      "made": "2026-11-28",
+      "how": "The same build, taped and judged again for notes 2.",
+      "answers": [
+        2
+      ]
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": 1,
+      "take": 1,
+      "about": "look",
+      "text": "The model came out a bit wonky: the face plate juts out (a flat board wider than the round head behind it, so its corners stick out).",
+      "at": "2026-11-28 11:30",
+      "answered_by": 2
+    },
+    {
+      "id": 2,
+      "take": 2,
+      "about": "cards",
+      "text": "These models are quite messy (the cards page: flat cards and the real model).",
+      "at": "2026-11-28 16:37",
+      "answered_by": 3
+    }
+  ],
   "colourway": "safety-orange",
   "screen_run": "2026-11-26T23-31-40-builder-robot-safety-orange"
 }

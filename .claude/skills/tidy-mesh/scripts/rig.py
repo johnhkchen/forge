@@ -37,6 +37,14 @@
 # piece (a buckle, a tusk, a hand) follows one bone rigidly, a long one blends
 # from bone to bone across each joint. "skin" in the result says which was used.
 #
+# A character made of hard parts (a robot: "rigid" in its brief) asks for
+# "weights": "rigid": by piece as above, but every point follows exactly one
+# bone, the nearest of its own limb or the trunk (a trunk piece only the
+# trunk's, so a belt by a hanging hand never follows the arm, nor a stride
+# tear it). Nothing bends inside a part; a
+# blend would bend a forearm that is one stiff piece, and pictured as a card
+# it would carry scraps of the next part with it.
+#
 # A body that is the wardrobe template (wrap.py; its faces have a material
 # marked "template") is one clean skin from the collar down, and it brings its
 # own weights: made once on the template itself, with these same bone names.
@@ -72,7 +80,7 @@ PARAMS = {
     "meshes": None,       # names of the meshes to bind; None = every visible mesh in the scene
     "recipe": None,       # the block-out's pieces (lowpoly_build.json "pieces"); None = the meshes' own "forge_build", else read the mesh
     "name": "rig",        # the armature's name
-    "weights": "auto",    # "auto" = Blender's automatic weights if they hold up, else by piece; "pieces" = by piece straight away
+    "weights": "auto",    # "auto" = Blender's automatic weights if they hold up, else by piece; "pieces" = by piece straight away; "rigid" = by piece, one bone a point
     "template": None,     # absolute path of the wardrobe template .glb (the skill's wardrobe/headless-1.0.glb): needed only when the body is the template
     "flexibility": None,  # scales every joint's reach; None = from the build (bulky is stiffer)
     "tail": True,         # give a tail its own bones when the model has one
@@ -703,6 +711,7 @@ def piece_weights(obj, leave=()):
     piece rigidly to one bone, a larger one blended across the joints of that limb and the trunk.
     Points in `leave` (the template's) are not touched: they get their weights elsewhere."""
     world, done = worlds[obj.name], {}
+    rigid = PARAMS["weights"] == "rigid"
     for piece in [p for p in pieces if p["obj"] == obj]:
         whole = piece
         if leave:
@@ -724,6 +733,8 @@ def piece_weights(obj, leave=()):
             allowed = {home, "trunk"}
             if home.startswith("leg") and side_of(piece["lo"], piece["hi"]) == 0:
                 allowed = {"leg_l", "leg_r", "trunk"}
+        if rigid and (home == "trunk" or len(allowed or ()) == 3):  # a trunk piece only the trunk's bones, and one around both legs (a belt) too
+            allowed = {"trunk"}
         size = piece["hi"] - piece["lo"]
         # A face must not bend: the head piece, and whatever sits wholly on it (hair, a hat, glasses, a
         # mustache), goes with the head bone alone. Blended with the neck, a nod squashed the jaw
@@ -740,6 +751,9 @@ def piece_weights(obj, leave=()):
         for i in piece["verts"]:
             near = [(nearest_on(a, b, world[i]), name) for name, a, b, chain in bones if allowed is None or chain in allowed]
             near.sort(key=first)
+            if rigid:
+                done[i] = [(near[0][1], 1.0)]
+                continue
             fall = max(0.35 * near[0][0], 0.012 * tall)
             got = [(name, (1 - (d - near[0][0]) / fall) ** 2) for d, name in near[:4] if d - near[0][0] < fall]
             total = sum(w for _, w in got)
@@ -836,7 +850,7 @@ def auto_weights(obj):
     return None
 
 # One way of binding for the whole character: a shirt bound one way over a chest bound another lets the chest poke through.
-skin, why = {}, "asked for by-piece weights"
+skin, why = {}, "asked for rigid weights, one bone a point" if PARAMS["weights"] == "rigid" else "asked for by-piece weights"
 of_template = {obj.name: template_points(obj) for obj in meshes}
 carried = None
 if any(of_template.values()):
@@ -863,7 +877,7 @@ for obj in meshes:
             piece["limb"] = chain_of(nearest_bone((piece["lo"] + piece["hi"]) / 2, None))
     else:
         piece_weights(obj, of_template[obj.name])
-        skin[obj.name] = {"used": "pieces"}
+        skin[obj.name] = {"used": "rigid" if PARAMS["weights"] == "rigid" else "pieces"}
         if of_template[obj.name]:
             # each of the template's points, found in the template's file by where it sits in the layout
             bone_names = {name for name, a, b, chain in bones}
@@ -885,9 +899,10 @@ for obj in meshes:
     mod = obj.modifiers.new("Armature", "ARMATURE")
     mod.object = rig
     # at most four bones a point (what a .glb carries), adding up to 1
-    bare = 0
+    bare = one = 0
     for v in obj.data.vertices:
         pairs = sorted([(g.weight, g.group) for g in v.groups], reverse=True)
+        one += sum(1 for w, _ in pairs if w > 1e-4) == 1
         for w, index in pairs[4:]:
             obj.vertex_groups[index].remove([v.index])
         total = sum(w for w, _ in pairs[:4])
@@ -898,6 +913,7 @@ for obj in meshes:
             obj.vertex_groups[index].add([v.index], w / total, "REPLACE")
     skin[obj.name]["points"] = len(obj.data.vertices)
     skin[obj.name]["unweighted"] = bare
+    skin[obj.name]["one_bone_%"] = round(100.0 * one / max(len(obj.data.vertices), 1), 1)
 
 # ---- limits ----
 # How far the elbow and the knee are folded as the character stands (a joint moved to the middle of a bowed limb; less than 0 is opened past straight).
@@ -1013,7 +1029,7 @@ result = {
     "rig": rig.name, "bones": [b[0] for b in bones], "placed_from": placed_from, "found_by": notes,
     "joints": {name: [round(c, 3) for c in start] for name, start, end, chain in bones},
     "skin": skin, "meshes": [o.name for o in meshes], "sockets": hung,
-    "weights": "automatic" if why is None else "template" if carried else "pieces", "why_not_automatic": why,
+    "weights": "automatic" if why is None else "template" if carried else "rigid" if PARAMS["weights"] == "rigid" else "pieces", "why_not_automatic": why,
     "limits": limits, "built_bent_deg": built_bent, "capsules": capsules, "measure": measure, "bones_outside": outside,
 }
 print("RESULT " + json.dumps(result))
