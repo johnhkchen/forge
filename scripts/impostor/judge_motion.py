@@ -2,7 +2,7 @@
 real model those cards were pictured from.
 
     Blender -b --factory-startup -P scripts/impostor/judge_motion.py -- <run> --out <folder> [--tag before]
-        [--clips rom,screen-reach-up] [--sheets comic-necked] [--model detailed] [--eyes front,quarter]
+        [--clips rom,screen-reach-up] [--sheets comic-layered-necked] [--model detailed] [--eyes front,quarter]
         [--every 0.5] [--stills worst|2.0,3.0] [--only chest,upper_arm_r] [--views 62] [--no-depth] [--around 2]
 
 judge_joints.py and judge_seams.py look closely at the joints, in the crew's dance. Neither says what a part's
@@ -102,7 +102,9 @@ def main():
     os.makedirs(out, exist_ok=True)
     tag, model = flag("--tag", ""), flag("--model", "detailed")
     profiles = os.path.join(run, "profiles")
-    folder = os.path.join(profiles, "%s-impostor-%s" % (model, flag("--sheets", "comic-necked")))
+    # the cards the pages read (gallery/looks.js: bakedFor), unless told: layered with a neck, a neck, or as they were cut
+    sheets = flag("--sheets", next((n for n in ("comic-layered-necked", "comic-necked") if os.path.isfile(os.path.join(profiles, "%s-impostor-%s" % (model, n), "impostor.json"))), "comic-joined"))
+    folder = os.path.join(profiles, "%s-impostor-%s" % (model, sheets))
     clips, eyes = flag("--clips", "rom").split(","), flag("--eyes", "front,quarter").split(",")
     every = float(flag("--every", "0.5"))
     stills = flag("--stills", "")

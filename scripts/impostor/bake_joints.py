@@ -6,7 +6,7 @@ every knee, elbow, hip and shoulder, and one for the neck, the collar and the to
         [--zone knee=1.6,elbow=1.7,hip=1.25,shoulder=1.35,neck=1] [--margin 0.2] [--kinds knee,elbow,hip,shoulder,neck,dress]
         [--torn 0.4] [--missed 0.5] [--leave forearm_l,...] [--dress-triangles 4000]
         [--even 0.03] [--cloth 0.5] [--pull worked|rig] [--neck-triangles 1] [--rim 0]
-        [--side 0.01] [--weld on] [--neck-pull pictured|tidy] [--neck-over 1.0]
+        [--side 0.01] [--weld on] [--neck-pull pictured|tidy] [--neck-over 1.0] [--hard cards|pieces]
 
 A card is a picture of a rigid piece of the model, taken as it stood. Bend a knee far and look at it end on, and
 the two pictures that meet there show what they never should: the open end of the thigh and the open top of the
@@ -14,6 +14,11 @@ shin, the inside of a trouser leg. The cloth pulled over a bent knee is in no pi
 when the model bends. So the knee is not drawn from pictures. Round every big joint the cards step aside (inside
 a ball about the joint: the "zone") and a piece of the real model is drawn there instead, bending with the
 skeleton as the whole model would.
+
+A character of hard parts (a robot: every point of it follows one bone) gets no pieces. Nothing of it bends, so a
+piece of it at a joint is only the faces that span two parts, stretched from one to the other; and a card is a
+rigid part already, which is all a robot's arm is. The folders below are still written, holding its cards as they
+are (--hard pieces: cut pieces anyway).
 
 For each of --from (the baked cards <profile>-impostor-<from>/, which are left alone) this writes
 <profile>-impostor-<from>-<name>/, "-joined" left out of it (joe-joined makes joe-skinned; pixel-clear makes
@@ -322,6 +327,30 @@ def main():
     bpy.ops.import_scene.gltf(filepath=source)
     rig = next(o for o in scene.objects if o.type == "ARMATURE")
     bodies = [o for o in scene.objects if o.type == "MESH" and o.find_armature() and not o.get("under")]
+    # A character of hard parts (a robot: every point of it follows one bone) has no skin to pull over a joint. A
+    # piece of it there is the faces that happen to span two parts, each stretched from one to the other as the
+    # joint turns: shards. Its cards are already exact, since a card is a rigid part; so it gets no pieces, and the
+    # folders the pages read first hold its cards as they are.
+    if bake_impostor.hard(bodies) and flag("--hard", "cards") == "cards":
+        out_folders = []
+        for folder in folders:
+            with open(os.path.join(folder, "impostor.json")) as f:
+                this = json.load(f)
+            for sheet_set in this["sets"].values():  # the cards' own sheets are read where they are
+                sheet_set["color"], sheet_set["data"] = "../%s/%s" % (os.path.basename(folder), sheet_set["color"]), "../%s/%s" % (os.path.basename(folder), sheet_set["data"])
+            this.pop("skin", None)
+            this["hard"] = True
+            out = "%s-%s" % (re.sub("-joined$", "", folder), name)
+            os.makedirs(out, exist_ok=True)
+            for old in ("joints.glb", "joints-color.png", "joints-data.png"):  # pieces from before it was rigged hard
+                if os.path.isfile(os.path.join(out, old)):
+                    os.remove(os.path.join(out, old))
+            with open(os.path.join(out, "impostor.json"), "w") as f:
+                json.dump(this, f, indent=1)
+            out_folders.append(out)
+            print("JOINTS %s: a hard character, every point on one bone: no pieces, its cards as they are (%s)" % (os.path.basename(out), name), flush=True)
+        print("RESULT " + json.dumps({"folders": out_folders, "triangles": 0, "joints": 0, "file_bytes": 0, "hard": True, "seconds": round(time.time() - began, 1)}))
+        return
     rest = impostor.Glb(source).pose(None)
     folds = bake_impostor.part_of_bone(rig, dress)
     bone_of = {n: bones[0] for n, bones in bake_impostor.parts_with(dress)}

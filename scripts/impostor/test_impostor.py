@@ -142,13 +142,24 @@ def some_bone(rng, size=1.0):
 
 
 def test_views():
-    for name, count in (("26", 26), ("62", 62), ("114", 114)):
+    for name, count in (("26", 26), ("42", 42), ("62", 62), ("114", 114)):
         views = impostor.views_of(name)
         worst = 0.0
         for v in views:
             d, r, u = (np.array(v[k]) for k in "dru")
             worst = max(worst, abs(np.linalg.norm(d) - 1), abs(r @ u), abs(r @ d), abs(u @ d), np.linalg.norm(np.cross(r, u) - d))
         check("view set %s: %d directions, every picture frame square and right-handed" % (name, count), len(views) == count and worst < 1e-5, "worst %.2g" % worst)
+    # the 42 are the 26 and a ring more near each end of the bone: an arm pointed nearly at the eye is never further
+    # than 17 degrees from a picture of it (the 26 leave it 24), and nothing seen from the side is any worse off
+    def furthest(name):
+        dirs = np.array([v["d"] for v in impostor.views_of(name)])
+        rng = np.random.default_rng(7)
+        eyes = rng.normal(size=(4000, 3))
+        eyes /= np.linalg.norm(eyes, axis=1, keepdims=True)
+        off = np.degrees(np.arccos(np.clip((eyes @ dirs.T).max(axis=1), -1, 1)))
+        return float(off[np.abs(eyes[:, 1]) > 0.8].max()), float(off.max())
+    (end26, all26), (end42, all42) = furthest("26"), furthest("42")
+    check("view set 42: an eye near the bone's own line is at most %.0f degrees from a picture (26: %.0f); anywhere, %.0f (26: %.0f)" % (end42, end26, all42, all26), end42 < 18.0 and end26 > 22.0 and all42 <= all26 + 1e-6, (end26, end42, all26, all42))
     side = [v for v in impostor.views_of("26") if abs(v["d"][1]) < 1e-6]
     check("a side-on picture stands the bone upright", all(abs(v["u"][1] - 1) < 1e-6 for v in side) and len(side) == 8)
 

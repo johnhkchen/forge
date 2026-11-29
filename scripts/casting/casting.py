@@ -804,7 +804,7 @@ def tape(cast, role, candidate, n=None):
     #  2. cards, pictured from the detailed mesh given the low-poly skeleton (just impostor-detailed <run> lowpoly)
     if not cast.has_cards(take["run"]):
         blender("scripts/impostor/rig_detailed.py", [run, "--from", version], log)
-        for look in (["--look", "pixel", "--px", "96"], ["--views", "26"], ["--look", "joe", "--views", "26"]):
+        for look in (["--look", "pixel", "--views", "42", "--px", "96"], ["--views", "42"], ["--look", "joe", "--views", "42"]):
             blender("scripts/impostor/bake_impostor.py", [run, "detailed"] + look + ["--soften", "512", "--plays", version, "--title", "Detailed model"], log)
         blender("scripts/impostor/bake_joints.py", [run, "detailed"], log)
     #  3. the tag moves (shots/tag-moves), played on it
