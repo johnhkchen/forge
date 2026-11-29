@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, behindOf } from "./impostor-math.js";
-import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes } from "./impostor.js";
+import { CARD_VERTEX, CARD_FRAGMENT, TOON_FRAGMENT, PLAIN_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setHeadGrid, setBalls, setBehind, sheetBalls, skinFor, skinMeshes } from "./impostor.js";
 import { DOTS, dotsOf, dotsMesh } from "./dots.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, withoutHeads } from "./looks.js";
 import { faceFolderOf, faceMarks } from "./face-marks.js";
@@ -45,25 +45,6 @@ void main() {
   transformed += normalize(normal) * inkM;
   #include <skinning_vertex>
   #include <project_vertex>
-}`;
-const PLAIN_FRAGMENT = `
-uniform vec3 light;
-uniform vec3 shadeMid;
-uniform vec3 shadeDark;
-uniform vec2 edges;
-uniform float punch;
-uniform float rim;
-uniform vec3 tint;
-varying vec3 vFacing;
-varying vec3 vColor;
-void main() {
-  vec3 toEye = normalize(vFacing) * (gl_FrontFacing ? 1.0 : -1.0);
-  float facing = dot(toEye, light);
-  vec3 tone = facing > edges.x ? vec3(1.0) : facing > edges.y ? shadeMid : shadeDark;
-  vec3 own = vColor * tint;
-  vec3 paint = mix(vec3(dot(own, vec3(0.2126, 0.7152, 0.0722))), own, punch) * 1.5;
-  gl_FragColor = vec4(paint * tone + rim * pow(1.0 - clamp(toEye.z, 0.0, 1.0), 3.0) * step(edges.x, facing), 1.0);
-  #include <colorspace_fragment>
 }`;
 
 class TakeViewer {

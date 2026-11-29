@@ -13,6 +13,10 @@ up and sized, with its own texture) has no skeleton. This puts the skeleton of <
      corners of the face it lies on, the nearer corners counting more);
   4. the detailed mesh, the skeleton and the walk are written as profiles/<name>-walk.glb.
 
+A character of hard parts (a robot: its lowpoly_build.json says "rigid": true) takes only the one bone that
+counts most there: its rigged version follows one bone a point, and a blend across the corners of a face that
+straddles two parts would bend the part, and put scraps of the next part on its card.
+
 A body under the clothes (README: "A real body under the clothes"). A character whose clothes hide its body (a
 long skirt) has a base body made for real (base/final.glb) and each hiding garment cut out of the clothed mesh
 (garments/<gear>.glb). final.glb has the skirt and a guess under it; so when both are there the detailed model is
@@ -69,6 +73,11 @@ def main():
     worn = sorted(glob.glob(os.path.join(run, "garments", "*.glb")))
     mesh = flag("--mesh", "dressed" if worn and os.path.isfile(os.path.join(run, "base", "final.glb")) else "final.glb")
     began = time.time()
+    recipe_path = os.path.join(run, "lowpoly_build.json")
+    rigid = False
+    if os.path.isfile(recipe_path):
+        with open(recipe_path) as f:
+            rigid = bool(json.load(f).get("rigid"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.render.fps = 30
     old = bring(os.path.join(run, "profiles", rigged + "-walk.glb"))
@@ -110,7 +119,7 @@ def main():
                 share = 1.0 / max((points[corner] - spot).length, 1e-5)
                 for bone, w in weights[corner].items():
                     total[bone] = total.get(bone, 0.0) + w * share
-            best = sorted(total.items(), key=lambda pair: -pair[1])[:4]
+            best = sorted(total.items(), key=lambda pair: -pair[1])[:1 if rigid else 4]
             whole = sum(w for _, w in best) or 1.0
             for bone, w in best:
                 groups[bone].add([v.index], w / whole, "REPLACE")
@@ -120,7 +129,7 @@ def main():
         obj.modifiers.new("Armature", "ARMATURE").object = rig
         obj["named"] = "gear: %s" % gear if gear else "body"
     apart = np.array(apart)
-    said = {"points": int(len(apart)), "triangles": sum(len(p.vertices) - 2 for o in fine for p in o.data.polygons),
+    said = {"points": int(len(apart)), **({"rigid": True} if rigid else {}), "triangles": sum(len(p.vertices) - 2 for o in fine for p in o.data.polygons),
             "apart_cm": {"typical": round(float(np.median(apart)) * 100, 2), "mean": round(float(apart.mean()) * 100, 2),
                          "p95": round(float(np.percentile(apart, 95)) * 100, 2), "worst": round(float(apart.max()) * 100, 2)}}
     print("RIG the two surfaces are %(typical)s cm apart at a typical point, %(p95)s cm at the 95th in a hundred, %(worst)s cm at worst" % said["apart_cm"], flush=True)
