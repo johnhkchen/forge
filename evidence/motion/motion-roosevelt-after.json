@@ -1,0 +1,109 @@
+{
+ "run": "2026-11-20T14-02-45-roosevelt-wrestler-1890s",
+ "folder": "detailed-impostor-comic-layered-necked",
+ "size": [
+  480,
+  540
+ ],
+ "every_s": 0.25,
+ "clips": {
+  "rom": {
+   "seconds": 10.4,
+   "eyes": {
+    "front": {
+     "frames": 42,
+     "torn": {
+      "middle": 8.49,
+      "mean": 8.61,
+      "worst": 11.83,
+      "worst_at_s": 7.0
+     },
+     "bare": {
+      "middle": 4.98,
+      "mean": 4.91,
+      "worst": 5.34,
+      "worst_at_s": 4.5
+     },
+     "over": {
+      "middle": 0.6,
+      "mean": 0.72,
+      "worst": 1.69,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 2.78,
+      "mean": 2.99,
+      "worst": 5.22,
+      "worst_at_s": 7.0
+     },
+     "outline": {
+      "mean": 0.9442,
+      "worst": 0.9349,
+      "worst_at_s": 6.75
+     }
+    },
+    "quarter": {
+     "frames": 42,
+     "torn": {
+      "middle": 8.65,
+      "mean": 8.75,
+      "worst": 11.58,
+      "worst_at_s": 7.0
+     },
+     "bare": {
+      "middle": 4.65,
+      "mean": 4.58,
+      "worst": 5.32,
+      "worst_at_s": 0.75
+     },
+     "over": {
+      "middle": 1.0,
+      "mean": 1.16,
+      "worst": 2.91,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 2.91,
+      "mean": 3.01,
+      "worst": 4.06,
+      "worst_at_s": 7.5
+     },
+     "outline": {
+      "mean": 0.9432,
+      "worst": 0.9266,
+      "worst_at_s": 7.0
+     }
+    }
+   }
+  }
+ },
+ "torn": {
+  "middle": 8.52,
+  "mean": 8.68,
+  "p90": 9.68,
+  "worst": 11.83
+ },
+ "bare": {
+  "middle": 4.83,
+  "mean": 4.74,
+  "p90": 5.21,
+  "worst": 5.34
+ },
+ "over": {
+  "middle": 0.92,
+  "mean": 0.94,
+  "p90": 1.38,
+  "worst": 2.91
+ },
+ "wrong": {
+  "middle": 2.81,
+  "mean": 3.0,
+  "p90": 4.03,
+  "worst": 5.22
+ },
+ "outline": {
+  "mean": 0.9437,
+  "worst": 0.9266
+ },
+ "seconds": 89.7
+}

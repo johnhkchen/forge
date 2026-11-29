@@ -1,0 +1,316 @@
+{
+ "run": "2026-11-20T14-02-41-young-lincoln-frontier-wrestler",
+ "folder": "detailed-impostor-comic-layered-necked",
+ "size": [
+  480,
+  540
+ ],
+ "every_s": 0.25,
+ "clips": {
+  "rom": {
+   "seconds": 10.4,
+   "eyes": {
+    "front": {
+     "frames": 42,
+     "torn": {
+      "middle": 12.77,
+      "mean": 13.61,
+      "worst": 21.28,
+      "worst_at_s": 7.0
+     },
+     "bare": {
+      "middle": 3.72,
+      "mean": 3.78,
+      "worst": 4.72,
+      "worst_at_s": 7.0
+     },
+     "over": {
+      "middle": 1.73,
+      "mean": 1.82,
+      "worst": 3.52,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 7.55,
+      "mean": 8.02,
+      "worst": 13.05,
+      "worst_at_s": 7.0
+     },
+     "outline": {
+      "mean": 0.9451,
+      "worst": 0.9204,
+      "worst_at_s": 7.0
+     }
+    },
+    "quarter": {
+     "frames": 42,
+     "torn": {
+      "middle": 13.25,
+      "mean": 13.73,
+      "worst": 17.82,
+      "worst_at_s": 7.0
+     },
+     "bare": {
+      "middle": 3.62,
+      "mean": 3.48,
+      "worst": 4.42,
+      "worst_at_s": 0.75
+     },
+     "over": {
+      "middle": 2.0,
+      "mean": 2.23,
+      "worst": 5.23,
+      "worst_at_s": 7.0
+     },
+     "wrong": {
+      "middle": 7.8,
+      "mean": 8.03,
+      "worst": 10.36,
+      "worst_at_s": 6.5
+     },
+     "outline": {
+      "mean": 0.9443,
+      "worst": 0.9166,
+      "worst_at_s": 7.0
+     }
+    }
+   }
+  },
+  "screen-reach-up": {
+   "seconds": 5.97,
+   "eyes": {
+    "front": {
+     "frames": 24,
+     "torn": {
+      "middle": 13.87,
+      "mean": 14.01,
+      "worst": 14.91,
+      "worst_at_s": 5.5
+     },
+     "bare": {
+      "middle": 4.71,
+      "mean": 4.6,
+      "worst": 4.98,
+      "worst_at_s": 3.25
+     },
+     "over": {
+      "middle": 1.41,
+      "mean": 1.53,
+      "worst": 2.17,
+      "worst_at_s": 0.75
+     },
+     "wrong": {
+      "middle": 7.69,
+      "mean": 7.88,
+      "worst": 8.93,
+      "worst_at_s": 5.75
+     },
+     "outline": {
+      "mean": 0.9396,
+      "worst": 0.9376,
+      "worst_at_s": 2.75
+     }
+    },
+    "quarter": {
+     "frames": 24,
+     "torn": {
+      "middle": 13.83,
+      "mean": 14.02,
+      "worst": 15.33,
+      "worst_at_s": 0.75
+     },
+     "bare": {
+      "middle": 4.64,
+      "mean": 4.46,
+      "worst": 4.8,
+      "worst_at_s": 1.75
+     },
+     "over": {
+      "middle": 1.69,
+      "mean": 1.78,
+      "worst": 2.35,
+      "worst_at_s": 0.5
+     },
+     "wrong": {
+      "middle": 7.48,
+      "mean": 7.77,
+      "worst": 9.14,
+      "worst_at_s": 5.75
+     },
+     "outline": {
+      "mean": 0.9386,
+      "worst": 0.9355,
+      "worst_at_s": 4.75
+     }
+    }
+   }
+  },
+  "screen-wave-left": {
+   "seconds": 4.97,
+   "eyes": {
+    "front": {
+     "frames": 20,
+     "torn": {
+      "middle": 14.94,
+      "mean": 14.93,
+      "worst": 15.43,
+      "worst_at_s": 2.75
+     },
+     "bare": {
+      "middle": 4.55,
+      "mean": 4.52,
+      "worst": 4.65,
+      "worst_at_s": 0.25
+     },
+     "over": {
+      "middle": 1.79,
+      "mean": 1.77,
+      "worst": 2.04,
+      "worst_at_s": 1.0
+     },
+     "wrong": {
+      "middle": 8.62,
+      "mean": 8.64,
+      "worst": 9.19,
+      "worst_at_s": 3.75
+     },
+     "outline": {
+      "mean": 0.9382,
+      "worst": 0.9356,
+      "worst_at_s": 0.25
+     }
+    },
+    "quarter": {
+     "frames": 20,
+     "torn": {
+      "middle": 14.04,
+      "mean": 14.02,
+      "worst": 14.94,
+      "worst_at_s": 3.0
+     },
+     "bare": {
+      "middle": 4.33,
+      "mean": 4.24,
+      "worst": 4.8,
+      "worst_at_s": 3.0
+     },
+     "over": {
+      "middle": 1.29,
+      "mean": 1.45,
+      "worst": 2.48,
+      "worst_at_s": 2.0
+     },
+     "wrong": {
+      "middle": 8.29,
+      "mean": 8.33,
+      "worst": 8.78,
+      "worst_at_s": 3.25
+     },
+     "outline": {
+      "mean": 0.9439,
+      "worst": 0.9371,
+      "worst_at_s": 3.0
+     }
+    }
+   }
+  },
+  "screen-kick": {
+   "seconds": 4.97,
+   "eyes": {
+    "front": {
+     "frames": 20,
+     "torn": {
+      "middle": 13.58,
+      "mean": 13.59,
+      "worst": 15.42,
+      "worst_at_s": 1.25
+     },
+     "bare": {
+      "middle": 4.28,
+      "mean": 4.28,
+      "worst": 5.11,
+      "worst_at_s": 1.75
+     },
+     "over": {
+      "middle": 2.07,
+      "mean": 2.27,
+      "worst": 3.58,
+      "worst_at_s": 1.25
+     },
+     "wrong": {
+      "middle": 7.1,
+      "mean": 7.03,
+      "worst": 7.63,
+      "worst_at_s": 2.75
+     },
+     "outline": {
+      "mean": 0.936,
+      "worst": 0.9234,
+      "worst_at_s": 1.75
+     }
+    },
+    "quarter": {
+     "frames": 20,
+     "torn": {
+      "middle": 11.4,
+      "mean": 11.93,
+      "worst": 14.08,
+      "worst_at_s": 1.5
+     },
+     "bare": {
+      "middle": 2.87,
+      "mean": 3.05,
+      "worst": 3.69,
+      "worst_at_s": 0.0
+     },
+     "over": {
+      "middle": 1.79,
+      "mean": 2.09,
+      "worst": 3.3,
+      "worst_at_s": 1.0
+     },
+     "wrong": {
+      "middle": 6.77,
+      "mean": 6.79,
+      "worst": 7.94,
+      "worst_at_s": 1.5
+     },
+     "outline": {
+      "mean": 0.9497,
+      "worst": 0.9379,
+      "worst_at_s": 1.25
+     }
+    }
+   }
+  }
+ },
+ "torn": {
+  "middle": 13.69,
+  "mean": 13.73,
+  "p90": 15.11,
+  "worst": 21.28
+ },
+ "bare": {
+  "middle": 4.12,
+  "mean": 3.98,
+  "p90": 4.71,
+  "worst": 5.11
+ },
+ "over": {
+  "middle": 1.76,
+  "mean": 1.89,
+  "p90": 2.76,
+  "worst": 5.23
+ },
+ "wrong": {
+  "middle": 7.64,
+  "mean": 7.86,
+  "p90": 8.93,
+  "worst": 13.05
+ },
+ "outline": {
+  "mean": 0.9424,
+  "worst": 0.9166
+ },
+ "seconds": 282.8
+}

@@ -1,0 +1,120 @@
+JOINTS 1|joe|any|60 and over                         11 joints: likeness 0.846 (worst 0.779), blots  2.4%, colour off 25.5, bare 292.1 px, over 542.0 px
+JOINTS 1|joe|neck|30 to 60                            6 joints: likeness 0.812 (worst 0.749), blots  7.5%, colour off 29.8, bare 478.0 px, over 564.3 px
+JOINTS 1|joe|neck|all                                10 joints: likeness 0.798 (worst 0.749), blots  9.7%, colour off 31.7, bare 423.8 px, over 551.1 px
+JOINTS 1|joe|neck|asked                               2 joints: likeness 0.833 (worst 0.814), blots  6.8%, colour off 27.8, bare 497.3 px, over 600.1 px
+JOINTS 1|joe|neck|under 30                            4 joints: likeness 0.776 (worst 0.764), blots 13.1%, colour off 34.5, bare 342.4 px, over 531.3 px
+JOINTS 1|joe|shoulder|30 to 60                        7 joints: likeness 0.761 (worst 0.511), blots  1.9%, colour off 29.0, bare 515.9 px, over 861.3 px
+JOINTS 1|joe|shoulder|60 to 90                        5 joints: likeness 0.861 (worst 0.801), blots  4.1%, colour off 24.8, bare 278.4 px, over 833.8 px
+JOINTS 1|joe|shoulder|90 and over                     6 joints: likeness 0.834 (worst 0.779), blots  1.0%, colour off 26.1, bare 303.5 px, over 298.8 px
+JOINTS 1|joe|shoulder|all                            18 joints: likeness 0.813 (worst 0.511), blots  2.2%, colour off 26.9, bare 379.1 px, over 666.2 px
+JOINTS 1|joe|shoulder|asked                           2 joints: likeness 0.847 (worst 0.835), blots  0.1%, colour off 25.9, bare 414.5 px, over 171.8 px
+JOINTS 1|joe|yoke|all                                 8 joints: likeness 0.806 (worst 0.722), blots  4.9%, colour off 27.1, bare 799.9 px, over 1220.2 px; the skin a rigid card would hold 2.2 cm off (5.0 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 1|joe|yoke|raise                               2 joints: likeness 0.841 (worst 0.834), blots  5.6%, colour off 24.6, bare 485.5 px, over 1029.5 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 1|joe|yoke|shrug                               2 joints: likeness 0.841 (worst 0.834), blots  5.6%, colour off 24.6, bare 485.5 px, over 1029.5 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 1|joe|yoke|turn                                2 joints: likeness 0.813 (worst 0.785), blots  3.5%, colour off 28.1, bare 872.1 px, over 1920.3 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 1|joe|yoke|twist                               2 joints: likeness 0.730 (worst 0.722), blots  4.8%, colour off 31.2, bare 1356.4 px, over 901.6 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 1|pixel-both|any|60 and over                  11 joints: likeness 0.852 (worst 0.778), blots  3.4%, colour off 22.1, bare 111.9 px, over 1076.0 px
+JOINTS 1|pixel-both|neck|30 to 60                     6 joints: likeness 0.901 (worst 0.845), blots  3.2%, colour off 20.6, bare 294.8 px, over 977.7 px
+JOINTS 1|pixel-both|neck|all                         10 joints: likeness 0.874 (worst 0.833), blots  4.0%, colour off 21.6, bare 304.8 px, over 866.2 px
+JOINTS 1|pixel-both|neck|asked                        2 joints: likeness 0.918 (worst 0.907), blots  2.8%, colour off 20.0, bare 321.8 px, over 1010.4 px
+JOINTS 1|pixel-both|neck|under 30                     4 joints: likeness 0.835 (worst 0.833), blots  5.1%, colour off 23.2, bare 319.8 px, over 699.0 px
+JOINTS 1|pixel-both|shoulder|30 to 60                 7 joints: likeness 0.775 (worst 0.622), blots  3.0%, colour off 24.2, bare 287.8 px, over 1255.4 px
+JOINTS 1|pixel-both|shoulder|60 to 90                 5 joints: likeness 0.843 (worst 0.778), blots  5.8%, colour off 22.8, bare 113.0 px, over 1359.7 px
+JOINTS 1|pixel-both|shoulder|90 and over              6 joints: likeness 0.860 (worst 0.830), blots  1.4%, colour off 21.6, bare 111.0 px, over 839.6 px
+JOINTS 1|pixel-both|shoulder|all                     18 joints: likeness 0.822 (worst 0.622), blots  3.2%, colour off 22.9, bare 180.3 px, over 1145.8 px
+JOINTS 1|pixel-both|shoulder|asked                    2 joints: likeness 0.864 (worst 0.843), blots  0.9%, colour off 20.5, bare 157.0 px, over 581.9 px
+JOINTS 1|pixel-both|yoke|all                          8 joints: likeness 0.834 (worst 0.733), blots  3.7%, colour off 23.6, bare 495.9 px, over 2053.0 px; the skin a rigid card would hold 2.2 cm off (5.0 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 1|pixel-both|yoke|raise                        2 joints: likeness 0.861 (worst 0.835), blots  3.9%, colour off 22.9, bare 335.8 px, over 1847.8 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 1|pixel-both|yoke|shrug                        2 joints: likeness 0.861 (worst 0.835), blots  3.9%, colour off 22.9, bare 335.8 px, over 1847.8 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 1|pixel-both|yoke|turn                         2 joints: likeness 0.861 (worst 0.853), blots  3.1%, colour off 21.5, bare 473.2 px, over 2942.8 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 1|pixel-both|yoke|twist                        2 joints: likeness 0.754 (worst 0.733), blots  3.7%, colour off 26.8, bare 838.8 px, over 1573.7 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|joe|any|60 and over                         11 joints: likeness 0.857 (worst 0.804), blots  3.0%, colour off 26.1, bare  78.7 px, over 115.7 px
+JOINTS 2|joe|neck|30 to 60                            6 joints: likeness 0.817 (worst 0.778), blots  9.0%, colour off 30.5, bare 106.3 px, over 159.8 px
+JOINTS 2|joe|neck|all                                10 joints: likeness 0.802 (worst 0.770), blots 10.9%, colour off 32.4, bare 100.6 px, over 156.2 px
+JOINTS 2|joe|neck|asked                               2 joints: likeness 0.834 (worst 0.818), blots  8.4%, colour off 28.4, bare 111.7 px, over 185.8 px
+JOINTS 2|joe|neck|under 30                            4 joints: likeness 0.779 (worst 0.770), blots 13.8%, colour off 35.2, bare  92.0 px, over 151.0 px
+JOINTS 2|joe|shoulder|30 to 60                        7 joints: likeness 0.769 (worst 0.560), blots  3.5%, colour off 29.3, bare 130.7 px, over 259.9 px
+JOINTS 2|joe|shoulder|60 to 90                        5 joints: likeness 0.868 (worst 0.804), blots  5.1%, colour off 25.4, bare  71.5 px, over 161.4 px
+JOINTS 2|joe|shoulder|90 and over                     6 joints: likeness 0.847 (worst 0.826), blots  1.4%, colour off 26.6, bare  84.7 px, over  77.6 px
+JOINTS 2|joe|shoulder|all                            18 joints: likeness 0.823 (worst 0.560), blots  3.2%, colour off 27.3, bare  98.9 px, over 171.8 px
+JOINTS 2|joe|shoulder|asked                           2 joints: likeness 0.846 (worst 0.839), blots  0.7%, colour off 27.1, bare 107.0 px, over  37.4 px
+JOINTS 2|joe|yoke|all                                 8 joints: likeness 0.821 (worst 0.748), blots  5.5%, colour off 27.0, bare 203.1 px, over 335.4 px; the skin a rigid card would hold 2.2 cm off (5.0 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|joe|yoke|raise                               2 joints: likeness 0.853 (worst 0.837), blots  5.7%, colour off 24.4, bare 131.3 px, over 266.2 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 2|joe|yoke|shrug                               2 joints: likeness 0.853 (worst 0.837), blots  5.7%, colour off 24.4, bare 131.3 px, over 266.2 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 2|joe|yoke|turn                                2 joints: likeness 0.822 (worst 0.799), blots  4.9%, colour off 28.5, bare 222.0 px, over 572.6 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|joe|yoke|twist                               2 joints: likeness 0.756 (worst 0.748), blots  5.6%, colour off 30.8, bare 327.6 px, over 236.6 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|pixel-both|any|60 and over                  11 joints: likeness 0.845 (worst 0.774), blots  6.9%, colour off 22.7, bare  13.9 px, over 413.9 px
+JOINTS 2|pixel-both|neck|30 to 60                     6 joints: likeness 0.904 (worst 0.860), blots  4.8%, colour off 21.4, bare  38.0 px, over 331.9 px
+JOINTS 2|pixel-both|neck|all                         10 joints: likeness 0.884 (worst 0.850), blots  5.5%, colour off 22.3, bare  42.0 px, over 310.9 px
+JOINTS 2|pixel-both|neck|asked                        2 joints: likeness 0.926 (worst 0.925), blots  4.3%, colour off 20.8, bare  49.4 px, over 342.7 px
+JOINTS 2|pixel-both|neck|under 30                     4 joints: likeness 0.855 (worst 0.850), blots  6.7%, colour off 23.5, bare  48.1 px, over 279.5 px
+JOINTS 2|pixel-both|shoulder|30 to 60                 7 joints: likeness 0.785 (worst 0.675), blots  5.6%, colour off 24.2, bare  44.0 px, over 426.6 px
+JOINTS 2|pixel-both|shoulder|60 to 90                 5 joints: likeness 0.838 (worst 0.774), blots  9.7%, colour off 23.7, bare  18.5 px, over 459.6 px
+JOINTS 2|pixel-both|shoulder|90 and over              6 joints: likeness 0.852 (worst 0.830), blots  4.5%, colour off 21.9, bare  10.0 px, over 375.8 px
+JOINTS 2|pixel-both|shoulder|all                     18 joints: likeness 0.822 (worst 0.675), blots  6.4%, colour off 23.3, bare  25.6 px, over 418.8 px
+JOINTS 2|pixel-both|shoulder|asked                    2 joints: likeness 0.847 (worst 0.830), blots  4.1%, colour off 21.5, bare  12.4 px, over 274.5 px
+JOINTS 2|pixel-both|yoke|all                          8 joints: likeness 0.848 (worst 0.753), blots  5.5%, colour off 23.7, bare  72.5 px, over 752.5 px; the skin a rigid card would hold 2.2 cm off (5.0 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|pixel-both|yoke|raise                        2 joints: likeness 0.874 (worst 0.852), blots  5.7%, colour off 23.1, bare  49.8 px, over 713.1 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 2|pixel-both|yoke|shrug                        2 joints: likeness 0.874 (worst 0.852), blots  5.7%, colour off 23.1, bare  49.8 px, over 713.1 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS 2|pixel-both|yoke|turn                         2 joints: likeness 0.873 (worst 0.869), blots  5.1%, colour off 22.2, bare  62.1 px, over 987.4 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS 2|pixel-both|yoke|twist                        2 joints: likeness 0.771 (worst 0.753), blots  5.7%, colour off 26.6, bare 128.2 px, over 596.4 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|joe|any|60 and over                      13 joints: likeness 0.810 (worst 0.763), blots  8.0%, colour off 28.1, bare  15.7 px, over  24.1 px
+JOINTS crew|joe|neck|30 to 60                         6 joints: likeness 0.811 (worst 0.778), blots 13.0%, colour off 32.3, bare  16.9 px, over  39.5 px
+JOINTS crew|joe|neck|all                             12 joints: likeness 0.780 (worst 0.742), blots 14.4%, colour off 34.0, bare  16.1 px, over  37.7 px
+JOINTS crew|joe|neck|asked                            2 joints: likeness 0.812 (worst 0.778), blots 11.4%, colour off 30.0, bare  21.7 px, over  39.8 px
+JOINTS crew|joe|neck|under 30                         6 joints: likeness 0.749 (worst 0.742), blots 15.7%, colour off 35.7, bare  15.3 px, over  36.0 px
+JOINTS crew|joe|shoulder|30 to 60                    11 joints: likeness 0.822 (worst 0.712), blots  6.5%, colour off 28.5, bare  22.3 px, over  62.3 px
+JOINTS crew|joe|shoulder|60 to 90                     7 joints: likeness 0.839 (worst 0.771), blots  9.2%, colour off 27.3, bare  14.4 px, over  28.0 px
+JOINTS crew|joe|shoulder|90 and over                  6 joints: likeness 0.777 (worst 0.763), blots  6.6%, colour off 29.0, bare  17.3 px, over  19.5 px
+JOINTS crew|joe|shoulder|all                         24 joints: likeness 0.816 (worst 0.712), blots  7.3%, colour off 28.3, bare  18.7 px, over  41.6 px
+JOINTS crew|joe|shoulder|asked                        2 joints: likeness 0.781 (worst 0.763), blots  6.0%, colour off 30.1, bare  19.2 px, over  14.3 px
+JOINTS crew|joe|yoke|all                             12 joints: likeness 0.815 (worst 0.757), blots  8.3%, colour off 26.9, bare  36.8 px, over  76.2 px; the skin a rigid card would hold 2.3 cm off (5.1 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|joe|yoke|other                            4 joints: likeness 0.830 (worst 0.793), blots  7.6%, colour off 26.4, bare  35.5 px, over  83.4 px; the skin a rigid card would hold 2.4 cm off (5.5 at worst), what is drawn 0.8 cm (2.1)
+JOINTS crew|joe|yoke|raise                            2 joints: likeness 0.807 (worst 0.784), blots  9.0%, colour off 25.0, bare  29.1 px, over  60.4 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS crew|joe|yoke|shrug                            2 joints: likeness 0.807 (worst 0.784), blots  9.0%, colour off 25.0, bare  29.1 px, over  60.4 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS crew|joe|yoke|turn                             2 joints: likeness 0.848 (worst 0.838), blots  7.7%, colour off 27.6, bare  37.1 px, over 110.3 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|joe|yoke|twist                            2 joints: likeness 0.769 (worst 0.757), blots  8.7%, colour off 30.9, bare  54.5 px, over  59.5 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|pixel-both|any|60 and over               13 joints: likeness 0.785 (worst 0.663), blots 11.9%, colour off 25.6, bare   0.2 px, over 143.9 px
+JOINTS crew|pixel-both|neck|30 to 60                  6 joints: likeness 0.880 (worst 0.822), blots  6.9%, colour off 22.5, bare   2.3 px, over 102.0 px
+JOINTS crew|pixel-both|neck|all                      12 joints: likeness 0.842 (worst 0.788), blots  9.8%, colour off 25.4, bare   3.3 px, over  98.7 px
+JOINTS crew|pixel-both|neck|asked                     2 joints: likeness 0.899 (worst 0.895), blots  5.9%, colour off 21.9, bare   3.5 px, over  97.0 px
+JOINTS crew|pixel-both|neck|under 30                  6 joints: likeness 0.805 (worst 0.788), blots 12.6%, colour off 28.3, bare   4.2 px, over  95.3 px
+JOINTS crew|pixel-both|shoulder|30 to 60             11 joints: likeness 0.782 (worst 0.696), blots  9.5%, colour off 24.7, bare   2.7 px, over 145.2 px
+JOINTS crew|pixel-both|shoulder|60 to 90              7 joints: likeness 0.787 (worst 0.663), blots 13.0%, colour off 26.2, bare   0.4 px, over 148.1 px
+JOINTS crew|pixel-both|shoulder|90 and over           6 joints: likeness 0.782 (worst 0.728), blots 10.7%, colour off 25.0, bare   0.0 px, over 139.0 px
+JOINTS crew|pixel-both|shoulder|all                  24 joints: likeness 0.784 (worst 0.663), blots 10.8%, colour off 25.2, bare   1.4 px, over 144.5 px
+JOINTS crew|pixel-both|shoulder|asked                 2 joints: likeness 0.780 (worst 0.728), blots 11.4%, colour off 25.0, bare   0.0 px, over 102.9 px
+JOINTS crew|pixel-both|yoke|all                      12 joints: likeness 0.825 (worst 0.742), blots  9.5%, colour off 24.9, bare   4.9 px, over 256.6 px; the skin a rigid card would hold 2.3 cm off (5.1 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|pixel-both|yoke|other                     4 joints: likeness 0.837 (worst 0.787), blots  9.3%, colour off 23.8, bare   7.1 px, over 269.9 px; the skin a rigid card would hold 2.4 cm off (5.5 at worst), what is drawn 0.8 cm (2.1)
+JOINTS crew|pixel-both|yoke|raise                     2 joints: likeness 0.824 (worst 0.807), blots 10.6%, colour off 26.0, bare   0.9 px, over 232.8 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS crew|pixel-both|yoke|shrug                     2 joints: likeness 0.824 (worst 0.807), blots 10.6%, colour off 26.0, bare   0.9 px, over 232.8 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS crew|pixel-both|yoke|turn                      2 joints: likeness 0.861 (worst 0.853), blots  9.2%, colour off 23.1, bare   3.5 px, over 321.9 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS crew|pixel-both|yoke|twist                     2 joints: likeness 0.766 (worst 0.742), blots  8.1%, colour off 26.9, bare   9.7 px, over 212.5 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|joe|any|60 and over                      13 joints: likeness 0.855 (worst 0.642), blots  5.3%, colour off 26.1, bare  33.4 px, over  39.6 px
+JOINTS push|joe|neck|30 to 60                         6 joints: likeness 0.764 (worst 0.738), blots 17.1%, colour off 36.1, bare   3.0 px, over  25.4 px
+JOINTS push|joe|neck|all                             12 joints: likeness 0.769 (worst 0.738), blots 18.2%, colour off 37.2, bare  11.6 px, over  50.4 px
+JOINTS push|joe|neck|under 30                         6 joints: likeness 0.774 (worst 0.754), blots 19.4%, colour off 38.3, bare  20.2 px, over  75.3 px
+JOINTS push|joe|shoulder|30 to 60                    11 joints: likeness 0.814 (worst 0.649), blots  7.4%, colour off 28.1, bare  10.2 px, over  26.6 px
+JOINTS push|joe|shoulder|60 to 90                     7 joints: likeness 0.828 (worst 0.642), blots  8.3%, colour off 26.8, bare  31.7 px, over  48.9 px
+JOINTS push|joe|shoulder|90 and over                  6 joints: likeness 0.885 (worst 0.838), blots  1.7%, colour off 25.4, bare  35.5 px, over  28.9 px
+JOINTS push|joe|shoulder|all                         24 joints: likeness 0.836 (worst 0.642), blots  6.2%, colour off 27.0, bare  22.8 px, over  33.7 px
+JOINTS push|joe|yoke|all                             12 joints: likeness 0.821 (worst 0.722), blots  8.4%, colour off 26.1, bare  43.3 px, over  77.3 px; the skin a rigid card would hold 2.3 cm off (5.1 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|joe|yoke|other                            4 joints: likeness 0.840 (worst 0.820), blots  7.4%, colour off 25.6, bare  45.1 px, over  72.3 px; the skin a rigid card would hold 2.4 cm off (5.5 at worst), what is drawn 0.8 cm (2.1)
+JOINTS push|joe|yoke|raise                            2 joints: likeness 0.841 (worst 0.822), blots  8.1%, colour off 23.4, bare  61.2 px, over 107.5 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS push|joe|yoke|shrug                            2 joints: likeness 0.841 (worst 0.822), blots  8.1%, colour off 23.4, bare  61.2 px, over 107.5 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS push|joe|yoke|turn                             2 joints: likeness 0.833 (worst 0.820), blots  8.2%, colour off 27.0, bare  16.5 px, over  60.5 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|joe|yoke|twist                            2 joints: likeness 0.731 (worst 0.722), blots 11.3%, colour off 31.8, bare  30.4 px, over  43.5 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|pixel-both|any|60 and over               13 joints: likeness 0.823 (worst 0.585), blots 11.3%, colour off 25.2, bare   6.6 px, over 215.7 px
+JOINTS push|pixel-both|neck|30 to 60                  6 joints: likeness 0.839 (worst 0.791), blots 10.5%, colour off 27.6, bare   0.6 px, over  65.0 px
+JOINTS push|pixel-both|neck|all                      12 joints: likeness 0.827 (worst 0.781), blots  9.4%, colour off 26.4, bare  10.6 px, over  99.8 px
+JOINTS push|pixel-both|neck|under 30                  6 joints: likeness 0.815 (worst 0.781), blots  8.3%, colour off 25.2, bare  20.6 px, over 134.7 px
+JOINTS push|pixel-both|shoulder|30 to 60             11 joints: likeness 0.807 (worst 0.671), blots 10.7%, colour off 24.4, bare   0.3 px, over  98.9 px
+JOINTS push|pixel-both|shoulder|60 to 90              7 joints: likeness 0.789 (worst 0.585), blots 14.1%, colour off 27.0, bare   6.2 px, over 220.1 px
+JOINTS push|pixel-both|shoulder|90 and over           6 joints: likeness 0.863 (worst 0.846), blots  8.1%, colour off 23.1, bare   7.2 px, over 210.6 px
+JOINTS push|pixel-both|shoulder|all                  24 joints: likeness 0.815 (worst 0.585), blots 11.0%, colour off 24.8, bare   3.8 px, over 162.2 px
+JOINTS push|pixel-both|yoke|all                      12 joints: likeness 0.840 (worst 0.744), blots  9.7%, colour off 24.9, bare  15.2 px, over 271.2 px; the skin a rigid card would hold 2.3 cm off (5.1 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|pixel-both|yoke|other                     4 joints: likeness 0.854 (worst 0.826), blots  9.6%, colour off 24.1, bare  16.6 px, over 267.0 px; the skin a rigid card would hold 2.4 cm off (5.5 at worst), what is drawn 0.8 cm (2.1)
+JOINTS push|pixel-both|yoke|raise                     2 joints: likeness 0.857 (worst 0.848), blots  8.7%, colour off 24.7, bare  27.2 px, over 354.6 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS push|pixel-both|yoke|shrug                     2 joints: likeness 0.857 (worst 0.848), blots  8.7%, colour off 24.7, bare  27.2 px, over 354.6 px; the skin a rigid card would hold 2.3 cm off (5.3 at worst), what is drawn 0.8 cm (2.3)
+JOINTS push|pixel-both|yoke|turn                      2 joints: likeness 0.861 (worst 0.845), blots 10.5%, colour off 23.8, bare   0.9 px, over 238.3 px; the skin a rigid card would hold 2.7 cm off (5.7 at worst), what is drawn 0.8 cm (2.2)
+JOINTS push|pixel-both|yoke|twist                     2 joints: likeness 0.759 (worst 0.744), blots 10.9%, colour off 27.9, bare   2.8 px, over 145.5 px; the skin a rigid card would hold 1.6 cm off (3.5 at worst), what is drawn 0.8 cm (2.2)

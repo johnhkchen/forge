@@ -30,9 +30,7 @@ spine, chest and head): that is how the skin under an arm goes up with the arm. 
 anything of the other's further than --held rings from the joint (1.35: the shoulder's zone, where a piece of the
 model is drawn and both cards step aside): an arm swung overhead carried what its card took from the chest round
 with it, and the side of her top stood in the air above her shoulder (README: "Shoulders that hold"). --lap 0 cuts the old way
-instead: only that last rule, with nothing evened out. A character of hard parts (every point of it follows one bone:
-a robot) laps a twentieth of a ring and takes nothing by pull, unless told: none of it stretches over a joint, and
-what its arm's card took of its chest went wherever the arm went (README: "Cards that hold together").
+instead: only that last rule, with nothing evened out.
 
 The line round a part. Every part is pictured with its own ink line all the way round it, and the line's
 pixels are marked in the data sheet. Drawn at the surface's own depth such a line crosses the figure at every
@@ -260,14 +258,6 @@ def groups_of(obj, folds, dress=None):
 def parts_with(dress):
     """The parts, and the dress's if there is one: it rides the bone its chains hang from."""
     return PARTS + ([("dress", [dress["root"]] + dress["bones"])] if dress else [])
-
-
-HARD_LAP = 0.05  # a character of hard parts laps this little of a ring: nothing of it stretches over a joint
-
-
-def hard(objects):
-    """Whether every point of some meshes follows one bone and no more: a character of hard parts (rig.py: "rigid")."""
-    return all(sum(1 for g in v.groups if g.weight > 1e-3) == 1 for obj in objects for v in obj.data.vertices)
 
 
 def cut(objects, rig, overlap, trunk_overlap, dress=None):
@@ -743,17 +733,6 @@ def main():
     out_to = {}  # for each part, the matrix from its bone's frame back to the model as it stands here
     whole_triangles = sum(len(p.vertices) - 2 for o in bodies for p in o.data.polygons)
 
-    # A character of hard parts borrows next to nothing from next door. A lap is skin that stretches a little over a
-    # joint; a robot has none, and whatever an arm's card took of the chest stayed chest-coloured and went up with
-    # the arm. So its laps are a sliver (enough that the ball in each joint is still made), and nothing is taken
-    # by pull. --lap, --overlap and --trunk-overlap, when given, are as given.
-    stiff = hard(bodies)
-    if stiff:
-        lap = lap if "--lap" in args else min(lap, HARD_LAP)
-        overlap = overlap if "--overlap" in args else 1.1
-        trunk_overlap = trunk_overlap if "--trunk-overlap" in args else 1.1
-        print("IMPOSTOR a hard character, every point on one bone: laps of %g of a ring, nothing taken by pull" % lap, flush=True)
-
     # The parts, each in its bone's own frame.
     if lap > 0:
         chosen, own, joints = cut_round(bodies, rig, posed, lap, smooth_m, ball, overlap, trunk_overlap, dress=dress, held=held)
@@ -897,7 +876,7 @@ def main():
         peeled(mat, peel)
     last = {}  # the layer just pictured, for the one behind it: {part: (how high each pixel stands, where there is one)}
 
-    card = {"format": "forge-impostor/1", "source": os.path.basename(source), "profile": profile, "look": look, "nearest": look == "pixel", "plays": flag("--plays", profile), "title": flag("--title", ""), "px_per_m": ppm, "ink_m": ink_m, "overlap": overlap, "trunk_overlap": trunk_overlap, **({"hard": True} if stiff else {}), "arms_lowered_deg": lowered,
+    card = {"format": "forge-impostor/1", "source": os.path.basename(source), "profile": profile, "look": look, "nearest": look == "pixel", "plays": flag("--plays", profile), "title": flag("--title", ""), "px_per_m": ppm, "ink_m": ink_m, "overlap": overlap, "trunk_overlap": trunk_overlap, "arms_lowered_deg": lowered,
             "cut": dict({"lap": lap, "smooth_m": smooth_m, "ball": ball}, **({"held": held} if held > 0 else {})) if lap > 0 else None, "joints": joints, **({"bent": {"joints": bent}} if bent else {}), "line_marked": True, "layers": layers, **({"eyes": {"deg": list(BEHIND_TILTS), "round": BEHIND_AROUND}} if layers > 1 else {}), "line_back_m": impostor.LINE_BACK_M, "creases": creases if look == "pixel" else None, "head_colours": head_colours,
             "light": list(impostor.LIGHT), "shade": [list(s) for s in impostor.SHADE], "edges": list(impostor.EDGES),
             "march": {"px": impostor.MARCH_PX, "max": impostor.MARCH_MAX, "refine": impostor.REFINE, "wall_m": impostor.WALL_M}, "blend_deg": impostor.BLEND_DEG, "hold_deg": impostor.HOLD_DEG,

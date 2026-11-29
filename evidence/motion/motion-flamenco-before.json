@@ -1,0 +1,247 @@
+{
+ "run": "2026-11-20T18-10-09-flamenco-dancer",
+ "folder": "detailed-impostor-comic-layered-necked",
+ "size": [
+  480,
+  540
+ ],
+ "every_s": 0.25,
+ "clips": {
+  "screen-reach-up": {
+   "seconds": 5.97,
+   "eyes": {
+    "front": {
+     "frames": 24,
+     "torn": {
+      "middle": 20.56,
+      "mean": 20.71,
+      "worst": 21.68,
+      "worst_at_s": 0.0
+     },
+     "bare": {
+      "middle": 7.07,
+      "mean": 6.98,
+      "worst": 7.2,
+      "worst_at_s": 5.5
+     },
+     "over": {
+      "middle": 0.43,
+      "mean": 0.47,
+      "worst": 0.76,
+      "worst_at_s": 5.25
+     },
+     "wrong": {
+      "middle": 12.99,
+      "mean": 13.25,
+      "worst": 14.68,
+      "worst_at_s": 0.0
+     },
+     "outline": {
+      "mean": 0.9258,
+      "worst": 0.9225,
+      "worst_at_s": 5.25
+     }
+    },
+    "quarter": {
+     "frames": 24,
+     "torn": {
+      "middle": 21.47,
+      "mean": 21.64,
+      "worst": 22.77,
+      "worst_at_s": 0.0
+     },
+     "bare": {
+      "middle": 6.84,
+      "mean": 6.73,
+      "worst": 6.97,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 0.58,
+      "mean": 0.6,
+      "worst": 0.8,
+      "worst_at_s": 1.25
+     },
+     "wrong": {
+      "middle": 14.01,
+      "mean": 14.3,
+      "worst": 15.91,
+      "worst_at_s": 0.0
+     },
+     "outline": {
+      "mean": 0.9271,
+      "worst": 0.9233,
+      "worst_at_s": 1.0
+     }
+    }
+   }
+  },
+  "screen-wave-left": {
+   "seconds": 4.97,
+   "eyes": {
+    "front": {
+     "frames": 20,
+     "torn": {
+      "middle": 20.52,
+      "mean": 20.45,
+      "worst": 21.04,
+      "worst_at_s": 3.75
+     },
+     "bare": {
+      "middle": 6.24,
+      "mean": 6.23,
+      "worst": 6.49,
+      "worst_at_s": 1.5
+     },
+     "over": {
+      "middle": 0.68,
+      "mean": 0.69,
+      "worst": 0.85,
+      "worst_at_s": 0.0
+     },
+     "wrong": {
+      "middle": 13.44,
+      "mean": 13.53,
+      "worst": 14.2,
+      "worst_at_s": 3.0
+     },
+     "outline": {
+      "mean": 0.9312,
+      "worst": 0.9289,
+      "worst_at_s": 2.0
+     }
+    },
+    "quarter": {
+     "frames": 20,
+     "torn": {
+      "middle": 21.39,
+      "mean": 21.58,
+      "worst": 22.74,
+      "worst_at_s": 2.0
+     },
+     "bare": {
+      "middle": 6.12,
+      "mean": 6.15,
+      "worst": 6.58,
+      "worst_at_s": 2.5
+     },
+     "over": {
+      "middle": 0.58,
+      "mean": 0.6,
+      "worst": 0.9,
+      "worst_at_s": 2.0
+     },
+     "wrong": {
+      "middle": 14.74,
+      "mean": 14.83,
+      "worst": 15.77,
+      "worst_at_s": 1.75
+     },
+     "outline": {
+      "mean": 0.9329,
+      "worst": 0.927,
+      "worst_at_s": 2.0
+     }
+    }
+   }
+  },
+  "screen-kick": {
+   "seconds": 4.97,
+   "eyes": {
+    "front": {
+     "frames": 20,
+     "torn": {
+      "middle": 23.58,
+      "mean": 23.41,
+      "worst": 26.49,
+      "worst_at_s": 1.5
+     },
+     "bare": {
+      "middle": 6.51,
+      "mean": 6.41,
+      "worst": 6.81,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 0.46,
+      "mean": 0.52,
+      "worst": 1.02,
+      "worst_at_s": 1.25
+     },
+     "wrong": {
+      "middle": 16.61,
+      "mean": 16.48,
+      "worst": 19.4,
+      "worst_at_s": 1.5
+     },
+     "outline": {
+      "mean": 0.9311,
+      "worst": 0.9259,
+      "worst_at_s": 1.75
+     }
+    },
+    "quarter": {
+     "frames": 20,
+     "torn": {
+      "middle": 24.03,
+      "mean": 23.93,
+      "worst": 25.88,
+      "worst_at_s": 1.0
+     },
+     "bare": {
+      "middle": 7.18,
+      "mean": 6.94,
+      "worst": 7.63,
+      "worst_at_s": 1.0
+     },
+     "over": {
+      "middle": 0.55,
+      "mean": 0.6,
+      "worst": 0.97,
+      "worst_at_s": 1.25
+     },
+     "wrong": {
+      "middle": 16.31,
+      "mean": 16.39,
+      "worst": 17.77,
+      "worst_at_s": 1.5
+     },
+     "outline": {
+      "mean": 0.925,
+      "worst": 0.9178,
+      "worst_at_s": 1.0
+     }
+    }
+   }
+  }
+ },
+ "torn": {
+  "middle": 21.43,
+  "mean": 21.9,
+  "p90": 24.06,
+  "worst": 26.49
+ },
+ "bare": {
+  "middle": 6.57,
+  "mean": 6.59,
+  "p90": 7.14,
+  "worst": 7.63
+ },
+ "over": {
+  "middle": 0.56,
+  "mean": 0.58,
+  "p90": 0.75,
+  "worst": 1.02
+ },
+ "wrong": {
+  "middle": 14.35,
+  "mean": 14.73,
+  "p90": 16.62,
+  "worst": 19.4
+ },
+ "outline": {
+  "mean": 0.9287,
+  "worst": 0.9178
+ },
+ "seconds": 167.8
+}

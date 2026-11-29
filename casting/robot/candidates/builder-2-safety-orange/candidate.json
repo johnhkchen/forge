@@ -30,6 +30,15 @@
       "answers": [
         2
       ]
+    },
+    {
+      "n": 4,
+      "run": "2026-11-26T23-31-40-builder-robot-safety-orange",
+      "made": "2026-11-28",
+      "how": "The same build, taped and judged again for notes 3.",
+      "answers": [
+        3
+      ]
     }
   ],
   "notes": [
@@ -48,6 +57,14 @@
       "text": "These models are quite messy (the cards page: flat cards and the real model).",
       "at": "2026-11-28 16:37",
       "answered_by": 3
+    },
+    {
+      "id": 3,
+      "take": 3,
+      "about": "cards",
+      "text": "There's a lot of tearing in the flat cards when he moves (an arm raised across the face). Make the card bakes much cleaner.",
+      "at": "2026-11-28 17:47",
+      "answered_by": 4
     }
   ],
   "colourway": "safety-orange",

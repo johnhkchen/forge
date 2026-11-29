@@ -454,7 +454,12 @@ an animation made for one fits all:
   with `"weights": "rigid"`: by piece as above, but every point follows
   exactly one bone, the nearest of its own limb or the trunk, and a trunk
   piece, or a belt around both legs, only the trunk's (a belt beside a
-  hanging hand never follows the arm, nor a stride tear it). Nothing
+  hanging hand never follows the arm, nor a stride tear it). A piece
+  that reaches across the middle of the body is the trunk's whatever
+  bone its points are nearest, and a piece is a limb's only if one of
+  that limb's bones runs through it or within a twentieth of the height
+  of it: a wide chest has both collar bones inside it and went to one
+  arm, and a dial on its front went with a collar bone. Nothing
   bends inside a part; the crease is at the joint, where the ball covers it.
   `rig_detailed.py` reads the same flag and gives each point of the
   detailed mesh one bone too, so a card of the forearm is the forearm alone.

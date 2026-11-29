@@ -1787,6 +1787,95 @@ In "Pixels, both" the same way round: neck and shoulders 0.68 to 0.77 from 1 m, 
 
 Pictures (`exports/omni/groove-flamenco/armpit/`, out of git): `first.png`, `middle.png`, `last.png` are the push-in in bold ink as cards. `raise-last-*-before-after.png` are close on the raised shoulder at the last raise (13.96 s), `raise-both-*` with both arms up (10.75 s), and `neck-last-*` close on the neck, each in bold ink and in "Pixels, both", with before ("No flaps") on the left, taken off the watch page. `evidence/armpit/before-who-*` and `after-who-*` are the judge's own: the real model, bold ink, what draws every pixel, and what is bare (blue) and sticks out (red), at the raises and the head turns, from the push-in camera, the crew camera, 2 m and 1 m.
 
+## Cards that hold together
+
+The builder robot's cards tore when he moved: with an arm raised across his face there were orange streaks over his chest and visor, grey slabs over his head and a ragged outline, in every look (the pixel looks only made it plainer). Four things were suspected. They were measured before anything was changed, and the biggest cause was none of the four.
+
+```
+just impostor-motion runs/<character> after evidence/motion --stills worst    # the whole figure through its own clips, cards against the model, no browser
+just tidy runs/<robot> walk run rom && just screen-play runs/<robot> --again    # a robot rigged again (the fix is in the rig)
+just impostor-detailed runs/<character> lowpoly                                 # its cards again, each part from 42 directions
+```
+
+**A judge for the whole figure in motion** (`scripts/impostor/judge_motion.py`, `just impostor-motion`). The other judges look closely at the joints in the crew's dance. This one plays a character's own clips (the warm-up, reach up, wave, kick) and every half second (every quarter, for the numbers here) draws the figure as cards and as the model the cards were pictured from, from the same eye. It counts, as shares of the body in the picture: what the cards leave **bare**, what they draw **outside** it, and what they draw in the **wrong colour** (a scrap of one part lying on another). The three together are "torn". The model's own ink lines count as wrong colour wherever the cards draw none, so a clean figure still scores 8 to 10; the dancer's ruffled skirt, all lines, scores 20. It is for before and after, not for one number.
+
+**What the suspects came to** (the warm-up and reach up from the front, twice a second, the cards without the pieces in their joints; torn at a middle frame and at the worst; `--views`, `--no-depth`, `--around` and a bake with no laps tell them apart):
+
+| tried | builder | Lincoln |
+|---|---|---|
+| as it was | 18.0, worst 25.6 | 11.9, worst 20.6 |
+| every picture laid flat, no depth | 32.1, worst 39.4 | 22.9, worst 30.6 |
+| 62 pictures a part for 26 | 16.1, worst 25.1 | 10.5, worst 15.4 |
+| the next two pictures drawn behind the nearest | 17.6, worst 24.6 | 11.5, worst 17.9 |
+| nothing borrowed from the part next door | 15.8, worst 26.0 | 11.4, worst 20.0 |
+| the pieces in the joints left out | 18.0 for 20.0 with them | |
+
+- **The depth search was not failing.** Without it everything is twice as bad. A big depth range (an arm in front of the face, a hat brim) is not what tore.
+- **Cards crossing each other were not it either**, nor what a card borrows from next door: a point or two.
+- **The pixel looks only show it up.** The same streaks are in the comic look, smooth.
+- **Too few pictures was real, for one thing only: a limb pointed at the eye.** Lincoln's worst frame is both arms held out at the camera. Between the picture taken straight down a bone and the next ring of pictures there were 45 degrees, and a forearm seen from between them came out as fragments.
+- **The builder's was his skeleton's pull.** A hard character is rigged piece by piece, each piece going to the limb most of its points are nearest. A wide chest has both collar bones inside it, most of its points are nearer one of them than the spine, and the vote gave the whole chest piece to the right arm. So the right half of his chest, and of his belt, followed his right arm; the left half stayed with the spine. The detailed model takes its pull from the tidy one, the cards are cut by that pull, and his right upper arm's card was a small grey shoulder with a ragged orange slab of chest three times its size attached, which went up over his face with the arm. Rigged right, with nothing else changed, he went from 20.0 to 15.6 torn at a middle frame and 28.1 to 20.8 at the worst. His dial, fixed to the front of his chest, followed his left collar bone the same way.
+
+**What was done.**
+
+- **A hard chest stays the trunk's** (`.claude/skills/tidy-mesh/scripts/rig.py`: piece_weights, `"weights": "rigid"` only). A hard piece that reaches across the middle of the body is the trunk's whatever the vote says. And a hard piece is a limb's only if one of that limb's bones runs through it, or within a twentieth of the character's height of it: a dial, a badge or a pouch on a wide body is nearer an arm than the spine and is still not the arm's. Soft characters are rigged as before.
+- **42 pictures a part** (`impostor.py`: VIEW_SETS; `just impostor-detailed`, `impostor-layered` and the casting office bake with it). The 26 and one ring more near each end of the bone, 22.5 degrees off it. An eye near a bone's own line is then at most 17 degrees from a picture, where it was 24. It mends what 62 mended at Lincoln's worst frame, for less.
+- **Nothing in how a card is drawn was changed.** The pages, the watch page and the tag field read the new sheets as they read the old.
+
+**What it costs.** Half as much again to hold and to fetch, a little more to bake:
+
+| who | to fetch, comic sheet and pieces | held in memory | "Pixels, both" to fetch | held |
+|---|---|---|---|---|
+| builder | 8.4 to 12.2 MB | 31.3 to 43.6 MB | 2.6 to 3.5 MB | 11.4 to 16.4 MB |
+| tin toy 2 | 5.2 to 8.3 | 20.2 to 33.2 | 1.7 to 2.6 | 9.3 to 15.3 |
+| Lincoln | 5.1 to 7.4 | 16.0 to 24.1 | 1.5 to 2.0 | 4.9 to 7.3 |
+| Roosevelt | 5.0 to 7.3 | 17.9 to 25.4 | 1.5 to 2.1 | 6.0 to 8.3 |
+| the dancer | 6.7 to 9.6 | 21.3 to 32.2 | 2.2 to 2.9 | 6.4 to 9.5 |
+| the ninja | 6.2 to 9.0 | 20.9 to 30.7 | 1.8 to 2.5 | 6.7 to 9.8 |
+
+A sheet takes a little longer to bake. Nothing more is drawn a frame: a card still shows one picture.
+
+**What it mends** (`evidence/motion/`: `motion-<who>-before.json` and `-after.json`, the worst frame of every clip and eye as `before-*` and `after-*`; four clips, two eyes, every quarter second; torn, of the body):
+
+| who | at a middle frame | nine frames in ten under | the worst frame | wrong colour, a mean frame |
+|---|---|---|---|---|
+| builder | 19.7 to 15.3 | 25.9 to 17.5 | 28.3 to 20.9 | 14.9 to 11.5 |
+| tin toy 2 | 12.7 to 12.7 | 17.9 to 17.8 | 20.4 to 20.1 | 7.8 to 7.7 |
+| Lincoln | 13.7 to 13.7 | 15.1 to 15.1 | 21.3 to 17.9 | 7.9 to 7.8 |
+| Roosevelt (warm-up only) | 8.6 to 8.5 | 10.5 to 9.7 | 12.8 to 11.8 | 3.3 to 3.0 |
+| the dancer (no warm-up) | 21.4 to 21.5 | 24.1 to 24.2 | 26.5 to 26.6 | 14.7 to 14.9 |
+| the ninja | 9.4 to 9.4 | 11.3 to 11.2 | 16.5 to 16.5 | 2.4 to 2.4 |
+
+- **The builder** is better in every clip from both eyes: reaching up, 27.3 to 16.3 at a middle frame. Of the 4.4 points, the rig is nearly all (20.0 to 15.6 on the old 26 pictures).
+- **Lincoln's worst frame**, arms out at the camera, 21.3 to 17.9: his forearms are whole. **Roosevelt's** the same moment, 12.8 to 11.8. Nothing else of theirs moved, and nothing got worse by more than 0.2.
+- **The tin toy, the dancer and the ninja are as they were.** The tin toy's rig had no such fault (it comes out the same, point for point), and none of their clips points a limb at these two eyes for long.
+
+The joints close up, in the crew's dance (`casting.py judge`, take 3 to take 4 of each robot; `crew-joints-*.log`, `crew-seams-*.log` for Lincoln and Roosevelt, `dancer-shoulders-*.log` for her; likeness, 1 is the model's own light and dark):
+
+| who | bold ink, all joints | ... shoulders | "Pixels, both", all | ... shoulders |
+|---|---|---|---|---|
+| builder | 0.445 to 0.497 | 0.396 to 0.507 | 0.524 to 0.588 | 0.456 to 0.626 |
+| tin toy 2 | 0.674 to 0.671 | 0.592 to 0.577 | 0.653 to 0.631 | 0.628 to 0.584 |
+| Lincoln and Roosevelt, crew camera | | 0.568 to 0.627 | | 0.588 to 0.647 |
+| ... from 1 m | | 0.688 to 0.765 | | 0.703 to 0.769 |
+| the dancer, crew camera | | 0.817 to 0.816 | | 0.787 to 0.784 |
+
+- **The tin toy lost a little** in "Pixels, both" (knees 0.795 to 0.744, shoulders 0.628 to 0.584), with only the pictures changed. In bold ink it is level. It was not run down.
+- **Lincoln's and Roosevelt's elbows, hips and knees** are within 0.01 either way. Their seams: what sticks out is down (239 to 204 pixels a picture in the comic look through the crew camera, 1,376 to 1,051 close up), dark lines down (241 to 187), see-through level (87 to 91). Walking, bold ink's dark line went up (72 to 107 pixels a picture) and see-through a little (46 to 52).
+- **The dancer** is within 0.005 everywhere.
+
+Pictures (`evidence/motion/page-*-before-after.png`, the cards page itself, before above and after below): the builder 3.1 s into his warm-up, an arm across his face, in "Pixels, both", "Pixels, on screen" and the comic look; 2.8 s, both hands at his head; Lincoln 7 s into his, arms out at the camera.
+
+**What it does not do.**
+
+- **The model the judge compares with is itself torn at a hard character's joints.** Every point of a robot follows one bone, so a face whose corners follow two is pulled out between them: black shards across the builder's waist and under his arms on the real model, in every pose that bends him. The cards have fewer of them than the model does, and the judge counts that against the cards. A robot's trunk wants to be one hard piece, or cut where its plates meet; that is the rig's to do.
+- **A hard character still gets pieces of the model in its joints**, which are those same stretched faces. Leaving them out was tried, with a sliver of lap in place of the usual: the whole figure in motion scored better (the builder 15.3 to 11.3 at a middle frame, the tin toy 12.7 to 10.0), and the joints close up scored worse on the tin toy (shoulders 0.59 to 0.41 in bold ink: speckled caps where the pieces had been smooth, since his shoulder balls ride collar bones that have no card of their own, and the edge of each card a scratch across his chest). So they stay. The builder's hips and knees did better without theirs (0.49 to 0.55 and 0.49 to 0.51); `scripts/impostor/joints.json` can leave a joint to its cards one character at a time, and that was not gone through.
+- **A hat behind its own brim.** When the builder looks up, most of his hat is missing: the eye is under the brim and the nearest picture was taken from further under. Layers bring back a fringe of it. Drawing the next picture behind the nearest brings back more (worst frame 19.7 to 16.4) and was set down before for speckling faces ("From more angles").
+- **What a card borrows from next door still goes where the card goes.** On Lincoln it is a point and a half of wrong colour, against a point or two of bare joint without it. A borrowed scrap that let go once its owner had carried it too far would keep both; it needs each sheet pixel to say whose it is.
+- **The extra pictures are bought for every part alike**, and it is the limbs that need them. The trunk and the head are most of a sheet. Giving the new rings to the limbs only would cost perhaps a fifth more, not a half.
+- **Roosevelt was baked with today's cut**, which he had not been since "Shoulders that hold". So some of what the crew's shoulders gained is that, and not the pictures.
+- **No phone has run it**, and 42 pictures a part were not timed on one.
+
 ## Fabric
 
 Cloth had been mended one case at a time: a piece for the dancer's skirt on her cards, a fix that kept her legs under it for one dance, a collar held back in the neck's piece, and a known fault on the villager's tunic. Now any hanging garment is one of a few kinds, every motion that goes onto a character ends in the same fabric step, and that step simulates the garment as cloth.
