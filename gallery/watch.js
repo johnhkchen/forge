@@ -220,7 +220,7 @@ class TakeViewer {
     const model = (models.find((m) => m.id === "detailed") || models[0]).id; // the detailed model's cards when there are some
     const folder = `runs/${encodeURIComponent(actor.run.id)}/${bakedFor(actor.run, this.look, model).folder}`;
     // what this look does with the sheet's ink line: a shell behind the surface, or one line on the finished picture
-    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => [quad, ...(actor.fills?.[p] || [])].forEach((one) => { one.material.uniforms.line.value = told.line; one.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; })); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
+    const line = () => { const told = cardLine(actor.card, this.look); actor.quads.forEach((quad, p) => [quad, ...(actor.fills?.[p] || [])].forEach((one) => { one.material.uniforms.line.value = told.line; one.material.uniforms.lentMarked.value = actor.card.lent_marked ? 1 : 0; one.material.uniforms.who.value = told.ids ? cardNumber(who, p) : 1; })); if (actor.dots) actor.dots.material.uniforms.who.value = actor.quads[actor.dots.userData.part].material.uniforms.who.value; };
     if (folder === actor.folder) { line(); return; }
     actor.folder = folder;
     const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());

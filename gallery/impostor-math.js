@@ -175,6 +175,15 @@ export function corners(card, cell, pxPerM, relief = true) {
   return { sheet, world: sheet.map(([x, y]) => add(card.head, scale(add(scale(card.e2, x), scale(card.e1, y)), card.size))) };
 }
 
+// Borrowed skin. A part's pictures hold some of the part next door (the lap that keeps a bent joint shut), and a
+// sheet baked since "A dial drawn once" marks those pixels: on the colour sheet they are LENT.under solid or less
+// (and there at all), where the part's own are 1. Borrowed skin is right only while the joint is as it was cut. Turn
+// the joint and it goes with the wrong bone: a dial on the chest, borrowed by the spine's card and by the hips', was
+// drawn three times as he leaned. So a borrowed pixel stands LENT.backM behind where it is (CARD_FRAGMENT): wherever
+// any part's own skin is, that shows, and borrowed skin shows only through the gap a bent joint opens, which is what
+// it is for. (impostor.py: LENT_UNDER, LENT_BACK_M; bake_impostor.py: LENT_ALPHA.)
+export const LENT = { under: 0.9, backM: 0.04 }; // (less far back than a part's ink line stands, impostor.py: LINE_BACK_M: borrowed skin is also what covers that line where two parts meet)
+
 // Filling a bent joint. Where two parts meet, a bend opens the figure: each card's picture never saw what lies
 // beyond its own edge there, and the open end of a limb shows as a hollow. Two things mend it, both in the card's
 // shader (CARD_FRAGMENT):

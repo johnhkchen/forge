@@ -63,6 +63,8 @@ BALL_BACK_M = 0.01   # two parts both draw the ball of the joint between them, e
 ZONE_CORE = 0.6      # inside a joint's zone a card still shows what lies within this share of the ring's radius of its own bone's line (an arm inside a wide cuff): the piece of the model there is one skin, the outside one
 ZONE_BACK_M = 0.03   # ... standing this far back, so the piece covers it wherever the piece is
 BALLS_A_PART = 4     # a part meets at most this many others (a chest: the spine, the head and two arms)
+LENT_UNDER = 0.9     # a pixel of the colour sheet less solid than this (and there at all) is skin the part borrowed from next door (bake_impostor.py: LENT_ALPHA; a sheet baked before "A dial drawn once" marks none)
+LENT_BACK_M = 0.04   # ... and it stands this far behind where it is: wherever any part's own skin is, that shows, and borrowed skin only through the gap a bent joint opens. Less than LINE_BACK_M: borrowed skin is also what covers the ink line round the part next door, where the two meet
 BLEND_DEG = 7.0      # two views are mixed when the eye is within this of the line between them
 HOLD_DEG = 2.5       # a view is kept until another is nearer by this much (stops flicker on the line)
 INK = (0.11, 0.09, 0.13)  # the ink line's colour, as it looks on screen
@@ -888,6 +890,7 @@ def card_pixels(character, part, view_index, card, eye, relief=True, line="shell
     tu, tv = (fu - iu)[..., None], (fv - iv)[..., None]
     grab = lambda a, b: character.colour[np.clip(b, 0, sheet_tall - 1), np.clip(a, 0, sheet_wide - 1)]
     rgba = (grab(iu, iv) * (1 - tu) + grab(iu + 1, iv) * tu) * (1 - tv) + (grab(iu, iv + 1) * (1 - tu) + grab(iu + 1, iv + 1) * tu) * tv
+    whose = grab(np.floor(u).astype(int), np.floor(v).astype(int))[..., 3]  # (the one pixel it falls in says whose skin this is: smoothed, a part's own edge would read as borrowed)
     if relief and hidden:
         # At the edge of a layer behind, smoothing mixes in the empty pixels beside it and the cover falls under a
         # half: the pixel would be dropped, and a hole left where the first layer alone had gone on and found
@@ -929,7 +932,11 @@ def card_pixels(character, part, view_index, card, eye, relief=True, line="shell
     ahead = -((point - eye.at) @ eye.turn[:, 2])
     if within is not None:  # a joint's own card (pictured bent) shows only what is in its zone and a little past it
         inside = inside & (((point - within[0]) ** 2).sum(axis=-1) < within[1] * within[1])
-    stood_back = np.zeros(out.shape)
+    # borrowed skin stands behind any part's own (LENT_BACK_M): a dial the spine's card borrowed from the chest is
+    # hidden by the chest wherever the chest is, however the spine has carried it
+    stood_back = np.where(inside & (whose < LENT_UNDER) & (whose > 0.5) & ~inked, LENT_BACK_M * card["size"], 0.0)
+    if character.card.get("lent_marked"):  # (and a part's ink line stands as much further back: borrowed skin is what covered it where two parts meet)
+        stood_back = np.where(inside & inked, LENT_BACK_M * card["size"], stood_back)
     for centre, _, _, _, _, (zone, core) in balls:  # inside a joint's zone the piece of the model there is what shows (part_zones)
         if zone > 0.0:
             off = point - centre

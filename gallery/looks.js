@@ -78,11 +78,15 @@ const MEET = [["hips", "spine"], ["spine", "chest"], ["chest", "head"], ...["_l"
 export const JOINED = PART_NAMES.map((name, a) => MEET.reduce((bits, [x, y]) => bits | (x === name ? 1 << PART_NAMES.indexOf(y) : y === name ? 1 << PART_NAMES.indexOf(x) : 0), 1 << a));
 
 // The models a run's cards were pictured from: the rigged version itself first ("painted"), then any other model
-// given its skeleton (the detailed mesh). Each has a name for the page.
+// given its skeleton (the detailed mesh). Each has a name for the page. A block-out pictured as itself (a robot's
+// low-poly or mid-poly) is the second choice where there are cards of the detailed model too: the pages open on the
+// detailed ones, as the watch page and the casting judges read them.
+const BLOCK_OUTS = { lowpoly: "Low-poly model", midpoly: "Mid-poly model" };
 export function modelsOf(run) {
   const seen = new Map();
-  for (const c of run.cards) if (!seen.has(c.profile)) seen.set(c.profile, { id: c.profile, name: c.title || `${c.profile[0].toUpperCase()}${c.profile.slice(1)} model`, own: c.plays === c.profile });
-  return [...seen.values()].sort((a, b) => Number(b.own) - Number(a.own));
+  for (const c of run.cards) if (!seen.has(c.profile)) seen.set(c.profile, { id: c.profile, name: c.title || BLOCK_OUTS[c.profile] || `${c.profile[0].toUpperCase()}${c.profile.slice(1)} model`, own: c.plays === c.profile });
+  const detailed = seen.has("detailed"), first = (m) => Number(m.own && !(detailed && m.id in BLOCK_OUTS));
+  return [...seen.values()].sort((a, b) => first(b) - first(a) || Number(b.id === "detailed") - Number(a.id === "detailed"));
 }
 
 // Which of a run's baked card sets a look reads, for one model: the look's own ("...-impostor-pixel"; for pixel

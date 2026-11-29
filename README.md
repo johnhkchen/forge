@@ -1996,6 +1996,20 @@ Faces and joints with heads filled (`crew-faces-fill.log` to `crew-faces-fill-he
 - **A face seen edge on by every picture within 50 degrees is still a smear.** More pictures round the bone's side (12 for 8) would see the builder's dial from 30 degrees off, not 45; 62 pictures a part were counted in "Cards that hold together" and cost twice the memory.
 - **Bold ink shows a few dark specks at the rim of a robot's eye** with the head filled (`page-faces-*`), where a filler's edge and the card's meet.
 
+## A dial drawn once
+
+Close up from the front, the builder's chest dial was drawn about three times, smeared together.
+
+**What it was.** Not the fill (`?around=off` shows it the same) and not the joint pieces (`?joints=cards` the same). The dial sits where his chest meets his spine, and each part's pictures hold some of the part next door, the lap that keeps a bent joint shut. So the chest's card has the dial, the spine's card has a borrowed copy and the hips' card a part of one (`evidence/motion/page-builder-dial-close-*.png`, last row: the chest's card alone, the spine's alone). Borrowed skin is right only while the joint is as it was cut. He leans, each bone carries its copy a little differently, and there are three dials.
+
+**What was done** (`bake_impostor.py`: data_material's lent, LENT_ALPHA; `impostor.py`: LENT_UNDER, LENT_BACK_M; `impostor-math.js`: LENT; CARD_FRAGMENT). The bake marks every pixel a part borrowed: it is 0.75 solid on the colour sheet where the part's own are 1 (`"lent_marked"`). The pages and `impostor.py` stand a borrowed pixel 4 cm behind where it is, and a part's ink line as much, so any part's own skin covers it and borrowed skin shows only through the gap a bent joint opens, which is what it is for. Every sheet has to be baked again to be marked; an older sheet is drawn as before. Letting a borrowed pixel go once its owner's bone had it 1.5 cm elsewhere was tried first: it opened holes at every joint (1.5% of the builder for 0.1) and is not kept.
+
+**What it mends** (`motion-<who>-heads-after.json` to `motion-<who>-dial.json`: three clips, five eyes; a mean frame, the judge run with borrowed skin 5 cm back): wrong colour, the builder 10.34 to 9.71, the tin toy 8.41 to 7.41, Lincoln 6.94 to 6.98, Roosevelt 2.61 to 2.53; holes the same to a hundredth (0.11 to 0.12, 0.27 to 0.28, 0.20, 0.12); a little less sticks out in all four (0.99 to 0.93, 0.71 to 0.68, 2.22 to 2.13, 1.46 to 1.38). Lincoln's and Roosevelt's shoulders in the dance 0.625 to 0.643 in bold ink and 0.643 to 0.659 in "Pixels, both"; the dancer's 0.782 to 0.804 in "Pixels, both".
+
+**What it costs.** Nothing to fetch, hold or draw. **Bold ink draws more line where two cards meet** (`crew-seams-dial.log`: 96 to 140 pixels a picture through the crew camera, 267 to 412 from 2 m): it finds its lines from steps in depth, and borrowed skin 4 cm back is a step. The comic look's line there is down (102 to 91) and "Pixels, both" level (44.7 to 43.8). Lincoln's worst frame is a little worse (17.9 to 18.8). A robot has no face recipe, so the face judge has nothing to say of its plates; to look at, the visor and eyes are as they were.
+
+The cards page opens on a robot's detailed cards again, with the low-poly ones second (`looks.js`: modelsOf).
+
 ## Fabric
 
 Cloth had been mended one case at a time: a piece for the dancer's skirt on her cards, a fix that kept her legs under it for one dance, a collar held back in the neck's piece, and a known fault on the villager's tunic. Now any hanging garment is one of a few kinds, every motion that goes onto a character ends in the same fabric step, and that step simulates the garment as cloth.

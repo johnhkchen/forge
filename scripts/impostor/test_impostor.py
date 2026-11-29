@@ -318,14 +318,14 @@ def test_page():
                       "cell": [10, 20, int(rng.integers(20, 90)), int(rng.integers(20, 90)), int(rng.integers(5, 40)), int(rng.integers(5, 40)), -0.05, float(rng.uniform(0.0, 0.2))],
                       "held": int(rng.integers(len(views)))})
     script = """
-      import { eyeInBone, choose, place, corners, marchSteps, fan, around, AROUND } from %s;
+      import { eyeInBone, choose, place, corners, marchSteps, fan, around, AROUND, LENT } from %s;
       const { views, cases } = JSON.parse(await new Promise((done) => { let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => done(s)); }));
       const dirs = views.map((v) => v.d);
       console.log(JSON.stringify(cases.map((c) => {
         const v = eyeInBone(c.bone, c.center, c.eye);
         const pick = choose(dirs, v, null, %r, %r), kept = choose(dirs, v, c.held, %r, %r);
         const card = place(views[pick.first], c.bone, c.center, c.eye);
-        return { v, around: around(dirs, v, pick.first), said: [AROUND.many, AROUND.deg, AROUND.backM, AROUND.wallM, AROUND.skip], pick: [pick.first, pick.second, pick.share], kept: [kept.first, kept.second, kept.share], back: card.back, lean: card.lean, deep: card.deep, foot: card.foot, far: card.far, fan: fan(card, [0.13, -0.07]),
+        return { v, around: around(dirs, v, pick.first), said: [AROUND.many, AROUND.deg, AROUND.backM, AROUND.wallM, AROUND.skip], lent: [LENT.under, LENT.backM], pick: [pick.first, pick.second, pick.share], kept: [kept.first, kept.second, kept.share], back: card.back, lean: card.lean, deep: card.deep, foot: card.foot, far: card.far, fan: fan(card, [0.13, -0.07]),
                  corners: corners(card, c.cell, 192).world, flat: corners(card, c.cell, 192, false).world, steps: marchSteps(card, c.cell, 192, { px: %r, max: %r }) };
       })));
     """ % (json.dumps("file://" + os.path.join(REPO, "gallery", "impostor-math.js")), impostor.HOLD_DEG, impostor.BLEND_DEG, impostor.HOLD_DEG, impostor.BLEND_DEG, impostor.MARCH_PX, impostor.MARCH_MAX)
@@ -339,6 +339,7 @@ def test_page():
         pick, kept = impostor.choose(np.array(dirs), v), impostor.choose(np.array(dirs), v, held=case["held"])
         order, angles = impostor.nearest_views(np.array(dirs), v)  # what fills a part from the next pictures round (impostor.draw)
         filled &= js["around"] == [int(k) for k, a in zip(order, angles) if int(k) != pick[0] and a < impostor.AROUND_DEG][:FILL_AROUND]
+        filled &= js["lent"] == [impostor.LENT_UNDER, impostor.LENT_BACK_M]  # borrowed skin is told and stood back alike
         filled &= js["said"] == [FILL_AROUND, impostor.AROUND_DEG, impostor.AROUND_BACK_M, impostor.AROUND_WALL_M, list(impostor.AROUND_SKIP)]
         card = impostor.place(views[pick[0]], bone, case["center"], case["eye"])
         same &= list(pick[:2]) == js["pick"][:2] and list(kept[:2]) == js["kept"][:2] and impostor.march_steps(card, case["cell"], 192.0) == js["steps"]

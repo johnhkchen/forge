@@ -406,10 +406,16 @@ def piece(obj, posed, faces, into, ball=None):
     return new
 
 
-def data_material(name, ink):
+LENT = 2.0          # what a borrowed face's red is raised by in the picture of numbers, to tell it from the part's own
+LENT_ALPHA = 0.75   # ... and how solid its pixel is on the colour sheet: the pages read under 0.9 as "this is next door's skin" (impostor.py: LENT_UNDER)
+
+
+def data_material(name, ink, lent=False):
     """Paints which way a surface faces, as the eye sees it (red: right, green: up), and how far it stands
     toward the eye from the bone's head (blue), all as plain numbers around a half. The ink line's own
-    version paints nothing (black): that is how its pixels are told from the surface's afterwards."""
+    version paints nothing (black): that is how its pixels are told from the surface's afterwards. lent: the
+    version for the faces a part borrows from next door, its red raised by LENT (the picture of numbers is not cut
+    off at 1), so each pixel says whether what it shows is the part's own."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     mat.use_backface_culling = ink
@@ -436,7 +442,7 @@ def data_material(name, ink):
         return node.outputs[0]
 
     join = tree.nodes.new("ShaderNodeCombineXYZ")
-    tree.links.new(half(split.outputs[0], 0.5, 0.5), join.inputs[0])
+    tree.links.new(half(split.outputs[0], 0.5, 0.5 + (LENT if lent else 0.0)), join.inputs[0])
     tree.links.new(half(split.outputs[1], 0.5, 0.5), join.inputs[1])
     tree.links.new(half(eye.outputs["View Z Depth"], -0.5, 0.5 + 0.5 * EYE_AWAY), join.inputs[2])
     glow = tree.nodes.new("ShaderNodeEmission")
@@ -860,7 +866,7 @@ def main():
                 for mod in [m for m in obj.modifiers if m.name == "comic ink"]:
                     obj.modifiers.remove(mod)
     shells = [m for obj in (o for objects in made.values() for o in objects) for m in obj.modifiers if m.name == "comic ink"]
-    data_mat, data_ink = data_material("impostor data", False), data_material("impostor data ink", True)
+    data_mat, data_ink, data_lent = data_material("impostor data", False), data_material("impostor data ink", True), data_material("impostor data lent", False, lent=True)
     ink_group = bpy.data.node_groups.get("comic ink")
     ink_mat = bpy.data.materials.get("comic ink")
     part_objects = [o for objects in made.values() for o in objects]
@@ -872,12 +878,12 @@ def main():
     if peel_at:
         peel_at.use_half_precision = False  # (a half-size number is good to two millimetres here, and a layer is told from the one in front by that much)
     peel = peel_group(peel_at) if layers > 1 else None
-    for mat in ([data_mat] + [m for mats in painted.values() for m in mats if m is not None]) if layers > 1 else []:
+    for mat in ([data_mat, data_lent] + [m for mats in painted.values() for m in mats if m is not None]) if layers > 1 else []:
         peeled(mat, peel)
     last = {}  # the layer just pictured, for the one behind it: {part: (how high each pixel stands, where there is one)}
 
     card = {"format": "forge-impostor/1", "source": os.path.basename(source), "profile": profile, "look": look, "nearest": look == "pixel", "plays": flag("--plays", profile), "title": flag("--title", ""), "px_per_m": ppm, "ink_m": ink_m, "overlap": overlap, "trunk_overlap": trunk_overlap, "arms_lowered_deg": lowered,
-            "cut": dict({"lap": lap, "smooth_m": smooth_m, "ball": ball}, **({"held": held} if held > 0 else {})) if lap > 0 else None, "joints": joints, **({"bent": {"joints": bent}} if bent else {}), "line_marked": True, "layers": layers, **({"eyes": {"deg": list(BEHIND_TILTS), "round": BEHIND_AROUND}} if layers > 1 else {}), "line_back_m": impostor.LINE_BACK_M, "creases": creases if look == "pixel" else None, "head_colours": head_colours,
+            "cut": dict({"lap": lap, "smooth_m": smooth_m, "ball": ball}, **({"held": held} if held > 0 else {})) if lap > 0 else None, "joints": joints, **({"bent": {"joints": bent}} if bent else {}), "line_marked": True, "lent_marked": True, "layers": layers, **({"eyes": {"deg": list(BEHIND_TILTS), "round": BEHIND_AROUND}} if layers > 1 else {}), "line_back_m": impostor.LINE_BACK_M, "creases": creases if look == "pixel" else None, "head_colours": head_colours,
             "light": list(impostor.LIGHT), "shade": [list(s) for s in impostor.SHADE], "edges": list(impostor.EDGES),
             "march": {"px": impostor.MARCH_PX, "max": impostor.MARCH_MAX, "refine": impostor.REFINE, "wall_m": impostor.WALL_M}, "blend_deg": impostor.BLEND_DEG, "hold_deg": impostor.HOLD_DEG,
             "parts": parts, "triangles": whole_triangles, "default_views": sets[0], "sets": {}}
@@ -924,7 +930,7 @@ def main():
             # facing and depth
             for obj in part_objects:
                 for i in range(len(obj.data.materials)):
-                    obj.data.materials[i] = data_mat
+                    obj.data.materials[i] = data_lent if obj.get("lap") else data_mat
             for shell in shells:
                 shell.show_render = layer == 0  # a layer behind the first has no line round it
             if ink_group:
@@ -941,9 +947,14 @@ def main():
                 hs = half[p["name"]]
                 fine = finer.get(p["name"], 1.0)
                 col = colour[sy - hs:sy + hs, sx - hs:sx + hs].copy()
-                dat = data[sy - hs:sy + hs, sx - hs:sx + hs]
+                dat = data[sy - hs:sy + hs, sx - hs:sx + hs].copy()
+                # Whose skin each pixel is. What a part borrows from next door is right only while the joint between
+                # them is as it was cut: turn the joint and the borrowed skin goes with the wrong bone (a dial on the
+                # chest, borrowed by the spine's card and by the hips', showed three times as he leaned). So borrowed
+                # pixels are marked, less solid on the colour sheet, and the pages stand them behind any part's own.
+                lent = dat[..., 0] > 0.5 * (1.0 + LENT)
+                dat[..., 0] = np.where(lent, dat[..., 0] - LENT, dat[..., 0])
                 if fine != 1.0:  # pictured larger, so everything stood further forward too
-                    dat = dat.copy()
                     dat[..., 2] = (dat[..., 2] - 0.5) / fine + 0.5
                 # The outline is the unsmoothed one: a pixel is the part or it is not. A soft edge would lose the
                 # thin ink line when the card is drawn (it is kept where the cover is over a half). The colour
@@ -958,7 +969,7 @@ def main():
                     dat[ring] = (0.0, 0.0, 0.0, 1.0)  # marked as line, as the shell's pixels are: it takes its depth from the surface beside it
                     there = there | ring
                 col[..., :3] = spread(col[..., :3], col[..., 3] > 0.5, 3)
-                col[..., 3] = there
+                col[..., 3] = np.where(lent & there, LENT_ALPHA, there)
                 last[p["name"]] = ((dat[..., 2] * 2.0 - 1.0).copy(), (dat[..., 3] > 0.5) & ~((dat[..., 0] < 0.02) & (dat[..., 1] < 0.02) & (dat[..., 2] < 0.02)))  # (not the line's pixels)
                 if not there.any():
                     pictures.append((p, vi, None, None, (0, 0), (0.0, 0.0), layer))

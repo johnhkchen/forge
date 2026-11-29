@@ -14,7 +14,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, FILL, partBalls, ownTint, tintPlace, inBone, ballBack, jointNumber, behindOf, deepest, MARCH_MORE, AROUND, around } from "./impostor-math.js";
+import { eyeInBone, choose, place, corners, marchSteps, fanOf, density, FILL, partBalls, ownTint, tintPlace, inBone, ballBack, jointNumber, behindOf, deepest, MARCH_MORE, AROUND, around, LENT } from "./impostor-math.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen } from "./looks.js";
 
 const PAPER = 0xebe6dc;
@@ -73,6 +73,9 @@ void main() {
 // crown's own begins, both in the first layer. So where the first layer's surface has dropped by more than a wall
 // since the last step and the line is now only just under it, that counts as coming down on it.
 //
+// Borrowed skin (impostor-math.js: LENT): a pixel the colour sheet marks as the part next door's stands lentBackM
+// behind where it is, so any part's own skin covers it.
+//
 // A card that fills what the nearest picture never saw (impostor-math.js: AROUND) has fillOnly 1: it stands
 // aroundBackM behind where it would, shows only what its line comes down on (its wallM is the tighter one), fills
 // nothing near a joint, draws no ball and leaves its ink line out.
@@ -124,6 +127,8 @@ uniform float fillBackM;
 uniform float ballBackM;
 uniform float fillOnly;
 uniform float aroundBackM;
+uniform float lentBackM;
+uniform float lentMarked;
 varying vec2 vSheet;
 varying vec3 vView;
 // A pixel's own line through the picture (impostor-math.js: fan): where it starts and how it leans, and how far
@@ -279,7 +284,10 @@ void main() {
     if (colour.a < 0.5) ok = false;
   }
   if (!ok) discard;
-  float out_ = outAt(xy, height - (inked ? line : 0.0)) - (fillOnly > 0.5 ? aroundBackM : 0.0);
+  // whose skin is this? The one sheet pixel it falls in says (smoothed, a part's own edge would read as borrowed)
+  float whose = inked ? 1.0 : texelFetch(colourMap, ivec2(floor(cellNow.xy + xy * pxPerM + anchorNow)), 0).a;
+  bool lent = whose < LENT_UNDER_ && whose > 0.5;
+  float out_ = outAt(xy, height - (inked ? line : 0.0)) - (fillOnly > 0.5 ? aroundBackM : 0.0) - (lent || (inked && lentMarked > 0.5) ? lentBackM * size : 0.0); // (a part's ink line goes back with it: borrowed skin is what covered that line where two parts meet)
   // inside a joint's zone the piece of the model there is what shows: the card keeps only what is near its own
   // bone's line, and stands that back
   float surfaceOut = out_;
@@ -342,7 +350,7 @@ void main() {
   vec3 paint = mix(vec3(dot(colour.rgb, vec3(0.2126, 0.7152, 0.0722))), colour.rgb, punch);
   gl_FragColor = vec4(inked ? lineInk : paint * tone + rim * pow(1.0 - clamp(seen.z, 0.0, 1.0), 3.0) * step(edges.x, facing), who);
   #include <colorspace_fragment>
-}`.replaceAll("MARCH_MORE_", String(MARCH_MORE));
+}`.replaceAll("MARCH_MORE_", String(MARCH_MORE)).replaceAll("LENT_UNDER_", LENT.under.toFixed(3));
 // Tell a card of the layer behind the picture it is showing (`behind`: behindOf's cell, or null), and give back the
 // first layer's cell as its corners must have it (deepest): room for the lower layer to lean.
 export function setBehind(quad, cell, behind) {
@@ -356,7 +364,7 @@ export function setBehind(quad, cell, behind) {
 }
 // What every card's shader needs about the sheet's ink line, to go in with a material's other uniforms.
 export const lineUniforms = () => ({ fan: { value: new THREE.Vector3() }, cellB: { value: new THREE.Vector4() }, anchorB: { value: new THREE.Vector2() }, lowB: { value: 0 }, line: { value: 0 }, who: { value: 1 }, lineInk: { value: new THREE.Color(0x1c1721) }, headPass: { value: 0 }, fineHead: { value: 0 }, nudge: { value: new THREE.Vector2() }, keepDark: { value: 0 },
-  fillOnly: { value: 0 }, aroundBackM: { value: AROUND.backM },
+  fillOnly: { value: 0 }, aroundBackM: { value: AROUND.backM }, lentBackM: { value: LENT.backM }, lentMarked: { value: 0 },
   balls: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, ballTint: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, fillBackM: { value: FILL.backM }, ballBackM: { value: FILL.ballBackM },
   zone: { value: [0, 1, 2, 3].map(() => new THREE.Vector2()) }, zoneBackM: { value: FILL.zoneBackM } });
 // For every part of a baked character, its joints for the filling (impostor-math.js: partBalls), each with
@@ -859,6 +867,7 @@ class CardViewer {
     const told = cardLine(this.card, this.look);
     (this.parts || []).forEach((part, p) => [...part.quads, ...part.fills].forEach((quad) => {
       quad.material.uniforms.line.value = told.line;
+      quad.material.uniforms.lentMarked.value = this.card.lent_marked ? 1 : 0;
       quad.material.uniforms.who.value = told.ids ? cardNumber(0, p) : 1;
     }));
   }
