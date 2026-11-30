@@ -1,0 +1,197 @@
+{
+  "rounds": {
+    "1": {
+      "options": {
+        "m-cloisonne-painted": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:25"
+        },
+        "m-cloisonne-colourline": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:25"
+        },
+        "m-cloisonne-bold": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:25"
+        },
+        "m-cloisonne-floating": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:25"
+        },
+        "m-wood-outlined": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:25"
+        },
+        "m-turned-wood": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:25"
+        },
+        "m-woodblock": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:25"
+        },
+        "c-troll-cloisonne": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:25"
+        },
+        "d-cloisonne": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:26"
+        },
+        "d-floating": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:26"
+        },
+        "d-wood": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:26"
+        },
+        "p-ninja": {
+          "verdict": "keep",
+          "at": "2026-11-29 22:26"
+        },
+        "p-troll": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:26"
+        },
+        "p-villager": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:27"
+        },
+        "p-lizardkin": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:27"
+        },
+        "p-pirate": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:27",
+          "more": true
+        },
+        "p-dancer": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:27"
+        },
+        "p-stall": {
+          "verdict": "drop",
+          "at": "2026-11-29 22:27"
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-cloisonne-painted"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-cloisonne-colourline"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-cloisonne-bold"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-cloisonne-floating"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-wood-outlined"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-turned-wood"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "m-woodblock"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:25",
+      "round": 1,
+      "option": "c-troll-cloisonne"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:26",
+      "round": 1,
+      "option": "d-cloisonne"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:26",
+      "round": 1,
+      "option": "d-floating"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:26",
+      "round": 1,
+      "option": "d-wood"
+    },
+    {
+      "verdict": "keep",
+      "at": "2026-11-29 22:26",
+      "round": 1,
+      "option": "p-ninja"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:26",
+      "round": 1,
+      "option": "p-troll"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-villager"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-lizardkin"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-pirate"
+    },
+    {
+      "more": true,
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-pirate"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-dancer"
+    },
+    {
+      "verdict": "drop",
+      "at": "2026-11-29 22:27",
+      "round": 1,
+      "option": "p-stall"
+    }
+  ]
+}

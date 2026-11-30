@@ -1,0 +1,177 @@
+{
+ "v-hub-1": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-hub-2": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-camera-1": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png"
+  ]
+ },
+ "v-camera-2": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png"
+  ]
+ },
+ "v-camera-3": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png",
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ },
+ "v-inn-1": {},
+ "v-inn-2": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-inn-3": {},
+ "v-agency-1": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ },
+ "v-agency-2": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-agency-3": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-safari-1": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-safari-2": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png"
+  ]
+ },
+ "v-heritage-1": {
+  "attach": [
+   "$RUNS/2026-11-26T23-31-40-builder-robot-safety-orange/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-heritage-2": {
+  "attach": [
+   "$RUNS/2026-11-26T23-31-40-builder-robot-safety-orange/render.png"
+  ]
+ },
+ "v-ride-1": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ },
+ "v-ride-2": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-minecart-1": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ },
+ "v-minecart-2": {
+  "attach": [
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-tag-1": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-hide-1": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ },
+ "v-leader-1": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png",
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ },
+ "v-ghost-1": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ },
+ "v-teach-1": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-teach-2": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png"
+  ]
+ },
+ "v-prize-1": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "v-prize-2": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ },
+ "v-daily-1": {
+  "attach": [
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "v-run-1": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png"
+  ]
+ },
+ "v-paper-1": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ }
+}

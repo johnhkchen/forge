@@ -77,6 +77,12 @@ export function lookLabPage({ lab, wanted, h }) {
     h("summary", {}, `${label} (${list.length})`),
     h("dl", {}, list.flatMap((r) => [h("dt", {}, r.rule), h("dd", {}, r.why)]))) : null);
 
+  // An experience vignette's caption: what the player does and feels, why they come back, and what it would take.
+  const PLAY_WORDS = [["does", "What you do"], ["feels", "How it feels"], ["back", "Why you come back"], ["tech", "What it runs on"],
+    ["made", "When things get made"], ["cost", "Cost and how hard"], ["canon", "A story decision?"]];
+  const experience = (play) => (play ? h("dl", { class: "looklab-play" },
+    PLAY_WORDS.filter(([key]) => play[key]).flatMap(([key, word]) => [h("dt", {}, word), h("dd", {}, play[key])])) : null);
+
   const answerBox = (option) => {
     const s = state.get(option.id);
     const said = h("span", { class: "looklab-said", "aria-live": "polite" }, s.at ? `Saved ${s.at}` : "");
@@ -134,6 +140,7 @@ export function lookLabPage({ lab, wanted, h }) {
       option.came ? h("p", { class: "looklab-came" }, h("b", {}, "What came back: "), option.came) : null,
       pictures.length ? h("div", { class: `looklab-pictures ${pair ? "pair" : ""} ${section.layout || ""} n${Math.min(pictures.length, 4)}` }, pictures.map((p) => picture(p))) : null,
       rules(option.rules),
+      experience(option.play),
       option.spec && lab.spec ? specSheet(lab.spec) : null,
       answer.box);
     answer.bind(el);
@@ -179,7 +186,7 @@ export function lookLabPage({ lab, wanted, h }) {
     h("p", { class: "kicker looklab-kicker" }, `Look lab · round ${round.round} · ${round.made}`),
     h("h1", {}, round.title),
     h("p", { class: "lede" }, round.intro),
-    rounds.length > 1 ? h("div", { class: "versions" }, rounds.map((r) => h("a", { class: "chip clay-chip", href: `#/looks/${r.round}`, "aria-pressed": String(r.round === round.round) }, `Round ${r.round}`))) : null,
+    rounds.length > 1 ? h("div", { class: "versions" }, rounds.map((r) => h("a", { class: "chip clay-chip", href: `#/looks/${r.round}`, "aria-pressed": String(r.round === round.round) }, `Round ${r.round}: ${r.short || r.title}`))) : null,
     h("p", { class: "looklab-how" }, h("b", {}, "How to answer. "), "Under each option: Keep, Maybe or Drop; “More like this” if the next round should grow from it; and a note if you have one. Every tap is saved straight away, so you can stop and come back. Tap a picture to see it full size."),
     h("nav", { class: "looklab-bar clay-surface", "aria-label": "This round" },
       h("div", { class: "looklab-jump" }, round.sections.map((s) => h("button", { class: "chip clay-chip", type: "button",
@@ -192,6 +199,6 @@ export function lookLabPage({ lab, wanted, h }) {
     h("section", { class: "looklab-section", id: "looks-round-note" },
       h("h2", {}, "The round as a whole"),
       h("div", { class: "clay-surface looklab-option" },
-        h("p", { class: "looklab-line" }, "Round 2 starts from what you kept, grows from “more like this”, leaves out what you dropped, and answers your notes."),
+        h("p", { class: "looklab-line" }, round.next || "The next round starts from what you kept, grows from “more like this”, leaves out what you dropped, and answers your notes."),
         roundText, h("div", { class: "looklab-save-row" }, roundKeep, roundSaid))));
 }

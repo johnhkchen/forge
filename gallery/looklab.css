@@ -49,6 +49,15 @@
 .looklab-rules dd { margin: 0; color: var(--clay-ink-soft); }
 .looklab-rules dd::before { content: "Why: "; font-weight: 600; }
 
+/* an experience vignette's caption */
+.looklab-play { margin: 12px 0 0; display: grid; grid-template-columns: minmax(7.5em, max-content) minmax(0, 1fr); gap: 6px 14px; max-width: 50rem; }
+.looklab-play dt { font-weight: 700; font-size: 0.9rem; color: var(--clay-ink-soft); padding-top: 0.1em; }
+.looklab-play dd { margin: 0; }
+@media (max-width: 520px) {
+  .looklab-play { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .looklab-play dt { margin-top: 8px; }
+}
+
 /* the answer */
 .looklab-answer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed color-mix(in srgb, var(--clay-ink-soft) 35%, transparent); display: grid; gap: 10px; }
 .looklab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -86,3 +95,6 @@
   .looklab-pictures.pair .looklab-dream { grid-column: 1 / -1; }
   .looklab-pictures.pair .looklab-toy { grid-column: 1 / 2; }
 }
+
+/* the rounds, a tap apart */
+.looklab > .versions a { text-decoration: none; }

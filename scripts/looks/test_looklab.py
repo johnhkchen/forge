@@ -78,7 +78,8 @@ def run(shots_dir=None):
         n = round_["round"]
         options = [o for s in round_["sections"] for o in s["options"]]
         first = next(o for o in options if o.get("verdict") is not False)
-        note_only = next(o for o in options if o.get("verdict") is False)
+        # (an option that takes a note and no verdict: whichever round has one)
+        note_round, note_only = next((r["round"], o) for r in lab["rounds"] for s in r["sections"] for o in s["options"] if o.get("verdict") is False)
 
         print("  refused: only a real answer on a real option is written")
         for label, path, body, want, extra in (
@@ -88,7 +89,7 @@ def run(shots_dir=None):
             ("a field nobody asked for", "api/looks/%d/%s/feedback" % (n, first["id"]), {"verdict": "keep", "path": "../x"}, 400, {}),
             ("a note that is too long", "api/looks/%d/%s/feedback" % (n, first["id"]), {"note": "x" * 2001}, 400, {}),
             ("more that isn't yes or no", "api/looks/%d/%s/feedback" % (n, first["id"]), {"more": "yes"}, 400, {}),
-            ("a verdict where only a note is taken", "api/looks/%d/%s/feedback" % (n, note_only["id"]), {"verdict": "keep"}, 400, {}),
+            ("a verdict where only a note is taken", "api/looks/%d/%s/feedback" % (note_round, note_only["id"]), {"verdict": "keep"}, 400, {}),
             ("a round note with no text", "api/looks/%d/note" % n, {"note": "hi"}, 400, {}),
             ("a page from somewhere else", "api/looks/%d/%s/feedback" % (n, first["id"]), {"verdict": "keep"}, 403, {"Origin": "http://elsewhere.example"}),
             ("something that isn't JSON", "api/looks/%d/%s/feedback" % (n, first["id"]), {"verdict": "keep"}, 415, {"Content-Type": "text/plain"}),
@@ -101,18 +102,25 @@ def run(shots_dir=None):
         print("  page: every option, every picture, no sideways scroll on a phone")
         page = Page(base)
         page.size(*PHONE)
-        page.open("#/looks")
-        page.until("document.querySelectorAll('.looklab-option[id]').length >= %d" % len(options))
-        ids = json.loads(page.value("JSON.stringify([...document.querySelectorAll('.looklab-option[id]')].map((e) => e.id.slice(5)))"))
-        check("all %d options are on the page, by id" % len(options), ids == [o["id"] for o in options], ids)
-        for o in options:
-            for p in o.get("pictures") or []:
-                for key in ("file", "prompt"):
-                    if p.get(key):
-                        with urllib.request.urlopen(base + "looks/round-%d/%s" % (n, p[key])) as got:
-                            check("%s is served" % p[key], got.status == 200 and int(got.headers["Content-Length"]) > 100)
-        check("the page is no wider than the phone", page.value("document.documentElement.scrollWidth <= window.innerWidth"), page.value("document.documentElement.scrollWidth"))
-        check("the spec is on the page, rule by rule", page.value("document.querySelectorAll('.looklab-spec-rules li').length") == len(lab["spec"]["rules"]))
+        for earlier in lab["rounds"]:  # (every round stays on the page; the newest is looked at last, and answered below)
+            theirs = [o for s in earlier["sections"] for o in s["options"]]
+            page.open("#/looks/%d" % earlier["round"] if earlier is not round_ else "#/looks")
+            page.until("document.querySelectorAll('.looklab-option[id]').length >= %d && document.querySelector('.looklab-kicker').textContent.includes('round %d')" % (len(theirs), earlier["round"]))
+            ids = json.loads(page.value("JSON.stringify([...document.querySelectorAll('.looklab-option[id]')].map((e) => e.id.slice(5)))"))
+            check("round %d: all %d options are on the page, by id" % (earlier["round"], len(theirs)), ids == [o["id"] for o in theirs], ids)
+            for o in theirs:
+                for p in o.get("pictures") or []:
+                    for key in ("file", "prompt"):
+                        if p.get(key):
+                            with urllib.request.urlopen(base + "looks/round-%d/%s" % (earlier["round"], p[key])) as got:
+                                check("%s is served" % p[key], got.status == 200 and int(got.headers["Content-Length"]) > 100)
+            check("round %d: the page is no wider than the phone" % earlier["round"], page.value("document.documentElement.scrollWidth <= window.innerWidth"), page.value("document.documentElement.scrollWidth"))
+            if any(o.get("spec") for o in theirs):
+                check("the spec is on the page, rule by rule", page.value("document.querySelectorAll('.looklab-spec-rules li').length") == len(lab["spec"]["rules"]))
+            if any(o.get("play") for o in theirs):
+                check("every vignette has its caption", page.value("document.querySelectorAll('.looklab-play').length") == sum(1 for o in theirs if o.get("play")))
+            if len(lab["rounds"]) > 1:
+                check("the other rounds are a tap away", page.value("document.querySelectorAll('.looklab > .versions a').length") == len(lab["rounds"]))
         check("a button is big enough for a thumb", page.value("Math.min(...[...document.querySelectorAll('.looklab-chips .chip')].map((c) => c.getBoundingClientRect().height)) >= 44"))
         if shots_dir:
             page.picture(os.path.join(shots_dir, "looklab-phone-top.png"))
@@ -156,7 +164,7 @@ def run(shots_dir=None):
         digest = subprocess.run([sys.executable, os.path.join(HERE, "looklab.py"), "feedback"], env=dict(os.environ, FORGE_LOOKS=looks), capture_output=True, text=True).stdout
         check("`looklab.py feedback` reads it back for the next round", first["id"] in digest and "MORE LIKE THIS" in digest and "More wood. Fewer pegs." in digest, digest)
         if shots_dir:
-            for name, selector in (("matter", "#look-m-wood-outlined"), ("frames", "#look-d-cloisonne"), ("pair", "#look-p-troll"), ("today", "#look-t-today"), ("spec", "#look-spec-toon-matter")):
+            for name, selector in [(s["id"], "#look-" + s["options"][0]["id"]) for s in round_["sections"]]:
                 page.value("document.querySelector(%s)?.scrollIntoView({block: 'start'})" % json.dumps(selector))
                 loaded(page, selector)
                 time.sleep(0.5)
@@ -164,7 +172,7 @@ def run(shots_dir=None):
             page.size(*DESKTOP)
             page.open("#/looks")
             page.until("document.querySelectorAll('.looklab-option[id]').length >= %d" % len(options))
-            for name, selector in (("top", ".looklab"), ("frames", "#look-d-cloisonne"), ("pair", "#look-p-stall")):
+            for name, selector in [("top", ".looklab")] + [(s["id"], "#look-" + s["options"][-1]["id"]) for s in round_["sections"][:2]]:
                 page.value("document.querySelector(%s)?.scrollIntoView({block: 'start'})" % json.dumps(selector))
                 loaded(page, selector)
                 time.sleep(0.5)
