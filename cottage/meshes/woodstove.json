@@ -1,0 +1,18 @@
+{
+  "raw_triangles": 283426,
+  "triangles": 1500,
+  "vertices": 750,
+  "picture": [
+    64,
+    64
+  ],
+  "colours": 12,
+  "yaw": 0.0,
+  "size": [
+    0.998,
+    0.8235,
+    0.9755
+  ],
+  "bytes": 56056,
+  "stand_in": "2026-11-20T03-22-22-iron-kettle"
+}

@@ -1,0 +1,192 @@
+"""Pictures for Santa's cottage, drawn as TRELLIS.2 input (one solid matte toy each). Free: Codex's image tool.
+
+    python3 scripts/cottage/draw.py --list
+    python3 scripts/cottage/draw.py armchair bed          # draw these
+    python3 scripts/cottage/draw.py --all [--jobs 4]      # draw every one not drawn yet
+
+Writes evidence/cottage/prompts/<name>.txt (kept in git) and cottage/pictures/<name>.png.
+`codex exec --json`, the thread id from the first event, the PNG from ~/.codex/generated_images/<thread id>/,
+the way baml_src/2_picture/picture.baml does. Nothing here calls TRELLIS.
+
+Santa is drawn from the director's chosen style sheet (evidence/concepts/santa/offduty.png in the main checkout), made pipeline-ready.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PROMPTS = os.path.join(REPO, "evidence", "cottage", "prompts")
+PICTURES = os.path.join(REPO, "cottage", "pictures")
+TIMEOUT_S = 480
+
+HEAD = ("Use your built-in image_gen tool to generate exactly one square image, then reply with the single word: "
+        "done. Do not run shell commands and do not edit files.\n\nImage: ")
+
+STYLE = ("A photo of ONE chunky hand-painted wooden toy from a dollhouse play set, carved from a single block: every "
+         "edge fat and rounded, simple bold shapes, a clear silhouette. Painted in only five or six flat matte "
+         "colours with clean edges between them, details suggested by a few painted marks rather than modelled. "
+         "Cozy and sincere, like a well-loved nursery toy. ")
+
+RULES = ("\n\nRules for the whole picture: ONE solid object, alone, whole and centred, with an empty margin on every "
+         "side, filling about 75% of the square image, seen from a three-quarter view slightly above so its depth "
+         "reads. Plain, pure white background. Soft, even, shadowless studio light: no cast shadows, no dark side, no "
+         "glow, no reflections, no ground plane. Every surface matte, like painted wood or felt. Nothing thin "
+         "anywhere: no wires, no cords, no spindly legs, no fringe, no loose strands; legs and posts are short, fat "
+         "and rounded. Nothing transparent: glass is painted opaque. No stray small items beside it. No text, "
+         "letters, numbers or logos. Sharp focus, flat saturated colours.")
+
+MOTIF = "pale sage-green and cream stripes (the resort's house pattern)"
+
+# name: what it is. Long, low shapes over exaggerated height.
+THINGS = {
+    "armchair": f"A big, deep, supportive wingback armchair for a large man: fat rolled arms, a tall padded back, a thick seat cushion, four stubby round wooden feet. Upholstered in {MOTIF}, with a warm copper-brown wooden base. Empty: nobody sitting in it.",
+    "footrest": f"A low, fat, square padded footstool (an ottoman) on four stubby round wooden feet, upholstered in {MOTIF} with one copper-brown button in the middle of the top.",
+    "fireplace": "A wide, squat cottage fireplace built of big rounded grey river stones, with a thick dark wooden mantel shelf on top and a short stone chimney breast above it. In the arched opening is a painted fire: three fat orange and yellow flame shapes over two fat brown logs, all solid painted wood, opaque. The back of the fireplace is flat.",
+    "kitchen": "A short run of cottage kitchen: a chunky cream-painted wooden counter with a thick copper-brown wooden worktop, two fat round drawer knobs, and a small squat black iron stove built into one end with one round hotplate. On the worktop sits one fat round copper kettle, joined to the worktop. The back is flat to stand against a wall.",
+    "table": "A small, low, round cottage breakfast table on one fat central pedestal with a wide round foot, copper-brown wood, with a fat cream mug and a round plate of three round biscuits painted on the top, all joined to the table. Two fat round three-legged stools are tucked in tight against it, touching it, as one piece.",
+    "boot-bench": "A low wooden hallway bench of copper-brown wood, wide and squat. Standing on its lower shelf: one pair of big, fat, black winter boots with cream fur tops. Folded flat on the bench seat: one big, empty, dark red cloth sack, slumped and soft with a cream drawstring painted on. Everything is joined into one solid piece.",
+    "bed": f"A long, wide, sturdy cottage bed for a very big man, low to the ground: a thick copper-brown wooden frame with a fat rounded headboard and a low footboard, a deep mattress, two fat cream pillows, and a thick puffy quilt in {MOTIF} folded back at the top. Empty: nobody in it.",
+    "bedside": "A small, squat, square bedside table of copper-brown wood with one drawer and a fat round knob. On top, joined to it: a fat round table lamp with a cream ceramic base and a wide, short, warm yellow-cream lampshade, painted opaque.",
+    "dresser": "A wide, low chest of drawers of cream-painted wood with a thick copper-brown top, three wide drawers with fat round knobs, and four stubby feet. On top, joined to it: a folded red woollen hat with a cream band.",
+    "floor-lamp": "A short, fat standing lamp: a thick round copper-brown wooden post on a wide heavy round base, with a big wide drum lampshade in warm yellow-cream, painted opaque. The post is as thick as an arm; the whole lamp is squat.",
+    "hot-tub": "A round wooden barrel hot tub, wide and low, made of fat vertical copper-brown staves held by two thick dark iron bands. It is full to just below the rim with OPAQUE flat painted pale-blue water with three white painted steam swirls on the surface. One fat wooden step is joined to its side. A thick rim of white snow sits on the ground around its base.",
+    "reindeer-standing": "A chunky wooden toy reindeer standing still and calm on four short, thick, sturdy legs, like a rocking-horse animal: a warm brown body, a cream chest and tail, a soft dark-brown nose, two small simple dot eyes, and two short, fat, rounded antlers like thick mittens (no thin points). A sage-green collar with one round copper bell painted on it. Side-on three-quarter view.",
+    "reindeer-resting": "A chunky wooden toy reindeer lying down asleep with its legs folded under its body, long and low like a loaf: a warm brown body, a cream chest and tail, a soft dark-brown nose, closed eyes painted as two small curved lines, and two short, fat, rounded antlers like thick mittens (no thin points). A sage-green collar with one round copper bell painted on it.",
+    "stable": "A small, low, open-fronted reindeer stable like a toy barn: thick copper-brown plank walls on three sides, a wide open front, a chunky pitched roof covered in a thick rounded blanket of white snow. Inside, on the floor, a fat low bed of golden-yellow straw. One fat sage-green painted trim board runs along the front of the roof.",
+    "pine": "One fat, rounded, snow-laden pine tree like a toy: three stacked chunky cone tiers of deep green, each tier topped with a thick rounded cap of white snow, on a short thick brown trunk with a small round mound of snow at its foot.",
+    "path-lamp": "A short, fat garden path lantern: a thick dark-green wooden post on a wide round foot, topped with a big square lantern box with a little pitched roof capped in rounded white snow. The four lantern panes are painted OPAQUE warm yellow, framed by thick dark-green bars. The post is as thick as a leg; the whole thing is squat.",
+    "sleigh": "A big, chunky, empty wooden toy sleigh parked for the season, long and low: a deep red painted body with one curled front, a wide padded bench seat in pale sage green, sitting on two thick, fat copper-brown wooden runners joined solidly to the body (no gaps, no thin rails). A thick rounded layer of white snow lies on the seat and the front curl. No reins, no harness, no animals, no presents.",
+    "woodpile": "A low, wide stack of firewood: about twelve fat round split logs, copper-brown with pale cream cut ends, piled neatly three rows high between two short thick wooden end posts, with a thick rounded blanket of white snow on top.",
+    "snowman": "A small, fat, friendly snowman of two round white snowballs, with two dot eyes and a short curved line smile painted on, a short fat sage-green scarf wrapped close around its neck, and a small copper-brown flat cap. No arms, no carrot nose, no pipe.",
+    "gate-arch": "A low, wide garden gateway like a toy: two short, very thick copper-brown wooden posts joined across the top by one fat rounded beam, the beam and post tops capped with thick rounded white snow. Hanging in the middle of the beam, joined to it, a fat round green wreath with one sage-green bow.",
+}
+
+# Round two: the wider household (mudroom, sorting room, Mrs. Claus's chart room, the barn) and Santa's collection of Santas.
+THINGS.update({
+    "suit-peg": "A chunky wall-mounted wooden peg rail of copper-brown wood with two fat round pegs. Hanging from it, flat against the board and joined to it as one solid piece: a big deep-red winter coat with thick cream trim down the front and at the cuffs and a wide black belt with a gold buckle, and beside it a deep-red hat with a cream band and a fat cream bobble. The clothes are thick, padded and solid, like carved wood, with no loose folds. The back is flat to hang on a wall.",
+    "pigeonholes": "A wide, low letter-sorting cabinet of copper-brown wood standing on the floor: three rows of five fat square pigeonholes above a closed cupboard base with two cream doors and round knobs. About half the pigeonholes hold a neat fat bundle of cream envelopes, each bundle a single solid block with one sage-green band round it. Calm and tidy. The back is flat to stand against a wall.",
+    "parcel-cupboard": "A tall, wide, sturdy storage cupboard of cream-painted wood with a thick copper-brown top and plinth: two big closed doors with fat round knobs below, and one open shelf above holding exactly three chunky wrapped parcels, in sage green, deep red and kraft brown, each tied with a thick painted ribbon and joined to the shelf. Calm and tidy. The back is flat to stand against a wall.",
+    "sorting-table": "A long, low, sturdy sorting table of copper-brown wood on four fat square legs with a thick shelf joining them near the floor. On the top, joined to it: two wide shallow sage-green trays each filled with a solid block of cream envelopes, and one fat round ink stamp. On the lower shelf: one plump kraft-brown mail sack, slumped and solid, with a cream drawstring painted on.",
+    "chart-table": "A big, sturdy map table of copper-brown wood, wide and low, on two fat slab ends. Its top is one large painted chart: a pale cream sheet with a few soft blue and sage-green land shapes and one bold curving dotted route line in deep red, painted flat. On the chart, joined to the table: one fat round brass-coloured compass like a thick coin and one short thick rolled chart like a log. A fat round wooden stool with a sage-green cushion is tucked against one side, touching the table, as one piece.",
+    "daybed": "A low, long daybed for reading and daytime naps: a thick copper-brown wooden frame with a fat rounded rail along the back and at both ends, a deep mattress in mustard yellow, two fat round bolster cushions in deep teal at the ends, and a thick folded blanket in pale sage-green and cream stripes laid over one end. Empty: nobody on it.",
+    "chart-cabinet": "A wide, low plan chest of deep-teal painted wood with a thick copper-brown top, five wide shallow drawers each with two fat round knobs, on a plinth. On top, joined to it: a row of four short thick rolled charts lying side by side like logs, and one fat round brass-coloured lamp with a wide mustard-yellow shade painted opaque.",
+    "woodstove": "A small, squat, round-bellied black iron wood stove on four stubby feet, with a fat short stovepipe stub on top, a round door with an OPAQUE painted orange-yellow glow window, and one fat copper kettle sitting on top, joined to it. It stands on a thick square slab of grey stone.",
+    "hay-bales": "A low, wide pile of three fat rectangular hay bales, golden-yellow with two thick sage-green bands painted round each: two side by side and one on top, with a thick rounded scatter of loose straw moulded solid around the base.",
+    "water-trough": "A long, low wooden water trough for animals: thick copper-brown planks held by two dark iron bands, on two fat cross feet, filled to just below the rim with OPAQUE flat painted pale-blue water. Beside it, joined to the same base, a fat round wooden feed bucket full of golden oats painted flat.",
+    "workbench": "A heavy, wide, low carpenter's workbench of copper-brown wood on four fat square legs with a thick shelf near the floor. On the top, joined to it: one chunky dark iron vice at one end, one fat wooden mallet lying flat, and one squat sage-green oil can. On the lower shelf: one fat red toolbox. The back is flat to stand against a wall.",
+    "tool-wall": "A thick rectangular wall board of cream-painted wood in a copper-brown frame, like a toy pegboard, with six chunky tools laid flat against it and joined to it in relief, each fat and simplified: a hammer, a saw with a thick blade, a big spanner, a wooden plane, a coil of thick rope, and a fat brush. Each tool sits inside its own painted sage-green outline shape. The back is flat to hang on a wall.",
+    "reindeer-eating": "A chunky wooden toy reindeer standing on four short, thick, sturdy legs with its neck stretched down and its head lowered to the ground as if eating, like a rocking-horse animal: a warm brown body, a cream chest and tail, a soft dark-brown nose, two small simple dot eyes, and two short, fat, rounded antlers like thick mittens (no thin points). A sage-green collar with one round copper bell painted on it. Seen side-on at a three-quarter angle.",
+    "nesting-santa": "A wooden nesting doll shaped like a rounded skittle, with a folklore Santa painted on it in flat colours: a deep-red coat and pointed hat forming the smooth doll shape, a cream beard and hat band, rosy cheeks, two dot eyes, a painted black belt with a gold buckle. One smooth solid shape with no arms or legs sticking out, on a flat base.",
+    "lantern-santa": "A paper-lantern night light shaped like a fat, rounded folklore Santa figure, simplified like a balloon: warm glowing orange-red coat and hat, pale warm-cream beard, hat band and bobble, painted OPAQUE as if lit from inside, with a few thin painted rib lines, standing on a small round copper-brown wooden base. One smooth solid shape; arms are only painted on, close to the body. No cord, no hanging loop.",
+    "figurine-shelf": "A thick, chunky wall shelf of copper-brown wood on two fat brackets. Standing in a row on it, joined to it, exactly four small fat folklore Santa figurines, each a simple rounded skittle shape about the same size with a red coat, cream beard and red hat: one carved from pale wood with flat knife facets, one in glossy-looking white porcelain with only its hat and cheeks coloured, one in soft red modelling clay, and one made of smooth separate red and cream beads stacked into a figure. The back is flat to hang on a wall.",
+    "cookie-plate": "A wide, low round plate, cream with a sage-green rim, holding five fat gingerbread biscuits arranged in a ring and joined to the plate, each biscuit a simple rounded gingerbread Santa shape with thick white icing for the beard and hat trim and red icing for the hat and coat. Seen from fairly high above so the plate reads as a low flat disc.",
+})
+
+# Figures. Each is drawn from a picture it is shown (-i); None means from words alone.
+SEAMS_HIS = "(cap, collar and beard, cardigan hem, cuffs, slipper tops)"
+SEAMS_HERS = "(collar, jacket hem, cuffs, boot tops)"
+CLAY = ("Finish: smooth matte modelling clay, soft and rounded like a claymorphism toy, with no fabric texture at all: every surface is "
+        "plain and smooth, clothing is sculpted as simple solid shapes with clean seams where one garment meets the next " + SEAMS_HIS + ". "
+        "Only six or seven flat matte colours. A simple face: two dot eyes, rosy cheeks, "
+        "a small ordinary skin-coloured nose. Stocky, with human limb ratios, about 4.5 heads tall: arms long enough to reach the hips, "
+        "legs not stubby. Nothing thin anywhere, no loose strands, nothing held, no glasses, no goggles. ")
+SANTA = ("He is the off-duty Santa in the reference picture, simplified: a deep-red cardigan sculpted SMOOTH with no knit pattern, with a "
+         "plain cream collar band, hem and cuffs; under it a shirt with three or four broad flat navy and cream bands; plain soft warm-grey "
+         "trousers; fat dark house slippers with a cream top band; a smooth deep-red bobble cap with a plain cream band and one fat cream "
+         "bobble (no knit ribs, nothing on the cap); a big white beard and moustache sculpted as ONE smooth solid mass; fat cream mittens. ")
+MRS = ("She is an original character, Mrs. Claus, the navigator who plots the routes and reads the weather: a sturdy, capable woman of about "
+       "sixty with a kind, wry face and silver-white hair in one thick smooth braid wrapped round her head like a crown, sculpted as one solid "
+       "mass. She wears a deep-teal quilted flight jacket sculpted smooth, with a fat cream sheepskin collar and plain mustard-yellow cuffs "
+       "and hem band; a cream roll-neck jumper; plain warm-brown trousers with no texture; fat cream sheepskin boots with "
+       "a brown sole; fat mustard-yellow mittens. No apron, no bonnet, no red and white costume. ")
+PLAIN = ("Plain, pure white background. Soft, even, shadowless studio light: no cast shadows, no ground plane, no reflections. No text, "
+         "letters, numbers or logos. Sharp focus.")
+SHEET = ("Full-body character model sheet: ONE figure standing in a T-pose, arms straight out to the sides with mittens level and well clear "
+         "of the body, legs apart with a clear gap between them, facing the camera straight on, eye level, whole body in frame from cap to "
+         "soles with an empty margin on every side. Exactly one figure, one view. ")
+THREE_QUARTER = ("Seen from a three-quarter view slightly above, whole figure centred with an empty margin on every side, filling about "
+                 "75% of the square image. ")
+OFFDUTY = os.path.join(os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude"), "evidence", "concepts", "santa", "offduty.png")
+FIGURES = {
+    "santa-sheet": (OFFDUTY, SHEET + "A plump, kindly old man as a toy figure. " + SANTA + CLAY + PLAIN),
+    "santa-dozing": (OFFDUTY, "ONE toy figure of a plump, kindly old man, alone, in a SEATED sleeping pose with NOTHING under him: no chair, no "
+                     "armchair, no stool, no cushion, no furniture of any kind anywhere in the picture, only the figure on plain white, as "
+                     "if the chair had been removed. His back leans a little, thighs level, lower legs stretched forward and level with his "
+                     "seat with the two slippers side by side, both mittens folded together on his round belly, head tipped a little to one "
+                     "side, eyes closed as two small curved lines, a gentle smile. " + SANTA + CLAY
+                     + "Arms and legs are fat and lie close against the body so the figure is one compact solid shape. " + THREE_QUARTER + PLAIN),
+    "santa-in-armchair": ([OFFDUTY, os.path.join(PICTURES, "armchair.png"), os.path.join(PICTURES, "footrest.png")],
+                          "ONE solid toy, a single piece: the plump, kindly old man from the first reference picture fast asleep in the big "
+                          "sage-green and cream striped wingback armchair from the second reference picture, with his feet up on the matching "
+                          "striped footstool from the third, the footstool pushed up touching the front of the armchair so that chair, stool "
+                          "and figure are one joined object. He sinks back into the chair, both mittens folded on his round belly, head tipped "
+                          "a little to one side against the wing, eyes closed as two small curved lines, a gentle smile, slippers side by side "
+                          "on the stool. Keep the armchair and the footstool exactly as drawn in the references: the same stripes, the same "
+                          "copper-brown wooden base and stubby feet. " + SANTA + CLAY + THREE_QUARTER + PLAIN),
+    "mrs-claus-sheet": (None, SHEET + MRS + CLAY.replace(SEAMS_HIS, SEAMS_HERS) + PLAIN),
+    "mrs-claus-standing": (None, "ONE toy figure standing relaxed and upright, feet a little apart, both mittens together in front of her chest "
+                           "holding one fat cream mug that is joined to the mittens as part of the same solid shape, head turned very slightly "
+                           "as if looking out at the weather, a small content smile. " + MRS
+                           + CLAY.replace("nothing held, ", "").replace(SEAMS_HIS, SEAMS_HERS) + THREE_QUARTER + PLAIN),
+}
+
+
+def prompt_for(name: str) -> str:
+    if name in FIGURES:
+        return HEAD + FIGURES[name][1]
+    return HEAD + STYLE + THINGS[name] + RULES
+
+
+def draw(name: str, attach: list[str] | None = None, prompt: str | None = None, target: str | None = None) -> str:
+    """Ask Codex for one picture. `attach` are pictures it is shown (-i); `prompt` replaces the toy prompt."""
+    os.makedirs(PROMPTS, exist_ok=True)
+    os.makedirs(PICTURES, exist_ok=True)
+    text = prompt or prompt_for(name)
+    if attach is None and name in FIGURES and FIGURES[name][0]:
+        shown = FIGURES[name][0]
+        attach = shown if isinstance(shown, list) else [shown]
+    with open(os.path.join(PROMPTS, name + ".txt"), "w") as f:
+        f.write(text + "\n")
+    shown = [x for path in (attach or []) for x in ("-i", path)]
+    out = subprocess.run(["codex", "exec", "--json", "--skip-git-repo-check", "--sandbox", "read-only", "-C", PROMPTS, *shown, "-"],
+                         input=text, capture_output=True, text=True, timeout=TIMEOUT_S)
+    first = (out.stdout.splitlines() or [""])[0]
+    thread = json.loads(first).get("thread_id") if first.startswith("{") else None
+    if not thread:
+        raise RuntimeError(f"{name}: codex gave no thread id: {out.stdout[:300]} {out.stderr[-300:]}")
+    made = sorted(glob.glob(os.path.expanduser(f"~/.codex/generated_images/{thread}/*.png")), key=os.path.getmtime)
+    if not made:
+        raise RuntimeError(f"{name}: codex drew nothing (thread {thread}): {out.stdout[-400:]}")
+    target = target or os.path.join(PICTURES, name + ".png")
+    shutil.copyfile(made[-1], target)
+    return target
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    if "--list" in args:
+        print("\n".join(list(THINGS) + list(FIGURES)))
+        return
+    jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 4
+    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--jobs")]
+    if "--all" in args:
+        names = [n for n in list(THINGS) + list(FIGURES) if not os.path.exists(os.path.join(PICTURES, n + ".png"))]
+
+    def one(name):
+        try:
+            print(f"DRAWN {name} {draw(name)}", flush=True)
+        except Exception as error:  # noqa: BLE001  (one failed picture must not stop the rest)
+            print(f"FAILED {name} {str(error)[:400]}", flush=True)
+
+    with ThreadPoolExecutor(jobs) as pool:
+        list(pool.map(one, names))
+
+
+if __name__ == "__main__":
+    main()

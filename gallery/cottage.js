@@ -1,0 +1,697 @@
+// Cottage: a level of the dollhouse game, drawn the way the game will draw it ("Plan, the toy").
+//
+//   #/cottage/<level>     cottage/levels/<level>.json, with cottage/catalogue.json
+//
+// How it is drawn, and why it is cheap enough for a mid- to low-range phone:
+//   small     the whole picture is drawn small (about 300 pixels across on a phone) and blown up with square
+//             pixels by the browser, so the graphics card fills a tenth of the pixels the screen has
+//   few       everything authored (ground, paths, fences, floors, walls, roofs, the far resort) is ONE batch;
+//             every catalogue piece that stands still is one more, on one shared sheet of small pictures; the
+//             pieces that move (the occupants, the reindeer) are a third. A cutaway is a list of numbers the
+//             shader reads (which walls and roofs are put away), not a rebuild
+//   still     nothing is drawn unless something changed. With the idle loops on, twelve pictures a second
+//   fixed     the camera stands at one of four corners and never in between
+//   light     one sun or moon by the hour, lamps and fires as a short list the shader walks, in bands
+//
+// gallery/cottage-build.js turns the level into the batches; this file draws them and is the page.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { Geo, GROUP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt } from "./cottage-build.js";
+
+const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
+const TICK = 1 / 12;        // the idle loops move twelve times a second
+const ELEVATION = 30;       // the camera looks down at this angle: a 2:1 pixel slope
+const BUDGET = { memory_mb: 70, calls: 40, triangles: 200000, frame_ms: 33.3, slower: 12 }; // a mid- to low-range phone
+
+const VERT = /* glsl */ `
+  attribute vec4 color;
+  attribute vec4 aData;       // cutaway group, the light it glows with (0 none), glass flag, haze
+  uniform float uShow[${GROUP.count}];
+  uniform float uTime;
+  varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec3 vFx;
+  #ifdef USE_SHEET
+    varying vec2 vUv;
+  #endif
+  #ifdef USE_LOOPS
+    attribute vec3 aPivot; attribute vec3 aAxis; attribute vec4 aLoop;   // loop: kind, size, period, phase
+  #endif
+  void main() {
+    vec3 p = position; vec3 n = normal;
+    #ifdef USE_LOOPS
+      if (aLoop.x > 0.5) {
+        float s = sin(6.28318 * (uTime / aLoop.z + aLoop.w));
+        if (aLoop.x > 1.5 && aLoop.x < 2.5) {
+          p = aPivot + (p - aPivot) * (1.0 + aLoop.y * (0.5 + 0.5 * s));          // breathe: swell about a point
+        } else {
+          float a = aLoop.y * (aLoop.x < 1.5 ? (0.5 + 0.5 * s) * (0.5 + 0.5 * s) : s); // nod (down and back) or sway
+          vec3 r = p - aPivot; float c = cos(a), d = sin(a);
+          p = aPivot + r * c + cross(aAxis, r) * d + aAxis * dot(aAxis, r) * (1.0 - c);
+          n = n * c + cross(aAxis, n) * d + aAxis * dot(aAxis, n) * (1.0 - c);
+        }
+      }
+    #endif
+    vW = p; vN = n; vCol = color.rgb; vFx = vec3(aData.y, aData.z, aData.w / 255.0);
+    #ifdef USE_SHEET
+      vUv = uv;
+    #endif
+    gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+    if (uShow[int(aData.x + 0.5)] < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);    // put away: off the picture
+  }`;
+
+const FRAG = /* glsl */ `
+  precision mediump float;
+  uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol, uHazeCol;
+  uniform vec4 uLPos[${LIGHTS}];     // where, and how far it reaches
+  uniform vec4 uLCol[${LIGHTS}];     // colour times how bright it is now; w: 1 for a light indoors
+  uniform vec4 uLBox[${LIGHTS}];     // the room it is in (x0, z0, x1, z1)
+  uniform vec2 uLY[${LIGHTS}];       // and that room's floor to ceiling
+  uniform float uGlow[${LIGHTS + 2}];
+  uniform int uCount;
+  varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec3 vFx;
+  #ifdef USE_SHEET
+    uniform sampler2D uSheet; varying vec2 vUv;
+  #endif
+  void main() {
+    vec3 base = vCol;
+    #ifdef USE_SHEET
+      base *= texture2D(uSheet, vUv).rgb;
+    #endif
+    float glow = uGlow[int(vFx.x + 0.5)];
+    if (vFx.y > 0.5) base = mix(vec3(0.42, 0.52, 0.66), base, glow);               // window glass: sky by day, lamplight by night
+    vec3 n = normalize(vN);
+    float d = dot(n, uSunDir);
+    float band = d > 0.5 ? 1.0 : d > 0.0 ? 0.55 : 0.0;                             // three flat tones
+    vec3 light = mix(uGroundCol, uSkyCol, n.y * 0.5 + 0.5) + uSunCol * band;
+    for (int i = 0; i < ${LIGHTS}; i++) {
+      if (i >= uCount) break;
+      vec3 to = uLPos[i].xyz - vW;
+      float far = length(to);
+      float reach = clamp(1.0 - far / uLPos[i].w, 0.0, 1.0);
+      if (reach <= 0.0) continue;
+      float inX = step(uLBox[i].x, vW.x) * step(vW.x, uLBox[i].z) * step(uLBox[i].y, vW.z) * step(vW.z, uLBox[i].w);
+      float inY = step(uLY[i].x, vW.y) * step(vW.y, uLY[i].y);
+      // a lamp indoors lights its own room, and spills a little onto the snow outside
+      float where = inX * inY + (1.0 - inX) * inY * step(0.5, n.y) * 0.4 * uLCol[i].w;
+      float facing = max(dot(n, to / far), 0.0) * 0.65 + 0.35;
+      light += uLCol[i].rgb * floor(reach * sqrt(reach) * facing * 5.0 + 0.5) / 5.0 * where;
+    }
+    vec3 col = base * light + base * glow * (vFx.x > 0.5 ? 1.0 : 0.0) * (vFx.y > 0.5 ? 0.9 : 0.75);
+    col = mix(col, uHazeCol, vFx.z);
+    gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0);                      // a few levels a colour, like a palette
+  }`;
+
+const SHADOW_VERT = /* glsl */ `
+  attribute vec4 aData; uniform float uShow[${GROUP.count}];
+  void main() {
+    gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
+    if (uShow[int(aData.x + 0.5)] < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+  }`;
+
+// Snow, the Z's over a sleeper and chimney smoke: single pixels, placed by the shader.
+const DOT_VERT = /* glsl */ `
+  attribute vec2 aOff; attribute vec4 aDot;      // a pixel offset; kind, phase, speed, size
+  uniform float uTime; uniform vec2 uRes; uniform vec3 uTint[3]; uniform float uOn[3];
+  varying vec4 vCol;
+  void main() {
+    vec3 p = position; float k = fract(uTime * aDot.z + aDot.y); float a = 1.0;
+    if (aDot.x < 0.5) { p.y = position.y - k * 9.0; p.x += sin(uTime * 0.7 + aDot.y * 40.0) * 0.35; a = uOn[0]; }
+    else if (aDot.x < 1.5) { p.y += k * 0.7; a = uOn[1] * step(k, 0.85); }
+    else { p += vec3(k * 0.9, k * 2.4, 0.0); a = uOn[2] * (1.0 - k) * 0.7; }
+    vec4 at = projectionMatrix * viewMatrix * vec4(p, 1.0);
+    vec2 px = aOff + (aDot.x > 0.5 && aDot.x < 1.5 ? vec2(k * 7.0, 0.0) : vec2(0.0));
+    at.xy = (floor(at.xy * uRes * 0.5) + 0.5 + px) / (uRes * 0.5);
+    gl_Position = at; gl_PointSize = aDot.x > 1.5 ? aDot.w + k * 3.0 : aDot.w;
+    vCol = vec4(uTint[int(aDot.x + 0.5)], a);
+  }`;
+const DOT_FRAG = /* glsl */ `precision mediump float; varying vec4 vCol; void main() { if (vCol.a < 0.02) discard; gl_FragColor = vCol; }`;
+
+// The sky and the sun by the dusk slider: mid-afternoon, golden hour, dusk, night.
+const SKY = [
+  { t: 0.0, sun: [0.60, 0.55, 0.46], sky: [0.58, 0.62, 0.72], ground: [0.44, 0.45, 0.52], haze: [0.72, 0.80, 0.90], high: 44 },
+  { t: 0.4, sun: [0.80, 0.52, 0.30], sky: [0.56, 0.50, 0.60], ground: [0.40, 0.36, 0.46], haze: [0.95, 0.72, 0.58], high: 16 },
+  { t: 0.62, sun: [0.42, 0.24, 0.30], sky: [0.36, 0.34, 0.54], ground: [0.24, 0.24, 0.40], haze: [0.56, 0.42, 0.60], high: 7 },
+  { t: 0.8, sun: [0.10, 0.11, 0.20], sky: [0.22, 0.24, 0.44], ground: [0.14, 0.16, 0.30], haze: [0.20, 0.20, 0.40], high: 30 },
+  { t: 1.0, sun: [0.08, 0.10, 0.20], sky: [0.15, 0.18, 0.36], ground: [0.09, 0.11, 0.24], haze: [0.09, 0.11, 0.25], high: 40 },
+];
+function skyAt(t) {
+  const k = Math.max(1, SKY.findIndex((s) => s.t >= t));
+  const a = SKY[k - 1], b = SKY[k], f = (t - a.t) / (b.t - a.t);
+  const mix = (key) => a[key].map((v, i) => v + (b[key][i] - v) * f);
+  return { sun: mix("sun"), sky: mix("sky"), ground: mix("ground"), haze: mix("haze"), high: a.high + (b.high - a.high) * f };
+}
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+class Cottage {
+  constructor(pane, level, catalogue, manifest) {
+    Object.assign(this, { pane, level, kinds: catalogue.kinds, manifest });
+    this.state = { view: 0, peel: "ground", focus: "cottage", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0] };
+    this.canvas = document.createElement("canvas");
+    this.canvas.className = "cottage-canvas";
+    pane.append(this.canvas);
+    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, alpha: false, powerPreference: "low-power", stencil: false });
+    this.renderer.setPixelRatio(1);
+    this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // colours are painted as they are shown: nothing is converted
+    this.renderer.info.autoReset = false;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 400);
+    this.times = []; this.drawn = []; this.frames = 0; this.clock = 0; this.error = null;
+    this.lighting = lightsOf(level, this.kinds);
+    if (this.lighting.lights.length > LIGHTS) this.error = `this level has ${this.lighting.lights.length} lights and the shader takes ${LIGHTS}`;
+    const n = LIGHTS;
+    this.uniforms = {
+      uShow: { value: new Float32Array(GROUP.count).fill(1) }, uTime: { value: 0 }, uSheet: { value: null }, uCount: { value: Math.min(n, this.lighting.lights.length) },
+      uSunDir: { value: new THREE.Vector3(0.4, 0.6, 0.5) }, uSunCol: { value: new THREE.Vector3() }, uSkyCol: { value: new THREE.Vector3() }, uGroundCol: { value: new THREE.Vector3() }, uHazeCol: { value: new THREE.Vector3() },
+      uLPos: { value: Array.from({ length: n }, () => new THREE.Vector4()) }, uLCol: { value: Array.from({ length: n }, () => new THREE.Vector4()) },
+      uLBox: { value: Array.from({ length: n }, () => new THREE.Vector4()) }, uLY: { value: Array.from({ length: n }, () => new THREE.Vector2()) }, uGlow: { value: new Float32Array(n + 2) },
+    };
+    this.lighting.lights.slice(0, n).forEach((l, i) => {
+      this.uniforms.uLPos.value[i].set(l.pos[0], l.pos[1], l.pos[2], l.range);
+      this.uniforms.uLBox.value[i].set(...l.box);
+      this.uniforms.uLY.value[i].set(...l.y);
+    });
+    this.resize = this.resize.bind(this);
+    this.observer = new ResizeObserver(this.resize);
+    this.observer.observe(pane);
+    this.seen = new IntersectionObserver((entries) => { this.visible = entries[0].isIntersecting; if (this.visible) this.invalidate(); });
+    this.seen.observe(pane);
+    this.visible = true;
+    this.drag();
+    this.loop = this.loop.bind(this);
+  }
+
+  material(defines) {
+    return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, defines });
+  }
+
+  mesh(geo, defines) {
+    const a = geo.arrays(), g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(a.position, 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(a.normal, 3, true));
+    g.setAttribute("color", new THREE.BufferAttribute(a.color, 4, true));
+    g.setAttribute("aData", new THREE.BufferAttribute(a.data, 4, false));
+    if (a.uv) g.setAttribute("uv", new THREE.BufferAttribute(a.uv, 2));
+    if (a.pivot) { g.setAttribute("aPivot", new THREE.BufferAttribute(a.pivot, 3)); g.setAttribute("aAxis", new THREE.BufferAttribute(a.axis, 3)); g.setAttribute("aLoop", new THREE.BufferAttribute(a.loop, 4)); }
+    g.setIndex(new THREE.BufferAttribute(a.index, 1));
+    const mesh = new THREE.Mesh(g, this.material(defines));
+    mesh.frustumCulled = false;
+    mesh.userData.bytes = Object.values(a).reduce((sum, arr) => sum + arr.byteLength, 0);
+    mesh.userData.triangles = a.index.length / 3;
+    this.scene.add(mesh);
+    return mesh;
+  }
+
+  async load() {
+    const level = this.level, kinds = this.kinds;
+    this.world = this.mesh(buildWorld(level, kinds, this.lighting), {});
+    const pieces = piecesOf(level, kinds);
+    // an occupant may be pictured together with what they are using (Santa asleep in his armchair is one piece):
+    // then the pieces under them are left out while they are there
+    const hidden = new Set();
+    for (const who of level.occupants || []) {
+      const together = who.now?.together;
+      if (!together || !this.manifest.meshes[kinds[together.kind]?.mesh]) continue;
+      const mine = pieces.find((p) => p.item.occupant === who.id);
+      const host = pieces.find((p) => p.id === together.replaces[0] && p.place.room?.id === who.now.room);
+      if (!mine || !host) continue;
+      for (const p of pieces) if (together.replaces.includes(p.id) && p.place.room?.id === who.now.room) hidden.add(p);
+      Object.assign(mine, { id: together.kind, kind: kinds[together.kind], place: { ...host.place, z: host.place.z + (together.forward || 0) * Math.cos(host.place.turn), x: host.place.x + (together.forward || 0) * Math.sin(host.place.turn) } });
+    }
+    const standing = pieces.filter((p) => !hidden.has(p));
+    // the pictures of every mesh that exists, packed onto one sheet
+    const wanted = [...new Set(standing.map((p) => p.kind.mesh).filter((m) => m && this.manifest.meshes[m]))];
+    const loader = new GLTFLoader();
+    const loaded = {};
+    await Promise.all(wanted.map(async (name) => {
+      const gltf = await loader.loadAsync(`cottage/meshes/${this.manifest.meshes[name].file}`);
+      const parts = [];
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((o) => { if (o.isMesh) parts.push(o); });
+      loaded[name] = { parts, image: parts[0]?.material.map?.image || null };
+    }));
+    const sheet = this.packSheet(wanted.map((name) => [name, loaded[name].image]));
+    this.uniforms.uSheet.value = sheet.texture;
+    this.sheet = sheet;
+
+    const still = new Geo({ uv: true }), moving = new Geo({ uv: true, anim: true }), shadows = [];
+    this.counts = { meshes: 0, greybox: 0, authored: 0, kinds: {} };
+    this.costs = {};
+    standing.forEach((piece, n) => {
+      const { kind, place } = piece, source = loaded[kind.mesh];
+      const light = this.lighting.lights.find((l) => l.item === place.index);
+      const moves = (kind.loops || []).length > 0;
+      const g = moves ? moving : still;
+      const c = Math.cos(place.turn), s = Math.sin(place.turn), k = place.scale;
+      const to = (q) => [place.x + (q[0] * c + q[2] * s) * k, place.y + q[1] * k, place.z + (-q[0] * s + q[2] * c) * k];
+      const first = g.count;
+      let fit = null;
+      if (source) {
+        // fit the mesh to the kind's footprint and height, standing on the floor, front to the south at turn 0
+        const box = new THREE.Box3();
+        for (const part of source.parts) box.union(new THREE.Box3().setFromBufferAttribute(part.geometry.attributes.position).applyMatrix4(part.matrixWorld));
+        const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+        const f = Math.min(kind.w / size.x, kind.d / size.z, (kind.h || 1e9) / size.y);
+        fit = { w: size.x * f, d: size.z * f, h: size.y * f };
+        const rect = sheet.rects[kind.mesh], v = new THREE.Vector3(), nn = new THREE.Vector3(), nm = new THREE.Matrix3();
+        for (const part of source.parts) {
+          const pos = part.geometry.attributes.position, nor = part.geometry.attributes.normal, uv = part.geometry.attributes.uv, index = part.geometry.index, base = g.count;
+          nm.getNormalMatrix(part.matrixWorld);
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(part.matrixWorld);
+            const local = [(v.x - mid.x) * f, (v.y - box.min.y) * f, (v.z - mid.z) * f];
+            nn.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+            const normal = [nn.x * c + nn.z * s, nn.y, -nn.x * s + nn.z * c];
+            const at = rect && uv ? [(rect.x + uv.getX(i) * rect.w) / sheet.w, (rect.y + uv.getY(i) * rect.h) / sheet.h] : null;
+            g.vert(to(local), normal, [1, 1, 1], [place.group, 0, 0, 0], at, null);
+          }
+          if (index) for (let i = 0; i < index.count; i++) g.i.push(base + index.getX(i)); else for (let i = 0; i < pos.count; i++) g.i.push(base + i);
+        }
+        this.counts.meshes++;
+      } else {
+        authoredPiece(g, kind, piece.id, piece.item, [place.group, 0, 0, 0], to);
+        if (kind.authored) this.counts.authored++; else this.counts.greybox++;
+        fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
+      }
+      this.counts.kinds[piece.id] = (this.counts.kinds[piece.id] || 0) + 1;
+      if (source) {
+        const cost = this.costs[piece.id] || (this.costs[piece.id] = { count: 0, vertices: g.count - first, triangles: 0, tile: sheet.rects[kind.mesh] ? [sheet.rects[kind.mesh].w, sheet.rects[kind.mesh].h] : [0, 0], fit, moves });
+        cost.count++;
+        cost.triangles = source.parts.reduce((sum, part) => sum + (part.geometry.index ? part.geometry.index.count : part.geometry.attributes.position.count) / 3, 0);
+      }
+      // what glows and what moves are boxes in the piece's own 0..1 space: mark the points inside them
+      const inverse = (p) => { const dx = (p[0] - place.x) / k, dz = (p[2] - place.z) / k; return [(dx * c - dz * s) / fit.w + 0.5, (dx * s + dz * c) / fit.d + 0.5, (p[1] - place.y) / k / fit.h]; };
+      const own = { ...kind, w: fit.w, d: fit.d, h: fit.h };
+      for (let i = first; i < g.count; i++) {
+        const [u, vv, hh] = inverse([g.p[i * 3], g.p[i * 3 + 1], g.p[i * 3 + 2]]);
+        if (kind.glow && light) {
+          const b = kind.glow.box;
+          if (u >= b[0] && u <= b[3] && vv >= b[1] && vv <= b[4] && hh >= b[2] && hh <= b[5]) g.d[i * 4 + 1] = light.index + 1;
+        }
+        if (moves) {
+          const loop = loopAt(kind, u, vv, hh, (n * 0.37) % 1);
+          if (loop) {
+            const axis = loop.axis === "front" ? [s, 0, c] : loop.axis === "up" ? [0, 1, 0] : [c, 0, -s];
+            const pivot = pointOn(place, own, ...loop.pivot);
+            for (let j = 0; j < 3; j++) { g.anim.pivot[i * 3 + j] = pivot[j]; g.anim.axis[i * 3 + j] = axis[j]; }
+            g.anim.loop.splice(i * 4, 4, loop.code, loop.amp, loop.period, loop.phase);
+          }
+        }
+      }
+      // a soft dark patch under whatever stands on a floor or on the ground
+      if (!kind.flat && !kind.mount && !piece.item.on) {
+        const w = fit.w / 2 + 0.06, d = fit.d / 2 + 0.06, y = place.y - (piece.item.h || 0) + 0.035;
+        const corner = (x, z) => { const q = to([x, 0, z]); return [q[0], y, q[2]]; };
+        shadows.push({ group: place.group, quad: [corner(-w, -d), corner(-w, d), corner(w, d), corner(w, -d)] });
+      }
+    });
+    this.still = this.mesh(still, { USE_SHEET: "" });
+    this.moving = this.mesh(moving, { USE_SHEET: "", USE_LOOPS: "" });
+    this.addShadows(shadows);
+    this.addDots();
+    this.ready = true;
+    this.resize();
+    requestAnimationFrame(this.loop);
+  }
+
+  // Every mesh's small picture on one sheet, so every piece is one draw. A white corner is kept for greyboxes.
+  packSheet(images) {
+    const pad = 1, tiles = images.filter(([, im]) => im).sort((a, b) => b[1].height - a[1].height);
+    let w = 256;
+    const area = tiles.reduce((sum, [, im]) => sum + (im.width + 2) * (im.height + 2), 64);
+    while (w * w < area * 1.15) w *= 2;
+    const rects = {};
+    let x = 8, y = 0, row = 8;
+    for (const [name, im] of tiles) {
+      if (x + im.width + pad * 2 > w) { x = 0; y += row; row = 0; }
+      rects[name] = { x: x + pad, y: y + pad, w: im.width, h: im.height };
+      x += im.width + pad * 2; row = Math.max(row, im.height + pad * 2);
+    }
+    let h = 8;
+    while (h < y + row) h *= 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 8, 8);
+    for (const [name, im] of tiles) {
+      const r = rects[name];
+      ctx.drawImage(im, r.x - 1, r.y - 1, r.w + 2, r.h + 2);   // a one-pixel skirt, so an edge never reads its neighbour
+      ctx.drawImage(im, r.x, r.y, r.w, r.h);
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.flipY = false; texture.magFilter = texture.minFilter = THREE.NearestFilter; texture.generateMipmaps = false; texture.colorSpace = THREE.NoColorSpace;
+    return { texture, rects, w, h, bytes: w * h * 4, tiles: tiles.length };
+  }
+
+  addShadows(shadows) {
+    const p = [], d = [], i = [];
+    shadows.forEach((s, n) => { for (const q of s.quad) { p.push(...q); d.push(s.group, 0, 0, 0); } i.push(n * 4, n * 4 + 1, n * 4 + 2, n * 4, n * 4 + 2, n * 4 + 3); });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(p), 3));
+    g.setAttribute("aData", new THREE.BufferAttribute(new Uint8Array(d), 4, false));
+    g.setIndex(i);
+    const material = new THREE.ShaderMaterial({ vertexShader: SHADOW_VERT, fragmentShader: "void main() { gl_FragColor = vec4(0.07, 0.07, 0.2, 0.22); }", uniforms: { uShow: this.uniforms.uShow }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    this.shadows = new THREE.Mesh(g, material);
+    this.shadows.frustumCulled = false;
+    this.shadows.userData.bytes = p.length * 4 + d.length + i.length * 2;
+    this.scene.add(this.shadows);
+  }
+
+  addDots() {
+    const p = [], off = [], dot = [], level = this.level;
+    const rnd = (n) => { const x = Math.sin(n * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };
+    for (let k = 0; k < 320; k++) { p.push(-4 + rnd(k) * (level.site.w + 8), 9, -4 + rnd(k + 0.5) * (level.site.d + 8)); off.push(0, 0); dot.push(0, rnd(k * 3), 0.05 + rnd(k * 7) * 0.06, 1); }
+    // a sleeper's Z's: three small letters of single pixels, rising
+    for (const who of level.occupants || []) {
+      if (!(who.now?.loops || []).includes("zzz")) continue;
+      const room = level.rooms.find((r) => r.id === who.now.room), floor = level.floors.find((f) => f.index === room.floor);
+      const at = [room.at[0] + who.now.x + 0.25, floor.z + 1.45, room.at[1] + who.now.y - 0.45];
+      const Z = [[0, 0], [1, 0], [2, 0], [2, -1], [1, -2], [0, -3], [0, -4], [1, -4], [2, -4]];
+      for (let z = 0; z < 3; z++) for (const [x, y] of Z) { p.push(...at); off.push(x + z * 2, y + 5 + z * 3); dot.push(1, z / 3, 0.28, 1); }
+    }
+    for (const b of level.buildings) for (const ch of b.chimneys || []) {
+      if (!ch.smoke) continue;
+      for (let k = 0; k < 5; k++) { p.push(ch.x, ch.top + 0.2, ch.y); off.push(0, 0); dot.push(2, k / 5, 0.16, 2); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(p), 3));
+    g.setAttribute("aOff", new THREE.BufferAttribute(new Float32Array(off), 2));
+    g.setAttribute("aDot", new THREE.BufferAttribute(new Float32Array(dot), 4));
+    this.dotUniforms = { uTime: this.uniforms.uTime, uRes: { value: new THREE.Vector2(1, 1) }, uTint: { value: [new THREE.Vector3(1, 1, 1), new THREE.Vector3(0.82, 0.9, 1), new THREE.Vector3(0.8, 0.8, 0.86)] }, uOn: { value: [1, 1, 1] } };
+    this.dots = new THREE.Points(g, new THREE.ShaderMaterial({ vertexShader: DOT_VERT, fragmentShader: DOT_FRAG, uniforms: this.dotUniforms, transparent: true, depthWrite: false }));
+    this.dots.frustumCulled = false;
+    this.dots.userData.bytes = p.length * 4 + off.length * 4 + dot.length * 4;
+    this.scene.add(this.dots);
+  }
+
+  // The picture is drawn small and shown big: a whole number of screen pixels to each drawn pixel.
+  resize() {
+    const box = this.pane.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const ratio = window.devicePixelRatio || 1, device = box.width * ratio;
+    const across = box.width < 700 ? 300 : 520;
+    this.zoom = Math.max(1, Math.round(device / across));
+    const w = Math.max(64, Math.floor((box.width * ratio) / this.zoom)), h = Math.max(64, Math.floor((box.height * ratio) / this.zoom));
+    this.renderer.setSize(w, h, false);
+    this.canvas.style.setProperty("--cw", `${(w * this.zoom) / ratio}px`);
+    this.canvas.style.setProperty("--ch", `${(h * this.zoom) / ratio}px`);
+    this.size = [w, h];
+    if (this.dotUniforms) this.dotUniforms.uRes.value.set(w, h);
+    this.invalidate();
+  }
+
+  // What the camera should take in: the whole site, or one building.
+  region() {
+    const level = this.level, focus = this.state.focus;
+    if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 5 };
+    const b = level.buildings.find((x) => x.id === focus) || level.buildings[0];
+    const boxes = b.rooms.map((id) => roomBox(level.rooms.find((r) => r.id === id)));
+    const tall = this.state.peel === "roof" ? Math.max(...b.roofs.map((r) => r.eaves + r.rise)) : this.state.peel === "loft" && b.rooms.length > 2 ? 4.2 : 2.2;
+    return { x0: Math.min(...boxes.map((q) => q.x0)) - 0.9, z0: Math.min(...boxes.map((q) => q.z0)) - 0.9, x1: Math.max(...boxes.map((q) => q.x1)) + 0.9, z1: Math.max(...boxes.map((q) => q.z1)) + 0.9, top: tall };
+  }
+
+  frame() {
+    const [w, h] = this.size, view = this.state.view;
+    const el = ELEVATION * Math.PI / 180;
+    // the camera stands to the south-east at view 0, then south-west, north-west, north-east
+    const from = new THREE.Vector3();
+    const dirs = [[1, 1], [-1, 1], [-1, -1], [1, -1]][view];
+    from.set(dirs[0] * Math.SQRT1_2 * Math.cos(el), Math.sin(el), dirs[1] * Math.SQRT1_2 * Math.cos(el));
+    const forward = from.clone().negate(), right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, forward).normalize();
+    const r = this.region();
+    let minR = Infinity, maxR = -Infinity, minU = Infinity, maxU = -Infinity;
+    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) for (const y of [0, r.top]) {
+      const q = new THREE.Vector3(x, y, z), a = q.dot(right), b = q.dot(up);
+      minR = Math.min(minR, a); maxR = Math.max(maxR, a); minU = Math.min(minU, b); maxU = Math.max(maxU, b);
+    }
+    const ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
+    this.ppm = ppm;
+    const centre = right.clone().multiplyScalar((minR + maxR) / 2 - this.state.pan[0] / ppm).add(up.clone().multiplyScalar((minU + maxU) / 2 + this.state.pan[1] / ppm));
+    this.camera.left = -w / (2 * ppm); this.camera.right = w / (2 * ppm); this.camera.top = h / (2 * ppm); this.camera.bottom = -h / (2 * ppm);
+    this.camera.position.copy(centre).addScaledVector(from, 150);
+    this.camera.up.set(0, 1, 0);
+    this.camera.lookAt(centre);
+    this.camera.updateProjectionMatrix();
+    this.camera.updateMatrixWorld();
+  }
+
+  light(time) {
+    const t = this.state.dusk, sky = skyAt(t), u = this.uniforms;
+    u.uSunCol.value.set(...sky.sun); u.uSkyCol.value.set(...sky.sky); u.uGroundCol.value.set(...sky.ground); u.uHazeCol.value.set(...sky.haze);
+    const high = sky.high * Math.PI / 180, around = (t < 0.72 ? 235 : 150) * Math.PI / 180;   // the sun in the south-west; later the moon in the south-east
+    u.uSunDir.value.set(Math.sin(around) * Math.cos(high), Math.sin(high), -Math.cos(around) * Math.cos(high)).normalize();
+    this.renderer.setClearColor(new THREE.Color(...sky.haze), 1);
+    const dark = 0.3 + 0.7 * smooth(0.2, 0.8, t);
+    let lit = 0;
+    this.lighting.lights.slice(0, LIGHTS).forEach((l, i) => {
+      // lamps come on one after another as it gets dark; a fire is always lit, and flickers
+      let on = l.kind === "fire" ? 0.84 + 0.16 * Math.sin(time * 9.1 + i * 2.3) * Math.sin(time * 5.3 + i) : smooth(l.onAt, l.onAt + 0.035, t);
+      if (this.state.peel === "ground" && l.floor > 0) on = 0;
+      if (on > 0.5 && l.kind !== "fire") lit++;
+      const k = on * dark * (l.kind === "fire" ? 1.7 : l.indoor ? 1.5 : 1.15);
+      u.uLCol.value[i].set(l.colour[0] * k, l.colour[1] * k, l.colour[2] * k, l.indoor);
+      u.uGlow.value[i + 1] = on * (l.kind === "fire" ? 0.9 : 1);
+    });
+    u.uGlow.value[this.lighting.farSlot + 1] = smooth(0.42, 0.6, t);
+    this.lit = lit;
+    if (this.dotUniforms) {
+      const bright = 0.55 + 0.45 * (1 - smooth(0.3, 0.9, t));
+      this.dotUniforms.uTint.value[0].set(bright, bright, Math.min(1, bright + 0.1));
+      this.dotUniforms.uOn.value[1] = this.state.peel === "ground" ? 1 : 0;
+      this.dotUniforms.uOn.value[2] = this.state.peel === "roof" ? 1 : 0;
+    }
+  }
+
+  invalidate() { this.dirty = true; }
+
+  draw() {
+    this.frame();
+    this.uniforms.uShow.value = showFor(this.level, this.state.view, this.state.peel);
+    this.uniforms.uTime.value = this.clock;
+    this.light(this.clock);
+    const began = performance.now();
+    this.renderer.info.reset();
+    this.renderer.render(this.scene, this.camera);
+    this.last = { ms: performance.now() - began, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles + (this.renderer.info.render.points || 0) };
+    this.times.push(this.last.ms); if (this.times.length > 60) this.times.shift();
+    this.drawn.push(began); this.frames++;
+    this.dirty = false;
+  }
+
+  loop(now) {
+    if (this.gone) return;
+    requestAnimationFrame(this.loop);
+    if (!this.ready || !this.visible || document.hidden || this.measuring) return;
+    if (this.state.live) {
+      const tick = Math.floor(now / 1000 / TICK);
+      if (tick !== this.tick) { this.tick = tick; this.clock = tick * TICK; this.dirty = true; }
+    }
+    if (this.dirty) this.draw();
+  }
+
+  // Draw a run of pictures as fast as they will go, each one finished before the next starts (reading one pixel
+  // back makes the graphics card finish), and say how long a picture took.
+  async measure(count = 40) {
+    this.measuring = true;
+    const gl = this.renderer.getContext(), pixel = new Uint8Array(4), took = [];
+    for (let k = 0; k < count + 5; k++) {
+      this.clock += TICK;
+      const began = performance.now();
+      this.draw();
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (k >= 5) took.push(performance.now() - began);
+      if (k % 8 === 7) await new Promise((r) => setTimeout(r, 0));
+    }
+    this.measuring = false;
+    took.sort((a, b) => a - b);
+    this.measured = { median: took[Math.floor(took.length / 2)], slow: took[Math.floor(took.length * 0.95)], count };
+    return this.measured;
+  }
+
+  // What the graphics card is holding for this page, in MB, counted from what was handed to it.
+  memory() {
+    const [w, h] = this.size;
+    const geometry = [this.world, this.still, this.moving, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
+    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, picture: (w * h * 4 * 3) / 1e6, total: (geometry + this.sheet.bytes + w * h * 12) / 1e6 };
+  }
+
+  // Meshes or cards? What the pieces that have a mesh cost as they are drawn now, and what the same pieces would
+  // cost as flat cards pictured at the four fixed views (at `ppm` pixels a metre, the closest the camera comes):
+  // one picture a view, or two if a card is to be lit again as the evening comes (colour, and which way it faces).
+  ways(ppm = 32) {
+    const el = ELEVATION * Math.PI / 180;
+    let mesh = 0, sheet = 0, meshTriangles = 0, cardOnce = 0, cards = 0, kinds = 0;
+    for (const cost of Object.values(this.costs)) {
+      const perVertex = cost.moves ? 76 : 36;   // position, normal, colour, the four numbers, a place on the sheet (and a loop)
+      mesh += cost.count * (cost.vertices * perVertex + cost.triangles * 3 * 2);
+      sheet += (cost.tile[0] + 2) * (cost.tile[1] + 2) * 4;
+      meshTriangles += cost.count * cost.triangles;
+      const wide = Math.ceil((cost.fit.w + cost.fit.d) * Math.SQRT1_2 * ppm) + 2, tall = Math.ceil(((cost.fit.w + cost.fit.d) * Math.SQRT1_2 * Math.sin(el) + cost.fit.h * Math.cos(el)) * ppm) + 2;
+      cardOnce += wide * tall * 4 * 4;          // four views, four bytes a pixel
+      cards += cost.count * (4 * 36 + 12);
+      kinds++;
+    }
+    return { kinds, pieces: Object.values(this.costs).reduce((sum, c) => sum + c.count, 0), ppm,
+      mesh: { mb: (mesh + sheet) / 1e6, geometry_mb: mesh / 1e6, pictures_mb: sheet / 1e6, triangles: meshTriangles, draws: 2 },
+      cards_fixed_light: { mb: (cardOnce + cards) / 1e6, triangles: Object.values(this.costs).reduce((sum, c) => sum + c.count * 2, 0), draws: 1 },
+      cards_relit: { mb: (cardOnce * 2 + cards) / 1e6, triangles: Object.values(this.costs).reduce((sum, c) => sum + c.count * 2, 0), draws: 1 } };
+  }
+
+  reading() {
+    if (!this.ready || !this.last) return { ready: false, error: this.error };
+    const now = performance.now();
+    this.drawn = this.drawn.filter((at) => now - at < 1000);
+    const mean = this.times.reduce((a, b) => a + b, 0) / Math.max(1, this.times.length);
+    return {
+      ready: true, error: this.error, level: this.level.id, view: this.state.view, peel: this.state.peel, focus: this.state.focus, dusk: this.state.dusk, live: this.state.live,
+      pixels: this.size, zoom: this.zoom, ppm: this.ppm, calls: this.last.calls, triangles: this.last.triangles, draw_ms: mean, measured: this.measured || null,
+      drawn_last_second: this.drawn.length, frames: this.frames, memory: this.memory(), lights: this.lighting.lights.length, lamps_lit: this.lit,
+      pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
+      batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles },
+    };
+  }
+
+  drag() {
+    let from = null;
+    this.canvas.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY, ...this.state.pan]; this.canvas.setPointerCapture(e.pointerId); });
+    this.canvas.addEventListener("pointermove", (e) => {
+      if (!from) return;
+      const k = (window.devicePixelRatio || 1) / this.zoom;
+      this.state.pan = [Math.round(from[2] + (e.clientX - from[0]) * k), Math.round(from[3] + (e.clientY - from[1]) * k)];
+      this.invalidate();
+    });
+    const end = () => { from = null; };
+    this.canvas.addEventListener("pointerup", end);
+    this.canvas.addEventListener("pointercancel", end);
+  }
+
+  set(change) { Object.assign(this.state, change); if ("focus" in change || "view" in change) this.state.pan = [0, 0]; this.invalidate(); }
+
+  dispose() {
+    this.gone = true;
+    this.observer.disconnect(); this.seen.disconnect();
+    for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
+    this.sheet?.texture.dispose();
+    this.renderer.dispose();
+  }
+}
+
+/** What a phone would make of it: each number against a mid- to low-range phone's budget. */
+export function verdict(r, onPhone) {
+  if (!r.ready || !r.measured) return null;
+  const phoneMs = onPhone ? r.measured.slow : r.measured.slow * BUDGET.slower;
+  const rows = [
+    { what: "Memory on the graphics card", value: `${r.memory.total.toFixed(1)} MB`, limit: `${BUDGET.memory_mb} MB`, ok: r.memory.total <= BUDGET.memory_mb, room: BUDGET.memory_mb / r.memory.total },
+    { what: "Draws a picture", value: String(r.calls), limit: String(BUDGET.calls), ok: r.calls <= BUDGET.calls, room: BUDGET.calls / r.calls },
+    { what: "Triangles a picture", value: r.triangles.toLocaleString(), limit: BUDGET.triangles.toLocaleString(), ok: r.triangles <= BUDGET.triangles, room: BUDGET.triangles / r.triangles },
+    { what: onPhone ? "Time to draw a picture, here" : `Time to draw a picture, on a phone ${BUDGET.slower} times slower than this`, value: `${phoneMs.toFixed(1)} ms`, limit: `${BUDGET.frame_ms.toFixed(0)} ms`, ok: phoneMs <= BUDGET.frame_ms, room: BUDGET.frame_ms / phoneMs },
+  ];
+  const ok = rows.every((x) => x.ok), tight = Math.min(...rows.map((x) => x.room));
+  return { ok, tight, rows, guessed: !onPhone, line: ok ? (tight > 3 ? "Comfortable on a mid- to low-range phone" : "Fits a mid- to low-range phone, without much to spare") : "Too heavy for a mid- to low-range phone as it stands" };
+}
+
+export function cottagePage({ h, wanted }) {
+  const id = wanted || "santa";
+  const pane = h("div", { class: "pane cottage-pane" }, h("div", { class: "status" }, "Setting the cottage out…"));
+  const stage = h("div", { class: "stage clay-surface cottage-stage" }, pane);
+  const facts = h("div", { class: "facts cottage-facts" });
+  const says = h("div", { class: "cottage-verdict clay-surface" });
+  const about = h("div", { class: "cottage-about" });
+  const ways = h("div", { class: "cottage-verdict clay-surface" });
+  const chip = (label, pressed, onclick) => h("button", { class: "chip clay-chip", type: "button", "aria-pressed": String(pressed), onclick }, label);
+  const press = (chips, i) => chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
+  const group = (label, ...kids) => h("div", { class: "versions cottage-row", role: "group", "aria-label": label }, h("span", { class: "row-label" }, label), ...kids);
+  const fact = (k, v, small) => h("div", { class: "fact clay-surface" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v, small ? h("small", {}, ` ${small}`) : null));
+  const onPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+  let cottage = null, timer = null;
+
+  const VIEWS = ["From the south-east", "From the south-west", "From the north-west", "From the north-east"];
+  const viewName = h("span", { class: "cottage-view" }, VIEWS[0]);
+  const turn = (by) => { const view = (cottage.state.view + by + 4) % 4; cottage.set({ view }); viewName.textContent = VIEWS[view]; };
+  const turnRow = group("Turn", h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn left", onclick: () => turn(-1) }, "◀"), viewName,
+    h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn right", onclick: () => turn(1) }, "▶"));
+  const PEELS = [["roof", "Roofs on"], ["loft", "Loft"], ["ground", "Ground floor"]];
+  const peelChips = PEELS.map(([peel, label], i) => chip(label, peel === "ground", () => { press(peelChips, i); cottage.set({ peel }); }));
+  const focusChips = [];
+  const focusRow = group("Look at");
+  const dusk = h("input", { type: "range", min: "0", max: "1", step: "0.01", value: "0.7", class: "cottage-dusk", "aria-label": "Time of day", oninput: () => { cottage.set({ dusk: Number(dusk.value) }); hour(); } });
+  const clock = h("span", { class: "cottage-clock" });
+  const hour = () => { const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t), mm = Math.round((t - hh) * 60 / 5) * 5; clock.textContent = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`; };
+  const live = chip("Idle loops", true, () => { const on = !cottage.state.live; cottage.set({ live: on }); live.setAttribute("aria-pressed", String(on)); });
+  const again = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: async () => { again.disabled = true; await cottage.measure(); again.disabled = false; show(); } }, "Measure again");
+
+  const show = () => {
+    if (!cottage?.ready) return;
+    const r = cottage.reading();
+    if (!r.ready) return;
+    hour();
+    const m = r.measured;
+    facts.replaceChildren(
+      fact("Memory on the graphics card", `${r.memory.total.toFixed(1)} MB`, `${r.memory.geometry.toFixed(1)} shapes, ${r.memory.sheet.toFixed(1)} pictures, ${r.memory.picture.toFixed(1)} screen`),
+      fact("Draws a picture", String(r.calls), `${r.triangles.toLocaleString()} triangles`),
+      fact("Time to draw a picture", m ? `${m.median.toFixed(1)} ms` : "…", m ? `${m.slow.toFixed(1)} ms in the slow 5%, on this device` : "measuring"),
+      fact("Pictures drawn in the last second", String(r.drawn_last_second), r.live ? "idle loops on: 12 a second at most" : "nothing moves: nothing drawn"),
+      fact("Drawn at", `${r.pixels[0]} by ${r.pixels[1]}`, `${r.zoom} screen pixels to each, ${r.ppm} to the metre`),
+      fact("Pieces", String(r.pieces.meshes + r.pieces.greybox + r.pieces.authored), `${r.pieces.meshes} meshes, ${r.pieces.greybox} greyboxes, ${r.pieces.authored} authored; ${r.lights} lights`),
+    );
+    const v = verdict(r, onPhone);
+    if (v) {
+      says.replaceChildren(
+        h("p", { class: `cottage-line ${v.ok ? "ok" : "no"}` }, v.line, v.guessed ? " (the time is a guess from this device; open it on the phone for the real one)" : " (measured on this phone)"),
+        h("table", { class: "cottage-table" }, h("tbody", {}, ...v.rows.map((row) => h("tr", { class: row.ok ? "ok" : "no" }, h("th", {}, row.what), h("td", {}, row.value), h("td", {}, `of ${row.limit}`), h("td", {}, row.room >= 1 ? `${row.room.toFixed(row.room < 10 ? 1 : 0)}× to spare` : "over"))))),
+      );
+    }
+    const w = r.ways;
+    if (w.kinds) {
+      const row = (name, way, note) => h("tr", {}, h("th", {}, name), h("td", {}, `${way.mb.toFixed(2)} MB`), h("td", {}, `${way.triangles.toLocaleString()} triangles`), h("td", {}, `${way.draws} ${way.draws === 1 ? "draw" : "draws"}`), h("td", {}, note));
+      ways.replaceChildren(
+        h("p", { class: "cottage-line" }, `Meshes or cards? The ${w.pieces} pieces that have a mesh (${w.kinds} kinds), each way`),
+        h("table", { class: "cottage-table" }, h("tbody", {},
+          row("Small meshes, as drawn here", w.mesh, "lit by the hour and every lamp; turn to any view"),
+          row("Cards, one picture a view", w.cards_fixed_light, "the light is painted in: a new set for every hour"),
+          row("Cards that can be lit again", w.cards_relit, "colour and facing for each of the four views"))),
+        h("p", { class: "cottage-note" }, `Cards counted at ${w.ppm} pixels a metre, the closest the camera comes. Either way the pieces are one or two draws, and the picture is small, so neither way is what the time goes on.`));
+    }
+    window.forgeCottage = { ...r, verdict: v };
+  };
+
+  (async () => {
+    try {
+      const [level, catalogue, manifest] = await Promise.all([
+        fetch(`cottage/levels/${id}.json`).then((r) => r.json()), fetch("cottage/catalogue.json").then((r) => r.json()),
+        fetch("cottage/meshes/manifest.json").then((r) => (r.ok ? r.json() : { meshes: {} })).catch(() => ({ meshes: {} })),
+      ]);
+      pane.replaceChildren();
+      cottage = new Cottage(pane, level, catalogue, manifest);
+      page.cottage = cottage;
+      dusk.value = String(cottage.state.dusk);
+      const targets = [...level.buildings.map((b) => [b.id, b.name.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase())]), ["all", "The whole place"]];
+      targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); }); focusChips.push(c); focusRow.append(c); });
+      about.replaceChildren(
+        h("h2", {}, "Who is staying"),
+        ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like))),
+        h("h2", {}, "What the level file holds"),
+        h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
+      );
+      await cottage.load();
+      await new Promise((r) => setTimeout(r, 300));
+      await cottage.measure();
+      show();
+      timer = setInterval(show, 500);
+    } catch (error) {
+      pane.replaceChildren(h("div", { class: "status" }, `The cottage could not be set out: ${error.message}`));
+      window.forgeCottage = { ready: false, error: String(error.stack || error) };
+    }
+  })();
+
+  const page = h("section", { class: "cottage-page" },
+    h("a", { href: "#/", class: "back" }, "← Everything"),
+    h("h1", {}, "Santa's vacation cottage"),
+    h("p", { class: "cottage-lede" }, "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."),
+    stage,
+    h("div", { class: "cottage-controls" },
+      turnRow, group("Show", ...peelChips), focusRow,
+      group("Evening", dusk, clock),
+      group("Motion", live, again)),
+    h("h2", {}, "What it costs to draw"), says, facts, ways, about);
+  page.dispose = () => { clearInterval(timer); cottage?.dispose(); delete window.forgeCottage; };
+  return page;
+}

@@ -1984,6 +1984,18 @@ async function route() {
     window.scrollTo(0, 0);
     return;
   }
+  // #/cottage[/<level>]: a level of the dollhouse game, drawn as the game will draw it (gallery/cottage.js, fetched when asked for).
+  const atCottage = location.hash.match(/^#\/cottage(?:\/([^/]+))?$/);
+  if (atCottage) {
+    viewer?.dispose();
+    if (!document.querySelector('link[href="cottage.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "cottage.css" }));
+    const { cottagePage } = await import("./cottage.js");
+    const page = cottagePage({ h, wanted: atCottage[1] && decodeURIComponent(atCottage[1]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
   // #/casting[/<role>[/<candidate>[/<take>]]]: finding a new member of the cast (gallery/casting.js, fetched when asked for).
   const atCasting = location.hash.match(/^#\/casting(?:\/([^/]+))?(?:\/([^/]+))?(?:\/(\d+))?$/);
   if (atCasting) {

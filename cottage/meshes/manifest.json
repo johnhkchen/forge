@@ -1,0 +1,44 @@
+{
+  "about": "The small meshes the page may load (scripts/cottage/meshes.py). A kind with no mesh here is drawn as a greybox.",
+  "meshes": {
+    "cookie-plate": {
+      "file": "cookie-plate.glb",
+      "triangles": 1500,
+      "vertices": 760,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 63928,
+      "raw_triangles": 297258,
+      "stand_in": "2026-11-20T05-41-37-sliced-baguette-loaf"
+    },
+    "nesting-santa": {
+      "file": "nesting-santa.glb",
+      "triangles": 1498,
+      "vertices": 751,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 63320,
+      "raw_triangles": 291372,
+      "stand_in": "2026-11-26T23-35-06-tin-toy-robot"
+    },
+    "woodstove": {
+      "file": "woodstove.glb",
+      "triangles": 1500,
+      "vertices": 750,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 56056,
+      "raw_triangles": 283426,
+      "stand_in": "2026-11-20T03-22-22-iron-kettle"
+    }
+  }
+}

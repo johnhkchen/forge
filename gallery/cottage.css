@@ -1,0 +1,36 @@
+/* Cottage: a level of the dollhouse game (gallery/cottage.js). */
+.cottage-page h1 { margin: 4px 0 6px; }
+.cottage-lede { margin: 0 0 14px; color: var(--clay-ink-soft); max-width: 60ch; }
+.cottage-stage { padding: 8px; }
+.cottage-stage .cottage-pane { aspect-ratio: auto; height: min(62vh, 640px); background: #2a2c4e; display: grid; place-items: center; cursor: grab; }
+/* the picture is drawn small and shown at a whole number of screen pixels to each: square pixels, never smoothed */
+.cottage-pane canvas.cottage-canvas { width: var(--cw, 100%) !important; height: var(--ch, 100%) !important; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; }
+.cottage-controls { margin: 10px 0 4px; display: grid; gap: 2px; }
+.cottage-row { align-items: center; padding: 4px 4px 6px; }
+.cottage-row .row-label { flex: none; min-width: 4.6em; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--clay-ink-soft); }
+.cottage-row .chip { flex: none; }
+.cottage-view { flex: none; min-width: 11.5em; text-align: center; font-weight: 600; }
+.cottage-dusk { flex: 1 1 140px; min-width: 120px; max-width: 420px; accent-color: #d9a441; height: 32px; }
+.cottage-clock { flex: none; font-variant-numeric: tabular-nums; color: var(--clay-ink-soft); font-size: 0.9rem; }
+.cottage-verdict { padding: 12px 14px; margin: 8px 0 4px; overflow-x: auto; }
+.cottage-line { margin: 0 0 8px; font-weight: 700; }
+.cottage-line.ok { color: #2f6f4a; }
+.cottage-line.no { color: #a8473c; }
+.cottage-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cottage-table th { text-align: left; font-weight: 600; padding: 4px 10px 4px 0; }
+.cottage-table td { padding: 4px 10px 4px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cottage-table tr.no td, .cottage-table tr.no th { color: #a8473c; }
+.cottage-table td:nth-child(3), .cottage-table td:nth-child(4) { color: var(--clay-ink-soft); }
+.cottage-about h2 { margin: 22px 0 8px; }
+.cottage-who { padding: 12px 16px; margin: 0 0 12px; }
+.cottage-who h3 { margin: 0 0 4px; }
+.cottage-who p { margin: 0 0 6px; }
+.cottage-who ul { margin: 0 0 6px; padding-left: 1.2em; }
+.cottage-like { color: var(--clay-ink-soft); }
+@media (max-width: 720px) {
+  .cottage-stage .cottage-pane { height: 58vh; }
+  .cottage-view { min-width: 9.5em; font-size: 0.92rem; }
+  .cottage-table th { font-weight: 500; }
+}
+.cottage-note { margin: 8px 0 0; color: var(--clay-ink-soft); font-size: 0.85rem; }
+.cottage-table td:last-child { white-space: normal; }
