@@ -51,6 +51,8 @@ check:
     python3 scripts/video/test_video.py 2>/dev/null | tail -1
     python3 scripts/sets/test_camera_path.py | tail -1
     python3 scripts/video/test_omni.py 2>/dev/null | tail -1
+    node scripts/rooms/test_rooms.mjs | tail -1
+    python3 scripts/rooms/test_rooms_page.py --quick | tail -1
 
 # Would the Blender scripts get past the add-on's safe mode? (every skill script, or the files given)
 check-safe *files:

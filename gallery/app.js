@@ -2002,6 +2002,19 @@ async function route() {
     window.scrollTo(0, 0);
     return;
   }
+  // #/rooms[/<guest>[/<room>]]: furnishing a room of the inn for a guest, and watching their stay (gallery/rooms.js, fetched when asked for).
+  const atRooms = location.hash.match(/^#\/rooms(?:\/([^/]+))?(?:\/([^/]+))?$/);
+  if (atRooms) {
+    viewer?.dispose();
+    viewer = null;
+    if (!document.querySelector('link[href="rooms.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "rooms.css" }));
+    const rooms = await import("./rooms.js");
+    const page = rooms.roomsPage({ h, wantedGuest: atRooms[1] && decodeURIComponent(atRooms[1]), wantedRoom: atRooms[2] && decodeURIComponent(atRooms[2]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
   // #/casting[/<role>[/<candidate>[/<take>]]]: finding a new member of the cast (gallery/casting.js, fetched when asked for).
   const atCasting = location.hash.match(/^#\/casting(?:\/([^/]+))?(?:\/([^/]+))?(?:\/(\d+))?$/);
   if (atCasting) {
