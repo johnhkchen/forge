@@ -669,7 +669,9 @@ export function cottagePage({ h, wanted }) {
       targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); }); focusChips.push(c); focusRow.append(c); });
       about.replaceChildren(
         level.occupants.length ? h("h2", {}, "Who is staying") : null,
-        ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like))),
+        ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like),
+          who.roles ? h("div", { class: "cottage-roles" }, h("p", {}, "What she does, three ways (the first is the one laid out here):"),
+            h("ul", {}, ...who.roles.options.map((role) => h("li", {}, h("strong", {}, role.name), `: ${role.about} Her room: ${role.room}.`)))) : null)),
         h("h2", {}, "What the level file holds"),
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
       );

@@ -37,3 +37,4 @@
 .cottage-way { display: grid; gap: 1px; padding: 6px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); }
 .cottage-way span { font-variant-numeric: tabular-nums; }
 .cottage-way small { color: var(--clay-ink-soft); }
+.cottage-roles { border-top: 1px solid rgba(0, 0, 0, 0.06); margin-top: 8px; padding-top: 8px; font-size: 0.92rem; }
