@@ -1,0 +1,222 @@
+{
+ "scan": {
+  "triangles": 289013,
+  "vertices": 144094,
+  "bytes": 10130080,
+  "texture": [
+   2048,
+   2048
+  ],
+  "size": [
+   0.8834981918334961,
+   1.0019532442092896,
+   0.37944841384887695
+  ],
+  "leaned_degrees": 0.0,
+  "share_of_area_facing_up": 0.388,
+  "pieces": 26,
+  "triangles_outside_biggest_piece": 63221,
+  "biggest_loose_pieces": [
+   26750,
+   24366,
+   2204,
+   2142,
+   2085
+  ],
+  "open_edges": 307,
+  "edges_with_three_faces_or_more": 260
+ },
+ "play": {
+  "scale": {
+   "hole_m": 8.0,
+   "metres_per_mesh_unit": 7.976,
+   "cell_cm": 1.3
+  },
+  "tee_world": [
+   0.08962618577006642,
+   -0.3423672104661333,
+   0.06123816967010498
+  ],
+  "cup_world": [
+   -0.07022549901173414,
+   0.3359321796038705,
+   -0.03858637809753418
+  ],
+  "tee_cell": [
+   529.7779636711281,
+   374.55305927342255
+  ],
+  "cup_cell": [
+   113.17667844522968,
+   276.37455830388694
+  ],
+  "tee_to_cup_m": 5.56,
+  "climb_m": -0.06,
+  "cup": {
+   "found": true,
+   "by": "a pit in the mesh",
+   "radius_m": 0.174,
+   "depth_in_mesh_m": 0.428
+  },
+  "green": {
+   "area_m2": 2.56,
+   "tilt_degrees": 0.02,
+   "bumps_rms_mm": 0.9,
+   "bumps_p95_mm": 2.0,
+   "share_under_3_degrees": 0.96,
+   "share_under_8_degrees": 1.0
+  },
+  "pools": [
+   {
+    "area_m2": 15.85,
+    "height_m": 0.48,
+    "bumps_rms_mm": 0.1,
+    "median_slope_degrees": 0.0
+   },
+   {
+    "area_m2": 15.16,
+    "height_m": 0.48,
+    "bumps_rms_mm": 0.1,
+    "median_slope_degrees": 0.0
+   }
+  ],
+  "levels_m": [
+   0.47,
+   0.67
+  ],
+  "ground_m2": {
+   "water": 32.12,
+   "fairway": 3.11,
+   "green": 2.56,
+   "tee": 0.71,
+   "mud / sand": 13.48,
+   "other grass": 3.92,
+   "prop": 0.23,
+   "cup": 0.1
+  },
+  "putt": {
+   "ground_joins_tee_to_cup": true,
+   "strokes_to_hole_out": 1,
+   "strokes_played": 1,
+   "left_to_walk_m": null,
+   "putts_tried": 1586,
+   "holed": 17,
+   "water": 1257,
+   "out": 0,
+   "at rest": 312,
+   "closest_m": 0.125,
+   "best": {
+    "angle_degrees": -1.4999999999999958,
+    "speed_m_s": 5.799999999999999
+   }
+  },
+  "walk": {
+   "standable_m2": 14.95,
+   "walked_from_tee_m2": 13.02,
+   "with_jumps_m2": 13.71,
+   "dead_spots_m2": 1.25,
+   "share_of_top_walked": 0.23,
+   "share_of_top_with_jumps": 0.24,
+   "edge_m2": 4.23,
+   "walking_gets_within_m_of_cup": 0.26,
+   "jumps_to_the_green": 0,
+   "jumping_gets_within_m_of_cup": 0.26,
+   "most_jumps_needed": 2,
+   "jump": {
+    "up_or_down_m": 0.35,
+    "across_m": 0.3
+   }
+  },
+  "goals": [
+   {
+    "n": 1,
+    "kind": "the putt",
+    "what": "tee to cup; a toon stands 0.27 m from the cup",
+    "cell": [
+     121,
+     296
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     113.17667844522968,
+     276.37455830388694
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "high point",
+    "what": "the highest ground a toon gets to, 0.28 m above the tee",
+    "cell": [
+     356,
+     395
+    ],
+    "jumps": 1,
+    "ok": true
+   },
+   {
+    "n": 3,
+    "kind": "hidden thing",
+    "what": "the far corner, 3.6 m from the tee",
+    "cell": [
+     257,
+     418
+    ],
+    "jumps": 2,
+    "ok": true
+   },
+   {
+    "n": 5,
+    "kind": "talk to a toon",
+    "what": "beside the biggest prop (the hut, the stones, the canoe), 0.70 m from its middle",
+    "cell": [
+     607,
+     320
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     567.5337674136887,
+     283.80405814657786
+    ]
+   },
+   {
+    "n": 6,
+    "kind": "carry",
+    "what": "from the lowest water to the highest, climbing -0.01 m, 2.8 m apart, jumps between",
+    "cell": [
+     298,
+     430
+    ],
+    "jumps": 2,
+    "ok": true,
+    "from": [
+     339,
+     219
+    ]
+   }
+  ],
+  "notes": [
+   "the drawn ball is a lump 31 cm high on the tee: levelled before rolling and walking"
+  ]
+ },
+ "mesh": {
+  "job_id": "8d386d30-47b0-4374-8bba-df83eed82a54-u1",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "bytes": 10130080,
+  "volume_path": "/runpod-volume/trellis2/outputs/8d386d30-47b0-4374-8bba-df83eed82a54-u1.glb",
+  "seconds": {
+   "export": 22.5,
+   "generate": 52.3,
+   "load_at_boot": 150.2
+  },
+  "wall_seconds": 89,
+  "settings": {
+   "seed": 42,
+   "pipeline_type": "1024_cascade",
+   "decimation_target": 300000,
+   "texture_size": 2048
+  }
+ },
+ "usd": 0.0276
+}

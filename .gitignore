@@ -37,3 +37,6 @@ casting/*/screen/*.log
 
 # Codex's full-size headshots stay on this Mac; git keeps a 1024-pixel JPEG of each (screen.py keep)
 casting/*/headshots/full/
+
+# The crazy-golf course experiment (scripts/course/): GLBs, full-size pictures and renders stay on this Mac
+evidence/course-trellis/full/
