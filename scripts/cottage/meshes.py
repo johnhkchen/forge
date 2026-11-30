@@ -2,7 +2,7 @@
 
     python3 scripts/cottage/meshes.py plan [names]                    # what sending would cost; sends nothing
     python3 scripts/cottage/meshes.py trellis --env /path/.env names  # PAID: one TRELLIS.2 job a picture, never more than the cap
-    python3 scripts/cottage/meshes.py clean [names]                   # free: cottage/raw/<name>/mesh.glb -> cottage/meshes/<name>.glb
+    python3 scripts/cottage/meshes.py clean [names] [--profile visit] # free: cottage/raw/<name>/mesh.glb -> cottage/meshes/<name>.glb (visit: meshes/visit/)
     python3 scripts/cottage/meshes.py stand-ins                       # free: a few meshes from runs/ cleaned the same way, to stand in
     python3 scripts/cottage/meshes.py list                            # rewrite cottage/meshes/manifest.json from what is there
     python3 scripts/cottage/meshes.py lineup                          # free: cottage/levels/lineup.json, every piece in rows, to check its turn
@@ -47,9 +47,11 @@ def pipeline() -> dict:
     return json.load(open(PIPELINE)) if os.path.exists(PIPELINE) else {"default": {"tris": 1500, "tex": 64, "colours": 12, "yaw": 0}, "pieces": {}}
 
 
-def settings(name: str) -> dict:
+def settings(name: str, profile: str = "plan") -> dict:
+    """How a piece is made: the defaults, then its profile (plan: the dollhouse view; visit: seen close), then its own."""
     p = pipeline()
-    return {**p["default"], **p["pieces"].get(name, {})}
+    own = p["pieces"].get(name, {})
+    return {**p["default"], **p.get("profiles", {}).get(profile, {}), **{k: v for k, v in own.items() if k != "profiles"}, **own.get("profiles", {}).get(profile, {})}
 
 
 def env_from(path: str) -> dict:
@@ -107,14 +109,20 @@ def trellis(names: list[str], env_path: str) -> None:
         print(f"MESH {name} ok={entry['ok']} wall={entry['wall_seconds']}s jobs={len(jobs)}/{CAP}", flush=True)
 
 
-def clean_one(name: str, raw: str, stand_in: str | None = None) -> dict | None:
-    s = settings(name)
-    out = os.path.join(MESHES, name + ".glb")
+def clean_one(name: str, raw: str, stand_in: str | None = None, profile: str = "plan") -> dict | None:
+    s = settings(name, profile)
+    folder = MESHES if profile == "plan" else os.path.join(MESHES, profile)
+    os.makedirs(folder, exist_ok=True)
+    out = os.path.join(folder, name + ".glb")
+    picture = os.path.join(PICTURES, name + ".png")
+    look = ["--bake", str(s.get("bake", 0)), "--unwrap", str(s.get("unwrap", 80)), "--mode", str(s.get("mode", 2))]
+    if os.path.exists(picture) and s.get("match_picture", True):
+        look += ["--picture", picture, "--palette-from-picture"] + (["--project"] if s.get("project") else [])
     kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]
     kind = next((k for k in kinds.values() if k.get("mesh") == name), None)
     lie = ["--long", "x" if kind["w"] >= kind["d"] else "y"] if kind and kind.get("w") and not s.get("as_it_came") else []
     done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, out,
-                           "--tris", str(s["tris"]), "--tex", str(s["tex"]), "--colours", str(s["colours"]), "--yaw", str(float(s["yaw"])), "--voxels", str(s.get("voxels", 120))] + lie,
+                           "--tris", str(s["tris"]), "--tex", str(s["tex"]), "--colours", str(s["colours"]), "--yaw", str(float(s["yaw"])), "--voxels", str(s.get("voxels", 120))] + lie + look,
                           capture_output=True, text=True)
     line = next((l for l in done.stdout.splitlines() if l.startswith("CLEAN ")), None)
     if not line:
@@ -123,14 +131,14 @@ def clean_one(name: str, raw: str, stand_in: str | None = None) -> dict | None:
     record = json.loads(line[6:])
     if stand_in:
         record["stand_in"] = stand_in
-        json.dump(record, open(os.path.join(MESHES, name + ".json"), "w"), indent=2)
+        json.dump(record, open(os.path.join(folder, name + ".json"), "w"), indent=2)
     print(f"CLEAN {name} {record['raw_triangles']} -> {record['triangles']} triangles, {record['picture'][0]} px, {record['colours']} colours, {record['bytes']} bytes", flush=True)
     return record
 
 
-def clean(names: list[str]) -> None:
+def clean(names: list[str], profile: str = "plan") -> None:
     os.makedirs(MESHES, exist_ok=True)
-    work = [(n, os.path.join(RAW, n, "mesh.glb"), None) for n in names if os.path.exists(os.path.join(RAW, n, "mesh.glb"))]
+    work = [(n, os.path.join(RAW, n, "mesh.glb"), None, profile) for n in names if os.path.exists(os.path.join(RAW, n, "mesh.glb"))]
     with ThreadPoolExecutor(2) as pool:  # at most two Blenders at once
         list(pool.map(lambda w: clean_one(*w), work))
     write_manifest()
@@ -196,7 +204,9 @@ def main() -> None:
             raise SystemExit("trellis needs --env FILE and the names to send (it is PAID; `plan` says what it would cost)")
         trellis(names, env_path)
     elif step == "clean":
-        clean(names or sorted(n for n in os.listdir(RAW) if not n.endswith("-sheet")))  # a T-pose sheet is a figure: scripts/cottage/rig_figure.py
+        profile = rest[rest.index("--profile") + 1] if "--profile" in rest else "plan"
+        names = [n for n in names if n != profile]
+        clean(names or sorted(n for n in os.listdir(RAW) if not n.endswith("-sheet") and not n.startswith(".")), profile)  # a T-pose sheet is a figure: scripts/cottage/rig_figure.py
     elif step == "stand-ins":
         stand_ins()
     elif step == "list":

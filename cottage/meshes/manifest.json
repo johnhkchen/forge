@@ -6,11 +6,11 @@
       "triangles": 1500,
       "vertices": 752,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 60356,
+      "colours": 15,
+      "bytes": 59316,
       "raw_triangles": 277254
     },
     "bed": {
@@ -18,11 +18,11 @@
       "triangles": 1500,
       "vertices": 752,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 62992,
+      "colours": 15,
+      "bytes": 59608,
       "raw_triangles": 293494
     },
     "bedside": {
@@ -30,11 +30,11 @@
       "triangles": 1198,
       "vertices": 606,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 46880,
+      "colours": 16,
+      "bytes": 49820,
       "raw_triangles": 297306
     },
     "boot-bench": {
@@ -42,11 +42,11 @@
       "triangles": 1199,
       "vertices": 604,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 53448,
+      "colours": 10,
+      "bytes": 55064,
       "raw_triangles": 295087
     },
     "chart-table": {
@@ -54,11 +54,11 @@
       "triangles": 1199,
       "vertices": 604,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 48292,
+      "colours": 13,
+      "bytes": 48072,
       "raw_triangles": 289581
     },
     "cookie-plate": {
@@ -66,11 +66,11 @@
       "triangles": 400,
       "vertices": 200,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 8,
-      "bytes": 26412,
+      "colours": 12,
+      "bytes": 26516,
       "raw_triangles": 294530
     },
     "daybed": {
@@ -78,11 +78,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
       "colours": 12,
-      "bytes": 49788,
+      "bytes": 52196,
       "raw_triangles": 299161
     },
     "dresser": {
@@ -90,11 +90,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 51648,
+      "colours": 13,
+      "bytes": 56556,
       "raw_triangles": 278266
     },
     "figurine-shelf": {
@@ -102,11 +102,11 @@
       "triangles": 800,
       "vertices": 402,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 10,
-      "bytes": 37364,
+      "colours": 16,
+      "bytes": 39280,
       "raw_triangles": 282221
     },
     "fireplace": {
@@ -114,11 +114,11 @@
       "triangles": 1500,
       "vertices": 752,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 53492,
+      "colours": 16,
+      "bytes": 51560,
       "raw_triangles": 294732
     },
     "floor-lamp": {
@@ -126,11 +126,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 40996,
+      "colours": 16,
+      "bytes": 41688,
       "raw_triangles": 296497
     },
     "footrest": {
@@ -138,11 +138,11 @@
       "triangles": 600,
       "vertices": 302,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 6,
-      "bytes": 23332,
+      "colours": 16,
+      "bytes": 23588,
       "raw_triangles": 280386
     },
     "gate-arch": {
@@ -150,11 +150,11 @@
       "triangles": 1200,
       "vertices": 600,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 46528,
+      "colours": 13,
+      "bytes": 47000,
       "raw_triangles": 291194
     },
     "hay-bales": {
@@ -162,11 +162,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 45736,
+      "colours": 16,
+      "bytes": 45228,
       "raw_triangles": 288262
     },
     "hot-tub": {
@@ -174,11 +174,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 40924,
+      "colours": 14,
+      "bytes": 40936,
       "raw_triangles": 291818
     },
     "kitchen": {
@@ -186,11 +186,11 @@
       "triangles": 1200,
       "vertices": 600,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 47816,
+      "colours": 16,
+      "bytes": 48944,
       "raw_triangles": 277443
     },
     "lantern-santa": {
@@ -198,11 +198,11 @@
       "triangles": 400,
       "vertices": 202,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 8,
-      "bytes": 20256,
+      "colours": 15,
+      "bytes": 20852,
       "raw_triangles": 285096
     },
     "mrs-claus-standing": {
@@ -210,11 +210,11 @@
       "triangles": 2000,
       "vertices": 1002,
       "picture": [
-        96,
-        96
+        256,
+        256
       ],
-      "colours": 12,
-      "bytes": 84892,
+      "colours": 14,
+      "bytes": 92364,
       "raw_triangles": 283951
     },
     "nesting-santa": {
@@ -222,11 +222,11 @@
       "triangles": 400,
       "vertices": 202,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 8,
-      "bytes": 14288,
+      "colours": 10,
+      "bytes": 15012,
       "raw_triangles": 288641
     },
     "parcel-cupboard": {
@@ -234,11 +234,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 48072,
+      "colours": 14,
+      "bytes": 48976,
       "raw_triangles": 295885
     },
     "path-lamp": {
@@ -246,11 +246,11 @@
       "triangles": 400,
       "vertices": 202,
       "picture": [
-        32,
-        32
+        64,
+        64
       ],
-      "colours": 6,
-      "bytes": 20636,
+      "colours": 7,
+      "bytes": 18676,
       "raw_triangles": 292791
     },
     "pigeonholes": {
@@ -258,11 +258,11 @@
       "triangles": 8768,
       "vertices": 3687,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 11,
-      "bytes": 530628,
+      "colours": 16,
+      "bytes": 545804,
       "raw_triangles": 290411
     },
     "pine": {
@@ -270,11 +270,11 @@
       "triangles": 500,
       "vertices": 252,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 6,
-      "bytes": 21876,
+      "colours": 11,
+      "bytes": 21592,
       "raw_triangles": 283273
     },
     "reindeer-eating": {
@@ -282,11 +282,11 @@
       "triangles": 1499,
       "vertices": 752,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 55520,
+      "colours": 16,
+      "bytes": 60392,
       "raw_triangles": 286465
     },
     "reindeer-resting": {
@@ -294,11 +294,11 @@
       "triangles": 1500,
       "vertices": 752,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 58884,
+      "colours": 15,
+      "bytes": 58240,
       "raw_triangles": 295293
     },
     "reindeer-standing": {
@@ -306,11 +306,11 @@
       "triangles": 1500,
       "vertices": 752,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 57748,
+      "colours": 16,
+      "bytes": 59200,
       "raw_triangles": 292936
     },
     "santa-dozing": {
@@ -318,11 +318,11 @@
       "triangles": 1999,
       "vertices": 1004,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 79752,
+      "colours": 16,
+      "bytes": 74536,
       "raw_triangles": 299258
     },
     "santa-in-armchair": {
@@ -330,11 +330,11 @@
       "triangles": 3000,
       "vertices": 1496,
       "picture": [
-        128,
-        128
+        256,
+        256
       ],
       "colours": 16,
-      "bytes": 132212,
+      "bytes": 142700,
       "raw_triangles": 299217
     },
     "sleigh": {
@@ -342,11 +342,11 @@
       "triangles": 1800,
       "vertices": 902,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 68184,
+      "colours": 9,
+      "bytes": 65288,
       "raw_triangles": 296860
     },
     "snowman": {
@@ -354,11 +354,11 @@
       "triangles": 600,
       "vertices": 302,
       "picture": [
-        48,
-        48
+        64,
+        64
       ],
-      "colours": 6,
-      "bytes": 22304,
+      "colours": 10,
+      "bytes": 21840,
       "raw_triangles": 290254
     },
     "sorting-table": {
@@ -366,11 +366,11 @@
       "triangles": 1199,
       "vertices": 598,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
       "colours": 12,
-      "bytes": 52408,
+      "bytes": 54068,
       "raw_triangles": 293567
     },
     "stable": {
@@ -378,11 +378,11 @@
       "triangles": 1499,
       "vertices": 754,
       "picture": [
-        96,
-        96
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 52860,
+      "colours": 15,
+      "bytes": 53140,
       "raw_triangles": 292591
     },
     "suit-peg": {
@@ -390,11 +390,11 @@
       "triangles": 1200,
       "vertices": 590,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 63640,
+      "colours": 16,
+      "bytes": 65784,
       "raw_triangles": 293293
     },
     "table": {
@@ -402,11 +402,11 @@
       "triangles": 1200,
       "vertices": 598,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 57920,
+      "colours": 14,
+      "bytes": 54912,
       "raw_triangles": 289450
     },
     "tool-wall": {
@@ -414,11 +414,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 57292,
+      "colours": 15,
+      "bytes": 56080,
       "raw_triangles": 282819
     },
     "water-trough": {
@@ -426,11 +426,11 @@
       "triangles": 1200,
       "vertices": 602,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
       "colours": 12,
-      "bytes": 44972,
+      "bytes": 44516,
       "raw_triangles": 281794
     },
     "woodpile": {
@@ -438,11 +438,11 @@
       "triangles": 1200,
       "vertices": 578,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 57784,
+      "colours": 14,
+      "bytes": 56296,
       "raw_triangles": 289558
     },
     "woodstove": {
@@ -450,11 +450,11 @@
       "triangles": 1200,
       "vertices": 592,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
       "colours": 12,
-      "bytes": 51832,
+      "bytes": 50732,
       "raw_triangles": 296203
     },
     "workbench": {
@@ -462,11 +462,11 @@
       "triangles": 1200,
       "vertices": 592,
       "picture": [
-        64,
-        64
+        128,
+        128
       ],
-      "colours": 12,
-      "bytes": 59012,
+      "colours": 11,
+      "bytes": 61400,
       "raw_triangles": 295636
     }
   }

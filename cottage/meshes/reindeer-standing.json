@@ -3,10 +3,23 @@
   "triangles": 1500,
   "vertices": 752,
   "picture": [
-    64,
-    64
+    128,
+    128
   ],
-  "colours": 12,
+  "colours": 16,
+  "bake": 1024,
+  "unwrap_deg": 80.0,
+  "islands": 95,
+  "mode": 2,
+  "palette": "bake",
+  "regions_repainted": 0,
+  "projected": {
+    "azimuth": -55,
+    "elevation": 10,
+    "outline_shared": 0.867,
+    "texels_from_picture": 0.229,
+    "used": false
+  },
   "yaw": 0.0,
   "squared_deg": 0.0,
   "size": [
@@ -14,5 +27,5 @@
     0.9188,
     1.0033
   ],
-  "bytes": 57748
+  "bytes": 59200
 }

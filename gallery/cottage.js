@@ -355,8 +355,7 @@ class Cottage {
       rects[name] = { x: x + pad, y: y + pad, w: im.width, h: im.height };
       x += im.width + pad * 2; row = Math.max(row, im.height + pad * 2);
     }
-    let h = 8;
-    while (h < y + row) h *= 2;
+    const h = Math.ceil((y + row) / 4) * 4;   // as tall as it needs to be, no taller: a sheet need not be a power of two
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");
