@@ -1981,12 +1981,13 @@ async function route() {
     }
   }
   // #/tag/<run id>: a field of that toon playing tag, drawn as meshes or as cards, to see what each costs.
-  const atTag = location.hash.match(/^#\/tag\/([^/]+)$/);
-  const tagged = atTag && runs.find((r) => r.id === decodeURIComponent(atTag[1]) && r.cards?.length);
-  if (tagged) {
+  // #/tag/mixed, #/tag/mixed/all, #/tag/mixed/<run>,<run>: several toons on one field (tag.js: castOf).
+  const atTag = location.hash.match(/^#\/tag\/([^/]+)$/), atMixed = location.hash.match(/^#\/tag\/mixed(?:\/([^/]+))?$/);
+  const tagged = !atMixed && atTag && runs.find((r) => r.id === decodeURIComponent(atTag[1]) && r.cards?.length);
+  if (tagged || (atMixed && runs.some((r) => r.cards?.length))) {
     viewer?.dispose();
-    const { tagPage } = await import("./tag.js");
-    const page = tagPage({ run: tagged, sets, h, loader });
+    const { tagPage, castOf } = await import("./tag.js");
+    const page = tagPage({ cast: tagged ? [tagged] : castOf(runs, decodeURIComponent(atMixed[1] || "")), runs, sets, h, loader });
     viewer = { dispose: () => page.dispose() };
     app.replaceChildren(page);
     window.scrollTo(0, 0);

@@ -275,6 +275,26 @@ html, body { overflow-x: hidden; }
 .tag-answer td.drops { background: #f6dfd3; }
 .tag-answer h3 { margin: 16px 0 6px; font-size: 1.05rem; }
 .tag-json { width: 100%; height: 8em; margin-top: 10px; font: 0.75rem monospace; }
+/* The tag page's verdicts: is this comfortable on a mid- to low-range phone (tag-budget.js)? */
+.tag-verdict { margin: 16px 0 0; padding: 14px 16px; border-left: 6px solid var(--band, var(--clay-border)); }
+.tag-verdict b { display: block; font-family: var(--clay-font-display); font-size: 1.1rem; font-weight: 600; }
+.tag-verdict small { display: block; margin-top: 4px; color: var(--clay-ink-soft); }
+.band-comfortable { --band: #4f7a43; --band-soft: #dfead6; }
+.band-tight { --band: #8f6208; --band-soft: #f5e6c4; }
+.band-over { --band: #a8401f; --band-soft: #f6dfd3; }
+.tag-facts { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.tag-facts .fact .band { display: inline-block; margin: 4px 0; padding: 1px 10px; border-radius: var(--clay-radius-pill); background: var(--band-soft); color: var(--band); font-weight: 700; font-size: 0.82rem; }
+.tag-facts .fact small { display: block; font-size: 0.8rem; color: var(--clay-ink-soft); }
+.tag-facts .fact small.raw { margin-top: 4px; opacity: 0.85; font-size: 0.72rem; }
+.tag-costs h3 { margin: 18px 0 6px; font-size: 1.05rem; }
+.tag-costs table { border-collapse: collapse; font-size: 0.86rem; min-width: 100%; }
+.tag-costs th, .tag-costs td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--clay-well); vertical-align: top; }
+.tag-costs tbody th, .tag-costs thead th:first-child { text-align: left; font-weight: 600; }
+.tag-costs td b { font-family: var(--clay-font-display); }
+.tag-costs td small { display: block; color: var(--clay-ink-soft); }
+.tag-costs tr.sum th, .tag-costs tr.sum td { border-top: 2px solid var(--clay-border); }
+.tag-table td small.band { color: var(--band); font-weight: 700; }
+.tag-table td.band-tight, .tag-table td.band-over { background: var(--band-soft); }
 
 /* ---- a take played here, the cast as cards or meshes ---- */
 .watch-pane { aspect-ratio: 16 / 9; max-height: 76vh; }
