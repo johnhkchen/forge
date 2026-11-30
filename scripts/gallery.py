@@ -21,7 +21,9 @@ POST /api/casting/<role>/<candidate>/note gives a candidate a note,
 makes a headshot a candidate, and /api/casting/<role>/plan says what a step
 would do and cost without doing it. They write only casting/<role>/candidates/
 <candidate>/candidate.json, through scripts/casting/casting.py, which checks
-every word. Nothing here starts a paid step. Everything else that is not a GET is refused.
+every word. Nothing here starts a paid step. And Rooms (gallery/rooms.js): POST /api/rooms/disagree adds one
+disagreement with a moodlet or a review line to rooms/feedback.json, a list in the repo that the rules are tuned
+from; every field is checked and cut to size, and no other file can be written. Everything else that is not a GET is refused.
 """
 import argparse
 import json
@@ -29,6 +31,7 @@ import mimetypes
 import os
 import re
 import subprocess
+import time
 import socket
 import sys
 from http import HTTPStatus
@@ -56,6 +59,8 @@ CASTING = casting_file.CASTING
 CHOICE_PATH = re.compile(r"^/api/videos/([a-z0-9][a-z0-9-]{0,63})/choice$")
 # /api/casting/robot/plan, /api/casting/robot/shortlist, /api/casting/robot/villager/note, .../status
 CASTING_PATH = re.compile(r"^/api/casting/([a-z0-9][a-z0-9-]{0,47})(?:/([a-z0-9][a-z0-9-]{0,47}))?/(note|status|shortlist|plan)$")
+ROOMS_FEEDBACK = os.environ.get("FORGE_ROOMS_FEEDBACK") or os.path.join(ROOT, "rooms", "feedback.json")  # where the player disagreed with the stay, and why
+DISAGREE_PATH = re.compile(r"^/api/rooms/disagree$")
 CHOICE_BYTES = 64 * 1024  # a choice is a few hundred bytes; nothing bigger is read
 PROFILE_ORDER = ["hero", "quads", "web", "game", "mobile", "midpoly", "lowpoly"]
 
@@ -418,6 +423,42 @@ def casting_write(role, candidate, action, body):
     return cast.set_status(role, candidate, str(body.get("status", "")))
 
 
+def rooms_disagree(body):
+    """Add one disagreement to rooms/feedback.json and say how many there are now. Only known fields, each cut to size."""
+    if not isinstance(body, dict):
+        raise ValueError("send one disagreement as an object")
+    words = {"guest": 40, "room": 40, "kind": 12, "id": 80, "title": 160, "text": 600, "rule": 600, "note": 800}
+    entry = {}
+    for key, most in words.items():
+        value = body.get(key, "")
+        if not isinstance(value, str):
+            raise ValueError("%s must be words" % key)
+        entry[key] = value[:most]
+    if entry["kind"] not in ("moodlet", "review", "delight") or not entry["guest"] or not entry["room"] or not entry["text"]:
+        raise ValueError("a disagreement names a guest, a room, a moodlet, delight or review line, and what it said")
+    for key in ("score", "stars", "hour"):
+        value = body.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and -1000 < value < 1000:
+            entry[key] = round(float(value), 3)
+    items = body.get("items")
+    if isinstance(items, list) and len(items) <= 120:  # the room as it stood, so the disagreement can be played back
+        kept = []
+        for it in items:
+            if isinstance(it, dict) and isinstance(it.get("kind"), str) and len(it["kind"]) <= 40:
+                kept.append({k: it[k] for k in ("kind", "x", "y", "rot", "motif", "window") if isinstance(it.get(k), (int, float, bool, str))})
+        entry["items"] = kept
+    entry["when"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    said = read_json(ROOMS_FEEDBACK)
+    said = said if isinstance(said, list) else []
+    said.append(entry)
+    os.makedirs(os.path.dirname(ROOMS_FEEDBACK), exist_ok=True)
+    with open(ROOMS_FEEDBACK + ".part", "w") as f:
+        json.dump(said, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(ROOMS_FEEDBACK + ".part", ROOMS_FEEDBACK)
+    return len(said)
+
+
 def all_comics():
     """Every lettered comic in comics/: what its reader.json holds (scripts/comic/layout.py writes it)."""
     if not os.path.isdir(COMICS):
@@ -497,6 +538,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_file(MARBLE, path[len("/marble/"):])
         if path.startswith("/world/"):
             return self.send_file(WORLD, path[len("/world/"):])
+        if path == "/api/rooms/feedback":  # what has been disagreed with so far
+            said = read_json(ROOMS_FEEDBACK)
+            return self.send_json(said if isinstance(said, list) else [])
         if path == "/api/casting":
             return self.send_json(all_casting())
         if path.startswith("/casting/"):
@@ -544,7 +588,8 @@ class Handler(SimpleHTTPRequestHandler):
         casting's notes and choices (casting/<role>/candidates/<candidate>/candidate.json)."""
         asked = CHOICE_PATH.match(urlparse(self.path).path)  # the path as sent: nothing is decoded, so nothing can hide in it
         casting = CASTING_PATH.match(urlparse(self.path).path)
-        if not asked and not casting:
+        disagree = DISAGREE_PATH.match(urlparse(self.path).path)
+        if not asked and not casting and not disagree:
             return self.refuse(HTTPStatus.NOT_FOUND, "nothing here takes a POST")
         # A page from somewhere else cannot send JSON here without asking first, and is told no.
         origin = self.headers.get("Origin")
@@ -558,6 +603,12 @@ class Handler(SimpleHTTPRequestHandler):
             return self.refuse(HTTPStatus.LENGTH_REQUIRED, "say how long the choice is")
         if not 0 < length <= CHOICE_BYTES:
             return self.refuse(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "a choice is small")
+        if disagree:
+            try:
+                count = rooms_disagree(json.loads(self.rfile.read(length).decode("utf-8")))
+            except (ValueError, TypeError, UnicodeDecodeError) as error:
+                return self.refuse(HTTPStatus.BAD_REQUEST, str(error))
+            return self.send_json({"saved": True, "count": count})
         if casting:
             try:
                 body = json.loads(self.rfile.read(length).decode("utf-8"))

@@ -72,7 +72,7 @@
 .rooms-item.curtain.blackout .cloth { stroke: #5b5f73; stroke-width: 0.09; }
 .rooms-item.curtain .grab-line { stroke: transparent; stroke-width: 0.4; }
 .rooms-item.curtain.selected .cloth { stroke: var(--clay-primary); }
-.rooms-plan .stray { fill: #c9a27a; stroke: #9a3b26; stroke-width: 0.03; stroke-dasharray: 0.06 0.04; }
+.rooms-plan .stray { pointer-events: none; fill: #c9a27a; stroke: #9a3b26; stroke-width: 0.03; stroke-dasharray: 0.06 0.04; }
 .rooms-plan .path { fill: none; stroke: #44679b; stroke-width: 0.04; stroke-dasharray: 0.1 0.08; opacity: 0.8; pointer-events: none; }
 .rooms-plan .guest { stroke: #fff; stroke-width: 0.04; pointer-events: none; }
 .rooms-plan .guest-letter { font: 600 0.2px var(--clay-font-display); fill: #fff; }
@@ -131,3 +131,69 @@
   .rooms-need summary { grid-template-columns: minmax(0, 8.2em) 1fr 2em; }
   .rooms-need-name .hint { display: block; font-weight: 400; }
 }
+
+/* ---- round two: the guest is the game ---- */
+.rooms-goal { margin: 10px 0 0; }
+.rooms-brief h3 { margin: 12px 0 2px; font-size: 0.98rem; }
+.rooms-brief ul { margin: 2px 0 4px; }
+.rooms-wrinkle { margin: 2px 0 8px; }
+.rooms-status { display: grid; grid-template-columns: auto auto 1fr; }
+.rooms-hearts { display: flex; flex-direction: column; }
+.rooms-hearts-row { font-size: 1.25rem; color: #b23a48; line-height: 1.3; letter-spacing: 0.05em; }
+.rooms-note.delight { background: #f8dcd6; border-left: 4px solid #b23a48; }
+
+/* a thing out of order: red, with the reason on it */
+.rooms-item.invalid .body { stroke: #c0492b; stroke-width: 0.06; stroke-dasharray: 0.1 0.06; fill-opacity: 0.6; }
+.rooms-plan .trouble-tag rect { fill: #c0492b; }
+.rooms-plan .trouble-tag text { font-size: 0.15px; font-weight: 700; fill: #fff; }
+.rooms-item.own .body { stroke: #b23a48; }
+.rooms-plan .heart { font-size: 0.14px; fill: #b23a48; text-anchor: end; }
+
+/* what the guest says when they notice */
+.rooms-plan .bubble rect { fill: #fffdf8; stroke: #b23a48; stroke-width: 0.03; filter: drop-shadow(0 0.03px 0.05px rgba(28, 25, 23, 0.3)); }
+.rooms-plan .bubble text { font-size: 0.17px; font-weight: 600; fill: #1c1917; }
+.rooms-marks { position: relative; height: 16px; margin: 8px 16px 0 calc(4.6em + 26px); margin-right: calc(4.4em + 26px); }
+.rooms-mark { position: absolute; top: 0; transform: translateX(-50%); font-size: 0.85rem; color: #d9b4ae; }
+.rooms-mark.past { color: #b23a48; }
+.rooms-clock { margin-top: 0; }
+
+/* helps while a thing is in hand */
+.rooms-plan .sun.ghost { fill: #ffd34d; opacity: 0.14; stroke: #d9a514; stroke-width: 0.015; }
+.rooms-plan .sun-hour { font-size: 0.14px; fill: #8a6a00; font-weight: 700; }
+.rooms-plan .reach { fill: #ffd76a; fill-opacity: 0.12; stroke: #c99a1a; stroke-width: 0.025; stroke-dasharray: 0.08 0.06; pointer-events: none; }
+
+/* why: what a moodlet was judged on */
+.rooms-plan .evidence { pointer-events: none; }
+.rooms-plan .ev-path { fill: none; stroke: #d2521f; stroke-width: 0.07; stroke-linejoin: round; stroke-linecap: round; opacity: 0.9; }
+.rooms-plan .ev-line { stroke: #d2521f; stroke-width: 0.035; stroke-dasharray: 0.09 0.06; }
+.rooms-plan .ev-dot { fill: #d2521f; }
+.rooms-plan .ev-at { fill: none; stroke: #d2521f; stroke-width: 0.04; }
+.rooms-plan .ev-box { fill: #d2521f; fill-opacity: 0.1; stroke: #d2521f; stroke-width: 0.03; stroke-dasharray: 0.1 0.06; }
+.rooms-plan .ev-item { fill: none; stroke: #d2521f; stroke-width: 0.05; }
+.rooms-plan .ev-reach { fill: #ffd76a; fill-opacity: 0.16; stroke: #d2521f; stroke-width: 0.025; stroke-dasharray: 0.08 0.06; }
+.rooms-plan .window.shown { stroke: #d2521f; stroke-width: 0.16; }
+
+.rooms-moodlet, .rooms-delight { padding: 0; }
+.rooms-moodlet-face { display: flex; flex-direction: column; width: 100%; padding: 7px 12px; border: none; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.rooms-why-link { font-size: 0.8rem; color: var(--clay-primary); font-weight: 600; margin-top: 1px; }
+.rooms-moodlet.open { outline: 2px solid #d2521f; }
+.rooms-rule { padding: 0 12px 10px; font-size: 0.88rem; }
+.rooms-rule p { margin: 0 0 6px; }
+.rooms-disagree { border: none; background: none; padding: 2px 0; font: 600 0.85rem var(--clay-font-body); color: #9a3b26; text-decoration: underline; cursor: pointer; }
+.rooms-disagree-form { display: grid; gap: 6px; }
+.rooms-disagree-note { width: 100%; font: inherit; font-size: 0.9rem; padding: 6px 8px; border-radius: var(--clay-radius-sm); border: 1px solid var(--clay-border); background: var(--clay-bg); }
+.rooms-said { margin: 0; font-size: 0.85rem; color: #4d7a3a; font-weight: 600; }
+.rooms-delight { display: flex; flex-direction: column; border-radius: var(--clay-radius-sm); background: var(--clay-well); border-left: 4px solid #d9b4ae; }
+.rooms-delight.found { background: #f8dcd6; border-left-color: #b23a48; }
+.rooms-delight:not(.found) .rooms-moodlet-face { cursor: default; }
+.rooms-delight.open { outline: 2px solid #d2521f; }
+.rooms-all { max-width: 640px; margin-top: 8px; }
+.rooms-all summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; padding: 4px 0; }
+.rooms-review-line p { margin: 0 0 2px; }
+.rooms-review-line { margin-bottom: 8px; }
+.rooms-review-line .rooms-disagree, .rooms-review-line .rooms-said, .rooms-review-line .rooms-disagree-form { font-family: var(--clay-font-body); font-size: 0.8rem; }
+
+.rooms-thing.own { border-left: 4px solid #b23a48; width: 190px; }
+.rooms-thing.own.out { opacity: 0.7; }
+.rooms-thing-own { margin-top: auto; font-size: 0.82rem; font-weight: 700; color: #b23a48; }
+.rooms-tools-name.hint { font-size: 0.88rem; }
