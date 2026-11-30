@@ -873,5 +873,25 @@
     "ok": false,
     "wall_seconds": 141,
     "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job 4a5c313c-465e-4415-a12e-c0e23bee9c83-u1 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "figurine-shelf",
+    "queued": "2026-11-30T08:02:50",
+    "ok": true,
+    "wall_seconds": 217,
+    "job_id": "e409de56-b43b-4fa6-8b21-7997a6ef29a0-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9664312,
+    "seconds": {
+      "export": 13.5,
+      "generate": 36.7,
+      "load_at_boot": 137.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
   }
 ]

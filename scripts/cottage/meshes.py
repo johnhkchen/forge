@@ -115,7 +115,8 @@ def clean_one(name: str, raw: str, stand_in: str | None = None, profile: str = "
     os.makedirs(folder, exist_ok=True)
     out = os.path.join(folder, name + ".glb")
     picture = os.path.join(PICTURES, name + ".png")
-    look = ["--bake", str(s.get("bake", 0)), "--unwrap", str(s.get("unwrap", 80)), "--mode", str(s.get("mode", 2))]
+    look = ["--bake", str(s.get("bake", 0)), "--unwrap", str(s.get("unwrap", 80)), "--mode", str(s.get("mode", 2)), "--shape", s.get("shape", "quad"), "--paint", s.get("paint", "texture"),
+            "--project-min", str(s.get("project_min", 0.88))]
     if os.path.exists(picture) and s.get("match_picture", True):
         look += ["--picture", picture, "--palette-from-picture"] + (["--project"] if s.get("project") else [])
     kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]

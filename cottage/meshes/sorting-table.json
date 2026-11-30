@@ -7,12 +7,15 @@
     128
   ],
   "colours": 12,
+  "shape": "quad",
+  "paint": "texture",
+  "patches": null,
   "bake": 1024,
   "unwrap_deg": 80.0,
-  "islands": 130,
+  "islands": 109,
   "mode": 2,
   "palette": "picture",
-  "regions_repainted": 4,
+  "regions_repainted": 6,
   "projected": {
     "azimuth": -10,
     "elevation": 45,
@@ -23,9 +26,9 @@
   "yaw": 0.0,
   "squared_deg": 0.0,
   "size": [
-    1.0016,
-    0.5726,
-    0.7504
+    1.0013,
+    0.571,
+    0.7472
   ],
-  "bytes": 54068
+  "bytes": 51932
 }

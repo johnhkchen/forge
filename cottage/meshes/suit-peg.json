@@ -7,6 +7,9 @@
     128
   ],
   "colours": 16,
+  "shape": "lumps",
+  "paint": "texture",
+  "patches": null,
   "bake": 1024,
   "unwrap_deg": 80.0,
   "islands": 202,

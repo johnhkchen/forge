@@ -3,15 +3,17 @@
     python3 scripts/cottage/lab.py armchair fireplace ...      # each: evidence/cottage/lab/<name>.jpg and <name>.json
     python3 scripts/cottage/lab.py --table                     # the numbers of every piece done so far
 
-The ways (scripts/cottage/clean.py does the baking):
-  current    what was in the game before: 64 or 96 pixels, 12 colours from the bake
-  A big      256 pixels, brought down from a 1024-pixel bake by majority, not by averaging; missed rays not baked black
-  B shift    A, with every colour moved by one amount towards the Codex picture's colours as a whole
-  C palette  A, with each colour region given the colour the Codex picture has where that region shows
-  D fills    C, with the clean-fill filter, and faces gathered into bigger pieces of the unwrap (80 degrees for 66)
-  E picture  D, with the Codex picture itself laid onto the faces that look at its camera
-  F plan     D at 128 pixels: the size for the Plan view
-  G plan-pic E at 128 pixels
+The ways (scripts/cottage/clean.py does the work). The colour recipe is the one the first round chose (a big bake,
+each colour region given the Codex picture's colour there); this round is about the shape under it:
+  current      what is in the game now
+  D lumps      the skin collapsed as it comes: the first round's winner, 256 pixels
+  H smooth     the skin smoothed and laid back on the raw before it is collapsed
+  I quad       ...and re-drawn as an even grid of quads (QuadriFlow) instead of collapsed
+  J patches    H, with no picture: the colour regions cut into the mesh, each face one flat colour
+  K quadpatch  I, with no picture, the same way
+  L finepatch  K, with the regions found on a mesh twice as fine
+  M quadplan   I at 128 pixels: the Plan size
+(The first round's ways, A to G, are in evidence/cottage/lab-round1/ and in the README's table.)
 
 A sheet is two rows: close up, and at the game's own size (32 pixels a metre) blown up. Left to right: the Codex
 picture, raw TRELLIS, current, A to G. Two Blenders at a time.
@@ -28,14 +30,15 @@ COTTAGE = os.path.join(REPO, "cottage")
 OUT = os.path.join(REPO, "evidence", "cottage", "lab")
 WORK = os.environ.get("LAB_WORK") or os.path.join(COTTAGE, "raw", ".lab")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
+BASE = ["--bake", "1024", "--unwrap", "80", "--mode", "2", "--palette-from-picture"]
 WAYS = [
-    ("A-big", ["--tex", "256", "--bake", "1024", "--unwrap", "66", "--mode", "0"]),
-    ("B-shift", ["--tex", "256", "--bake", "1024", "--unwrap", "66", "--mode", "0", "--shift-to-picture"]),
-    ("C-palette", ["--tex", "256", "--bake", "1024", "--unwrap", "66", "--mode", "0", "--palette-from-picture"]),
-    ("D-fills", ["--tex", "256", "--bake", "1024", "--unwrap", "80", "--mode", "2", "--palette-from-picture"]),
-    ("E-picture", ["--tex", "256", "--bake", "1024", "--unwrap", "80", "--mode", "2", "--palette-from-picture", "--project"]),
-    ("F-plan", ["--tex", "128", "--bake", "1024", "--unwrap", "80", "--mode", "2", "--palette-from-picture"]),
-    ("G-plan-pic", ["--tex", "128", "--bake", "1024", "--unwrap", "80", "--mode", "2", "--palette-from-picture", "--project"]),
+    ("D-lumps", BASE + ["--tex", "256", "--shape", "lumps"]),
+    ("H-smooth", BASE + ["--tex", "256", "--shape", "smooth"]),
+    ("I-quad", BASE + ["--tex", "256", "--shape", "quad"]),
+    ("J-patches", BASE + ["--shape", "smooth", "--paint", "patches"]),
+    ("K-quadpatch", BASE + ["--shape", "quad", "--paint", "patches"]),
+    ("L-finepatch", BASE + ["--shape", "quad", "--paint", "patches", "--dense", "8"]),
+    ("M-quadplan", BASE + ["--tex", "128", "--shape", "quad"]),
 ]
 
 
@@ -53,7 +56,7 @@ def piece(name: str, current_dir: str) -> None:
     for label, flags in WAYS:
         out = os.path.join(work, label + ".glb")
         done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, out,
-                               "--tris", str(s["tris"]), "--colours", "16", "--voxels", str(s.get("voxels", 120)), "--picture", picture] + flags, capture_output=True, text=True)
+                               "--tris", str(s["tris"]), "--colours", "16", "--voxels", str(s.get("voxels", 120)), "--picture", picture, "--project-min", str(s.get("project_min", 0.88))] + flags, capture_output=True, text=True)
         line = next((l for l in done.stdout.splitlines() if l.startswith("CLEAN ")), None)
         if not line:
             print(f"LAB {name} {label} FAILED {done.stdout[-300:]}", flush=True)
@@ -71,7 +74,8 @@ def piece(name: str, current_dir: str) -> None:
     numbers = json.loads(line[4:])
     for label, path in made[2:]:
         meta = json.load(open(os.path.splitext(path)[0] + ".json"))
-        numbers[label].update({"islands": meta.get("islands"), "colours": meta.get("colours"), "projected": meta.get("projected"), "glb_kb": round(meta["bytes"] / 1e3)})
+        numbers[label].update({"islands": meta.get("islands"), "colours": meta.get("colours"), "projected": meta.get("projected"), "glb_kb": round(meta["bytes"] / 1e3),
+                               "triangles": meta.get("triangles"), "vertices": meta.get("vertices")})
     os.makedirs(OUT, exist_ok=True)
     json.dump({"piece": name, "picture_camera": {"azimuth": fit[0], "elevation": fit[1]}, "ways": numbers}, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
     # the sheet: picture, raw, current, then each way; close up above, game size below
@@ -96,7 +100,7 @@ def table() -> None:
             rows.append(json.load(open(os.path.join(OUT, file))))
     ways = ["raw", "current"] + [label for label, _ in WAYS]
     for key, title in [("from_raw", "colour difference from raw TRELLIS (Lab)"), ("from_picture", "colour difference from the Codex picture (Lab)"), ("speckle_pct", "speckle at game size (%)"),
-                       ("edge_step", "edge step, close up (Lab)"), ("picture_mb", "picture in memory (MB)"), ("islands", "pieces of the unwrap")]:
+                       ("edge_step", "edge step, close up (Lab)"), ("picture_mb", "picture in memory (MB)"), ("islands", "pieces of the unwrap"), ("triangles", "triangles"), ("glb_kb", "file to fetch (KB)")]:
         print(f"\n{title}\n" + "piece".ljust(22) + "".join(w[:9].rjust(10) for w in ways))
         for row in rows:
             print(row["piece"].ljust(22) + "".join(str(row["ways"].get(w, {}).get(key, "")).rjust(10) for w in ways))

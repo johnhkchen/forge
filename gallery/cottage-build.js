@@ -497,6 +497,11 @@ export function authoredPiece(g, kind, id, item, data, to) {
     box(-w / 2 + 0.2, 0.05, -d / 2 + 0.3, w / 2 - 0.25, 0.09, d / 2 - 0.2, { all: mul(PAINT.straw, 1.08), bottom: null });
     return;
   }
+  if (kind.authored === "board") {   // a backboard against the wall and a plank along its foot
+    box(-w / 2, 0, -d / 2, w / 2, h, -d / 2 + 0.05, { all: PAINT.copper, top: PAINT.copperDark });
+    box(-w / 2, 0.06, -d / 2 + 0.05, w / 2, 0.12, d / 2, { all: PAINT.copperDark, top: PAINT.copper });
+    return;
+  }
   if (kind.authored === "trestle") {
     box(-w / 2, h - 0.1, -0.07, w / 2, h, 0.07, PAINT.copper);
     for (const s of [-1, 1]) box(s * (w / 2 - 0.2) - 0.06, 0, -d / 2, s * (w / 2 - 0.2) + 0.06, h - 0.1, d / 2, PAINT.copperDark);

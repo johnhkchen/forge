@@ -70,7 +70,7 @@ def shoot(obj, name, towards, pixels, flat=False, frame=None):
     scene.camera = cam
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "FLAT" if flat else "STUDIO"
-    scene.display.shading.color_type = "TEXTURE"
+    scene.display.shading.color_type = "VERTEX" if (obj.data.color_attributes and not obj.data.uv_layers) else "TEXTURE"   # a piece painted on its corners has no picture
     scene.display.shading.show_shadows = False
     scene.display.shading.show_cavity = False
     scene.display.shading.show_specular_highlight = False

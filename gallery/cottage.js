@@ -283,7 +283,8 @@ class Cottage {
         fit = { w: size.x * f, d: size.z * f, h: size.y * f };
         const rect = sheet.rects[kind.mesh], v = new THREE.Vector3(), nn = new THREE.Vector3(), nm = new THREE.Matrix3();
         for (const part of source.parts) {
-          const pos = part.geometry.attributes.position, nor = part.geometry.attributes.normal, uv = part.geometry.attributes.uv, index = part.geometry.index, base = g.count;
+          const pos = part.geometry.attributes.position, nor = part.geometry.attributes.normal, uv = part.geometry.attributes.uv, col = part.geometry.attributes.color, index = part.geometry.index, base = g.count;
+          const seen = (x) => (x > 0.0031308 ? 1.055 * x ** (1 / 2.4) - 0.055 : 12.92 * x);
           nm.getNormalMatrix(part.matrixWorld);
           for (let i = 0; i < pos.count; i++) {
             v.fromBufferAttribute(pos, i).applyMatrix4(part.matrixWorld);
@@ -291,7 +292,9 @@ class Cottage {
             nn.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
             const normal = [nn.x * c + nn.z * s, nn.y, -nn.x * s + nn.z * c];
             const at = rect && uv ? [(rect.x + uv.getX(i) * rect.w) / sheet.w, (rect.y + uv.getY(i) * rect.h) / sheet.h] : null;
-            g.vert(to(local), normal, [1, 1, 1], [place.group, 0, 0, 0], at, null);
+            // a piece with no picture carries its colour on its corners (a .glb keeps that as light: brought back to colours as seen)
+            const own = col && !rect ? [seen(col.getX(i)), seen(col.getY(i)), seen(col.getZ(i))] : [1, 1, 1];
+            g.vert(to(local), normal, own, [place.group, 0, 0, 0], at, null);
           }
           if (index) for (let i = 0; i < index.count; i++) g.i.push(base + index.getX(i)); else for (let i = 0; i < pos.count; i++) g.i.push(base + i);
         }

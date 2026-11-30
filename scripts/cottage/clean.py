@@ -50,6 +50,10 @@ PROJECT = "--project" in args                     # lay the picture back onto th
 PROJECT_MIN = opt("--project-min", 0.88)          # the picture is only trusted when its outline and the mesh's agree at least this well
 SPREAD = opt("--spread", 12.0)                    # ...and, region by region, when the picture is one colour there (Lab)
 LIFT = 0.03
+SHAPE = opt("--shape", "smooth")                  # lumps: skin and collapse (the first way); smooth: the skin smoothed and laid back on the raw first; quad: then re-drawn as an even grid of quads
+PAINT = opt("--paint", "texture")                 # texture: a small picture; patches: no picture, the colour regions cut into the mesh and each face one flat colour
+PATCH_ANGLE = opt("--patch-angle", 14.0)          # patches: faces of one colour within this many degrees are melted into one
+DENSE = opt("--dense", 4.0)                       # patches: the regions are found on a mesh this many times the triangle budget
 LONG = opt("--long", "")       # "x" or "y": which way the piece's long side should lie, from its catalogue footprint ("" leaves it as it came)
 HEIGHT = opt("--height", 0.0)   # a figure: sized to stand this tall, in metres (0: left at the size it came)
 
@@ -91,12 +95,34 @@ else:
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.mesh.remove_doubles(threshold=max(low.dimensions) / 600)
     bpy.ops.object.mode_set(mode="OBJECT")
-for _ in range(4 if VOXELS <= 0 else 1):
+goal = int(TRIS * DENSE) if PAINT == "patches" else TRIS
+if VOXELS > 0 and SHAPE in ("smooth", "quad"):
+    # The skin comes off a grid of little cubes and keeps their steps, and collapsing a stepped surface leaves lumps:
+    # an unwrap of a lumpy thing is a hundred scraps. So the steps are smoothed away, and the smoothed skin is laid
+    # back onto the raw surface so it has not shrunk, and smoothed once more, lightly.
+    relax = low.modifiers.new("relax", "SMOOTH")
+    relax.factor, relax.iterations = 0.6, 10
+    bpy.ops.object.modifier_apply(modifier=relax.name)
+    wrap = low.modifiers.new("wrap", "SHRINKWRAP")
+    wrap.target, wrap.wrap_method = high, "NEAREST_SURFACEPOINT"
+    bpy.ops.object.modifier_apply(modifier=wrap.name)
+    relax = low.modifiers.new("relax", "SMOOTH")
+    relax.factor, relax.iterations = 0.5, 3
+    bpy.ops.object.modifier_apply(modifier=relax.name)
+quadded = False
+if VOXELS > 0 and SHAPE == "quad":
+    # ...and re-drawn as an even grid of quads that follows the form (QuadriFlow), at the size wanted: no collapse at all
+    try:
+        got = bpy.ops.object.quadriflow_remesh(mode="FACES", target_faces=max(200, goal // 2), use_mesh_symmetry=False, use_preserve_sharp=False, use_preserve_boundary=False, smooth_normals=True, seed=1)
+        quadded = "FINISHED" in got and len(low.data.polygons) > 50
+    except RuntimeError:
+        quadded = False
+for _ in range(0 if quadded else 4 if VOXELS <= 0 else 1):
     now = sum(len(p.vertices) - 2 for p in low.data.polygons)
-    if now <= TRIS * 1.05:
+    if now <= goal * 1.05:
         break
     mod = low.modifiers.new("decimate", "DECIMATE")
-    mod.ratio = min(1.0, TRIS / max(1, now))
+    mod.ratio = min(1.0, goal / max(1, now))
     mod.use_collapse_triangulate = True
     bpy.ops.object.modifier_apply(modifier=mod.name)
 
@@ -428,18 +454,89 @@ for _ in range(TEX):
     fill = around.max(-1)
     small_index = np.where(empty & (fill >= 0), fill, small_index)
 small_index = np.clip(small_index, 0, None)
+
+patches = None
+if PAINT == "patches":
+    # ---- colour as geometry: no picture at all. Each face of the (dense) mesh is the colour most of it is in the bake;
+    #      a face its neighbours all disagree with takes theirs; then faces of one colour that lie nearly flat together
+    #      are melted into one, never across a colour's edge. A stripe's edge, a flame's edge, is an edge of the mesh. ----
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(low.data)
+    bm.faces.ensure_lookup_table()
+    uv_layer = bm.loops.layers.uv.active
+    face_colour = []
+    for f in bm.faces:
+        uvs = [l[uv_layer].uv for l in f.loops]
+        mid = sum(uvs, Vector((0, 0))) / len(uvs)
+        votes = {}
+        for q in [mid] + [mid.lerp(u, 0.6) for u in uvs]:
+            k = int(big[min(BAKE - 1, max(0, int(q.y * BAKE))), min(BAKE - 1, max(0, int(q.x * BAKE)))])
+            if k >= 0:
+                votes[k] = votes.get(k, 0) + 1
+        face_colour.append(max(votes, key=votes.get) if votes else -1)
+    for _ in range(2 + MODE):
+        changed = list(face_colour)
+        for f in bm.faces:
+            around = [face_colour[g.index] for e in f.edges for g in e.link_faces if g is not f and face_colour[g.index] >= 0]
+            if not around:
+                continue
+            most = max(set(around), key=around.count)
+            if face_colour[f.index] < 0 or (most != face_colour[f.index] and around.count(face_colour[f.index]) == 0) or (around.count(most) >= len(around) - 0 and len(around) >= 3 and most != face_colour[f.index] and around.count(face_colour[f.index]) <= 0):
+                changed[f.index] = most
+        face_colour = changed
+    low.data.materials.clear()   # (before the faces are numbered: clearing the slots sets every face back to the first)
+    for i in range(COLOURS):
+        low.data.materials.append(bpy.data.materials.new("region %d" % i))
+    for f in bm.faces:
+        f.material_index = max(0, face_colour[f.index])
+    bm.to_mesh(low.data)
+    bm.free()
+    dense_tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
+    melt = low.modifiers.new("melt", "DECIMATE")
+    melt.decimate_type = "DISSOLVE"
+    melt.angle_limit = math.radians(PATCH_ANGLE)
+    melt.delimit = {"MATERIAL"}
+    bpy.ops.object.select_all(action="DESELECT")
+    low.select_set(True)
+    bpy.context.view_layer.objects.active = low
+    bpy.ops.object.modifier_apply(modifier=melt.name)
+    tri = low.modifiers.new("triangles", "TRIANGULATE")
+    bpy.ops.object.modifier_apply(modifier=tri.name)
+    # the colour rides on the mesh's corners (as light, the way a .glb keeps it); the picture and the unwrap go
+    colour = low.data.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
+    as_light_paint = np.where(paint > 0.04045, ((paint + 0.055) / 1.055) ** 2.4, paint / 12.92)
+    for poly in low.data.polygons:
+        for li in poly.loop_indices:
+            colour.data[li].color = (*as_light_paint[poly.material_index].tolist(), 1.0)
+    low.data.color_attributes.active_color = colour
+    low.data.color_attributes.render_color_index = low.data.color_attributes.find("Col")
+    used = len({poly.material_index for poly in low.data.polygons})
+    for poly in low.data.polygons:
+        poly.material_index = 0
+    low.data.materials.clear()
+    low.data.materials.append(bpy.data.materials.new("piece"))
+    for layer in list(low.data.uv_layers):
+        low.data.uv_layers.remove(layer)
+    bpy.ops.object.shade_smooth()
+    patches = {"dense_triangles": dense_tris, "melt_deg": PATCH_ANGLE}
 used = len(np.unique(small_index))
 final = bpy.data.images.new("piece picture", TEX, TEX, alpha=False)
-out_pixels = np.ones((TEX, TEX, 4), np.float32)
-out_pixels[:, :, :3] = paint[small_index]
-final.pixels[:] = out_pixels.reshape(-1).tolist()
-final.filepath_raw = os.path.splitext(out_path)[0] + ".png"
-final.file_format = "PNG"
-final.save()
-final.pack()
-tex.image = final
+if PAINT == "patches":
+    TEX = 0
+if PAINT != "patches":
+    out_pixels = np.ones((TEX, TEX, 4), np.float32)
+    out_pixels[:, :, :3] = paint[small_index]
+    final.pixels[:] = out_pixels.reshape(-1).tolist()
+    final.filepath_raw = os.path.splitext(out_path)[0] + ".png"
+    final.file_format = "PNG"
+    final.save()
+    final.pack()
+    tex.image = final
 bpy.data.images.remove(image)
 image = final
+if PAINT == "patches":
+    bpy.data.images.remove(final)
 
 # front to the south, middle on the origin, standing on the floor
 bpy.data.objects.remove(high, do_unlink=True)
@@ -469,9 +566,10 @@ if HEIGHT:
     lo, hi = lo * k, hi * k
 
 bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", use_selection=True, export_apply=True, export_image_format="AUTO", export_yup=True,
-                          export_animations=False, export_skins=False, export_cameras=False, export_lights=False)
+                          export_animations=False, export_skins=False, export_cameras=False, export_lights=False,
+                          **({"export_vertex_color": "ACTIVE", "export_all_vertex_colors": False, "export_active_vertex_color_when_no_material": True} if PAINT == "patches" else {}))
 tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
-record = {"raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "bake": BAKE, "unwrap_deg": UNWRAP, "islands": islands, "mode": MODE, "palette": "picture" if repainted else "shifted" if (PICTURE and SHIFT_TO_PICTURE) else "bake", "regions_repainted": repainted, "projected": record_fit, "yaw": YAW, "squared_deg": squared,
+record = {"raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "shape": "quad" if quadded else "lumps" if (VOXELS <= 0 or SHAPE == "lumps") else "smooth", "paint": PAINT, "patches": patches, "bake": BAKE, "unwrap_deg": UNWRAP, "islands": islands, "mode": MODE, "palette": "picture" if repainted else "shifted" if (PICTURE and SHIFT_TO_PICTURE) else "bake", "regions_repainted": repainted, "projected": record_fit, "yaw": YAW, "squared_deg": squared,
           "size": [round(float(v), 4) for v in (hi - lo)], "bytes": os.path.getsize(out_path)}
 with open(os.path.splitext(out_path)[0] + ".json", "w") as f:
     json.dump(record, f, indent=2)

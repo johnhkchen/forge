@@ -7,25 +7,28 @@
     128
   ],
   "colours": 16,
+  "shape": "quad",
+  "paint": "texture",
+  "patches": null,
   "bake": 1024,
   "unwrap_deg": 80.0,
-  "islands": 96,
+  "islands": 83,
   "mode": 2,
   "palette": "picture",
-  "regions_repainted": 4,
+  "regions_repainted": 5,
   "projected": {
     "azimuth": 20,
     "elevation": 20,
     "outline_shared": 0.914,
-    "texels_from_picture": 0.243,
+    "texels_from_picture": 0.251,
     "used": true
   },
   "yaw": 180.0,
   "squared_deg": 90.0,
   "size": [
-    0.38,
-    1.0018,
-    0.6663
+    0.3841,
+    0.9957,
+    0.6603
   ],
-  "bytes": 60392
+  "bytes": 59048
 }
