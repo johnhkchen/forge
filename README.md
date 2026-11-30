@@ -2078,6 +2078,43 @@ The builder's dial still came apart when he leaned: its bottom rim moved away fr
 
 The builder's belt no longer breaks up at a bow either: the scan round it is all the hips'. A tenth of a point more of him sticks out, and the tin toy is half a point barer (at the edge of what his head and key now claim; not run down). Pictures: `page-builder-dial-whole-bow-2s-and-5s-*.png` (the bow at 2 s and 5 s, comic, "Pixels, both", bold ink; before above).
 
+## A short lap on a hard body
+
+Still tearing, and seven stills had each looked mended. So a judge that sweeps (`scripts/impostor/judge_features.py`): every half second of the warm-up and every second and a half of the whole reel, from six eyes round at three heights (the first straight in front, at the chest), 1,602 frames of the builder. For each it counts yellow the cards draw away from the model's dial, dial the cards leave out, and bold ink's dark pixels where the model has none, by trunk, head, belt and limbs; then it draws the ten worst frames of each kind as one sheet (cards in the comic look, cards in bold ink, the same with the stray ink in pink, the model).
+
+**The cause** (`evidence/features/builder-worst-before.png`, `builder-chest-pictures-borrowed-tinted.png`). A part reaches into its neighbour by 0.4 of the ring where they meet. The builder is a barrel: that ring is 31 cm, the reach 12 cm each way, and his spine is a hoop 3,264 triangles tall. Its card held 121,399: a second copy of the whole trunk, belt, pouches and dial, turning with the spine's bone. When he twists, the hips stay, the chest goes all the way and the copy goes half way: its dial stands beside the real one and its pouch on the plain band of the real belt, further in front than the 4 cm at which borrowed skin gives way. None of the page's switches tried moved it (`?around=off`, `?joints=cards`, more steps down the ray, a wider `?lent`): it is in the pictures.
+
+**What was done** (`scripts/impostor/bake_impostor.py`: HARD_LAP_CM, hard, plain_lent; `impostor.py`: round_cut's lap_max_m), for a character of hard parts only (every point on one bone), so the rest of the cast bakes as it did:
+
+- No part reaches more than 4 cm into its neighbour (`--lap-max-cm`), however wide the ring. The ball in each joint still shuts what a bend opens.
+- The skin a part borrows is painted plain: the nearest of the part's own colour, no folds drawn on it (`--lent plain`). A copy of a dial is a second dial wherever it shows.
+
+Either alone was worse than both. On the 34 frames that were worst before or after, yellow beside the dial a frame: 106 as it was, 25 plain alone, 38 short alone, 16.5 with both; and plain alone painted an orange patch over the belt where the copy's pouch stood (`builder-twist-painted-above-plain-below.png`: the twist, short lap, painted above and plain below).
+
+**Numbers, the whole sweep** (`evidence/features/builder-sums-before.txt`, `builder-sums-after.txt`; pixels of a 480 by 540 picture):
+
+| | before | after |
+|---|---|---|
+| yellow beside the dial, a frame | 16.8 | 3.3 |
+| ... worst frame | 316 | 86 |
+| frames that show the dial (462) with over 60 px beside it | 145 | 3 |
+| ... over 20 px | 271 | 15 |
+| dial left out, a frame (worst) | 1.1 (68) | 1.1 (86) |
+| stray bold ink, trunk (worst) | 163.6 (1385) | 100.9 (1358) |
+| ... head | 460.4 | 463.7 |
+| ... belt | 151.7 | 154.8 |
+| ... limbs | 788.1 | 780.3 |
+
+The motion judge on the warm-up, front and three-quarter, every half second (`evidence/motion/motion-<robot>-short-lap.json` against round seven's): the builder's wrong colour 8.44 to 7.56 (worst 11.5 to 10.4) and torn 11.4 to 10.5; the tin toy's 7.58 to 7.25 and 12.2 to 11.9. Holes a touch up on both (0.10 to 0.12, 0.12 to 0.14 of a percent; worst 0.32 to 0.37, 0.29 to 0.36): a shorter lap shuts a little less. The sheets are no bigger (40.5 MB where 42.5), the pages draw as before, the bake takes as long.
+
+**Not mended** (`builder-worst-after.png`, the ten worst by the dial above the ten worst by ink). The dial is drawn once in every one of them, but seen from the side it is dim and ragged, and three frames from behind his right shoulder keep flecks of yellow at the body's edge. The ink is not clean:
+
+- Seen from behind and above when he bows, dark rings on the top of the trunk round the neck (the worst trunk frames, 900 to 1,358 px, unchanged). His collar is the head's and his chest a hoop open at the top; the gap the bow opens there is drawn by the neck's piece, whose colours are looked up from pictures that see down into the hoop.
+- The head's count is mostly the line under the hat's brim, which bold ink draws thick and the comic model, the judge's yardstick, draws thin: part look, part overhang. Baking two surfaces deep did not move it (806 to 814 on the 34 frames), so the robots stay one deep.
+- Belt and limbs did not move. The cards also leave out most of the creases the model's ink draws on the trunk; the judge does not count missing ink.
+
+A change tried and taken out: line pixels well inside a part made surface again raised wrong colour from 8.4 to 11.7, because the lines inside a part (a pouch against the body) are real ones.
+
 ## Fabric
 
 Cloth had been mended one case at a time: a piece for the dancer's skirt on her cards, a fix that kept her legs under it for one dance, a collar held back in the neck's piece, and a known fault on the villager's tunic. Now any hanging garment is one of a few kinds, every motion that goes onto a character ends in the same fabric step, and that step simulates the garment as cloth.

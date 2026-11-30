@@ -1,0 +1,21 @@
+FEATURES before|1602 frames, the dial in 462: yellow beside the dial 16.8 px a frame (worst 316, over 20 px in 313 frames); dial missing 1.1 (worst 68); bold ink where the model has none: trunk 163.6 (worst 1385), head 460.4 (1831), belt 151.7 (1089), limbs 788.1 (2435)
+FEATURES before|worst dial: screen-all at 91.50 s from 300 round, 25 up: yellow beside 316, missing 0; ink trunk 108, head 188, belt 36
+FEATURES before|worst dial: screen-all at 40.50 s from 300 round, 5 up: yellow beside 266, missing 3; ink trunk 109, head 968, belt 62
+FEATURES before|worst dial: rom at 2.00 s from 60 round, 45 up: yellow beside 252, missing 3; ink trunk 33, head 102, belt 74
+FEATURES before|worst dial: screen-all at 91.50 s from 300 round, 45 up: yellow beside 237, missing 0; ink trunk 118, head 99, belt 54
+FEATURES before|worst dial: screen-all at 40.50 s from 300 round, 25 up: yellow beside 233, missing 0; ink trunk 70, head 133, belt 103
+FEATURES before|worst dial: rom at 2.00 s from 0 round, 25 up: yellow beside 232, missing 0; ink trunk 153, head 1095, belt 88
+FEATURES before|worst dial: rom at 2.00 s from 60 round, 25 up: yellow beside 223, missing 1; ink trunk 93, head 1005, belt 236
+FEATURES before|worst dial: rom at 3.00 s from 0 round, 25 up: yellow beside 218, missing 1; ink trunk 149, head 1074, belt 57
+FEATURES before|worst dial: rom at 8.00 s from 0 round, 25 up: yellow beside 212, missing 0; ink trunk 150, head 1586, belt 41
+FEATURES before|worst dial: rom at 2.50 s from 60 round, 45 up: yellow beside 210, missing 2; ink trunk 28, head 76, belt 71
+FEATURES before|worst ink: screen-all at 97.50 s from 180 round, 25 up: yellow beside 0, missing 0; ink trunk 1319, head 1831, belt 427
+FEATURES before|worst ink: screen-all at 97.50 s from 180 round, 45 up: yellow beside 0, missing 18; ink trunk 1385, head 535, belt 369
+FEATURES before|worst ink: screen-all at 34.50 s from 0 round, 45 up: yellow beside 114, missing 0; ink trunk 387, head 1581, belt 87
+FEATURES before|worst ink: screen-all at 51.00 s from 0 round, 25 up: yellow beside 8, missing 0; ink trunk 206, head 1642, belt 179
+FEATURES before|worst ink: screen-all at 85.50 s from 180 round, 45 up: yellow beside 0, missing 0; ink trunk 857, head 876, belt 288
+FEATURES before|worst ink: screen-all at 73.50 s from 0 round, 5 up: yellow beside 63, missing 0; ink trunk 449, head 1429, belt 109
+FEATURES before|worst ink: screen-all at 97.50 s from 180 round, 5 up: yellow beside 0, missing 0; ink trunk 975, head 767, belt 228
+FEATURES before|worst ink: screen-all at 78.00 s from 0 round, 25 up: yellow beside 147, missing 0; ink trunk 320, head 1619, belt 8
+FEATURES before|worst ink: screen-all at 66.00 s from 300 round, 45 up: yellow beside 101, missing 0; ink trunk 246, head 1656, belt 40
+FEATURES before|worst ink: screen-all at 30.00 s from 0 round, 25 up: yellow beside 112, missing 0; ink trunk 1038, head 816, belt 63

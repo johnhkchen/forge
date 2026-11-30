@@ -303,7 +303,7 @@ def march_steps(card, cell, px_per_m):
 
 # ---------- cutting a character into parts ----------
 
-def round_cut(points, pull, edges, corners, begin, sides, joints, lap, smooth_m, less=None, ball=0.9, ball_reach=1.0, pulled=None, held=None):
+def round_cut(points, pull, edges, corners, begin, sides, joints, lap, smooth_m, less=None, ball=0.9, ball_reach=1.0, pulled=None, held=None, lap_max_m=None):
     """Which part owns each face of a mesh, and which faces each part also takes from next door, so that a
     joint can bend without opening. The arithmetic of bake_impostor.py's cut, with no Blender in it.
 
@@ -326,6 +326,11 @@ def round_cut(points, pull, edges, corners, begin, sides, joints, lap, smooth_m,
              came from a coarser one, the "ring" between them is no ring and the reach follows it all the way
              down.) Within the shoulder's zone (bake_joints.py: 1.35 rings) a piece of the model is drawn and both
              cards step aside, so what they borrow there never shows; further out it is a scrap off the body
+    lap_max_m  no part reaches further into its neighbour than this (m), however wide the ring (None: no limit).
+             A lap is a copy of next door's skin that turns with the wrong bone. Round a barrel of a body 30 cm
+             in radius, 0.4 of the ring is 12 cm each way: a thin middle part's card is then a second copy of
+             the whole trunk, belt and dial and all, and when the trunk twists the copy's pouch stands on the
+             real belt's plain band (README: "A short lap on a hard body")
     ball     how big the ball in a joint is, as a share of the room there is for it
     ball_reach  the faces a ball is made of: the two parts' within this many ring radii of the ring
 
@@ -384,7 +389,7 @@ def round_cut(points, pull, edges, corners, begin, sides, joints, lap, smooth_m,
         theirs = np.nonzero((owner == a) | (owner == b))[0]
         off = np.concatenate([np.linalg.norm(middle[theirs[i:i + 20000]][:, None, :] - some[None, :, :], axis=2).min(axis=1) for i in range(0, len(theirs), 20000)])
         for taker, giver in ((a, b), (b, a)):
-            reach = off <= radius * (less or {}).get((taker, giver), lap)
+            reach = off <= min(radius * (less or {}).get((taker, giver), lap), lap_max_m or np.inf)
             if pulled is not None and (taker, giver) not in (less or {}):
                 reach = reach | (share[theirs, taker] >= pulled[taker])
             if held and (taker, giver) in held:

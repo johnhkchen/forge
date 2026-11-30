@@ -460,6 +460,11 @@ def test_joints():
     _, less_above, _, _ = impostor.round_cut(points, pull, edges, corners, begin, sides, joint, 0.2, 0.02, pulled=[0.1, 0.1], held={(0, 1): 1.35, (1, 0): 1.0})
     check("... and the part above the joint may be held nearer still (bake_impostor.py: HELD_ABOVE; the joint moves off it), the part below as it was",
           bool((off_joint[less_above[1]] <= 1.0 * rings[(0, 1)] + 1e-9).all()) and bool((less_above[0] == held[0]).all()) and less_above[1].sum() < held[1].sum(), "%d faces to %d" % (held[1].sum(), less_above[1].sum()))
+    # a hard body (bake_impostor.py: HARD_LAP_CM): no part reaches further into its neighbour than so many centimetres
+    _, capped, _, _ = impostor.round_cut(points, pull, edges, corners, begin, sides, joint, 0.85, 0.02, lap_max_m=0.02)
+    reach = [max(float(middle[capped[0]].max() - line), float(line - middle[capped[1]].min())), max(float(middle[lapped[0]].max() - line), float(line - middle[lapped[1]].min()))]
+    check("a lap told to stop at 2 cm stops there, however wide the ring, and takes nothing the whole lap did not", reach[0] < 0.03 < reach[1] and bool((lapped | ~capped).all()) and bool(capped[0].any() and capped[1].any()),
+          "%.1f cm into its neighbour where the ring's rule alone took %.1f" % (reach[0] * 100, reach[1] * 100))
     size, made = balls[(0, 1)]
     check("the joint's ball is as big as fits inside the limb there, and is made of the faces round the ring, both parts'", 0.03 < size < 0.04 and (owner[made] == 0).any() and (owner[made] == 1).any()
           and float(np.abs(middle[made] - line).max()) < 0.065, "%.1f cm across, faces within %.1f cm of the ring" % (200 * size, 100 * np.abs(middle[made] - line).max()))

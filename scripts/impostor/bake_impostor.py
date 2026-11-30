@@ -1,7 +1,7 @@
 """Cuts a rigged character into rigid parts, one per bone, and pictures each part from all around.
 
     Blender -b --factory-startup -P scripts/impostor/bake_impostor.py -- <run> <profile>
-        [--look comic|pixel|joe] [--dress auto|off] [--head-px 2] [--creases head|none] [--head-colours 16] [--face auto|none|FILE] [--plays painted] [--title "Detailed model"] [--soften 128] [--views 26,62] [--px 192] [--lap 0.4] [--ball 0.9] [--smooth-cm 2] [--overlap 0.25] [--trunk-overlap 0.04] [--held 1.35] [--ink-cm 1.4] [--rest-pose] [--out DIR] [--name impostor-comic-joined] [--bent knee,elbow] [--bends 0,45,90,120,150] [--layers 2] [--round-the-back] [--eyes 20,40] [--eyes-round 6]
+        [--look comic|pixel|joe] [--dress auto|off] [--head-px 2] [--creases head|none] [--head-colours 16] [--face auto|none|FILE] [--plays painted] [--title "Detailed model"] [--soften 128] [--views 26,62] [--px 192] [--lap 0.4] [--lap-max-cm 4] [--lent plain|painted] [--ball 0.9] [--smooth-cm 2] [--overlap 0.25] [--trunk-overlap 0.04] [--held 1.35] [--ink-cm 1.4] [--rest-pose] [--out DIR] [--name impostor-comic-joined] [--bent knee,elbow] [--bends 0,45,90,120,150] [--layers 2] [--round-the-back] [--eyes 20,40] [--eyes-round 6]
 
 Reads <run>/profiles/<profile>-walk.glb (the file the page plays, so a bone's frame here is exactly
 its frame there) and writes <run>/profiles/<profile>-impostor-<look>-joined/ (pages older than the mended
@@ -31,6 +31,14 @@ anything of the other's further than --held rings from the joint (1.35: the shou
 model is drawn and both cards step aside): an arm swung overhead carried what its card took from the chest round
 with it, and the side of her top stood in the air above her shoulder (README: "Shoulders that hold"). --lap 0 cuts the old way
 instead: only that last rule, with nothing evened out.
+
+A character of hard parts (every point on one bone: rig.py's "rigid") is cut and painted two ways differently
+(README: "A short lap on a hard body"). No part reaches more than --lap-max-cm (4) into its neighbour, however
+wide the ring: round a barrel 30 cm in radius 0.4 of the ring was 12 cm each way, and a thin middle part's card was
+a second copy of the whole trunk, belt and dial and all, turning with the wrong bone. And the skin a part borrows is
+painted plain (--lent plain): the nearest of the part's own colour and no folds, because a copy of a dial or a
+pouch is a second dial or pouch wherever it shows past the real one. Soft characters keep the whole lap, painted
+(--lap-max-cm 0, --lent painted).
 
 The line round a part. Every part is pictured with its own ink line all the way round it, and the line's
 pixels are marked in the data sheet. Drawn at the surface's own depth such a line crosses the figure at every
@@ -313,7 +321,7 @@ HELD_ABOVE = 1.0  # ... and what the card above the joint (the chest) takes from
                   # tipped back leaves the neck skin its card took from the chest standing out from her throat as a jagged collar.
 
 
-def cut_round(objects, rig, posed, lap, smooth_m, ball=0.9, overlap=0.25, trunk_overlap=0.04, head_lap=0.3, dress=None, held=0.0):
+def cut_round(objects, rig, posed, lap, smooth_m, ball=0.9, overlap=0.25, trunk_overlap=0.04, head_lap=0.3, dress=None, held=0.0, lap_max_m=None):
     """The cut made fit for a joint to bend (impostor.py: round_cut has the account of it): {part name: [(object,
     [face indices], lapped over from next door?, the ball these faces are pulled onto or None)]}, how many
     triangles each part owns outright, and what each joint was given. The pull is evened out along the surface
@@ -359,7 +367,8 @@ def cut_round(objects, rig, posed, lap, smooth_m, ball=0.9, overlap=0.25, trunk_
     owner, lapped, rings, balls = impostor.round_cut(np.concatenate(points), np.concatenate(pulls), np.concatenate(edges), np.concatenate(corners), np.concatenate(begin), sides,
                                                      [(column[a], column[b], centre) for a, b, _, centre in joints], lap, smooth_m, {(column["chest"], column["head"]): head_lap}, ball,
                                                      pulled=[trunk_overlap if name in TRUNK else overlap for name in names],
-                                                     held=dict(pair for a, b, bone, _ in joints if bone in HELD_JOINTS for pair in (((column[a], column[b]), held), ((column[b], column[a]), held * HELD_ABOVE / HELD))) if held > 0 else None)
+                                                     held=dict(pair for a, b, bone, _ in joints if bone in HELD_JOINTS for pair in (((column[a], column[b]), held), ((column[b], column[a]), held * HELD_ABOVE / HELD))) if held > 0 else None,
+                                                     lap_max_m=lap_max_m)
     out, own = {name: [] for name in names}, {name: 0 for name in names}
     for obj, start, many in spans:
         mine = owner[start:start + many]
@@ -373,7 +382,7 @@ def cut_round(objects, rig, posed, lap, smooth_m, ball=0.9, overlap=0.25, trunk_
             size, made = balls.get((column[a], column[b]), (0.0, None))
             if made is not None and size > 0.005 and made[start:start + many].any():
                 out[a].append((obj, np.nonzero(made[start:start + many])[0].tolist(), True, (centre, size)))
-    said = [{"bone": bone, "between": [a, b], "ring_cm": round(rings[(column[a], column[b])] * 100, 1), "lap_cm": round(rings[(column[a], column[b])] * lap * 100, 1),
+    said = [{"bone": bone, "between": [a, b], "ring_cm": round(rings[(column[a], column[b])] * 100, 1), "lap_cm": round(min(rings[(column[a], column[b])] * lap, lap_max_m or 1e9) * 100, 1),
              "ball_cm": round(balls.get((column[a], column[b]), (0.0, None))[0] * 100, 1)}
             for a, b, bone, _ in joints if (column[a], column[b]) in rings]
     return out, own, said
@@ -406,8 +415,14 @@ def piece(obj, posed, faces, into, ball=None):
     return new
 
 
+HARD_LAP_CM = 4     # on a character of hard parts no part reaches further into its neighbour than this (cut_round: lap_max_m; --lap-max-cm, 0 for no limit)
 LENT = 2.0          # what a borrowed face's red is raised by in the picture of numbers, to tell it from the part's own
 LENT_ALPHA = 0.75   # ... and how solid its pixel is on the colour sheet: the pages read under 0.9 as "this is next door's skin" (impostor.py: LENT_UNDER)
+
+
+def hard(objects):
+    """Whether every point of some meshes follows one bone and no more: a character of hard parts (rig.py's "rigid")."""
+    return all(sum(1 for g in v.groups if g.weight > 1e-3) == 1 for obj in objects for v in obj.data.vertices)
 
 
 def data_material(name, ink, lent=False):
@@ -739,9 +754,11 @@ def main():
     out_to = {}  # for each part, the matrix from its bone's frame back to the model as it stands here
     whole_triangles = sum(len(p.vertices) - 2 for o in bodies for p in o.data.polygons)
 
+    is_hard = hard(bodies)  # (asked while the model's own meshes are still here)
     # The parts, each in its bone's own frame.
     if lap > 0:
-        chosen, own, joints = cut_round(bodies, rig, posed, lap, smooth_m, ball, overlap, trunk_overlap, dress=dress, held=held)
+        lap_max_m = float(flag("--lap-max-cm", str(HARD_LAP_CM) if is_hard else "0")) / 100.0 or None
+        chosen, own, joints = cut_round(bodies, rig, posed, lap, smooth_m, ball, overlap, trunk_overlap, dress=dress, held=held, lap_max_m=lap_max_m)
     else:
         (chosen, own), joints = cut(bodies, rig, overlap, trunk_overlap, dress), None
     parts, made = [], {}
@@ -880,10 +897,15 @@ def main():
     peel = peel_group(peel_at) if layers > 1 else None
     for mat in ([data_mat, data_lent] + [m for mats in painted.values() for m in mats if m is not None]) if layers > 1 else []:
         peeled(mat, peel)
+    # --lent plain|painted: borrowed skin in the part's own nearest colour, or as the part next door has it (a hard
+    # character: plain; anyone else: painted, since skin and cloth do stretch over a joint)
+    plain_lent = flag("--lent", "plain" if is_hard else "painted") == "plain"
+    if plain_lent:
+        print("IMPOSTOR borrowed skin painted plain, in the colour of the part's own skin next to it", flush=True)
     last = {}  # the layer just pictured, for the one behind it: {part: (how high each pixel stands, where there is one)}
 
     card = {"format": "forge-impostor/1", "source": os.path.basename(source), "profile": profile, "look": look, "nearest": look == "pixel", "plays": flag("--plays", profile), "title": flag("--title", ""), "px_per_m": ppm, "ink_m": ink_m, "overlap": overlap, "trunk_overlap": trunk_overlap, "arms_lowered_deg": lowered,
-            "cut": dict({"lap": lap, "smooth_m": smooth_m, "ball": ball}, **({"held": held} if held > 0 else {})) if lap > 0 else None, "joints": joints, **({"bent": {"joints": bent}} if bent else {}), "line_marked": True, "lent_marked": True, "layers": layers, **({"eyes": {"deg": list(BEHIND_TILTS), "round": BEHIND_AROUND}} if layers > 1 else {}), "line_back_m": impostor.LINE_BACK_M, "creases": creases if look == "pixel" else None, "head_colours": head_colours,
+            "cut": dict({"lap": lap, "smooth_m": smooth_m, "ball": ball}, **({"held": held} if held > 0 else {})) if lap > 0 else None, "joints": joints, **({"bent": {"joints": bent}} if bent else {}), "line_marked": True, "lent_marked": True, **({"lent_plain": True} if plain_lent else {}), "layers": layers, **({"eyes": {"deg": list(BEHIND_TILTS), "round": BEHIND_AROUND}} if layers > 1 else {}), "line_back_m": impostor.LINE_BACK_M, "creases": creases if look == "pixel" else None, "head_colours": head_colours,
             "light": list(impostor.LIGHT), "shade": [list(s) for s in impostor.SHADE], "edges": list(impostor.EDGES),
             "march": {"px": impostor.MARCH_PX, "max": impostor.MARCH_MAX, "refine": impostor.REFINE, "wall_m": impostor.WALL_M}, "blend_deg": impostor.BLEND_DEG, "hold_deg": impostor.HOLD_DEG,
             "parts": parts, "triangles": whole_triangles, "default_views": sets[0], "sets": {}}
@@ -969,6 +991,13 @@ def main():
                     dat[ring] = (0.0, 0.0, 0.0, 1.0)  # marked as line, as the shell's pixels are: it takes its depth from the surface beside it
                     there = there | ring
                 col[..., :3] = spread(col[..., :3], col[..., 3] > 0.5, 3)
+                if plain_lent and lent.any() and (there & ~lent).any():
+                    # A hard character's borrowed skin is painted plain: the colour of the part's own skin nearest it.
+                    # It is there to shut the gap a bent joint opens, and the pages show it nowhere else. Painted as
+                    # the part next door really is, it carried that part's dial into the gap, a second dial beside the
+                    # first whenever he leaned; skin stretches over a joint and a dial does not.
+                    own_colour = spread(col[..., :3], there & ~lent & (col[..., 3] > 0.5), 96)
+                    col[..., :3] = np.where((lent & there)[..., None], own_colour, col[..., :3])
                 col[..., 3] = np.where(lent & there, LENT_ALPHA, there)
                 last[p["name"]] = ((dat[..., 2] * 2.0 - 1.0).copy(), (dat[..., 3] > 0.5) & ~((dat[..., 0] < 0.02) & (dat[..., 1] < 0.02) & (dat[..., 2] < 0.02)))  # (not the line's pixels)
                 if not there.any():
@@ -1005,6 +1034,8 @@ def main():
                         near_h, near_n, near_k = np.roll(metres_all, (dy, dx), axis=(0, 1)), np.roll(normal, (dy, dx), axis=(0, 1)), np.roll(known, (dy, dx), axis=(0, 1))
                         inked |= known & near_k & ((near_h - metres_all > 0.02) | (((normal * near_n).sum(axis=-1) < 0.3) & (near_h >= metres_all)))
                     inked |= np.roll(inked, 1, axis=0) & known  # two pixels wide: about a centimetre
+                    if plain_lent:
+                        inked &= ~lent  # (plain borrowed skin has no folds drawn on it either)
                     col[..., :3] = np.where(inked[..., None], (0.07, 0.055, 0.086), col[..., :3])
                 if look == "pixel" and creases == "head" and p["name"] == "head":
                     # Pixel art: the folds of the head, one pixel wide, in the colour that is there made dark (a
