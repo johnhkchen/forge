@@ -2061,6 +2061,23 @@ Pictures: `page-builder-dial-at-a-lean-*.png` (the bow at 2 s, close: comic, "Pi
 - **Borrowed skin more than 4 cm in front of the own skin behind it still shows**, which is right at a bent elbow and wrong if a copy is carried that far.
 - **His belt at a deep bow** is thinner than it was: the spine's own skin, carried forward, now covers the top of it where a borrowed copy of the belt used to hide that.
 
+## What is painted round a hard piece goes with it
+
+The builder's dial still came apart when he leaned: its bottom rim moved away from the rest, and the rim was doubled. Not borrowed skin this time. The scan's painted dial is bigger than the low-poly's dial piece and a little off it (426 yellow points, down to 0.806 m where the piece stops higher), and a point of the scan takes the bone of the nearest low-poly surface. For the bottom band that was the trunk under the piece, which follows the spine: 84 of its 177 points on the spine and 93 on the chest. So the bottom of the dial rode the spine's card.
+
+**What was done** (`scripts/impostor/rig_detailed.py`: hard_pieces, PIECE_REACH_M, rigid characters only). Every piece of the rigged version that follows one bone (a dial, an eye, a grille bar, a pouch, a belt, a hat, a key) claims the scan's points within 3 cm of it, when the bone such a point would have had is of the same limb, or the trunk as the piece's is. A dial claims the skin round it; an arm does not claim the chest beside it. The builder's 25 such pieces claimed 13,301 of his scan's 229,324 points, the tin toy's 28 claimed 21,823. Soft characters, and the low-poly rig itself, are as they were.
+
+**Checked.** The builder's yellow dial points: 425 on the chest and one stray at the collar, where 84 were the spine's. And piece by piece (`evidence/motion/pieces-builder.txt`, `pieces-tin-toy.txt`: the scan's points within 1.5 cm of every one-bone piece, by bone): his dial 2,855 points all the chest's; visor, eyes and grille bars all the head's; belt and both pouches all the hips'; hat all the head's; the tin toy's key all the spine's, his eyes and face plate all the head's. What is still shared is where one limb's piece lies against another's or against the trunk (a thigh's top against the hips, a shoulder ball against the chest), which is where the figure bends.
+
+**Numbers** (`motion-<robot>-twice-after.json` to `motion-<robot>-whole.json`: four clips, four eyes; a mean frame, then the worst):
+
+| who | wrong colour | holes | sticks out | bare | torn | drawn twice |
+|---|---|---|---|---|---|---|
+| builder | 9.88 to 8.44, 14.1 to 11.5 | 0.12 to 0.10, 0.52 to 0.32 | 1.00 to 1.10 | 1.88 to 1.90 | 12.8 to 11.4, 17.6 to 14.9 | 0 |
+| tin toy 2 | 8.17 to 7.58, 12.3 to 11.5 | 0.15 to 0.12, 1.54 to 0.29 | 0.80 to 0.61 | 3.43 to 4.02 | 12.4 to 12.2, 18.0 to 16.7 | 0 |
+
+The builder's belt no longer breaks up at a bow either: the scan round it is all the hips'. A tenth of a point more of him sticks out, and the tin toy is half a point barer (at the edge of what his head and key now claim; not run down). Pictures: `page-builder-dial-whole-bow-2s-and-5s-*.png` (the bow at 2 s and 5 s, comic, "Pixels, both", bold ink; before above).
+
 ## Fabric
 
 Cloth had been mended one case at a time: a piece for the dancer's skirt on her cards, a fix that kept her legs under it for one dance, a collar held back in the neck's piece, and a known fault on the villager's tunic. Now any hanging garment is one of a few kinds, every motion that goes onto a character ends in the same fabric step, and that step simulates the garment as cloth.

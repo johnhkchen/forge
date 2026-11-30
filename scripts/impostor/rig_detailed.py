@@ -15,7 +15,12 @@ up and sized, with its own texture) has no skeleton. This puts the skeleton of <
 
 A character of hard parts (a robot: its lowpoly_build.json says "rigid": true) takes only the one bone that
 counts most there: its rigged version follows one bone a point, and a blend across the corners of a face that
-straddles two parts would bend the part, and put scraps of the next part on its card.
+straddles two parts would bend the part, and put scraps of the next part on its card. And what is painted on it is
+kept whole: the scan is one skin, with a dial or a badge only painted there, a little bigger than the rigged
+version's own piece for it and a little off. The rim of the dial then lay nearest the trunk under the piece, took
+the spine's bone where the dial took the chest's, and came away from it when he leaned. So every point of the scan
+within PIECE_REACH_M of a hard piece that follows one bone (hard_pieces) takes that piece's bone, when the bone it
+would have had is of the same limb or the trunk too: a dial claims the skin round it, an arm does not claim the chest.
 
 A body under the clothes (README: "A real body under the clothes"). A character whose clothes hide its body (a
 long skirt) has a base body made for real (base/final.glb) and each hiding garment cut out of the clothed mesh
@@ -50,6 +55,49 @@ def bring(path):
 def gear_of(obj):
     """The garment a rigged version's mesh is ("gear: ruffled skirt" is the ruffled skirt), or None for the body."""
     return obj.get("gear") or (obj.name[len("gear: "):] if obj.name.startswith("gear: ") else None)
+
+
+PIECE_REACH_M = 0.03  # a hard piece on one bone claims the scan's points this near it
+
+
+def chain_of(bone):
+    """The limb a bone is of ("arm_l", "leg_r"), or "trunk" (rig.py has the same)."""
+    for key, chain in (("arm", "arm"), ("hand", "arm"), ("shoulder", "arm"), ("thigh", "leg"), ("shin", "leg"), ("foot", "leg"), ("toe", "leg")):
+        if key in bone:
+            return chain + bone[-2:]
+    return "trunk"
+
+
+def hard_pieces(objects):
+    """[(a tree of its faces, its bone)] for every piece of the rigged meshes (points joined by faces, points at one
+    place counting as one) whose points all follow the same one bone: a dial, an eye, a pouch, a hat."""
+    out = []
+    for obj in objects:
+        me = obj.data
+        names = [g.name for g in obj.vertex_groups]
+        world = [obj.matrix_world @ v.co for v in me.vertices]
+        place = {}
+        weld = [place.setdefault((round(p.x, 4), round(p.y, 4), round(p.z, 4)), i) for i, p in enumerate(world)]
+        root = list(range(len(world)))
+
+        def find(i):
+            while root[i] != i:
+                root[i] = root[root[i]]
+                i = root[i]
+            return i
+        for poly in me.polygons:
+            first = find(weld[poly.vertices[0]])
+            for i in poly.vertices[1:]:
+                root[find(weld[i])] = first
+        bone_of = [max(((g.weight, names[g.group]) for g in v.groups), default=(0.0, None))[1] for v in me.vertices]
+        pieces = {}
+        for poly in me.polygons:
+            pieces.setdefault(find(weld[poly.vertices[0]]), []).append(poly)
+        for polys in pieces.values():
+            bones = {bone_of[i] for poly in polys for i in poly.vertices}
+            if len(bones) == 1 and None not in bones:
+                out.append((BVHTree.FromPolygons(world, [tuple(poly.vertices) for poly in polys]), bones.pop()))
+    return out
 
 
 def surface(objects):
@@ -103,6 +151,8 @@ def main():
         fine = [o for o in bring(os.path.join(run, mesh)) if o.type == "MESH"]
         donors_of = {None: [o for o in rigged_meshes if not o.get("under")]}
     trees = {k: surface(v) for k, v in donors_of.items() if v}
+    pieces = hard_pieces([o for v in donors_of.values() for o in v]) if rigid else []
+    claimed = 0
 
     bones = [b.name for b in rig.data.bones]
     apart = []
@@ -120,6 +170,14 @@ def main():
                 for bone, w in weights[corner].items():
                     total[bone] = total.get(bone, 0.0) + w * share
             best = sorted(total.items(), key=lambda pair: -pair[1])[:1 if rigid else 4]
+            if rigid and best:  # what is painted round a hard piece goes with the piece
+                near, nearest = None, PIECE_REACH_M
+                for piece, bone in pieces:
+                    hit = piece.find_nearest(at, nearest)
+                    if hit[0] is not None and hit[3] < nearest:
+                        near, nearest = bone, hit[3]
+                if near is not None and near != best[0][0] and chain_of(near) == chain_of(best[0][0]):
+                    best, claimed = [(near, 1.0)], claimed + 1
             whole = sum(w for _, w in best) or 1.0
             for bone, w in best:
                 groups[bone].add([v.index], w / whole, "REPLACE")
@@ -129,7 +187,9 @@ def main():
         obj.modifiers.new("Armature", "ARMATURE").object = rig
         obj["named"] = "gear: %s" % gear if gear else "body"
     apart = np.array(apart)
-    said = {"points": int(len(apart)), **({"rigid": True} if rigid else {}), "triangles": sum(len(p.vertices) - 2 for o in fine for p in o.data.polygons),
+    if rigid:
+        print("RIG a hard character: %d hard pieces on one bone claimed %d of the scan's points within %g cm of them" % (len(pieces), claimed, PIECE_REACH_M * 100), flush=True)
+    said = {"points": int(len(apart)), **({"rigid": True, "claimed_by_pieces": claimed} if rigid else {}), "triangles": sum(len(p.vertices) - 2 for o in fine for p in o.data.polygons),
             "apart_cm": {"typical": round(float(np.median(apart)) * 100, 2), "mean": round(float(apart.mean()) * 100, 2),
                          "p95": round(float(np.percentile(apart, 95)) * 100, 2), "worst": round(float(apart.max()) * 100, 2)}}
     print("RIG the two surfaces are %(typical)s cm apart at a typical point, %(p95)s cm at the 95th in a hundred, %(worst)s cm at worst" % said["apart_cm"], flush=True)

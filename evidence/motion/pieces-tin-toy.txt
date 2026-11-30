@@ -1,0 +1,29 @@
+PIECE body                   head         at (-0.23, -0.22, 1.26): scan points within 1.5 cm {'head': 42}
+PIECE body                   head         at (0.23, -0.22, 1.26): scan points within 1.5 cm {'head': 71}
+PIECE body                   head         at (-0.23, -0.21, 1.26): scan points within 1.5 cm {'head': 439}
+PIECE body                   head         at (0.23, -0.21, 1.26): scan points within 1.5 cm {'head': 500}
+PIECE body                   head         at (-0.00, -0.01, 1.23): scan points within 1.5 cm {'head': 45328}
+PIECE body                   head         at (0.00, -0.18, 1.23): scan points within 1.5 cm {'head': 14226}
+PIECE body                   thigh_r      at (-0.17, -0.01, 0.44): scan points within 1.5 cm {'thigh_r': 3110, 'hips': 420}
+PIECE body                   thigh_l      at (0.17, -0.01, 0.44): scan points within 1.5 cm {'thigh_l': 2993, 'hips': 791}
+PIECE body                   shoulder_r   at (-0.36, 0.00, 0.86): scan points within 1.5 cm {'shoulder_r': 1792, 'upper_arm_r': 116}
+PIECE body                   shoulder_l   at (0.36, 0.00, 0.86): scan points within 1.5 cm {'shoulder_l': 1827, 'upper_arm_l': 93}
+PIECE body                   thigh_r      at (-0.17, -0.01, 0.33): scan points within 1.5 cm {'thigh_r': 3493}
+PIECE body                   thigh_l      at (0.17, -0.01, 0.33): scan points within 1.5 cm {'thigh_l': 3746}
+PIECE body                   upper_arm_r  at (-0.47, 0.00, 0.86): scan points within 1.5 cm {'upper_arm_r': 2223, 'shoulder_r': 126}
+PIECE body                   upper_arm_l  at (0.47, 0.00, 0.86): scan points within 1.5 cm {'upper_arm_l': 2070, 'shoulder_l': 118}
+PIECE body                   shoulder_r   at (-0.27, 0.00, 0.87): scan points within 1.5 cm {'shoulder_r': 2179, 'spine': 399, 'chest': 320}
+PIECE body                   shoulder_l   at (0.27, 0.00, 0.87): scan points within 1.5 cm {'shoulder_l': 2058, 'spine': 369, 'chest': 267}
+PIECE body                   spine        at (0.00, -0.28, 0.75): scan points within 1.5 cm {'spine': 3988}
+PIECE body                   head         at (0.00, -0.21, 1.17): scan points within 1.5 cm {}
+PIECE body                   head         at (0.00, -0.20, 1.13): scan points within 1.5 cm {'head': 10}
+PIECE body                   head         at (0.00, -0.20, 1.09): scan points within 1.5 cm {'head': 80}
+PIECE body                   forearm_r    at (-0.77, -0.08, 0.85): scan points within 1.5 cm {'forearm_r': 426, 'hand_r': 198}
+PIECE body                   forearm_l    at (0.77, -0.08, 0.85): scan points within 1.5 cm {'forearm_l': 365, 'hand_l': 208}
+PIECE body                   hand_r       at (-0.79, 0.00, 0.86): scan points within 1.5 cm {'hand_r': 2214, 'forearm_r': 217}
+PIECE body                   hand_l       at (0.79, 0.00, 0.86): scan points within 1.5 cm {'hand_l': 2072, 'forearm_l': 191}
+PIECE body                   head         at (0.00, 0.00, 1.01): scan points within 1.5 cm {'head': 4004}
+PIECE gear: wind-up key      spine        at (-0.07, 0.33, 0.75): scan points within 1.5 cm {}
+PIECE gear: wind-up key      spine        at (0.07, 0.33, 0.75): scan points within 1.5 cm {}
+PIECE gear: wind-up key      spine        at (0.00, 0.30, 0.75): scan points within 1.5 cm {'spine': 97}
+PIECES scan points within 1.5 cm of a one-bone piece that follow another bone: 3833
