@@ -144,7 +144,7 @@ const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a
 class Cottage {
   constructor(pane, level, catalogue, manifest) {
     Object.assign(this, { pane, level, kinds: catalogue.kinds, manifest });
-    this.state = { view: 0, peel: "ground", focus: "cottage", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0] };
+    this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0] };
     this.canvas = document.createElement("canvas");
     this.canvas.className = "cottage-canvas";
     pane.append(this.canvas);
@@ -403,6 +403,7 @@ class Cottage {
     const level = this.level, focus = this.state.focus;
     if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 5 };
     const b = level.buildings.find((x) => x.id === focus) || level.buildings[0];
+    if (!b) return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 3 };
     const boxes = b.rooms.map((id) => roomBox(level.rooms.find((r) => r.id === id)));
     const tall = this.state.peel === "roof" ? Math.max(...b.roofs.map((r) => r.eaves + r.rise)) : this.state.peel === "loft" && b.rooms.length > 2 ? 4.2 : 2.2;
     return { x0: Math.min(...boxes.map((q) => q.x0)) - 0.9, z0: Math.min(...boxes.map((q) => q.z0)) - 0.9, x1: Math.max(...boxes.map((q) => q.x1)) + 0.9, z1: Math.max(...boxes.map((q) => q.z1)) + 0.9, top: tall };
@@ -595,6 +596,7 @@ export function cottagePage({ h, wanted }) {
   const facts = h("div", { class: "facts cottage-facts" });
   const says = h("div", { class: "cottage-verdict clay-surface" });
   const about = h("div", { class: "cottage-about" });
+  const title = h("h1", {}, "Santa's vacation cottage");
   const ways = h("div", { class: "cottage-verdict clay-surface" });
   const chip = (label, pressed, onclick) => h("button", { class: "chip clay-chip", type: "button", "aria-pressed": String(pressed), onclick }, label);
   const press = (chips, i) => chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
@@ -659,13 +661,14 @@ export function cottagePage({ h, wanted }) {
         fetch("cottage/meshes/manifest.json").then((r) => (r.ok ? r.json() : { meshes: {} })).catch(() => ({ meshes: {} })),
       ]);
       pane.replaceChildren();
+      title.textContent = level.name;
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
       dusk.value = String(cottage.state.dusk);
       const targets = [...level.buildings.map((b) => [b.id, b.name.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase())]), ["all", "The whole place"]];
       targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); }); focusChips.push(c); focusRow.append(c); });
       about.replaceChildren(
-        h("h2", {}, "Who is staying"),
+        level.occupants.length ? h("h2", {}, "Who is staying") : null,
         ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like))),
         h("h2", {}, "What the level file holds"),
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
@@ -683,7 +686,7 @@ export function cottagePage({ h, wanted }) {
 
   const page = h("section", { class: "cottage-page" },
     h("a", { href: "#/", class: "back" }, "← Everything"),
-    h("h1", {}, "Santa's vacation cottage"),
+    title,
     h("p", { class: "cottage-lede" }, "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."),
     stage,
     h("div", { class: "cottage-controls" },

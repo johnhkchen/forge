@@ -5,6 +5,7 @@
     python3 scripts/cottage/meshes.py clean [names]                   # free: cottage/raw/<name>/mesh.glb -> cottage/meshes/<name>.glb
     python3 scripts/cottage/meshes.py stand-ins                       # free: a few meshes from runs/ cleaned the same way, to stand in
     python3 scripts/cottage/meshes.py list                            # rewrite cottage/meshes/manifest.json from what is there
+    python3 scripts/cottage/meshes.py lineup                          # free: cottage/levels/lineup.json, every piece in rows, to check its turn
 
 A picture is cottage/pictures/<name>.png (scripts/cottage/draw.py). The paid step is the project's own BAML
 (`baml run mesh_one_picture`, baml_src/3_mesh/one_picture.baml). The keys are read from the .env file into that
@@ -157,6 +158,24 @@ def write_manifest() -> None:
     print(f"LIST {len(meshes)} meshes, {sum(m.get('triangles', 0) for m in meshes.values())} triangles, {sum(m.get('bytes', 0) for m in meshes.values()) / 1e6:.2f} MB to fetch")
 
 
+def lineup() -> None:
+    """A level with one of every piece that has a mesh, in rows, all at turn 0: open #/cottage/lineup and see which way each faces."""
+    kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]
+    manifest = json.load(open(os.path.join(MESHES, "manifest.json")))["meshes"]
+    have = sorted(k for k, v in kinds.items() if v.get("mesh") in manifest)
+    cols, gap = 6, 3.2
+    rows = -(-len(have) // cols)
+    items = [{"kind": k, "x": 2.5 + (n % cols) * gap, "y": 2.5 + (n // cols) * gap, "rot": 0} for n, k in enumerate(have)]
+    level = {"format": "forge-level/1", "id": "lineup", "name": "Every piece, front to the south", "grid": 0.125, "catalogue": "../catalogue.json",
+             "site": {"w": 2 + cols * gap, "d": 2 + rows * gap}, "time": {"hour": 15, "dusk": 0.1}, "floors": [{"index": 0, "z": 0, "name": "Ground"}],
+             "buildings": [], "rooms": [], "build": {"wall": {"thick": 0.125, "cut": 0.3}, "stairs": []}, "layout": {"items": []},
+             "landscape": {"terrain": {"cell": 2, "step": 0.25, "heights": [[0] * (int((2 + cols * gap) // 2) + 1) for _ in range(int((2 + rows * gap) // 2) + 1)]},
+                           "paths": [], "patios": [], "fences": [], "items": items, "backdrop": {"resort": []}},
+             "lights": {"fittings": []}, "occupants": []}
+    json.dump(level, open(os.path.join(COTTAGE, "levels", "lineup.json"), "w"), indent=1)
+    print(f"LINEUP {len(have)} pieces: " + ", ".join(have))
+
+
 def main() -> None:
     args = sys.argv[1:]
     if not args:
@@ -177,6 +196,8 @@ def main() -> None:
         stand_ins()
     elif step == "list":
         write_manifest()
+    elif step == "lineup":
+        lineup()
     else:
         raise SystemExit(__doc__)
 

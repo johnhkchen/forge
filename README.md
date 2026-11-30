@@ -472,6 +472,48 @@ It is made to open fast on a phone. The first view fetches 24 small files, 1.9 M
 
 **What is weak.** The places are block-outs: boxes and lumps in flat colors, charming from a distance and plain up close. The hall has no roof and the houses have none either, so you can see in. Toons stand in one pose each and don't move. Marks are flat: a mark on the stage or in the ring knows how high its floor is, but nothing can walk up to it. The world view lights everything with one sun, so a place looks a little different there than on its own page.
 
+## The cottage
+
+A first level of the dollhouse game, drawn the way the game will draw it: Santa's vacation cottage at the toon resort, the week after the big night. It is the "Plan" look (the toy: a pixel dollhouse seen from a fixed corner), built to run on a mid- to low-range phone.
+
+```
+just gallery 8065               # then open #/cottage/santa
+just cottage-check              # free: the level file, then the page in a headless phone
+just cottage-draw               # free: Codex draws every picture not drawn yet
+just cottage-plan               # what the TRELLIS.2 jobs would cost; sends nothing
+just cottage-trellis armchair   # PAID: one job a picture
+just cottage-clean              # free: raw meshes to small game pieces
+```
+
+**Who is staying.** Santa, off duty in a cardigan, home from the world's biggest night shift: he needs deep sleep in the daytime (blackout, quiet), warmth, a big supportive armchair and a footrest for his back, somewhere for his boots and the empty sack, and a fireside or a hot tub. He collects Santas, other people's idea of him, so the director's seven other Santa styles are his props: a nesting doll on the mantel, a paper-lantern night light on the sill, a shelf of four figurines, gingerbread ones on a plate. The red suit hangs on a peg by the door. And Mrs. Claus, a guest with her own needs: the navigator who plotted the route and read the weather. She keeps daytime hours while he sleeps, so she has a chart room with its own door, north light on a big table, and a daybed. (The level file keeps two other roles she could have, the sleigh's engineer and the postmistress, and which room each would make hers.)
+
+**The level file** is `cottage/levels/santa.json`, and it is the game's format, not a scene description. It uses the needs engine's own shapes (`gallery/rooms-data.js`, `gallery/rooms-engine.js` on the rooms branch) and adds only what a whole site needs:
+
+| In the file | What it is | Where it comes from |
+|---|---|---|
+| `floors` | flat floors by index, each with its height | new; the engine already puts `floor` on every room and item |
+| `rooms` | `w`, `d`, `ceiling`, `door`, `windows` by wall and distance along it, `outlets`, `noise`, `temp`, `site.links` for stairs | the engine's room, unchanged. Added: `at` (where the room stands on the site), `finish`, `shared` (a wall the neighbour builds), `doors` (more than one), `voids` (a stairwell), `under` (a room under the roof), `partitions` (stalls) |
+| `buildings` | which rooms make a building, its roofs and chimneys | new: what the roof cutaway lifts |
+| `build.stairs` | a stair as a scripted link between two floors, with where it stands | the engine's `site.links`, given a place |
+| `layout.items` | `kind`, `x`, `y`, `rot`, `floor`, `motif`, `window` | the engine's layout, unchanged (x east, y south from the room's north-west corner; front to the south at turn 0). Added: `room` (which room's corner), `on` and `h` for a thing standing on another |
+| `landscape` | terrain in fixed 0.25 m steps on a 2 m grid, paths, patios, fences, zones (the paddock), items in site coordinates, the far resort | new: the Landscape mode's layer |
+| `lights.fittings` | the lamps that are part of a building | new. Every other lamp and fire comes from the catalogue kind (`lamp`, `fire`), where the engine already reads `lamp` |
+| `occupants` | a guest: `brief`, `budget`, `luggage`, `comfortTemp`, `weights`, `schedule` | the engine's guest, unchanged. Added: `now` (where they are and what they are doing), `figure` (the piece that draws them) |
+
+The catalogue is `cottage/catalogue.json`: the engine's `CATALOGUE` shape (`w`, `d`, `price`, `seat`, `bed`, `lamp`, `storage`, `luggage`, `surface`, `mount`, `flat`, `outdoor`), with kinds marked `same` where the engine already has them at the same footprint (the long bed, the rug, the floor lamp, the dresser, the bench, blackout curtains), and for drawing: a height, a mesh, a greybox colour, the box that glows, and the loops it plays. `node scripts/cottage/test_level.mjs` checks the file without a browser: every item a catalogue kind, inside its room, on its room's floor, nothing standing in anything else, the reindeer named from the 1823 poem.
+
+**How it is drawn** (`gallery/cottage.js`, `gallery/cottage-build.js`):
+
+- **Small.** The picture is drawn about 300 pixels across on a phone and shown at a whole number of screen pixels to each, square and unsmoothed. That is the pixel look, and it is also a tenth of the pixels to fill.
+- **Few draws.** Ground, paths, fences, floors, walls, doors, windows, stairs, roofs and the far resort are authored from simple geometry with painted colours, as ONE batch. Every catalogue piece that stands still is a second, all on one shared sheet of small palette pictures. The pieces that move are a third. Shadows under things and the single pixels (snow, a sleeper's Z's, chimney smoke) are two more.
+- **A cutaway is a list of numbers.** Every wall above the cut line, every roof and the whole loft carry a group number; the shader is told which groups are put away. Turning the view or lifting the roofs rebuilds nothing.
+- **A fixed camera.** Four corners, 30 degrees down (a 2:1 pixel slope), never in between, so nothing is ever seen from an angle it was not made for.
+- **One lighting rule.** The sun by the hour in three flat tones, then lamps and fires as a short list the shader walks, in bands, each lighting its own room and spilling a little onto the snow. Lamps come on one after another as the slider goes to evening; window glass is sky by day and lamplight by night.
+- **Still.** Nothing is drawn unless something changed. With the idle loops on it draws twelve pictures a second (the loops are quantised to that, as pixel animation is).
+- **Idle loops without a skeleton.** A kind names a box of itself that breathes, nods or sways about a pivot; the shader moves those points. Santa breathes and his head nods; the reindeer breathe, bob and munch. Quadrupeds need no motion model this way.
+
+**The content pipeline, end to end.** A Codex picture (`scripts/cottage/draw.py`: one solid matte toy, nothing thin, nothing transparent, long and low) goes to TRELLIS.2 as one job (`scripts/cottage/meshes.py trellis`, the project's `mesh_one_picture`), and the raw mesh (about 290,000 triangles, a 2048-pixel picture) goes through `scripts/cottage/clean.py` in a background Blender: skinned as one closed surface, decimated to about 1,200 triangles, unwrapped again, the raw colour baked onto a 64-pixel picture, and that cut to a 12-colour palette. `cottage/pipeline.json` says how small each piece is made and which way it is turned.
+
 ## Dioramas
 
 The portraits and the comics are the world the way the toons imagine it. A **diorama** is the other layer: the toys themselves. It is one moment of the story, built from the real game assets and stood on a wooden base with a brass plate, like a collector's piece on a shelf in the basement. Think of the Lego Movie: the world in the child's head, and the table in the basement it is played on. A diorama shows the table.
