@@ -34,3 +34,6 @@
 }
 .cottage-note { margin: 8px 0 0; color: var(--clay-ink-soft); font-size: 0.85rem; }
 .cottage-table td:last-child { white-space: normal; }
+.cottage-way { display: grid; gap: 1px; padding: 6px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.cottage-way span { font-variant-numeric: tabular-nums; }
+.cottage-way small { color: var(--clay-ink-soft); }

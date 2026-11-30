@@ -388,7 +388,7 @@ class Cottage {
     if (!box.width || !box.height) return;
     const ratio = window.devicePixelRatio || 1, device = box.width * ratio;
     const across = box.width < 700 ? 300 : 520;
-    this.zoom = Math.max(1, Math.round(device / across));
+    this.zoom = Math.max(2, Math.round(device / across));     // never finer than two screen pixels: the chunky picture is the look
     const w = Math.max(64, Math.floor((box.width * ratio) / this.zoom)), h = Math.max(64, Math.floor((box.height * ratio) / this.zoom));
     this.renderer.setSize(w, h, false);
     this.canvas.style.setProperty("--cw", `${(w * this.zoom) / ratio}px`);
@@ -641,13 +641,12 @@ export function cottagePage({ h, wanted }) {
     }
     const w = r.ways;
     if (w.kinds) {
-      const row = (name, way, note) => h("tr", {}, h("th", {}, name), h("td", {}, `${way.mb.toFixed(2)} MB`), h("td", {}, `${way.triangles.toLocaleString()} triangles`), h("td", {}, `${way.draws} ${way.draws === 1 ? "draw" : "draws"}`), h("td", {}, note));
+      const row = (name, way, note) => h("div", { class: "cottage-way" }, h("strong", {}, name), h("span", {}, `${way.mb.toFixed(2)} MB, ${way.triangles.toLocaleString()} triangles, ${way.draws} ${way.draws === 1 ? "draw" : "draws"}`), h("small", {}, note));
       ways.replaceChildren(
         h("p", { class: "cottage-line" }, `Meshes or cards? The ${w.pieces} pieces that have a mesh (${w.kinds} kinds), each way`),
-        h("table", { class: "cottage-table" }, h("tbody", {},
-          row("Small meshes, as drawn here", w.mesh, "lit by the hour and every lamp; turn to any view"),
-          row("Cards, one picture a view", w.cards_fixed_light, "the light is painted in: a new set for every hour"),
-          row("Cards that can be lit again", w.cards_relit, "colour and facing for each of the four views"))),
+        row("Small meshes, as drawn here", w.mesh, "lit by the hour and by every lamp; any of the four views; one thing can stand in or behind another"),
+        row("Cards, one picture a view", w.cards_fixed_light, "the light is painted in, so a new set for every hour; a card is flat, so sitting in a chair has to be pictured together"),
+        row("Cards that can be lit again", w.cards_relit, "colour and facing for each of the four views"),
         h("p", { class: "cottage-note" }, `Cards counted at ${w.ppm} pixels a metre, the closest the camera comes. Either way the pieces are one or two draws, and the picture is small, so neither way is what the time goes on.`));
     }
     window.forgeCottage = { ...r, verdict: v };

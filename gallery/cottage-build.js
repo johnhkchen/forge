@@ -289,6 +289,12 @@ export function buildWorld(level, kinds, lighting) {
           piece(a - fr, c + fr, o.sill - 0.05, o.sill, o.sill, PAINT.trim, [0, 0], [-0.08, 0]);
         }
       }
+      // a skirting board along the inside, the one mark that says "a room"
+      for (let k = 0; k + 1 < marks.length; k++) {
+        const a = marks[k], c = marks[k + 1], o = openings.find((x) => a >= x.at - 1e-6 && c <= x.at + x.width + 1e-6);
+        if (o?.door) continue;
+        piece(Math.max(0, a), Math.min(len, c), 0, 0.12, 0.12, { all: PAINT.trim, bottom: null }, [0, 0], [-0.02, 0]);
+      }
       // marks on the outside: a thin darker line every so often, the way weatherboard reads from far off
       const lineColour = mul(outside, 0.84);
       for (let h = 0.45; h < 6; h += 0.45) {

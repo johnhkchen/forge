@@ -729,3 +729,25 @@ forge-addon:
 # Remove the Forge tools from Blender
 forge-addon-remove:
     rm -rf "{{blender_startup}}/forge_tools.py" "{{blender_startup}}/forge_tools"
+
+# The cottage (a level of the dollhouse game, #/cottage/santa). Free: check the level file, then open the page in a headless phone.
+cottage-check port="8065":
+    node scripts/cottage/test_level.mjs
+    python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
+
+# Free: draw the cottage's pictures with Codex (every one not drawn yet), and keep small copies for git.
+cottage-draw *names:
+    python3 scripts/cottage/draw.py {{ if names == "" { "--all" } else { names } }}
+    python3 scripts/cottage/sheet.py
+
+# What the cottage's TRELLIS.2 jobs would cost. Sends nothing.
+cottage-plan *names:
+    python3 scripts/cottage/meshes.py plan {{names}}
+
+# PAID: one TRELLIS.2 job for each named picture (the cap is in scripts/cottage/meshes.py). Then `just cottage-clean`.
+cottage-trellis +names:
+    python3 scripts/cottage/meshes.py trellis --env "{{justfile_directory()}}/.env" {{names}}
+
+# Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
+cottage-clean *names:
+    python3 scripts/cottage/meshes.py clean {{names}}
