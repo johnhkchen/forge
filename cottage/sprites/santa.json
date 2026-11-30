@@ -11,8 +11,8 @@
  "feet_m": 0.35,
  "elevation": 30,
  "sheet": [
-  1824,
-  864
+  1368,
+  594
  ],
  "dirs": [
   "front",
@@ -53,7 +53,7 @@
  },
  "sizes": {
   "8": {
-   "y": 830,
+   "y": 560,
    "cell": [
     12,
     17
@@ -64,7 +64,7 @@
    ]
   },
   "12": {
-   "y": 778,
+   "y": 508,
    "cell": [
     18,
     26
@@ -75,7 +75,7 @@
    ]
   },
   "16": {
-   "y": 710,
+   "y": 440,
    "cell": [
     24,
     34
@@ -86,7 +86,7 @@
    ]
   },
   "24": {
-   "y": 608,
+   "y": 338,
    "cell": [
     36,
     51
@@ -97,7 +97,7 @@
    ]
   },
   "32": {
-   "y": 472,
+   "y": 202,
    "cell": [
     48,
     68
@@ -108,7 +108,7 @@
    ]
   },
   "48": {
-   "y": 270,
+   "y": 0,
    "cell": [
     72,
     101
@@ -116,17 +116,6 @@
    "feet": [
     36,
     17
-   ]
-  },
-  "64": {
-   "y": 0,
-   "cell": [
-    96,
-    135
-   ],
-   "feet": [
-    48,
-    22
    ]
   }
  },
@@ -137,10 +126,31 @@
  "sample": 4,
  "head": 1.2,
  "limbs": 1.12,
- "line": "one pixel, a darker shade of the paint beside it, at half alpha",
- "colours": 12,
- "memory_mb": 12.607,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 11,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for his line; A: there or not",
+ "palette": [
+  "#f3dcbb",
+  "#dc291d",
+  "#eb402c",
+  "#ebe3dd",
+  "#f79b7a",
+  "#5b4d42",
+  "#2a5b7d",
+  "#4b423c",
+  "#827268",
+  "#4c6573",
+  "#899192"
+ ],
+ "memory_mb": 3.25,
+ "by_size_mb": {
+  "8": 0.186,
+  "12": 0.285,
+  "16": 0.372,
+  "24": 0.558,
+  "32": 0.744,
+  "48": 1.105
+ },
  "frames": 38,
- "normals_bytes": 840630,
- "png_bytes": 191688
+ "png_bytes": 428584
 }

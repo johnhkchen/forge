@@ -252,13 +252,13 @@ class Cottage {
       for (const name of [who.sprite, "stand-in"]) {
         const meta = await fetch(`cottage/sprites/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!meta) continue;
-        const image = await picture(`${name}.png`), normals = meta.lit ? await picture(`${name}-normals.png`) : null;
-        if (image) { sheet = { name, meta, image, normals }; break; }
+        const image = await picture(`${name}.png`);
+        if (image) { sheet = { name, meta, image }; break; }
       }
       if (!sheet) continue;
       this.grid = this.grid || walkGrid(level, kinds);
       const room = { glsl: LIGHT_GLSL, uniforms: this.uniforms };
-      const walker = new Walker(sheet.image, sheet.meta, { normals: sheet.normals, room });
+      const walker = new Walker(sheet.image, sheet.meta, { room });
       this.scene.add(walker.mesh);
       const entry = { who, walker, lit: walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta) };
       // the sheet he had before (lit once in the bake, tinted as a whole, a flat line), kept to set beside the new one
@@ -704,7 +704,7 @@ class Cottage {
       drawn_last_second: this.drawn.length, frames: this.frames, memory: this.memory(), lights: this.lighting.lights.length, lamps_lit: this.lit,
       pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
       sim: !!this.state.sim, says: this.says || [],
-      sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
+      sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), by_size_mb: x.walker.meta.by_size_mb || null, memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
       batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles },
     };
   }
@@ -826,7 +826,7 @@ export function cottagePage({ h, wanted }) {
     window.forgeCottage = { ...r, verdict: v };
     if (r.sprites.length) {
       const sp = r.sprites[0];
-      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(1)} MB`, `${sp.size[0]} by ${sp.size[1]}${r.figure === "lit" ? ", his paint and which way each pixel faces" : ""}, ${sp.frames} frames at ${sp.sizes.length} sizes, ${sp.colours} colours${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
+      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(1)} MB`, `one sheet, ${sp.size[0]} by ${sp.size[1]}${r.figure === "lit" ? ": which way each pixel faces and which of his colours it is" : ""}; ${sp.frames} frames at ${sp.sizes.length} sizes (${Math.min(...sp.sizes)} to ${Math.max(...sp.sizes)} pixels a metre), ${sp.colours} colours${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
     }
   };
 

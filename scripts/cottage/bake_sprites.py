@@ -3,8 +3,8 @@
     python3 scripts/cottage/bake_sprites.py ID GLB_URL [--height 1.78] [--head 1.2] [--limbs 1.12] [--sample 4] [--no-face] [--stride 0.65] [--sizes 64,48,32] [--port 8065]
     python3 scripts/cottage/bake_sprites.py ID GLB_URL --flat [--colours 16] [--lift 0.7] [--head 1.1]     # the first kind of sheet
 
-The sheet is the figure's paint with no light on it, and beside it (ID-normals.png) which way every pixel faces, so the
-page lights him as it lights a chair (gallery/cottage-sprites.js `bakeLit`).
+The sheet is one picture: for every pixel, which way it faces and which of his few colours it is, so the page lights
+him as it lights a chair (gallery/cottage-sprites.js `bakeLit`). Four bytes a pixel, for every frame at every size.
 
 GLB_URL is where the gallery on --port serves the rigged .glb (runs/<run>/profiles/lowpoly-walk.glb, or
 cottage/figures/<id>/<id>-walk.glb). The picturing is gallery/cottage-sprites.js `bake()`: the game's own fixed camera,
@@ -51,12 +51,7 @@ def main():
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, name + ".png"), "wb") as f:
             f.write(base64.b64decode(got["png"].split(",", 1)[1]))
-        if got.get("normals"):
-            with open(os.path.join(out, name + "-normals.png"), "wb") as f:
-                f.write(base64.b64decode(got["normals"].split(",", 1)[1]))
         meta = got["meta"]
-        if got.get("normals"):
-            meta["normals_bytes"] = os.path.getsize(os.path.join(out, name + "-normals.png"))
         meta["png_bytes"] = os.path.getsize(os.path.join(out, name + ".png"))
         if "--stride" in args:  # how far one turn of the walk carries him (the rig's own gait), so his feet keep pace with the ground
             meta["walk"]["stride_m"] = float(opt("--stride", "0.8"))

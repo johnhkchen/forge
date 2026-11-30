@@ -100,7 +100,7 @@ def main():
 
         # Santa goes about his day as a sprite
         sprites = reading(page)["sprites"]
-        check("Santa is a sprite: his paint and his facings, under 16 MB, pictured at every size the camera uses", len(sprites) == 1 and sprites[0]["memory_mb"] < 16 and sprites[0]["sizes"] == [8, 12, 16, 24, 32, 48, 64], sprites)
+        check("Santa is a sprite: one sheet of facings and colours, 6 MB at most, pictured at the sizes the camera uses", len(sprites) == 1 and sprites[0]["memory_mb"] <= 6 and sprites[0]["sizes"] == [8, 12, 16, 24, 32, 48], sprites)
         cottage(page, "c.set({ focus: 'santa', dusk: 0.0 });")
         walk = json.loads(cottage(page, """
             const sim = c.walkers[0].sim, seen = { floors: new Set(), anims: new Set(), stops: new Set(), blocked: 0, diagonal: 0, far: 0, sizes: new Set() };
@@ -121,7 +121,7 @@ def main():
         check("he makes every stop of his day, on both floors", walk["stops"] == 6 and sorted(walk["floors"]) == [0, 1], walk)
         check("he walks, reaches and dozes", all(a in walk["anims"] for a in ["walk", "reach", "doze", "idle"]), walk["anims"])
         check("he never walks through a wall or a piece of furniture, and only north, south, east or west", walk["blocked"] == 0 and walk["diagonal"] == 0, walk)
-        check("the camera only uses sizes his sheet was pictured at", all(size in [8, 12, 16, 24, 32, 48, 64] for size in walk["sizes"]), walk["sizes"])
+        check("the camera only uses sizes his sheet was pictured at", all(size in [8, 12, 16, 24, 32, 48] for size in walk["sizes"]), walk["sizes"])
         said = json.loads(page.value("JSON.stringify(document.querySelector('.cottage-page').cottage.says)"))
         check("a bubble says what he is doing and why", said and said[0].get("title") and page.value("!!document.querySelector('.cottage-bubble')"), said)
         page.value("document.querySelector('.cottage-page').cottage.measure().then(() => 1)", wait=True)

@@ -190,10 +190,12 @@ export async function bake({ url, id, height = null, colours = 16, sizes = SIZES
 }
 
 
-export const LIT_SIZES = [64, 48, 32, 24, 16, 12, 8];   // the finer pixel sizes bring the camera to 48 and 64 pixels a metre
+// The sizes he is pictured at. Memory goes with the square of these: 64 pixels a metre alone was half of it and only the
+// finest pixel size on the sharpest phones ever asked for it (the camera now stops at 48 there and shows a little more room).
+export const LIT_SIZES = [48, 32, 24, 16, 12, 8];
 
 /** Picture a rigged toon as a sprite sheet the room can light: his paint with no light on it, and beside it which
- *  way every pixel faces. Returns { png, normals (data URLs), meta }.
+ *  way every pixel faces, packed into one sheet. Returns { png (a data URL), meta }.
  *
  *  What the first sheet got wrong, and what this does instead:
  *    light     it was lit once, in the bake, from the camera's left; here nothing is lit, and the page's shader lights
@@ -265,9 +267,11 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
   const columns = ANIMS.reduce((sum, a) => sum + a[1], 0);
   const cells = (ppm) => [Math.ceil(CELL_M[0] * ppm / 2) * 2, Math.ceil(CELL_M[1] * ppm)];
   const sheetW = columns * cells(sizes[0])[0], sheetH = sizes.reduce((sum, ppm) => sum + cells(ppm)[1] * 2, 0);
-  const sheet = new Uint8ClampedArray(sheetW * sheetH * 4), faces = new Uint8ClampedArray(sheetW * sheetH * 4);
+  const sheet = new Uint8ClampedArray(sheetW * sheetH * 4);
+  const palette = [], numberOf = new Map();   // his colours, in the order they are met
+  const number = (c) => { if (!numberOf.has(c)) { numberOf.set(c, palette.length); palette.push(c); } return numberOf.get(c); };
   const meta = { format: "forge-sprite/2", id, source: url, lit: true, height_m: +tall.toFixed(3), cell_m: CELL_M, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
-    dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 }, sample, head, limbs, line: "one pixel, a darker shade of the paint beside it, at half alpha" };
+    dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 }, sample, head, limbs, line: "one pixel, a darker shade of the paint beside it" };
   let column = 0;
   for (const [name, frames, seconds] of ANIMS) { meta.anims[name] = { column, frames, seconds: name === "walk" ? meta.walk.seconds : seconds }; column += frames; }
   const seenColours = new Set();
@@ -351,15 +355,14 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
           // into the sheet, with the line: each empty pixel beside him, a darker shade of the paint it is beside
           for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
             const i = y * w + x, to = ((top + dir * h + y) * sheetW + col * w + x) * 4;
-            let c = key[i], alpha = 255, from = i;
-            if (c < 0) {
+            let from = i, line = 0;
+            if (key[i] < 0) {   // an empty pixel beside him is a pixel of his line: it has the colour and the facing of the paint it is beside
               const beside = at4(x, y).find((j) => key[j] >= 0);
               if (beside === undefined) continue;
-              from = beside; alpha = 128;
-              c = (Math.round(((key[beside] >> 16) & 255) * 0.42) << 16) | (Math.round(((key[beside] >> 8) & 255) * 0.36) << 8) | Math.round((key[beside] & 255) * 0.46);
-            } else seenColours.add(c);
-            sheet[to] = (c >> 16) & 255; sheet[to + 1] = (c >> 8) & 255; sheet[to + 2] = c & 255; sheet[to + 3] = alpha;
-            faces[to] = Math.round((nx[from] + 1) * 127.5); faces[to + 1] = Math.round((ny[from] + 1) * 127.5); faces[to + 2] = Math.round((nz[from] + 1) * 127.5); faces[to + 3] = 255;
+              from = beside; line = 128;
+            }
+            seenColours.add(key[from]);
+            sheet[to] = Math.round((nx[from] + 1) * 127.5); sheet[to + 1] = Math.round((ny[from] + 1) * 127.5); sheet[to + 2] = number(key[from]) + line; sheet[to + 3] = 255;
           }
         }
       }
@@ -368,10 +371,14 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
   }
   renderer.dispose();
   const toUrl = (data) => { const canvas = document.createElement("canvas"); canvas.width = sheetW; canvas.height = sheetH; canvas.getContext("2d").putImageData(new ImageData(data, sheetW, sheetH), 0, 0); return canvas.toDataURL("image/png"); };
+  if (palette.length > 32) throw new Error(`he has ${palette.length} colours and the shader has room for 32`);
   meta.colours = seenColours.size;
-  meta.memory_mb = +((sheetW * sheetH * 8) / 1e6).toFixed(3);
+  meta.packed = "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for his line; A: there or not";
+  meta.palette = palette.map((c) => "#" + c.toString(16).padStart(6, "0"));
+  meta.memory_mb = +((sheetW * sheetH * 4) / 1e6).toFixed(3);
+  meta.by_size_mb = Object.fromEntries(sizes.map((ppm) => [ppm, +((sheetW * cells(ppm)[1] * 2 * 4) / 1e6).toFixed(3)]));
   meta.frames = columns * 2;
-  return { png: toUrl(sheet), normals: toUrl(faces), meta };
+  return { png: toUrl(sheet), meta };
 }
 
 const SPRITE_VERT = /* glsl */ `
@@ -390,42 +397,49 @@ const SPRITE_VERT = /* glsl */ `
 // faces and where it is, the light on it. A sheet with no normals (the first kind) is tinted as a whole, as before.
 const spriteFrag = (light) => /* glsl */ `
   precision highp float;
-  uniform sampler2D uSheet, uNormals; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip;
+  uniform sampler2D uSheet; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip; uniform vec3 uPalette[32];      // few, so the shader's list of numbers stays inside what a modest phone allows
   varying vec2 vUv; varying vec3 vAt;
   ${light}
   void main() {
     vec4 c = texture2D(uSheet, vUv);
-    if (c.a < 0.25) discard;
-    if (c.a < 0.75 && uLine < 0.5) discard;                       // the line round him, when it is wanted
-    vec3 col = c.rgb * uTint;
+    if (c.a < 0.5) discard;
+    vec3 col = c.rgb * uTint;                                     // the first kind of sheet: painted and lit already
     if (uLit > 0.5) {
-      vec3 f = texture2D(uNormals, vUv).xyz * 2.0 - 1.0;
+      // the packed sheet: red and green are which way the pixel faces, blue is which of his colours it is
+      float which = floor(c.b * 255.0 + 0.5);
+      bool line = which > 127.5;
+      if (line) { if (uLine < 0.5) discard; which -= 128.0; }       // a pixel of the line round him, when it is wanted
+      vec3 paint = uPalette[int(which)];
+      if (line) paint *= vec3(0.42, 0.36, 0.46);                  // a darker shade of the paint it is beside
+      vec2 f = c.rg * 2.0 - 1.0;
       if (uFlip > 0.5) f.x = -f.x;                                // a mirrored frame faces the other way across
-      col = c.rgb * (lightOn(normalize(f.x * uRight + f.y * uUp + f.z * uTowards), vAt) + vec3(0.12));   // and a little of his own, so he is never lost in a dark corner
+      vec3 n = normalize(f.x * uRight + f.y * uUp + sqrt(max(0.0, 1.0 - dot(f, f))) * uTowards);   // what faces the camera is all there is to see
+      col = paint * (lightOn(n, vAt) + vec3(0.12));               // the room's light, and a little of his own, so he is never lost in a dark corner
     }
     gl_FragColor = vec4(floor(min(col, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
   }`;
 
 /** One sprite, drawn where its toon stands. */
 export class Walker {
-  /** `room`: the page's lighting ({ glsl, uniforms }), and `normals`: the sheet of facings, for a sheet that has one. */
-  constructor(image, meta, { normals = null, room = null } = {}) {
+  /** `room`: the page's lighting ({ glsl, uniforms }), for a sheet of the kind the room lights (meta.packed). */
+  constructor(image, meta, { room = null } = {}) {
     this.meta = meta;
-    const sheetOf = (im) => { const t = new THREE.Texture(im); t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = false; t.needsUpdate = true; return t; };
-    this.texture = sheetOf(image);
-    this.normals = normals ? sheetOf(normals) : null;
-    this.lit = !!(normals && room && meta.lit);
+    const t = new THREE.Texture(image);
+    t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = false; t.needsUpdate = true;
+    this.texture = t;
+    this.lit = !!(room && meta.packed);
+    const paints = Array.from({ length: 32 }, (_, i) => { const c = (meta.palette || [])[i]; return c ? new THREE.Vector3(parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255) : new THREE.Vector3(); });
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
-    this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uNormals: { value: this.normals || this.texture }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
+    this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uPalette: { value: paints }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
       uUpPerPx: { value: 0.03 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
       uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
     const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
     this.mesh.frustumCulled = false;
     this.mesh.userData.bytes = 4 * 12 + 12;
-    this.bytes = meta.sheet[0] * meta.sheet[1] * 4 * (this.normals ? 2 : 1);
+    this.bytes = meta.sheet[0] * meta.sheet[1] * 4;
     this.sizes = Object.keys(meta.sizes).map(Number).sort((p, q) => q - p);
   }
 
@@ -443,7 +457,7 @@ export class Walker {
     if (view) { u.uRight.value.copy(view.right); u.uUp.value.copy(view.up); u.uTowards.value.copy(view.from); }
   }
 
-  dispose() { this.texture.dispose(); this.normals?.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+  dispose() { this.texture.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
 }
 
 const FACE = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
