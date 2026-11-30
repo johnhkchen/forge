@@ -1,0 +1,88 @@
+/* Forge gallery: the look lab (gallery/looklab.js). The b28 clay kit's tokens and primitives; layout only here. */
+
+.looklab-kicker { margin: 6px 0 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--clay-ink-soft); }
+.looklab-how { max-width: 44rem; margin: 0 0 12px; }
+.looklab h2 { font-size: 1.45rem; margin: 0 0 4px; }
+.looklab h3 { font-size: 1.15rem; margin: 0; }
+.looklab h4 { font-size: 1rem; margin: 18px 0 4px; }
+.looklab-section { margin-top: 40px; scroll-margin-top: 108px; }
+.looklab-section > .lede { margin-bottom: 4px; }
+
+/* the bar that follows you down: sections to jump to, and how far through you are */
+.looklab-bar { position: sticky; top: 8px; z-index: 5; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; margin: 12px 0 0; }
+.looklab-jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 0 -2px; }
+.looklab-jump::-webkit-scrollbar { display: none; }
+.looklab-jump .chip { font-size: 0.85rem; padding: 0.4em 0.85em; white-space: nowrap; }
+.looklab-tally { font-size: 0.85rem; font-weight: 600; color: var(--clay-ink-soft); }
+
+/* one option */
+.looklab-option { margin-top: 18px; padding: 16px 18px 18px; scroll-margin-top: 108px; border-left: 6px solid transparent; }
+.looklab-option[data-verdict="keep"] { border-left-color: #3f8f5a; }
+.looklab-option[data-verdict="maybe"] { border-left-color: #c9962b; }
+.looklab-option[data-verdict="drop"] { border-left-color: #a8a29e; }
+.looklab-option[data-verdict="drop"] .looklab-pictures { opacity: 0.55; }
+.looklab-option header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+.looklab-id { font-size: 0.78rem; color: var(--clay-ink-soft); background: var(--clay-well); padding: 1px 8px; border-radius: 6px; }
+.looklab-line { margin: 6px 0 0; max-width: 46rem; }
+.looklab-came { margin: 6px 0 0; max-width: 46rem; color: var(--clay-ink-soft); font-size: 0.95rem; }
+
+.looklab-pictures { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
+.looklab-pictures.frames { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.looklab-pictures.pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+.looklab-pictures.pair.n3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.looklab-pictures.pair.n3 .looklab-dream { grid-column: 1 / -1; }
+.looklab-pictures.today { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.looklab-pictures.small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.looklab-picture { margin: 0; min-width: 0; }
+.looklab-picture img { width: 100%; border-radius: var(--clay-radius-sm); background: var(--clay-well); }
+.looklab-picture img.pixel { image-rendering: pixelated; }
+.looklab-picture figcaption { padding: 6px 2px 0; font-size: 0.9rem; color: var(--clay-ink-soft); }
+.looklab-picture figcaption b { color: var(--clay-ink); }
+.looklab-prompt { margin-top: 4px; font-size: 0.85rem; }
+.looklab-prompt summary, .looklab-rules summary { cursor: pointer; font-weight: 600; color: var(--clay-primary); padding: 4px 0; }
+.looklab-words { white-space: pre-wrap; margin: 4px 0 0; padding: 10px 12px; border-radius: var(--clay-radius-sm); background: var(--clay-well); color: var(--clay-ink); overflow-wrap: anywhere; }
+.looklab-shown { margin: 4px 0 0; font-style: italic; }
+
+.looklab-rules { margin-top: 10px; }
+.looklab-rules dl { margin: 4px 0 0; display: grid; gap: 2px; }
+.looklab-rules dt { font-weight: 700; margin-top: 8px; }
+.looklab-rules dd { margin: 0; color: var(--clay-ink-soft); }
+.looklab-rules dd::before { content: "Why: "; font-weight: 600; }
+
+/* the answer */
+.looklab-answer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed color-mix(in srgb, var(--clay-ink-soft) 35%, transparent); display: grid; gap: 10px; }
+.looklab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.looklab-chips .chip { min-height: 44px; min-width: 72px; font-size: 1rem; }
+.looklab-chips .chip[hidden] { display: none; }
+.looklab-keep[aria-pressed="true"] { background: #3f8f5a; color: #fff; }
+.looklab-maybe[aria-pressed="true"] { background: #c9962b; color: #1c1917; }
+.looklab-drop[aria-pressed="true"] { background: #78716c; color: #fff; }
+.looklab-more { margin-left: auto; }
+.looklab-more::before { content: "+ "; }
+.looklab-more[aria-pressed="true"]::before { content: "✓ "; }
+.looklab-save-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.looklab-save { font-size: 0.9rem; padding: 0.5em 1em; }
+.looklab-said { font-size: 0.85rem; color: var(--clay-ink-soft); }
+.looklab-said.failed { color: #9a3b26; font-weight: 600; }
+.looklab-option > .casting-note-text { margin-top: 12px; }
+.looklab-option > .looklab-save-row { margin-top: 10px; }
+
+/* the material spec */
+.looklab-spec { margin-top: 12px; max-width: 48rem; }
+.looklab-spec-what { font-family: var(--clay-font-display); font-size: 1.15rem; margin: 0 0 8px; }
+.looklab-spec-rules { padding-left: 1.4em; margin: 0; display: grid; gap: 10px; }
+.looklab-spec-rules li b { display: block; }
+.looklab-spec-rules li span { color: var(--clay-ink-soft); }
+.looklab-spec-rules li span::before { content: "Why: "; font-weight: 600; }
+.looklab-heritage { padding-left: 1.2em; margin: 0; display: grid; gap: 6px; }
+.looklab-spec p { margin: 0; }
+
+.looklab-front { max-width: 520px; }
+
+@media (max-width: 520px) {
+  .looklab-option { padding: 14px 12px 16px; }
+  .looklab-more { margin-left: 0; }
+  .looklab-pictures.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .looklab-pictures.pair .looklab-dream { grid-column: 1 / -1; }
+  .looklab-pictures.pair .looklab-toy { grid-column: 1 / 2; }
+}

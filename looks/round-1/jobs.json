@@ -1,0 +1,95 @@
+{
+ "m-cloisonne-painted": {},
+ "m-cloisonne-shade": {},
+ "m-cloisonne-colourline": {},
+ "m-cloisonne-bold": {},
+ "m-cloisonne-floating": {},
+ "m-wood-outlined": {},
+ "m-turned-wood": {},
+ "m-woodblock": {},
+ "c-troll-cloisonne": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png"
+  ]
+ },
+ "c-ninja-cloisonne": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png"
+  ]
+ },
+ "d-cloisonne-mid": {},
+ "d-cloisonne-mid-pixel": {
+  "attach": [
+   "looks/round-1/full/d-cloisonne-mid.png"
+  ]
+ },
+ "d-cloisonne-gameplay": {},
+ "d-cloisonne-closeup": {},
+ "d-cloisonne-pixel": {
+  "attach": [
+   "looks/round-1/full/d-cloisonne-gameplay.png"
+  ]
+ },
+ "d-floating-mid": {},
+ "d-floating-mid-pixel": {
+  "attach": [
+   "looks/round-1/full/d-floating-mid.png"
+  ]
+ },
+ "d-floating-gameplay": {},
+ "d-floating-closeup": {},
+ "d-floating-pixel": {
+  "attach": [
+   "looks/round-1/full/d-floating-gameplay.png"
+  ]
+ },
+ "d-wood-mid": {},
+ "d-wood-mid-pixel": {
+  "attach": [
+   "looks/round-1/full/d-wood-mid.png"
+  ]
+ },
+ "d-wood-gameplay": {},
+ "d-wood-closeup": {},
+ "d-wood-pixel": {
+  "attach": [
+   "looks/round-1/full/d-wood-gameplay.png"
+  ]
+ },
+ "p-troll-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png"
+  ]
+ },
+ "p-ninja-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-48-shadow-ninja/render.png"
+  ]
+ },
+ "p-villager-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png"
+  ]
+ },
+ "p-lizardkin-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ },
+ "p-pirate-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png"
+  ]
+ },
+ "p-dancer-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T18-10-09-flamenco-dancer/render.png"
+  ]
+ },
+ "p-stall-dream": {
+  "attach": [
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "$RUNS/2026-11-20T13-52-54-lizardkin-warrior/render.png"
+  ]
+ }
+}

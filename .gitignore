@@ -37,3 +37,5 @@ casting/*/screen/*.log
 
 # Codex's full-size headshots stay on this Mac; git keeps a 1024-pixel JPEG of each (screen.py keep)
 casting/*/headshots/full/
+# Codex full-size pictures stay on this Mac; git keeps a 1600-pixel JPEG of each (scripts/looks/draw.py)
+looks/*/full/
