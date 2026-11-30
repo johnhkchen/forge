@@ -1,0 +1,122 @@
+[
+  {
+    "name": "santa-sheet",
+    "queued": "2026-11-30T00:49:44",
+    "ok": true,
+    "wall_seconds": 230,
+    "job_id": "a4270663-e232-42b9-9840-58ee2a6c435c-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10332556,
+    "seconds": {
+      "export": 11.7,
+      "generate": 42.0,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "santa-in-armchair",
+    "queued": "2026-11-30T00:53:34",
+    "ok": true,
+    "wall_seconds": 109,
+    "job_id": "8809b946-479e-49ab-86a5-79205455e22c-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 12242484,
+    "seconds": {
+      "export": 21.2,
+      "generate": 68.7,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "armchair",
+    "queued": "2026-11-30T00:55:22",
+    "ok": true,
+    "wall_seconds": 84,
+    "job_id": "cf4b0448-f3c5-4b88-add3-be08e831350d-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9291944,
+    "seconds": {
+      "export": 19.6,
+      "generate": 53.3,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "reindeer-standing",
+    "queued": "2026-11-30T00:56:47",
+    "ok": true,
+    "wall_seconds": 64,
+    "job_id": "e6ecf756-4191-4f49-8c45-de6cd5ce1cb9-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 14868008,
+    "seconds": {
+      "export": 18.0,
+      "generate": 30.0,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "mrs-claus-standing",
+    "queued": "2026-11-30T00:57:50",
+    "ok": true,
+    "wall_seconds": 54,
+    "job_id": "7920e13b-2b47-4daa-a69e-905698e2cd0a-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 11092808,
+    "seconds": {
+      "export": 13.8,
+      "generate": 24.5,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "santa-dozing",
+    "queued": "2026-11-30T00:58:44",
+    "ok": true,
+    "wall_seconds": 98,
+    "job_id": "5468f678-34c8-4e39-a3cc-03087b564c21-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 15272772,
+    "seconds": {
+      "export": 22.5,
+      "generate": 57.1,
+      "load_at_boot": 152.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  }
+]

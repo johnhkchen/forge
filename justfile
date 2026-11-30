@@ -751,3 +751,10 @@ cottage-trellis +names:
 # Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
 cottage-clean *names:
     python3 scripts/cottage/meshes.py clean {{names}}
+
+# Free: a T-pose figure's raw mesh (cottage/raw/<name>-sheet/mesh.glb) cleaned, given the pipeline's skeleton and walk in a background Blender, and baked into a sprite sheet (needs the gallery on the port).
+cottage-figure name height="1.78" lift="0.68" port="8065":
+    mkdir -p cottage/figures/{{name}}/profiles
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/clean.py -- cottage/raw/{{name}}-sheet/mesh.glb cottage/figures/{{name}}/profiles/lowpoly.glb --tris 3000 --tex 128 --colours 16 --height {{height}} 2>&1 | grep -E '^CLEAN|Error|Traceback'
+    "{{blender_bin}}" -b --factory-startup --python-exit-code 1 -P scripts/cottage/rig_figure.py -- cottage/figures/{{name}}/profiles/lowpoly.glb cottage/figures/{{name}}/{{name}}-walk.glb 2>&1 | grep -E '^RIGGED|Error|Traceback'
+    python3 scripts/cottage/bake_sprites.py {{name}} cottage/figures/{{name}}/{{name}}-walk.glb --height {{height}} --lift {{lift}} --port {{port}}

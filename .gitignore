@@ -39,6 +39,7 @@ casting/*/screen/*.log
 # of each picture (scripts/cottage/sheet.py), the ledger of paid jobs, and the cleaned meshes
 cottage/pictures/*.png
 cottage/raw/*/
+cottage/figures/*/mesh.glb
 
 # Codex's full-size headshots stay on this Mac; git keeps a 1024-pixel JPEG of each (screen.py keep)
 casting/*/headshots/full/

@@ -9,6 +9,7 @@ Uses the gallery on --port (default 8065). What it shows:
   turns      the four fixed views draw different pictures; the three cutaways put roofs and the loft away
   dusk       the lamps come on as the slider goes to evening, none in the afternoon
   still      with the idle loops off nothing is drawn; with them on, at most twelve pictures a second
+  sim        Santa is a sprite who makes every stop of his day on both floors, never through a wall, with a bubble
   budget     the page's own readout: memory, draws, triangles and time against a mid- to low-range phone
 
 --shots DIR saves pictures of each view and cutaway; --hero PATH saves the hero picture (ground floor, dusk).
@@ -96,6 +97,43 @@ def main():
         time.sleep(2.0)
         rate = (cottage(page, "return c.frames;") - before) / 2.0
         check("with them on, at most twelve pictures a second", 6 <= rate <= 13, rate)
+
+        # Santa goes about his day as a sprite
+        sprites = reading(page)["sprites"]
+        check("Santa is a sprite: one sheet, under 2 MB, pictured at the sizes the camera uses", len(sprites) == 1 and sprites[0]["memory_mb"] < 2 and sprites[0]["sizes"] == [8, 12, 16, 24, 32], sprites)
+        cottage(page, "c.set({ focus: 'santa', dusk: 0.0 });")
+        walk = json.loads(cottage(page, """
+            const sim = c.walkers[0].sim, seen = { floors: new Set(), anims: new Set(), stops: new Set(), blocked: 0, diagonal: 0, far: 0, sizes: new Set() };
+            let last = sim.state().pos;
+            for (let k = 0; k < 12 * 150; k++) {
+              sim.step(1 / 12);
+              const st = sim.state();
+              seen.floors.add(st.floor); seen.anims.add(st.anim); seen.stops.add(st.stop.label);
+              const dx = Math.abs(st.pos[0] - last[0]), dz = Math.abs(st.pos[2] - last[2]);
+              if (st.walking && st.facing[0] !== 0 && st.facing[1] !== 0) seen.diagonal++;   // facing two ways at once would be a diagonal
+              seen.far = Math.max(seen.far, st.walking ? dx + dz : 0);
+              const g = c.grid.floors[st.floor];
+              if (st.walking && !sim.onStair && g.blocked[Math.floor(st.pos[2] / c.grid.cell) * c.grid.cols + Math.floor(st.pos[0] / c.grid.cell)]) seen.blocked++;
+              last = st.pos;
+              if (k % 60 === 0) { c.draw(); seen.sizes.add(c.ppm); }
+            }
+            return JSON.stringify({ floors: [...seen.floors], anims: [...seen.anims], stops: [...seen.stops].length, blocked: seen.blocked, diagonal: seen.diagonal, far: seen.far, sizes: [...seen.sizes] });"""))
+        check("he makes every stop of his day, on both floors", walk["stops"] == 6 and sorted(walk["floors"]) == [0, 1], walk)
+        check("he walks, reaches and dozes", all(a in walk["anims"] for a in ["walk", "reach", "doze", "idle"]), walk["anims"])
+        check("he never walks through a wall or a piece of furniture, and only north, south, east or west", walk["blocked"] == 0 and walk["diagonal"] == 0, walk)
+        check("the camera only uses sizes his sheet was pictured at", all(size in [8, 12, 16, 24, 32] for size in walk["sizes"]), walk["sizes"])
+        said = json.loads(page.value("JSON.stringify(document.querySelector('.cottage-page').cottage.says)"))
+        check("a bubble says what he is doing and why", said and said[0].get("title") and page.value("!!document.querySelector('.cottage-bubble')"), said)
+        page.value("document.querySelector('.cottage-page').cottage.measure().then(() => 1)", wait=True)
+        following = reading(page)
+        print("    following Santa: %d draws, %s triangles, %.1f MB (%.2f his sprite sheet), %.1f ms a picture here (%.1f in the slow 5%%), %d pixels to the metre" % (
+            following["calls"], format(following["triangles"], ","), following["memory"]["total"], following["memory"]["sprites"], following["measured"]["median"], following["measured"]["slow"], following["ppm"]))
+        if shots_dir:
+            for name, dusk in [("santa-loft", 0.0), ("santa-kettle", 0.06), ("santa-stable", 0.22), ("santa-sleigh", 0.33), ("santa-doze", 0.62)]:
+                cottage(page, "c.set({ focus: 'santa', dusk: %s }); for (let k = 0; k < 40; k++) c.walkers[0].sim.step(1 / 12); c.state.dusk = (c.walkers[0].sim.hour - 15) / 5.5; c.draw();" % dusk)
+                page.value("document.querySelector('.cottage-pane').scrollIntoView({ block: 'center' })")
+                time.sleep(0.5)
+                page.picture(os.path.join(shots_dir, "%s-phone.png" % name))
 
         cottage(page, "c.set({ focus: 'all', peel: 'roof' });")
         page.value("document.querySelector('.cottage-page').cottage.measure().then(() => 1)", wait=True)

@@ -1,0 +1,312 @@
+// Cottage: a toon as a pre-rendered pixel sprite, the way an old park game drew its guests.
+//
+//   bake()    pictures a rigged, walking toon (a .glb with the pipeline's skeleton and its walk) from the game's own
+//             fixed camera, small, in a few colours, with a one-pixel line round it: one sheet of every frame at
+//             every size the camera can be. Run once, by scripts/cottage/bake_sprites.py; the page never loads the rig.
+//   Walker    draws one frame of that sheet where the toon stands: one draw, two triangles, every sprite pixel
+//             exactly one picture pixel.
+//   Sim       walks an occupant through their day: the level's stops, the walking grid, the stair as a link.
+//
+// Why so few pictures are enough. The camera only ever stands at one of four corners, and a walker only ever walks
+// north, south, east or west, so he is only ever seen from two angles: coming towards the camera a quarter turned,
+// or going away a quarter turned. The other two are those in a mirror. Nothing in between is ever shown, so
+// nothing has to be guessed, and nothing tears.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { groundAt, spotOf, tripBetween } from "./cottage-build.js";
+
+export const SIZES = [32, 24, 16, 12, 8];       // pixels to the metre: the camera only ever uses one of these
+const ELEVATION = 30 * Math.PI / 180;
+const CELL_M = [1.5, 2.1], FEET_M = 0.35;       // a frame holds 1.5 m across and 2.1 m up; the feet stand 0.35 m above its foot
+// What is pictured: [name, frames, seconds for the loop]
+export const ANIMS = [["walk", 8, 0], ["idle", 2, 2.4], ["reach", 2, 1.2], ["sit", 1, 1], ["doze", 2, 4.0]];
+const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
+
+// Turn a bone about an axis of the room (not its own), where it stands.
+function turn(bones, name, axis, degrees) {
+  const bone = bones[name];
+  if (!bone) return;
+  bone.parent.updateWorldMatrix(true, false);
+  const parent = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  const world = parent.clone().multiply(bone.quaternion);
+  bone.quaternion.copy(parent.invert().multiply(new THREE.Quaternion().setFromAxisAngle(axis, degrees * Math.PI / 180).multiply(world)));
+  bone.updateWorldMatrix(false, true);
+}
+
+// The poses the pipeline's motions don't give: built from the T-pose by turning bones. The toon faces +Z, left is +X.
+const POSES = {
+  idle: (b, k) => { turn(b, "upper_arm_l", Z, -72); turn(b, "upper_arm_r", Z, 72); if (k) { turn(b, "chest", X, 3); turn(b, "head", X, 3); } },
+  reach: (b, k) => { turn(b, "upper_arm_l", Z, -72); turn(b, "upper_arm_r", Z, 72); turn(b, "upper_arm_r", X, k ? -78 : -62); turn(b, "forearm_r", X, -18); turn(b, "chest", X, 6); },
+  sit: (b) => { turn(b, "thigh_l", X, -84); turn(b, "thigh_r", X, -84); turn(b, "shin_l", X, 84); turn(b, "shin_r", X, 84); turn(b, "upper_arm_l", Z, -66); turn(b, "upper_arm_r", Z, 66); turn(b, "forearm_l", X, -50); turn(b, "forearm_r", X, -50); },
+  doze: (b, k) => {
+    turn(b, "spine", X, -16); turn(b, "thigh_l", X, -80); turn(b, "thigh_r", X, -80); turn(b, "shin_l", X, 22); turn(b, "shin_r", X, 22);
+    turn(b, "upper_arm_l", Z, -62); turn(b, "upper_arm_r", Z, 62); turn(b, "forearm_l", X, -55); turn(b, "forearm_r", X, -55); turn(b, "forearm_l", Y, -42); turn(b, "forearm_r", Y, 42);
+    turn(b, "head", Z, 10); turn(b, "head", X, k ? 26 : 14);
+  },
+};
+
+/** Picture a rigged toon as a sprite sheet. Returns { png (a data URL), meta }. */
+export async function bake({ url, id, height = null, colours = 16, sizes = SIZES, lift = 1 }) {
+  const gltf = await new GLTFLoader().loadAsync(url);
+  const root = gltf.scene;
+  const scene = new THREE.Scene();
+  scene.add(root);
+  root.updateMatrixWorld(true);
+  const bones = {}, meshes = [];
+  root.traverse((o) => { if (o.isBone) bones[o.name] = o; if (o.isMesh) meshes.push(o); });
+  const steps = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 255, 255, 255, 255]), 3, 1);
+  steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = true;
+  for (const mesh of meshes) {
+    const old = mesh.material;
+    if (old.map) { old.map.magFilter = old.map.minFilter = THREE.NearestFilter; old.map.generateMipmaps = false; }
+    mesh.material = new THREE.MeshToonMaterial({ map: old.map || null, color: old.color || 0xffffff, vertexColors: !!mesh.geometry.attributes.color, gradientMap: steps });
+    mesh.frustumCulled = false;
+  }
+  // stand him at his height, feet on the floor, at the middle
+  const box = new THREE.Box3().setFromObject(root);
+  const scale = height ? height / (box.max.y - box.min.y) : 1;
+  root.scale.multiplyScalar(scale);
+  root.position.set(-(box.min.x + box.max.x) / 2 * scale, -box.min.y * scale, -(box.min.z + box.max.z) / 2 * scale);
+  root.updateMatrixWorld(true);
+  const tall = (box.max.y - box.min.y) * scale;
+  const rest = Object.values(bones).map((b) => [b, b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
+  const reset = () => { for (const [b, p, q, s] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); } root.updateMatrixWorld(true); };
+  const clip = gltf.animations.find((a) => /walk/i.test(a.name)) || gltf.animations[0];
+  const mixer = new THREE.AnimationMixer(root);
+  const action = clip ? mixer.clipAction(clip) : null;
+  const hipsRest = bones.hips ? bones.hips.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, tall * 0.5, 0);
+  const knee = bones.shin_l ? bones.shin_l.getWorldPosition(new THREE.Vector3()).y : tall * 0.28;
+  const pose = (name, k, n) => {
+    reset();
+    root.position.y = -box.min.y * scale;
+    if (name === "walk") {
+      if (action) { action.play(); mixer.setTime((k / n) * clip.duration); }
+    } else {
+      if (action) action.stop();
+      reset();
+      POSES[name](bones, k);
+      // seated: the hips come down to where the knees were
+      if (name === "sit" || name === "doze") root.position.y -= hipsRest.y - knee - 0.02;
+    }
+    root.updateMatrixWorld(true);
+  };
+
+  // three tones: about 0.7, 0.9 and 1.05 of the painted colour (three.js divides a light by pi)
+  scene.add(new THREE.AmbientLight(0xffffff, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  scene.add(sun);
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setClearColor(0x000000, 0);
+  const columns = ANIMS.reduce((sum, a) => sum + a[1], 0);
+  const cells = (ppm) => [Math.ceil(CELL_M[0] * ppm / 2) * 2, Math.ceil(CELL_M[1] * ppm)];
+  const sheetW = columns * cells(sizes[0])[0], sheetH = sizes.reduce((sum, ppm) => sum + cells(ppm)[1] * 2, 0);
+  const sheet = new Uint8ClampedArray(sheetW * sheetH * 4);
+  const meta = { format: "forge-sprite/1", id, source: url, height_m: +tall.toFixed(3), cell_m: CELL_M, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
+    dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 } };
+  let column = 0;
+  for (const [name, frames, seconds] of ANIMS) { meta.anims[name] = { column, frames, seconds: name === "walk" ? meta.walk.seconds : seconds }; column += frames; }
+
+  let top = 0;
+  for (const ppm of sizes) {
+    const [w, h] = cells(ppm);
+    renderer.setSize(w, h, false);
+    const camera = new THREE.OrthographicCamera(-w / (2 * ppm), w / (2 * ppm), h / ppm - FEET_M, -FEET_M, 0.1, 50);
+    const gl = renderer.getContext(), px = new Uint8Array(w * h * 4);
+    meta.sizes[ppm] = { y: top, cell: [w, h], feet: [w / 2, Math.round(FEET_M * ppm)] };
+    for (let dir = 0; dir < 2; dir++) {
+      // towards the camera a quarter turned to its right; or going away, a quarter turned to its right
+      const from = new THREE.Vector3(-Math.SQRT1_2 * Math.cos(ELEVATION), Math.sin(ELEVATION), (dir ? -1 : 1) * Math.SQRT1_2 * Math.cos(ELEVATION));
+      camera.position.copy(from).multiplyScalar(20);
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+      // the light comes over the camera's left shoulder, always: a mirrored frame is lit from the right
+      const right = new THREE.Vector3().crossVectors(from.clone().negate(), Y).normalize();
+      sun.position.copy(from).multiplyScalar(0.8).addScaledVector(right, -0.9).addScaledVector(Y, 0.9);
+      let col = 0;
+      for (const [name, frames] of ANIMS) {
+        for (let k = 0; k < frames; k++, col++) {
+          pose(name, k, frames);
+          renderer.render(scene, camera);
+          gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          for (let y = 0; y < h; y++) {
+            const to = ((top + dir * h + (h - 1 - y)) * sheetW + col * w) * 4;
+            for (let x = 0; x < w; x++) {
+              const a = px[(y * w + x) * 4 + 3] > 127;
+              sheet[to + x * 4] = a ? px[(y * w + x) * 4] : 0; sheet[to + x * 4 + 1] = a ? px[(y * w + x) * 4 + 1] : 0; sheet[to + x * 4 + 2] = a ? px[(y * w + x) * 4 + 2] : 0; sheet[to + x * 4 + 3] = a ? 255 : 0;
+            }
+          }
+        }
+      }
+    }
+    top += h * 2;
+  }
+  renderer.dispose();
+
+  // a few colours: k-means over what was pictured, every pixel snapped to its nearest
+  const seen = [];
+  for (let i = 0; i < sheet.length; i += 4) if (sheet[i + 3]) seen.push(i);
+  const pick = (n) => seen[Math.floor(((n * 2654435761) % 4294967296) / 4294967296 * seen.length)];
+  let palette = Array.from({ length: colours }, (_, k) => { const i = pick(k + 1); return [sheet[i], sheet[i + 1], sheet[i + 2]]; });
+  const sample = seen.length > 30000 ? seen.filter((_, k) => k % Math.ceil(seen.length / 30000) === 0) : seen;
+  const nearest = (r, g, b) => { let best = 0, far = Infinity; for (let k = 0; k < palette.length; k++) { const d = (r - palette[k][0]) ** 2 + (g - palette[k][1]) ** 2 + (b - palette[k][2]) ** 2; if (d < far) { far = d; best = k; } } return best; };
+  for (let round = 0; round < 16; round++) {
+    const sums = palette.map(() => [0, 0, 0, 0]);
+    for (const i of sample) { const k = nearest(sheet[i], sheet[i + 1], sheet[i + 2]); sums[k][0] += sheet[i]; sums[k][1] += sheet[i + 1]; sums[k][2] += sheet[i + 2]; sums[k][3]++; }
+    palette = sums.map((s, k) => (s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : palette[k]));
+  }
+  // `lift` under 1 brightens the palette's darks (TRELLIS paints a deep red coat nearly maroon): a sprite this small has to read at a glance
+  const shown = palette.map((c) => c.map((v) => 255 * (v / 255) ** lift));
+  for (const i of seen) { const c = shown[nearest(sheet[i], sheet[i + 1], sheet[i + 2])]; sheet[i] = c[0]; sheet[i + 1] = c[1]; sheet[i + 2] = c[2]; }
+  // a line one pixel wide round every frame, so he reads on snow, on boards and in the dark alike
+  const line = [44, 34, 52];
+  const lined = new Uint8ClampedArray(sheet);
+  for (let y = 0; y < sheetH; y++) for (let x = 0; x < sheetW; x++) {
+    const i = (y * sheetW + x) * 4;
+    if (sheet[i + 3]) continue;
+    const beside = (x > 0 && sheet[i - 1]) || (x < sheetW - 1 && sheet[i + 7]) || (y > 0 && sheet[i - sheetW * 4 + 3]) || (y < sheetH - 1 && sheet[i + sheetW * 4 + 3]);
+    if (beside) { lined[i] = line[0]; lined[i + 1] = line[1]; lined[i + 2] = line[2]; lined[i + 3] = 255; }
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = sheetW; canvas.height = sheetH;
+  canvas.getContext("2d").putImageData(new ImageData(lined, sheetW, sheetH), 0, 0);
+  meta.colours = colours + 1;
+  meta.lift = lift;
+  meta.palette = shown.map((c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join(""));
+  meta.memory_mb = +((sheetW * sheetH * 4) / 1e6).toFixed(3);
+  meta.frames = columns * 2;
+  return { png: canvas.toDataURL("image/png"), meta };
+}
+
+const SPRITE_VERT = /* glsl */ `
+  uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx; uniform vec4 uUv; uniform float uFlip;
+  varying vec2 vUv;
+  void main() {
+    vec4 at = projectionMatrix * viewMatrix * vec4(uPos, 1.0);
+    vec2 px = floor((at.xy * 0.5 + 0.5) * uRes) + vec2(position.x * uCell.x - uFeet.x, position.y * uCell.y - uFeet.y);   // whole pixels: one sprite pixel to one picture pixel
+    // how far away each row is: as if he were a card standing upright on his feet, so things in front of him cover him
+    vec4 up = projectionMatrix * viewMatrix * vec4(uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0), 1.0);
+    gl_Position = vec4(px / uRes * 2.0 - 1.0, up.z - 0.0015, 1.0);
+    vUv = vec2(uUv.x + (uFlip > 0.5 ? 1.0 - position.x : position.x) * uUv.z, uUv.y + (1.0 - position.y) * uUv.w);
+  }`;
+const SPRITE_FRAG = /* glsl */ `
+  precision highp float;
+  uniform sampler2D uSheet; uniform vec3 uTint; varying vec2 vUv;
+  void main() {
+    vec4 c = texture2D(uSheet, vUv);
+    if (c.a < 0.5) discard;
+    gl_FragColor = vec4(floor(min(c.rgb * uTint, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
+  }`;
+
+/** One sprite, drawn where its toon stands. */
+export class Walker {
+  constructor(image, meta) {
+    this.meta = meta;
+    this.texture = new THREE.Texture(image);
+    this.texture.flipY = false; this.texture.magFilter = this.texture.minFilter = THREE.NearestFilter; this.texture.generateMipmaps = false; this.texture.colorSpace = THREE.NoColorSpace; this.texture.needsUpdate = true;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    this.uniforms = { uSheet: { value: this.texture }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
+      uUpPerPx: { value: 0.03 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) } };
+    this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: SPRITE_FRAG, uniforms: this.uniforms }));
+    this.mesh.frustumCulled = false;
+    this.mesh.userData.bytes = 4 * 12 + 12;
+    this.bytes = meta.sheet[0] * meta.sheet[1] * 4;
+  }
+
+  /** `ppm` must be one of the sheet's sizes. `front`: is he coming towards the camera; `flip`: mirrored. */
+  show({ pos, anim, frame, front, flip, tint, ppm, res }) {
+    const m = this.meta, size = m.sizes[ppm], a = m.anims[anim] || m.anims.idle, u = this.uniforms;
+    const [w, h] = size.cell, col = a.column + (frame % a.frames);
+    u.uPos.value.set(pos[0], pos[1], pos[2]);
+    u.uCell.value.set(w, h); u.uFeet.value.set(size.feet[0], size.feet[1]); u.uRes.value.set(res[0], res[1]);
+    u.uUpPerPx.value = 1 / (ppm * Math.cos(ELEVATION));
+    u.uUv.value.set((col * w) / m.sheet[0], (size.y + (front ? 0 : h)) / m.sheet[1], w / m.sheet[0], h / m.sheet[1]);
+    u.uFlip.value = flip ? 1 : 0;
+    u.uTint.value.set(tint[0], tint[1], tint[2]);
+  }
+
+  dispose() { this.texture.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+}
+
+const FACE = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+
+/** An occupant going about their day. `step(seconds)` moves the clock on and him with it. */
+export class Sim {
+  constructor(level, who, grid, meta, { hoursPerSecond = 1 / 30, speed = 1.7 } = {}) {
+    Object.assign(this, { level, who, grid, meta, hoursPerSecond, speed });
+    this.day = who.day;
+    this.stride = meta.walk.stride_m || Math.max(0.5, (meta.walk.seconds || 1) * 1.15);   // metres to one turn of the walk
+    this.jump(this.day.from);
+  }
+
+  floorZ(floor) { return this.level.floors.find((f) => f.index === floor).z; }
+  stopAt(hour) { let k = 0; this.day.stops.forEach((s, n) => { if (hour >= s.t0) k = n; }); return k; }
+
+  /** Put the clock at an hour, and him where he would be standing by then. */
+  jump(hour) {
+    this.hour = Math.max(this.day.from, Math.min(this.day.to - 0.001, hour));
+    this.stop = this.stopAt(this.hour);
+    const at = spotOf(this.level, this.day.stops[this.stop].at);
+    this.floor = at.floor; this.xz = [...at.at]; this.trip = null; this.walked = 0; this.since = 0;
+    this.facing = FACE[this.day.stops[this.stop].face || "S"];
+    this.arrived = true;
+  }
+
+  step(seconds) {
+    this.hour += seconds * this.hoursPerSecond;
+    this.since += seconds;
+    if (this.hour >= this.day.to) { this.hour = this.day.from; }
+    const want = this.stopAt(this.hour);
+    if (want !== this.stop) {
+      this.stop = want;
+      const to = spotOf(this.level, this.day.stops[want].at);
+      this.trip = tripBetween(this.grid, { floor: this.floor, at: this.xz }, to);
+      this.leg = 0; this.point = 0; this.along = 0; this.arrived = !this.trip;
+      if (!this.trip) { this.floor = to.floor; this.xz = [...to.at]; }
+    }
+    let left = this.arrived ? 0 : this.speed * seconds;
+    while (left > 0 && this.trip) {
+      const leg = this.trip[this.leg];
+      if (!leg) { this.trip = null; this.arrived = true; this.since = 0; this.facing = FACE[this.day.stops[this.stop].face || "S"]; break; }
+      if (leg.stair) {
+        const a = leg.up ? leg.stair.foot : leg.stair.head, b = leg.up ? leg.stair.head : leg.stair.foot, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const go = Math.min(left * 0.6, len - this.along);
+        this.along += go; left -= go / 0.6; this.walked += go;
+        const f = this.along / len;
+        this.xz = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        this.facing = [Math.sign(Math.round(b[0] - a[0])), Math.sign(Math.round(b[1] - a[1]))];
+        // on the stair he rises with it, and belongs to the upper floor once he is past half way
+        const rise = (f - 0.08) / 0.84;
+        this.lift = (leg.stair.to - leg.stair.from) * Math.max(0, Math.min(1, leg.up ? rise : 1 - rise));
+        this.floor = leg.stair.floors[0]; this.onStair = leg.stair; this.upper = (leg.up ? f : 1 - f) > 0.55;
+        if (this.along >= len - 1e-6) { this.floor = leg.up ? leg.stair.floors[1] : leg.stair.floors[0]; this.lift = 0; this.onStair = null; this.upper = false; this.leg++; this.point = 0; this.along = 0; }
+        continue;
+      }
+      this.floor = leg.floor;
+      const a = leg.pts[this.point], b = leg.pts[this.point + 1];
+      if (!b) { this.leg++; this.point = 0; this.along = 0; continue; }
+      const len = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
+      const go = Math.min(left, len - this.along);
+      this.along += go; left -= go; this.walked += go;
+      const f = len ? this.along / len : 1;
+      this.xz = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      if (len) this.facing = [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])];
+      if (this.along >= len - 1e-6) { this.point++; this.along = 0; }
+    }
+  }
+
+  /** Where he is and how he is drawn, now. */
+  state() {
+    const stop = this.day.stops[this.stop], walking = !this.arrived;
+    let xz = this.xz, lift = this.onStair ? this.lift : 0, floor = this.floor;
+    if (!walking && stop.seat) { const seat = spotOf(this.level, stop.seat); xz = seat.at; lift = stop.seat.h || 0; }
+    const base = floor === 0 ? groundAt(this.level, xz[0], xz[1]) : this.floorZ(floor);
+    const anims = this.meta.anims, anim = walking ? "walk" : anims[stop.pose] ? stop.pose : "idle";
+    const a = anims[anim];
+    const frame = walking ? Math.floor((this.walked / this.stride) * a.frames) % a.frames : Math.floor(this.since / (a.seconds / a.frames)) % a.frames;
+    return { pos: [xz[0], base + lift, xz[1]], floor: this.onStair && this.upper ? this.onStair.floors[1] : floor, walking, anim, frame, facing: this.facing, stop, hour: this.hour,
+      says: walking ? { going: true, title: stop.label } : { going: false, title: stop.moodlet?.title || stop.label, why: stop.moodlet?.why, need: stop.moodlet?.need, score: stop.moodlet?.score } };
+  }
+}

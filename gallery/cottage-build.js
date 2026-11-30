@@ -202,6 +202,7 @@ export function buildWorld(level, kinds, lighting) {
 
   level.rooms.forEach((room, r) => {
     const b = roomBox(room), floor = level.floors.find((f) => f.index === room.floor), y0 = floor.z;
+    const lift = room.floor === 0 ? 0.03 : 0;   // a ground floor stands a little proud of the snow it is laid on
     const base = room.floor > 0 ? GROUP.loft : GROUP.always;
     const finish = room.finish || {};
     const inside = hex(WALLS[finish.wall] || "#f1e6c8"), outside = hex(WALLS[finish.outside] || "#9db58c");
@@ -228,8 +229,8 @@ export function buildWorld(level, kinds, lighting) {
       for (const [z0, z1] of spans) {
         if (finish.floor === "tile-slate") {
           const rows = Math.round((z1 - z0) / 0.375);
-          for (let j = 0; j < rows; j++) g.box(x0, y0 - 0.12, z0 + (j * (z1 - z0)) / rows, x1, y0, z0 + ((j + 1) * (z1 - z0)) / rows, { all: boards[(k + j) % 2], bottom: null }, [base]);
-        } else g.box(x0, y0 - 0.12, z0, x1, y0, z1, { all: mul(boards[Math.floor(rnd(k * 3.3 + r) * boards.length)], 0.97 + 0.06 * rnd(k)), bottom: null }, [base]);
+          for (let j = 0; j < rows; j++) g.box(x0, y0 - 0.12, z0 + (j * (z1 - z0)) / rows, x1, y0 + lift, z0 + ((j + 1) * (z1 - z0)) / rows, { all: boards[(k + j) % 2], bottom: null }, [base]);
+        } else g.box(x0, y0 - 0.12, z0, x1, y0 + lift, z1, { all: mul(boards[Math.floor(rnd(k * 3.3 + r) * boards.length)], 0.97 + 0.06 * rnd(k)), bottom: null }, [base]);
       }
     }
     // a stone footing round a ground-floor room
@@ -594,4 +595,159 @@ export function piecesOf(level, kinds) {
   level.landscape.items.forEach((it, n) => push(it, 1000 + n));
   (level.occupants || []).forEach((who, n) => { if (who.now && who.figure) push({ kind: who.figure, ...who.now, occupant: who.id }, 2000 + n); });
   return pieces;
+}
+
+// ---------- walking: a grid for each floor, and a way across it ----------
+
+export const WALK_CELL = 0.25;
+
+/** Where an occupant can walk: for each floor a grid of 0.25 m cells over the whole site, blocked by walls (but
+ *  not their doorways), fences (but not their gates), and whatever stands on the floor; and the stairs that
+ *  join one floor's grid to the next (a scripted link, as in the needs engine). */
+export function walkGrid(level, kinds) {
+  const cols = Math.ceil(level.site.w / WALK_CELL), rows = Math.ceil(level.site.d / WALK_CELL);
+  const floors = {};
+  for (const f of level.floors) floors[f.index] = { cols, rows, blocked: new Uint8Array(cols * rows).fill(f.index === 0 ? 0 : 1) };
+  const cellOf = (x, z) => [Math.floor(x / WALK_CELL), Math.floor(z / WALK_CELL)];
+  const fill = (floor, x0, z0, x1, z1, value) => {
+    const g = floors[floor];
+    for (let r = Math.max(0, Math.floor(z0 / WALK_CELL)); r < Math.min(rows, Math.ceil(z1 / WALK_CELL)); r++) {
+      for (let c = Math.max(0, Math.floor(x0 / WALK_CELL)); c < Math.min(cols, Math.ceil(x1 / WALK_CELL)); c++) {
+        const cx = (c + 0.5) * WALK_CELL, cz = (r + 0.5) * WALK_CELL;
+        if (cx > x0 && cx < x1 && cz > z0 && cz < z1) g.blocked[r * cols + c] = value;
+      }
+    }
+  };
+  // an upper floor is only where its rooms are, less their stairwells
+  for (const room of level.rooms.filter((r) => r.floor > 0)) {
+    const b = roomBox(room);
+    fill(room.floor, b.x0, b.z0, b.x1, b.z1, 0);
+    for (const v of room.voids || []) fill(room.floor, b.x0 + v.x0 - 0.01, b.z0 + v.y0 - 0.01, b.x0 + v.x1 + 0.01, b.z0 + v.y1 + 0.01, 1);
+  }
+  const t = level.build.wall.thick;
+  for (const room of level.rooms) {
+    const b = roomBox(room);
+    for (const side of SIDES) {
+      if ((room.shared || []).includes(side)) continue;
+      const along = side === "N" || side === "S", len = along ? room.w : room.d;
+      const openings = [room.door, ...(room.doors || [])].filter((o) => o && o.wall === side);
+      // the wall as a run of short pieces, left out where a doorway is
+      for (let s = -t; s < len + t; s += WALK_CELL / 2) {
+        if (openings.some((o) => s > o.at + 0.02 && s < o.at + o.width - 0.02)) continue;
+        const x = along ? b.x0 + s : side === "W" ? b.x0 - t / 2 : b.x1 + t / 2, z = along ? (side === "N" ? b.z0 - t / 2 : b.z1 + t / 2) : b.z0 + s;
+        const [c, r] = cellOf(x, z);
+        if (c >= 0 && r >= 0 && c < cols && r < rows) floors[room.floor].blocked[r * cols + c] = 1;
+      }
+    }
+    for (const part of room.partitions || []) fill(room.floor, b.x0 + part.x0 - 0.1, b.z0 + part.y0 - 0.1, b.x0 + part.x1 + 0.1, b.z0 + part.y1 + 0.1, 1);
+  }
+  for (const fence of level.landscape.fences || []) {
+    for (let k = 0; k + 1 < fence.pts.length; k++) {
+      const a = fence.pts[k], c = fence.pts[k + 1], len = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      for (let s = 0; s <= len; s += WALK_CELL / 2) {
+        if ((fence.gates || []).some((gate) => gate.segment === k && s > gate.at && s < gate.at + gate.width)) continue;
+        const [col, row] = cellOf(a[0] + ((c[0] - a[0]) * s) / len, a[1] + ((c[1] - a[1]) * s) / len);
+        if (col >= 0 && row >= 0 && col < cols && row < rows) floors[0].blocked[row * cols + col] = 1;
+      }
+    }
+  }
+  for (const piece of piecesOf(level, kinds)) {
+    const { kind, place, item } = piece;
+    if (kind.flat || kind.mount || item.on || item.occupant || !kind.w) continue;
+    const turned = Math.abs(Math.round((item.rot || 0) / 90)) % 2 === 1, k = place.scale;
+    const hw = ((turned ? kind.d : kind.w) * k) / 2 + 0.08, hd = ((turned ? kind.w : kind.d) * k) / 2 + 0.08;
+    fill(place.floor, place.x - hw, place.z - hd, place.x + hw, place.z + hd, 1);
+  }
+  // deep snow is slow going: indoors, on a path and on a patio a step costs one; anywhere else, more. So he keeps to the paths.
+  const slow = new Uint8Array(cols * rows).fill(1);
+  const quick = (x0, z0, x1, z1) => {
+    for (let r = Math.max(0, Math.floor(z0 / WALK_CELL)); r < Math.min(rows, Math.ceil(z1 / WALK_CELL)); r++) for (let c = Math.max(0, Math.floor(x0 / WALK_CELL)); c < Math.min(cols, Math.ceil(x1 / WALK_CELL)); c++) slow[r * cols + c] = 0;
+  };
+  for (const room of level.rooms.filter((r) => r.floor === 0)) { const b = roomBox(room); quick(b.x0 - 0.3, b.z0 - 0.3, b.x1 + 0.3, b.z1 + 0.3); }
+  for (const patio of level.landscape.patios || []) quick(patio.x0, patio.y0, patio.x1, patio.y1);
+  for (const path of level.landscape.paths || []) {
+    for (let k = 0; k + 1 < path.pts.length; k++) {
+      const a = path.pts[k], c = path.pts[k + 1], len = Math.hypot(c[0] - a[0], c[1] - a[1]), half = path.width / 2 + 0.1;
+      for (let s = 0; s <= len; s += WALK_CELL / 2) { const x = a[0] + ((c[0] - a[0]) * s) / len, z = a[1] + ((c[1] - a[1]) * s) / len; quick(x - half, z - half, x + half, z + half); }
+    }
+  }
+  floors[0].slow = slow;
+  const stairs = (level.build.stairs || []).map((stair) => {
+    const room = level.rooms.find((r) => r.id === stair.room), b = roomBox(room);
+    const dir = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[stair.climbs];
+    const cx = b.x0 + stair.x, cz = b.z0 + stair.y, half = stair.run / 2;
+    const alongX = dir[0] !== 0;
+    fill(stair.floors[0], cx - (alongX ? half : stair.w / 2), cz - (alongX ? stair.w / 2 : half), cx + (alongX ? half : stair.w / 2), cz + (alongX ? stair.w / 2 : half), 1);
+    const foot = [cx - dir[0] * (half + 0.2), cz - dir[1] * (half + 0.2)], head = [cx + dir[0] * (half + 0.3), cz + dir[1] * (half + 0.3)];
+    return { id: stair.id, floors: stair.floors, foot, head, from: level.floors.find((f) => f.index === stair.floors[0]).z, to: level.floors.find((f) => f.index === stair.floors[1]).z };
+  });
+  for (const stair of stairs) {   // the foot and the head of a stair are always somewhere to stand
+    for (const [floor, p] of [[stair.floors[0], stair.foot], [stair.floors[1], stair.head]]) { const [c, r] = cellOf(p[0], p[1]); floors[floor].blocked[r * cols + c] = 0; }
+  }
+  return { cols, rows, floors, stairs, cell: WALK_CELL };
+}
+
+/** The shortest way across one floor's grid from one place to another, walking north, south, east or west only
+ *  (so a walker is only ever seen from the angles he was pictured at). Points in site metres; null if there is none. */
+export function wayAcross(grid, floor, from, to) {
+  const g = grid.floors[floor], { cols, rows } = grid;
+  const free = (c, r) => c >= 0 && r >= 0 && c < cols && r < rows && !g.blocked[r * cols + c];
+  const nearest = (p) => {
+    const c0 = Math.floor(p[0] / grid.cell), r0 = Math.floor(p[1] / grid.cell);
+    for (let ring = 0; ring < 12; ring++) {
+      let best = null;
+      for (let r = r0 - ring; r <= r0 + ring; r++) for (let c = c0 - ring; c <= c0 + ring; c++) {
+        if (Math.max(Math.abs(r - r0), Math.abs(c - c0)) !== ring || !free(c, r)) continue;
+        const d = Math.hypot(c - c0, r - r0);
+        if (!best || d < best[2]) best = [c, r, d];
+      }
+      if (best) return [best[0], best[1]];
+    }
+    return null;
+  };
+  const a = nearest(from), b = nearest(to);
+  if (!a || !b) return null;
+  const start = a[1] * cols + a[0], goal = b[1] * cols + b[0];
+  const cost = new Float32Array(cols * rows).fill(Infinity), came = new Int32Array(cols * rows).fill(-1), dirOf = new Int8Array(cols * rows).fill(-1);
+  const open = [[0, start]];
+  cost[start] = 0;
+  const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  while (open.length) {
+    let low = 0;
+    for (let k = 1; k < open.length; k++) if (open[k][0] < open[low][0]) low = k;
+    const [, at] = open.splice(low, 1)[0];
+    if (at === goal) break;
+    const c = at % cols, r = (at - c) / cols;
+    for (let d = 0; d < 4; d++) {
+      const nc = c + steps[d][0], nr = r + steps[d][1];
+      if (!free(nc, nr)) continue;
+      const next = nr * cols + nc, turn = dirOf[at] >= 0 && dirOf[at] !== d ? 0.6 : 0;   // a turn costs a little: fewer zigzags
+      const now = cost[at] + 1 + turn + (g.slow && g.slow[next] ? 2 : 0);
+      if (now < cost[next]) { cost[next] = now; came[next] = at; dirOf[next] = d; open.push([now + Math.abs(nc - b[0]) + Math.abs(nr - b[1]), next]); }
+    }
+  }
+  if (cost[goal] === Infinity) return null;
+  const cells = [];
+  for (let at = goal; at !== -1; at = came[at]) cells.push(at);
+  cells.reverse();
+  // keep the corners only
+  const pts = cells.map((k) => [((k % cols) + 0.5) * grid.cell, (Math.floor(k / cols) + 0.5) * grid.cell]);
+  return pts.filter((p, k) => k === 0 || k === pts.length - 1 || (pts[k + 1][0] - p[0]) * (p[1] - pts[k - 1][1]) !== (pts[k + 1][1] - p[1]) * (p[0] - pts[k - 1][0]));
+}
+
+/** A whole trip: across floors by the stairs where the floors differ. Legs of { floor, pts } and { stair, up }. */
+export function tripBetween(grid, from, to) {
+  if (from.floor === to.floor) { const pts = wayAcross(grid, from.floor, from.at, to.at); return pts ? [{ floor: from.floor, pts }] : null; }
+  const stair = grid.stairs.find((s) => s.floors.includes(from.floor) && s.floors.includes(to.floor));
+  if (!stair) return null;
+  const up = to.floor > from.floor;
+  const first = wayAcross(grid, from.floor, from.at, up ? stair.foot : stair.head), last = wayAcross(grid, to.floor, up ? stair.head : stair.foot, to.at);
+  if (!first || !last) return null;
+  return [{ floor: from.floor, pts: first }, { stair, up }, { floor: to.floor, pts: last }];
+}
+
+/** A place named in an occupant's day, in site metres: { room, x, y } is from the room's corner. */
+export function spotOf(level, spot) {
+  const room = spot.room ? level.rooms.find((r) => r.id === spot.room) : null;
+  return { floor: spot.floor ?? room?.floor ?? 0, at: [(room ? room.at[0] : 0) + spot.x, (room ? room.at[1] : 0) + spot.y], room: room?.id || null };
 }

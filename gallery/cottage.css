@@ -38,3 +38,11 @@
 .cottage-way span { font-variant-numeric: tabular-nums; }
 .cottage-way small { color: var(--clay-ink-soft); }
 .cottage-roles { border-top: 1px solid rgba(0, 0, 0, 0.06); margin-top: 8px; padding-top: 8px; font-size: 0.92rem; }
+.cottage-bubble { position: absolute; left: 0; top: 0; max-width: 190px; padding: 5px 9px 6px; border-radius: 10px; background: #fffaf0; color: #3a302c; box-shadow: 0 2px 0 rgba(40, 30, 50, 0.35); font-size: 0.78rem; line-height: 1.25; pointer-events: none; display: grid; gap: 1px; text-align: center; z-index: 2; }
+.cottage-bubble[hidden] { display: none; }
+.cottage-bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.cottage-bubble strong { font-weight: 700; white-space: nowrap; }
+.cottage-bubble small { color: #6b5d55; font-size: 0.7rem; }
+.cottage-bubble.going { background: #eef1f8; padding: 3px 8px 4px; }
+.cottage-bubble.glad strong { color: #2f6f4a; }
+.cottage-bubble.sorry strong { color: #a8473c; }

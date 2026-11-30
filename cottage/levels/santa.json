@@ -289,6 +289,25 @@
         { "do": "away", "label": "A soak in the hot tub", "t0": 19.5, "t1": 20.5 },
         { "do": "bedtime", "label": "Up the stair", "t0": 21, "t1": 21.5 }
       ],
+      "sprite": "santa",
+      "day": {
+        "about": "His afternoon, as he goes about it: the schedule's shape (do, label, t0, t1 in hours), with where each thing is done (a place to stand, from the room's corner, and which way he faces), how he is drawn there, and what he makes of it (a moodlet with its cause, the shape of the needs engine's checks: need, score 0..1, title, why).",
+        "from": 15, "to": 19.5,
+        "stops": [
+          { "do": "morning", "label": "Wakes in the loft", "t0": 15, "t1": 15.2, "at": { "room": "loft", "x": 3.4, "y": 2.3 }, "face": "S", "pose": "idle",
+            "moodlet": { "need": "sleep", "score": 0.95, "title": "Slept the day through", "why": "blackout on both windows, and nothing above him but the roof" } },
+          { "do": "tea", "label": "Puts the kettle on", "t0": 15.2, "t1": 15.6, "at": { "room": "living", "x": 4.35, "y": 3.55 }, "face": "S", "pose": "reach",
+            "moodlet": { "need": "comfort", "score": 0.85, "title": "Tea, done properly", "why": "the kettle is on the stove, four steps from the stair" } },
+          { "do": "unpack", "label": "Boots on in the mudroom", "t0": 15.6, "t1": 15.9, "at": { "room": "mudroom", "x": 1.45, "y": 2.4 }, "face": "E", "pose": "reach",
+            "moodlet": { "need": "luggage", "score": 0.9, "title": "Everything has a place", "why": "boots on the bench shelf, the sack folded, the red suit on its peg" } },
+          { "do": "away", "label": "Feeds the reindeer", "t0": 15.9, "t1": 16.5, "at": { "room": "stable", "x": 1.1, "y": 1.6 }, "face": "W", "pose": "reach",
+            "moodlet": { "need": "purpose", "score": 0.9, "title": "Oats for Vixen", "why": "water and oats by the stable door; Dasher is asleep in the straw" } },
+          { "do": "desk", "label": "Tinkers at the sleigh", "t0": 16.5, "t1": 17.1, "at": { "room": "workshop", "x": 2.0, "y": 1.05 }, "face": "N", "pose": "reach",
+            "moodlet": { "need": "purpose", "score": 0.7, "title": "A runner wants waxing", "why": "the sleigh is up on its stands with the tools on the wall; it can wait till spring" } },
+          { "do": "sit", "label": "Dozes by the fire", "t0": 17.1, "t1": 19.5, "at": { "room": "living", "x": 3.2, "y": 1.3 }, "seat": { "room": "living", "x": 4.0, "y": 1.02, "h": 0.12 }, "face": "S", "pose": "doze",
+            "moodlet": { "need": "comfort", "score": 1.0, "title": "Feet up, back eased", "why": "a wing armchair with a footrest, a metre and a half from the fire" } }
+        ]
+      },
       "now": { "do": "sit", "room": "living", "floor": 0, "on": "armchair-wing", "x": 4.0, "y": 1.3, "h": 0.38, "rot": 0, "pose": "dozing", "loops": ["breathe", "nod", "zzz"],
         "together": { "kind": "santa-in-armchair", "replaces": ["armchair-wing", "footrest"], "forward": 0.4, "about": "pictured as one piece with the armchair and footrest he is using; they are left out while he sits" } }
     },

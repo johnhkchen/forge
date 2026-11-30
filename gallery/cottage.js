@@ -16,7 +16,8 @@
 // gallery/cottage-build.js turns the level into the batches; this file draws them and is the page.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { Geo, GROUP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt } from "./cottage-build.js";
+import { Geo, GROUP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt, walkGrid } from "./cottage-build.js";
+import { SIZES, Sim, Walker } from "./cottage-sprites.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
 const TICK = 1 / 12;        // the idle loops move twelve times a second
@@ -216,6 +217,26 @@ class Cottage {
       for (const p of pieces) if (together.replaces.includes(p.id) && p.place.room?.id === who.now.room) hidden.add(p);
       Object.assign(mine, { id: together.kind, kind: kinds[together.kind], place: { ...host.place, z: host.place.z + (together.forward || 0) * Math.cos(host.place.turn), x: host.place.x + (together.forward || 0) * Math.sin(host.place.turn) } });
     }
+    // an occupant with a day and a sprite sheet walks it, drawn as a sprite; the figure that stood for them is left out
+    this.walkers = [];
+    for (const who of level.occupants || []) {
+      if (!who.day || !who.sprite) continue;
+      let sheet = null;
+      for (const name of [who.sprite, "stand-in"]) {
+        const meta = await fetch(`cottage/sprites/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!meta) continue;
+        const image = await new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = `cottage/sprites/${name}.png`; });
+        if (image) { sheet = { name, meta, image }; break; }
+      }
+      if (!sheet) continue;
+      this.grid = this.grid || walkGrid(level, kinds);
+      const walker = new Walker(sheet.image, sheet.meta);
+      this.scene.add(walker.mesh);
+      this.walkers.push({ who, walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta) });
+      for (const piece of pieces) if (piece.item.occupant === who.id) hidden.add(piece);
+      for (const piece of [...hidden]) if (piece.item.occupant !== who.id && who.now?.together?.replaces.includes(piece.id)) hidden.delete(piece);   // his chair stays: he walks to it
+    }
+    if (this.walkers.length) { this.state.sim = true; this.state.dusk = Math.max(0, (this.walkers[0].sim.hour - 15) / 5.5); }
     const standing = pieces.filter((p) => !hidden.has(p));
     // the pictures of every mesh that exists, packed onto one sheet
     const wanted = [...new Set(standing.map((p) => p.kind.mesh).filter((m) => m && this.manifest.meshes[m]))];
@@ -402,6 +423,8 @@ class Cottage {
   region() {
     const level = this.level, focus = this.state.focus;
     if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 5 };
+    const followed = this.walkers?.find((x) => x.who.id === focus);
+    if (followed) { const at = followed.sim.state().pos; return { x0: at[0] - 3, z0: at[2] - 3, x1: at[0] + 3, z1: at[2] + 3, top: 2.2, y: at[1] }; }
     const b = level.buildings.find((x) => x.id === focus) || level.buildings[0];
     if (!b) return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 3 };
     const boxes = b.rooms.map((id) => roomBox(level.rooms.find((r) => r.id === id)));
@@ -419,12 +442,15 @@ class Cottage {
     const forward = from.clone().negate(), right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, forward).normalize();
     const r = this.region();
     let minR = Infinity, maxR = -Infinity, minU = Infinity, maxU = -Infinity;
-    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) for (const y of [0, r.top]) {
+    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) for (const y of [r.y || 0, (r.y || 0) + r.top]) {
       const q = new THREE.Vector3(x, y, z), a = q.dot(right), b = q.dot(up);
       minR = Math.min(minR, a); maxR = Math.max(maxR, a); minU = Math.min(minU, b); maxU = Math.max(maxU, b);
     }
-    const ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
+    let ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
+    // with a sprite in the picture, only the sizes it was pictured at: one sprite pixel is always one picture pixel
+    if (this.walkers?.length) ppm = SIZES.find((size) => size <= ppm) || SIZES[SIZES.length - 1];
     this.ppm = ppm;
+    this.view = { from, right, up };
     const centre = right.clone().multiplyScalar((minR + maxR) / 2 - this.state.pan[0] / ppm).add(up.clone().multiplyScalar((minU + maxU) / 2 + this.state.pan[1] / ppm));
     this.camera.left = -w / (2 * ppm); this.camera.right = w / (2 * ppm); this.camera.top = h / (2 * ppm); this.camera.bottom = -h / (2 * ppm);
     this.camera.position.copy(centre).addScaledVector(from, 150);
@@ -456,18 +482,52 @@ class Cottage {
     if (this.dotUniforms) {
       const bright = 0.55 + 0.45 * (1 - smooth(0.3, 0.9, t));
       this.dotUniforms.uTint.value[0].set(bright, bright, Math.min(1, bright + 0.1));
-      this.dotUniforms.uOn.value[1] = this.state.peel === "ground" ? 1 : 0;
+      const dozing = !this.walkers?.length || this.walkers.some(({ sim }) => { const st = sim.state(); return !st.walking && st.anim === "doze"; });
+      this.dotUniforms.uOn.value[1] = this.state.peel === "ground" && dozing ? 1 : 0;   // Z's only over someone asleep
       this.dotUniforms.uOn.value[2] = this.state.peel === "roof" ? 1 : 0;
     }
   }
 
   invalidate() { this.dirty = true; }
 
+  // The light where a walker stands, worked out here the way the shader works it out for a floor: sky, sun, and each lamp in reach.
+  lightAt(pos) {
+    const u = this.uniforms, sky = u.uSkyCol.value, ground = u.uGroundCol.value, sun = u.uSunCol.value;
+    const light = [ground.x * 0.25 + sky.x * 0.75 + sun.x * 0.55, ground.y * 0.25 + sky.y * 0.75 + sun.y * 0.55, ground.z * 0.25 + sky.z * 0.75 + sun.z * 0.55];
+    this.lighting.lights.slice(0, LIGHTS).forEach((l, i) => {
+      const far = Math.hypot(l.pos[0] - pos[0], l.pos[1] - (pos[1] + 1), l.pos[2] - pos[2]), reach = Math.max(0, 1 - far / l.range);
+      if (!reach) return;
+      const inX = pos[0] >= l.box[0] && pos[0] <= l.box[2] && pos[2] >= l.box[1] && pos[2] <= l.box[3], inY = pos[1] + 0.5 >= l.y[0] && pos[1] + 0.5 <= l.y[1];
+      const where = inX && inY ? 1 : inY && l.indoor ? 0.4 : 0;
+      const k = Math.round(reach * Math.sqrt(reach) * 0.8 * 5) / 5 * where, c = u.uLCol.value[i];
+      light[0] += c.x * k; light[1] += c.y * k; light[2] += c.z * k;
+    });
+    return light;
+  }
+
+  // Each walker's frame for where he is and which way he is going, as this camera sees him.
+  showWalkers() {
+    this.says = [];
+    for (const { who, walker, sim } of this.walkers || []) {
+      const st = sim.state(), { from, right } = this.view;
+      const front = st.facing[0] * from.x + st.facing[1] * from.z > 0, flip = st.facing[0] * right.x + st.facing[1] * right.z < 0;
+      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: this.lightAt(st.pos), ppm: this.ppm, res: this.size });
+      walker.mesh.visible = !(st.floor > 0 && this.state.peel === "ground");
+      // where his bubble goes on the picture, in picture pixels from its top left
+      const head = new THREE.Vector3(st.pos[0], st.pos[1] + walker.meta.height_m + 0.25, st.pos[2]).project(this.camera);
+      this.says.push({ who: who.id, name: who.short, shown: walker.mesh.visible, x: (head.x * 0.5 + 0.5) * this.size[0], y: (1 - (head.y * 0.5 + 0.5)) * this.size[1], ...st.says, hour: st.hour, floor: st.floor, walking: st.walking, anim: st.anim });
+    }
+  }
+
   draw() {
+    const led = this.walkers?.find((x) => x.who.id === this.state.focus);
+    if (led) { const floor = led.sim.state().floor; this.state.peel = floor > 0 ? "loft" : "ground"; }   // following him: lift what is over his head
     this.frame();
+    this.showWalkers();
     this.uniforms.uShow.value = showFor(this.level, this.state.view, this.state.peel);
     this.uniforms.uTime.value = this.clock;
     this.light(this.clock);
+    for (const { walker, sim } of this.walkers || []) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
     const began = performance.now();
     this.renderer.info.reset();
     this.renderer.render(this.scene, this.camera);
@@ -475,6 +535,7 @@ class Cottage {
     this.times.push(this.last.ms); if (this.times.length > 60) this.times.shift();
     this.drawn.push(began); this.frames++;
     this.dirty = false;
+    this.onDraw?.();
   }
 
   loop(now) {
@@ -483,7 +544,14 @@ class Cottage {
     if (!this.ready || !this.visible || document.hidden || this.measuring) return;
     if (this.state.live) {
       const tick = Math.floor(now / 1000 / TICK);
-      if (tick !== this.tick) { this.tick = tick; this.clock = tick * TICK; this.dirty = true; }
+      if (tick !== this.tick) {
+        const ticks = Math.min(6, this.tick ? tick - this.tick : 1);
+        this.tick = tick; this.clock = tick * TICK; this.dirty = true;
+        if (this.state.sim) {   // the day goes on: he walks, and the evening comes with the clock
+          for (const { sim } of this.walkers || []) sim.step(ticks * TICK);
+          if (this.walkers?.length) this.state.dusk = Math.max(0, Math.min(1, (this.walkers[0].sim.hour - 15) / 5.5));
+        }
+      }
     }
     if (this.dirty) this.draw();
   }
@@ -495,6 +563,7 @@ class Cottage {
     const gl = this.renderer.getContext(), pixel = new Uint8Array(4), took = [];
     for (let k = 0; k < count + 5; k++) {
       this.clock += TICK;
+      if (this.state.sim) for (const { sim } of this.walkers || []) sim.step(TICK);
       const began = performance.now();
       this.draw();
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
@@ -511,7 +580,8 @@ class Cottage {
   memory() {
     const [w, h] = this.size;
     const geometry = [this.world, this.still, this.moving, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
-    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, picture: (w * h * 4 * 3) / 1e6, total: (geometry + this.sheet.bytes + w * h * 12) / 1e6 };
+    const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);
+    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, sprites: sprites / 1e6, picture: (w * h * 4 * 3) / 1e6, total: (geometry + this.sheet.bytes + sprites + w * h * 12) / 1e6 };
   }
 
   // Meshes or cards? What the pieces that have a mesh cost as they are drawn now, and what the same pieces would
@@ -546,6 +616,8 @@ class Cottage {
       pixels: this.size, zoom: this.zoom, ppm: this.ppm, calls: this.last.calls, triangles: this.last.triangles, draw_ms: mean, measured: this.measured || null,
       drawn_last_second: this.drawn.length, frames: this.frames, memory: this.memory(), lights: this.lighting.lights.length, lamps_lit: this.lit,
       pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
+      sim: !!this.state.sim, says: this.says || [],
+      sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
       batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles },
     };
   }
@@ -564,12 +636,16 @@ class Cottage {
     this.canvas.addEventListener("pointercancel", end);
   }
 
-  set(change) { Object.assign(this.state, change); if ("focus" in change || "view" in change) this.state.pan = [0, 0]; this.invalidate(); }
+  set(change) {
+    if ("dusk" in change && this.walkers?.length && !("keepClock" in change)) for (const { sim } of this.walkers) sim.jump(15 + change.dusk * 5.5);   // the slider is the clock: he is put where he would be by then
+    delete change.keepClock;
+    Object.assign(this.state, change); if ("focus" in change || "view" in change) this.state.pan = [0, 0]; this.invalidate(); }
 
   dispose() {
     this.gone = true;
     this.observer.disconnect(); this.seen.disconnect();
     for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
+    for (const { walker } of this.walkers || []) walker.dispose();
     this.sheet?.texture.dispose();
     this.renderer.dispose();
   }
@@ -616,7 +692,9 @@ export function cottagePage({ h, wanted }) {
   const focusRow = group("Look at");
   const dusk = h("input", { type: "range", min: "0", max: "1", step: "0.01", value: "0.7", class: "cottage-dusk", "aria-label": "Time of day", oninput: () => { cottage.set({ dusk: Number(dusk.value) }); hour(); } });
   const clock = h("span", { class: "cottage-clock" });
-  const hour = () => { const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t), mm = Math.round((t - hh) * 60 / 5) * 5; clock.textContent = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`; };
+  const hour = () => { const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t + 1e-6), mm = Math.floor((t - hh) * 60 / 5) * 5; clock.textContent = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`; };
+  const bubble = h("div", { class: "cottage-bubble", hidden: true });
+  const day = chip("Santa's day", true, () => { const on = !cottage.state.sim; cottage.set({ sim: on }); day.setAttribute("aria-pressed", String(on)); });
   const live = chip("Idle loops", true, () => { const on = !cottage.state.live; cottage.set({ live: on }); live.setAttribute("aria-pressed", String(on)); });
   const again = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: async () => { again.disabled = true; await cottage.measure(); again.disabled = false; show(); } }, "Measure again");
 
@@ -652,6 +730,10 @@ export function cottagePage({ h, wanted }) {
         h("p", { class: "cottage-note" }, `Cards counted at ${w.ppm} pixels a metre, the closest the camera comes. Either way the pieces are one or two draws, and the picture is small, so neither way is what the time goes on.`));
     }
     window.forgeCottage = { ...r, verdict: v };
+    if (r.sprites.length) {
+      const sp = r.sprites[0];
+      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(2)} MB`, `${sp.size[0]} by ${sp.size[1]}, ${sp.frames} frames at ${sp.sizes.length} sizes, ${sp.colours} colours, ${sp.fetch_kb.toFixed(0)} KB to fetch${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
+    }
   };
 
   (async () => {
@@ -676,6 +758,30 @@ export function cottagePage({ h, wanted }) {
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
       );
       await cottage.load();
+      // whoever walks their day can be followed, and is, to begin with
+      cottage.walkers.forEach(({ who }) => {
+        const i = focusChips.length;
+        const c = chip(`Follow ${who.short}`, false, () => { press(focusChips, i); cottage.set({ focus: who.id }); });
+        focusChips.push(c); focusRow.insertBefore(c, focusRow.children[1] || null);
+      });
+      if (cottage.walkers.length) { press(focusChips, focusChips.length - cottage.walkers.length); cottage.set({ focus: cottage.walkers[0].who.id, keepClock: true }); pane.append(bubble); } else day.hidden = true;
+      cottage.onDraw = () => {
+        // the clock, the cutaway and the bubble follow what was just drawn
+        if (cottage.state.sim && cottage.walkers.length) { dusk.value = String(cottage.state.dusk); hour(); }
+        PEELS.forEach(([peel], i) => peelChips[i].setAttribute("aria-pressed", String(peel === cottage.state.peel)));
+        const say = (cottage.says || [])[0];
+        if (!say || !say.shown) { bubble.hidden = true; return; }
+        const k = cottage.zoom / (window.devicePixelRatio || 1);
+        const text = say.going ? `→ ${say.title}` : say.title;
+        if (bubble.dataset.text !== text) {
+          bubble.dataset.text = text;
+          bubble.replaceChildren(h("strong", {}, say.going ? text : `${say.score >= 0.6 ? "＋" : "－"} ${say.title}`), say.going || !say.why ? null : h("small", {}, say.why));
+          bubble.className = `cottage-bubble ${say.going ? "going" : say.score >= 0.6 ? "glad" : "sorry"}`;
+        }
+        bubble.hidden = false;
+        const x = Math.max(70, Math.min(pane.clientWidth - 70, cottage.canvas.offsetLeft + say.x * k)), y = Math.max(38, cottage.canvas.offsetTop + say.y * k);
+        bubble.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
+      };
       await new Promise((r) => setTimeout(r, 300));
       await cottage.measure();
       show();
@@ -694,7 +800,7 @@ export function cottagePage({ h, wanted }) {
     h("div", { class: "cottage-controls" },
       turnRow, group("Show", ...peelChips), focusRow,
       group("Evening", dusk, clock),
-      group("Motion", live, again)),
+      group("Motion", day, live, again)),
     h("h2", {}, "What it costs to draw"), says, facts, ways, about);
   page.dispose = () => { clearInterval(timer); cottage?.dispose(); delete window.forgeCottage; };
   return page;

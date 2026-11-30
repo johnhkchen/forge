@@ -1,6 +1,18 @@
 {
   "about": "The small meshes the page may load (scripts/cottage/meshes.py). A kind with no mesh here is drawn as a greybox.",
   "meshes": {
+    "armchair": {
+      "file": "armchair.glb",
+      "triangles": 1500,
+      "vertices": 752,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 60356,
+      "raw_triangles": 277254
+    },
     "cookie-plate": {
       "file": "cookie-plate.glb",
       "triangles": 1500,
@@ -14,6 +26,18 @@
       "raw_triangles": 297258,
       "stand_in": "2026-11-20T05-41-37-sliced-baguette-loaf"
     },
+    "mrs-claus-standing": {
+      "file": "mrs-claus-standing.glb",
+      "triangles": 2000,
+      "vertices": 1002,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 84892,
+      "raw_triangles": 283951
+    },
     "nesting-santa": {
       "file": "nesting-santa.glb",
       "triangles": 1498,
@@ -26,6 +50,42 @@
       "bytes": 63320,
       "raw_triangles": 291372,
       "stand_in": "2026-11-26T23-35-06-tin-toy-robot"
+    },
+    "reindeer-standing": {
+      "file": "reindeer-standing.glb",
+      "triangles": 1500,
+      "vertices": 752,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 57748,
+      "raw_triangles": 292936
+    },
+    "santa-dozing": {
+      "file": "santa-dozing.glb",
+      "triangles": 1999,
+      "vertices": 1004,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 79752,
+      "raw_triangles": 299258
+    },
+    "santa-in-armchair": {
+      "file": "santa-in-armchair.glb",
+      "triangles": 3000,
+      "vertices": 1496,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 132212,
+      "raw_triangles": 299217
     },
     "woodstove": {
       "file": "woodstove.glb",

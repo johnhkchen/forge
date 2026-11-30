@@ -6,7 +6,7 @@
  "catalogue": "../catalogue.json",
  "site": {
   "w": 21.200000000000003,
-  "d": 5.2
+  "d": 8.4
  },
  "time": {
   "hour": 15,
@@ -74,6 +74,32 @@
      0,
      0,
      0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    ]
   },
@@ -82,23 +108,58 @@
   "fences": [],
   "items": [
    {
-    "kind": "cookie-plate",
+    "kind": "armchair-wing",
     "x": 2.5,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 1.83
+   },
+   {
+    "kind": "cookie-plate",
+    "x": 5.7,
     "y": 2.5,
     "rot": 0,
     "scale": 7.33
    },
    {
+    "kind": "mrs-claus-standing",
+    "x": 8.9,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 1.31
+   },
+   {
     "kind": "nesting-santa",
-    "x": 5.7,
+    "x": 12.100000000000001,
     "y": 2.5,
     "rot": 0,
     "scale": 6.88
    },
    {
-    "kind": "woodstove",
-    "x": 8.9,
+    "kind": "reindeer-standing",
+    "x": 15.3,
     "y": 2.5,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "santa-dozing",
+    "x": 18.5,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 1.52
+   },
+   {
+    "kind": "santa-in-armchair",
+    "x": 2.5,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 1.19
+   },
+   {
+    "kind": "woodstove",
+    "x": 5.7,
+    "y": 5.7,
     "rot": 0,
     "scale": 2.2
    }
