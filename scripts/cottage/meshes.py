@@ -165,7 +165,9 @@ def lineup() -> None:
     have = sorted(k for k, v in kinds.items() if v.get("mesh") in manifest)
     cols, gap = 6, 3.2
     rows = -(-len(have) // cols)
-    items = [{"kind": k, "x": 2.5 + (n % cols) * gap, "y": 2.5 + (n // cols) * gap, "rot": 0} for n, k in enumerate(have)]
+    # every piece blown up to about two metres, so a figurine can be read as well as a sleigh
+    items = [{"kind": k, "x": 2.5 + (n % cols) * gap, "y": 2.5 + (n // cols) * gap, "rot": 0, "scale": round(2.2 / max(kinds[k]["w"], kinds[k]["d"], kinds[k].get("h", 1)), 2)}
+             for n, k in enumerate(have)]
     level = {"format": "forge-level/1", "id": "lineup", "name": "Every piece, front to the south", "grid": 0.125, "catalogue": "../catalogue.json",
              "site": {"w": 2 + cols * gap, "d": 2 + rows * gap}, "time": {"hour": 15, "dusk": 0.1}, "floors": [{"index": 0, "z": 0, "name": "Ground"}],
              "buildings": [], "rooms": [], "build": {"wall": {"thick": 0.125, "cut": 0.3}, "stairs": []}, "layout": {"items": []},

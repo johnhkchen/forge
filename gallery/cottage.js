@@ -59,7 +59,7 @@ const VERT = /* glsl */ `
   }`;
 
 const FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;             // places are in metres across a 30 m site: a phone's medium precision would band the lamplight
   uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol, uHazeCol;
   uniform vec4 uLPos[${LIGHTS}];     // where, and how far it reaches
   uniform vec4 uLCol[${LIGHTS}];     // colour times how bright it is now; w: 1 for a light indoors

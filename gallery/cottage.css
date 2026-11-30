@@ -2,9 +2,9 @@
 .cottage-page h1 { margin: 4px 0 6px; }
 .cottage-lede { margin: 0 0 14px; color: var(--clay-ink-soft); max-width: 60ch; }
 .cottage-stage { padding: 8px; }
-.cottage-stage .cottage-pane { aspect-ratio: auto; height: min(62vh, 640px); background: #2a2c4e; display: grid; place-items: center; cursor: grab; }
+.cottage-stage .cottage-pane { aspect-ratio: auto; height: min(62vh, 640px); background: #2a2c4e; display: grid; place-items: center; cursor: grab; touch-action: pan-y; }
 /* the picture is drawn small and shown at a whole number of screen pixels to each: square pixels, never smoothed */
-.cottage-pane canvas.cottage-canvas { width: var(--cw, 100%) !important; height: var(--ch, 100%) !important; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; }
+.cottage-pane canvas.cottage-canvas { width: var(--cw, 100%) !important; height: var(--ch, 100%) !important; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: pan-y; }
 .cottage-controls { margin: 10px 0 4px; display: grid; gap: 2px; }
 .cottage-row { align-items: center; padding: 4px 4px 6px; }
 .cottage-row .row-label { flex: none; min-width: 4.6em; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--clay-ink-soft); }
