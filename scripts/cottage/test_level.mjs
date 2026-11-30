@@ -10,7 +10,7 @@ import { buildWorld, lightsOf, piecesOf, showFor, GROUP, NEAR } from "../../gall
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const id = process.argv[2] || "santa";
 const level = JSON.parse(readFileSync(join(root, "cottage", "levels", `${id}.json`), "utf8"));
-const kinds = JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds;
+const kinds = { ...JSON.parse(readFileSync(join(root, "catalogue", "resort.json"), "utf8")).kinds, ...JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds };   // the shared catalogue, with the cottage's own laid over
 let failed = 0;
 const check = (label, ok, detail = "") => { console.log(`    ${ok ? "ok  " : "FAIL"}  ${label}${ok || !detail ? "" : `  (${detail})`}`); if (!ok) failed++; };
 
@@ -65,7 +65,7 @@ const pieces = piecesOf(level, kinds);
 check("the occupants stand in the level", pieces.filter((p) => p.item.occupant).length === level.occupants.length);
 for (let view = 0; view < 4; view++) {
   const show = showFor(level, view, "ground");
-  const living = level.rooms.findIndex((r) => r.id === "living");
+  const living = Math.max(0, level.rooms.findIndex((r) => r.id === "living"));   // (or the first room, in a level with no living room)
   const cutOK = NEAR[view].every((side) => show[GROUP.upper(living, side)] === 0);
   if (!cutOK) check(`view ${view}: the living room's near walls are cut`, false);
 }

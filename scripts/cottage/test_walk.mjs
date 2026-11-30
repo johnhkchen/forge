@@ -9,7 +9,7 @@ import { walkGrid, tripBetween, spotOf } from "../../gallery/cottage-build.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const level = JSON.parse(readFileSync(join(root, "cottage", "levels", `${process.argv[2] || "santa"}.json`), "utf8"));
-const kinds = JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds;
+const kinds = { ...JSON.parse(readFileSync(join(root, "catalogue", "resort.json"), "utf8")).kinds, ...JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds };   // the shared catalogue, with the cottage's own laid over
 const grid = walkGrid(level, kinds);
 let failed = 0;
 const check = (label, ok, detail = "") => { console.log(`    ${ok ? "ok  " : "FAIL"}  ${label}${ok || !detail ? "" : `  (${detail})`}`); if (!ok) failed++; };

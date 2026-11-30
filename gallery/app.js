@@ -1984,6 +1984,18 @@ async function route() {
     window.scrollTo(0, 0);
     return;
   }
+  // #/catalogue[/<group>]: the resort's shared furnishings, every piece in every colourway (gallery/catalogue-page.js, fetched when asked for).
+  const atCatalogue = location.hash.match(/^#\/catalogue(?:\/([^/]+))?$/);
+  if (atCatalogue) {
+    viewer?.dispose();
+    for (const sheet of ["cottage.css", "catalogue.css"]) if (!document.querySelector(`link[href="${sheet}"]`)) document.head.append(h("link", { rel: "stylesheet", href: sheet }));
+    const { cataloguePage } = await import("./catalogue-page.js");
+    const page = cataloguePage({ h, wanted: atCatalogue[1] && decodeURIComponent(atCatalogue[1]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
   // #/cottage[/<level>]: a level of the dollhouse game, drawn as the game will draw it (gallery/cottage.js, fetched when asked for).
   const atCottage = location.hash.match(/^#\/cottage(?:\/([^/]+))?$/);
   if (atCottage) {

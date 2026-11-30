@@ -13,7 +13,7 @@
 // nothing has to be guessed, and nothing tears.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { groundAt, spotOf, tripBetween } from "./cottage-build.js";
+import { spotOf, standAt, tripBetween } from "./cottage-build.js";
 
 export const SIZES = [32, 24, 16, 12, 8];       // pixels to the metre: the camera only ever uses one of these
 const ELEVATION = 30 * Math.PI / 180;
@@ -382,14 +382,14 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
 }
 
 const SPRITE_VERT = /* glsl */ `
-  uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx; uniform vec4 uUv; uniform float uFlip;
+  uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx, uAhead; uniform vec4 uUv; uniform float uFlip;
   varying vec2 vUv; varying vec3 vAt;
   void main() {
     vec4 at = projectionMatrix * viewMatrix * vec4(uPos, 1.0);
     vec2 px = floor((at.xy * 0.5 + 0.5) * uRes) + vec2(position.x * uCell.x - uFeet.x, position.y * uCell.y - uFeet.y);   // whole pixels: one sprite pixel to one picture pixel
     // how far away each row is: as if he were a card standing upright on his feet, so things in front of him cover him
     vec4 up = projectionMatrix * viewMatrix * vec4(uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0), 1.0);
-    gl_Position = vec4(px / uRes * 2.0 - 1.0, up.z - 0.0015, 1.0);
+    gl_Position = vec4(px / uRes * 2.0 - 1.0, up.z - uAhead, 1.0);
     vUv = vec2(uUv.x + (uFlip > 0.5 ? 1.0 - position.x : position.x) * uUv.z, uUv.y + (1.0 - position.y) * uUv.w);
     vAt = uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0);
   }`;
@@ -433,7 +433,7 @@ export class Walker {
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uPalette: { value: paints }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
-      uUpPerPx: { value: 0.03 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
+      uUpPerPx: { value: 0.03 }, uAhead: { value: 0 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
       uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
     const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
@@ -444,7 +444,8 @@ export class Walker {
   }
 
   /** `ppm` must be one of the sheet's sizes. `front`: is he coming towards the camera; `flip`: mirrored. */
-  show({ pos, anim, frame, front, flip, tint, ppm, res, view = null, line = true }) {
+  // `ahead`: how far towards the camera his card is drawn, as a share of the camera's depth (cottage.js works it out in metres)
+  show({ pos, anim, frame, front, flip, tint, ppm, res, view = null, line = true, ahead = 0 }) {
     const m = this.meta, size = m.sizes[ppm], a = m.anims[anim] || m.anims.idle, u = this.uniforms;
     const [w, h] = size.cell, col = a.column + (frame % a.frames);
     u.uPos.value.set(pos[0], pos[1], pos[2]);
@@ -453,7 +454,7 @@ export class Walker {
     u.uUv.value.set((col * w) / m.sheet[0], (size.y + (front ? 0 : h)) / m.sheet[1], w / m.sheet[0], h / m.sheet[1]);
     u.uFlip.value = flip ? 1 : 0;
     u.uTint.value.set(tint[0], tint[1], tint[2]);
-    u.uLine.value = line ? 1 : 0;
+    u.uLine.value = line ? 1 : 0; u.uAhead.value = ahead;
     if (view) { u.uRight.value.copy(view.right); u.uUp.value.copy(view.up); u.uTowards.value.copy(view.from); }
   }
 
@@ -483,6 +484,7 @@ export class Sim {
     this.floor = at.floor; this.xz = [...at.at]; this.trip = null; this.walked = 0; this.since = 0;
     this.facing = FACE[this.day.stops[this.stop].face || "S"];
     this.arrived = true; this.phase = null; this.seated = !!this.day.stops[this.stop].seat;
+    this.onStair = null; this.upper = false; this.lift = 0;   // moved by the clock off a stair, he is no longer on it
   }
 
   step(seconds) {
@@ -552,11 +554,11 @@ export class Sim {
       settling = Math.max(0, Math.min(this.meta.anims.settle.frames - 1, Math.floor(t * this.meta.anims.settle.frames)));
       this.facing = FACE[this.phase.stop.face || "S"];
     } else if (!walking && stop.seat && this.seated) { const seat = spotOf(this.level, stop.seat); xz = seat.at; lift = stop.seat.h || 0; }
-    const base = floor === 0 ? groundAt(this.level, xz[0], xz[1]) : this.floorZ(floor);
+    const base = standAt(this.level, floor, xz[0], xz[1]);
     const anims = this.meta.anims, anim = settling !== null ? "settle" : walking ? "walk" : stop.seat && !this.seated ? "idle" : anims[stop.pose] ? stop.pose : "idle";
     const a = anims[anim];
     const frame = settling !== null ? settling : walking ? Math.floor((this.walked / this.stride) * a.frames) % a.frames : Math.floor(this.since / (a.seconds / a.frames)) % a.frames;
-    return { pos: [xz[0], base + lift, xz[1]], floor: this.onStair && this.upper ? this.onStair.floors[1] : floor, walking, anim, frame, facing: this.facing, stop, hour: this.hour,
+    return { pos: [xz[0], base + lift, xz[1]], floor: this.onStair && this.upper ? this.onStair.floors[1] : floor, walking, anim, frame, facing: this.facing, stop, hour: this.hour, seated: !!(settling !== null || (!walking && stop.seat && this.seated)),
       says: walking ? { going: true, title: stop.label } : { going: false, title: stop.moodlet?.title || stop.label, why: stop.moodlet?.why, need: stop.moodlet?.need, score: stop.moodlet?.score } };
   }
 }

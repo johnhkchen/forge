@@ -495,6 +495,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_file(os.path.join(ROOT, "evidence"), path[len("/evidence/"):])
         if path.startswith("/cottage/"):  # the dollhouse game's levels, catalogue and small meshes (gallery/cottage.js)
             return self.send_file(os.path.join(ROOT, "cottage"), path[len("/cottage/"):])
+        if path.startswith("/catalogue/"):  # the resort's shared furnishings (catalogue/resort.json; gallery/catalogue.js)
+            return self.send_file(os.path.join(ROOT, "catalogue"), path[len("/catalogue/"):])
         if path.startswith("/marble/"):
             return self.send_file(MARBLE, path[len("/marble/"):])
         if path.startswith("/world/"):

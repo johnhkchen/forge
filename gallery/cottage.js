@@ -16,7 +16,8 @@
 // gallery/cottage-build.js turns the level into the batches; this file draws them and is the page.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { Geo, GROUP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt, walkGrid } from "./cottage-build.js";
+import { forCottage, loadCatalogue, paintsOf, swapColour, swapPixels } from "./catalogue.js";
+import { Geo, GROUP, SHADOW_UP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt, walkGrid } from "./cottage-build.js";
 import { SIZES, Sim, Walker } from "./cottage-sprites.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
@@ -122,7 +123,7 @@ const LINE_FRAG = /* glsl */ `
     vec4 c = texture2D(tColour, vUv);
     float d = texture2D(tDepth, vUv).r;
     float behind = max(max(texture2D(tDepth, vUv + vec2(uPx.x, 0.0)).r, texture2D(tDepth, vUv - vec2(uPx.x, 0.0)).r), max(texture2D(tDepth, vUv + vec2(0.0, uPx.y)).r, texture2D(tDepth, vUv - vec2(0.0, uPx.y)).r));
-    float edge = step(uStep, (behind - d) * uSpan);
+    float edge = step(uStep, (behind - d) * uSpan) * step(behind, 0.99999) ;   // a step back to something: where the land ends there is nothing behind, and no line
     gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(0.50, 0.44, 0.56), edge), 1.0);
   }`;
 
@@ -169,7 +170,7 @@ const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a
 
 class Cottage {
   constructor(pane, level, catalogue, manifest) {
-    Object.assign(this, { pane, level, kinds: catalogue.kinds, manifest });
+    Object.assign(this, { pane, level, catalogue, kinds: catalogue.kinds, manifest });
     this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0],
       figure: "lit", line: "all", pixels: "medium" };   // how Santa is drawn, who has a line round them, how big a picture pixel is
     this.canvas = document.createElement("canvas");
@@ -228,7 +229,14 @@ class Cottage {
   }
 
   async load() {
-    const level = this.level, kinds = this.kinds;
+    const level = this.level, kinds = this.kinds, doc = this.catalogue;
+    // a furnishing in a colourway other than the house's: the paints an authored piece is made of, in that colourway
+    const swaps = doc.colourways && doc.swap;
+    const wayOf = (item, kind) => (swaps && item.way && item.way !== doc.house && doc.colourways[item.way] && (kind.colourways || []).includes(item.way) ? item.way : null);
+    for (const item of [...level.layout.items, ...level.landscape.items]) {
+      const way = kinds[item.kind] && wayOf(item, kinds[item.kind]);
+      if (way) item.paint = paintsOf(doc, way);
+    }
     this.world = this.mesh(buildWorld(level, kinds, this.lighting), {});
     const pieces = piecesOf(level, kinds);
     // an occupant may be pictured together with what they are using (Santa asleep in his armchair is one piece):
@@ -278,6 +286,15 @@ class Cottage {
     const standing = pieces.filter((p) => !hidden.has(p));
     // the pictures of every mesh that exists, packed onto one sheet
     const wanted = [...new Set(standing.map((p) => p.kind.mesh).filter((m) => m && this.manifest.meshes[m]))];
+    // a colourway is the same mesh with its little picture's colours moved: one more tile on the sheet for each
+    // mesh-and-colourway that is used, and nothing else
+    const tiles = new Map();
+    for (const p of standing) {
+      if (!p.kind.mesh || !this.manifest.meshes[p.kind.mesh]) continue;
+      p.way = wayOf(p.item, p.kind);
+      p.tile = p.way ? `${p.kind.mesh}@${p.way}` : p.kind.mesh;
+      tiles.set(p.tile, { mesh: p.kind.mesh, way: p.way, families: p.kind.swaps });
+    }
     const loader = new GLTFLoader();
     const loaded = {};
     await Promise.all(wanted.map(async (name) => {
@@ -287,7 +304,19 @@ class Cottage {
       gltf.scene.traverse((o) => { if (o.isMesh) parts.push(o); });
       loaded[name] = { parts, image: parts[0]?.material.map?.image || null };
     }));
-    const sheet = this.packSheet(wanted.map((name) => [name, loaded[name].image]));
+    const recoloured = ({ mesh, way, families }) => {
+      const image = loaded[mesh].image;
+      if (!image || !way) return image;
+      const canvas = document.createElement("canvas"); canvas.width = image.width; canvas.height = image.height;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      swapPixels(pixels.data, doc, way, families);
+      ctx.putImageData(pixels, 0, 0);
+      return canvas;
+    };
+    const sheet = this.packSheet([...tiles].map(([key, tile]) => [key, recoloured(tile)]));
+    this.colourways = [...new Set([...tiles.values()].map((tile) => tile.way || doc.house || "as drawn"))];
     this.uniforms.uSheet.value = sheet.texture;
     this.sheet = sheet;
 
@@ -316,7 +345,19 @@ class Cottage {
         const ratios = [[dw, dw / size.x], [dd, dd / size.z], [dh || 0, (dh || 1e9) / size.y]].sort((a, b) => b[0] - a[0]);
         const f = Math.min(ratios[0][1], ratios[1][1]);
         fit = { w: size.x * f, d: size.z * f, h: size.y * f };
-        const rect = sheet.rects[kind.mesh], v = new THREE.Vector3(), nn = new THREE.Vector3(), nm = new THREE.Matrix3();
+        // As it is drawn, it stands inside its room: a mesh is as deep as it came out, which may be deeper than the
+        // floor the catalogue gives it, so it is stood again here by its real size. Against a wall, its back is put flat to it.
+        if (place.room && !piece.item.on) {
+          const b = roomBox(place.room), turned = Math.abs(Math.sin(place.turn)) > 0.5;
+          const hw = ((turned ? fit.d : fit.w) * k) / 2, hd = ((turned ? fit.w : fit.d) * k) / 2;
+          if (kind.mount === "wall") {
+            const gaps = [place.z - b.z0, b.x1 - place.x, b.z1 - place.z, place.x - b.x0], side = gaps.indexOf(Math.min(...gaps));
+            if (side === 0) place.z = b.z0 + hd; else if (side === 1) place.x = b.x1 - hw; else if (side === 2) place.z = b.z1 - hd; else place.x = b.x0 + hw;
+          }
+          if (b.x1 - b.x0 >= 2 * hw) place.x = Math.max(b.x0 + hw, Math.min(b.x1 - hw, place.x));
+          if (b.z1 - b.z0 >= 2 * hd) place.z = Math.max(b.z0 + hd, Math.min(b.z1 - hd, place.z));
+        }
+        const rect = sheet.rects[piece.tile], v = new THREE.Vector3(), nn = new THREE.Vector3(), nm = new THREE.Matrix3();
         for (const part of source.parts) {
           const pos = part.geometry.attributes.position, nor = part.geometry.attributes.normal, uv = part.geometry.attributes.uv, col = part.geometry.attributes.color, index = part.geometry.index, base = g.count;
           const seen = (x) => (x > 0.0031308 ? 1.055 * x ** (1 / 2.4) - 0.055 : 12.92 * x);
@@ -328,7 +369,8 @@ class Cottage {
             const normal = [nn.x * c + nn.z * s, nn.y, -nn.x * s + nn.z * c];
             const at = rect && uv ? [(rect.x + uv.getX(i) * rect.w) / sheet.w, (rect.y + uv.getY(i) * rect.h) / sheet.h] : null;
             // a piece with no picture carries its colour on its corners (a .glb keeps that as light: brought back to colours as seen)
-            const own = col && !rect ? [seen(col.getX(i)), seen(col.getY(i)), seen(col.getZ(i))] : [1, 1, 1];
+            let own = col && !rect ? [seen(col.getX(i)), seen(col.getY(i)), seen(col.getZ(i))] : [1, 1, 1];
+            if (col && !rect && piece.way) own = swapColour(own, doc, piece.way, kind.swaps);
             g.vert(to(local), normal, own, [place.group, 0, 0, 0], at, null);
           }
           if (index) for (let i = 0; i < index.count; i++) g.i.push(base + index.getX(i)); else for (let i = 0; i < pos.count; i++) g.i.push(base + i);
@@ -341,7 +383,7 @@ class Cottage {
       }
       this.counts.kinds[piece.id] = (this.counts.kinds[piece.id] || 0) + 1;
       if (source) {
-        const cost = this.costs[piece.id] || (this.costs[piece.id] = { count: 0, vertices: g.count - first, triangles: 0, tile: sheet.rects[kind.mesh] ? [sheet.rects[kind.mesh].w, sheet.rects[kind.mesh].h] : [0, 0], fit, moves });
+        const cost = this.costs[piece.id] || (this.costs[piece.id] = { count: 0, vertices: g.count - first, triangles: 0, tile: sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], fit, moves });
         cost.count++;
         cost.triangles = source.parts.reduce((sum, part) => sum + (part.geometry.index ? part.geometry.index.count : part.geometry.attributes.position.count) / 3, 0);
       }
@@ -366,7 +408,7 @@ class Cottage {
       }
       // a soft dark patch under whatever stands on a floor or on the ground
       if (!kind.flat && !kind.mount && !piece.item.on) {
-        const w = fit.w / 2 + 0.06, d = fit.d / 2 + 0.06, y = place.y - (piece.item.h || 0) + 0.035;
+        const w = fit.w / 2 + 0.06, d = fit.d / 2 + 0.06, y = place.y - (piece.item.h || 0) + SHADOW_UP;
         const corner = (x, z) => { const q = to([x, 0, z]); return [q[0], y, q[2]]; };
         shadows.push({ group: place.group, quad: [corner(-w, -d), corner(-w, d), corner(w, d), corner(w, -d)] });
       }
@@ -469,7 +511,7 @@ class Cottage {
   // What the camera should take in: the whole site, or one building.
   region() {
     const level = this.level, focus = this.state.focus;
-    if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 5 };
+    if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: level.site.top ?? 5 };
     const followed = this.walkers?.find((x) => x.who.id === focus);
     if (followed) { const at = followed.sim.state().pos; return { x0: at[0] - 3, z0: at[2] - 3, x1: at[0] + 3, z1: at[2] + 3, top: 2.2, y: at[1] }; }
     const b = level.buildings.find((x) => x.id === focus) || level.buildings[0];
@@ -500,6 +542,10 @@ class Cottage {
     this.view = { from, right, up };
     const centre = right.clone().multiplyScalar((minR + maxR) / 2 - this.state.pan[0] / ppm).add(up.clone().multiplyScalar((minU + maxU) / 2 + this.state.pan[1] / ppm));
     this.camera.left = -w / (2 * ppm); this.camera.right = w / (2 * ppm); this.camera.top = h / (2 * ppm); this.camera.bottom = -h / (2 * ppm);
+    // the camera's depth is the place and no more: every bit of it goes on telling near from far
+    const reach = this.reach || (this.reach = this.world.geometry.boundingSphere || (this.world.geometry.computeBoundingSphere(), this.world.geometry.boundingSphere));
+    const mid = reach.center.dot(from), slack = this.depthSlack || [0, 0];   // (the sweep widens it, to find surfaces that only just hold apart)
+    this.camera.near = 150 + centre.dot(from) - mid - reach.radius - 2 - slack[0]; this.camera.far = 150 + centre.dot(from) - mid + reach.radius + 2 + slack[1];
     this.camera.position.copy(centre).addScaledVector(from, 150);
     this.camera.up.set(0, 1, 0);
     this.camera.lookAt(centre);
@@ -532,6 +578,7 @@ class Cottage {
       const dozing = !this.walkers?.length || this.walkers.some(({ sim }) => { const st = sim.state(); return !st.walking && st.anim === "doze"; });
       this.dotUniforms.uOn.value[1] = this.state.peel === "ground" && dozing ? 1 : 0;   // Z's only over someone asleep
       this.dotUniforms.uOn.value[2] = this.state.peel === "roof" ? 1 : 0;
+      this.dotUniforms.uOn.value[0] = this.level.site?.season === "summer" ? 0 : 1;   // no snow falls in summer
     }
   }
 
@@ -597,7 +644,12 @@ class Cottage {
     for (const { who, walker, sim } of this.walkers || []) {
       const st = sim.state(), { from, right } = this.view;
       const front = st.facing[0] * from.x + st.facing[1] * from.z > 0, flip = st.facing[0] * right.x + st.facing[1] * right.z < 0;
-      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.ppm, res: this.size, view: this.view, line: this.state.line === "santa" });
+      // His card stands on his feet, a step nearer the camera than he is, so the floor he walks on never cuts his shoes.
+      // Sitting, he is part of his chair: seen from its front he is drawn in front of it, seat and arms and all; seen
+      // from behind, at its middle, so its back covers him to the shoulders.
+      const metres = st.seated ? (front ? 0.75 : 0) : 0.3;
+      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.ppm, res: this.size, view: this.view, line: this.state.line === "santa",
+        ahead: (2 * metres) / (this.camera.far - this.camera.near) });
       walker.mesh.visible = !(st.floor > 0 && this.state.peel === "ground");
       // where his bubble goes on the picture, in picture pixels from its top left
       const head = new THREE.Vector3(st.pos[0], st.pos[1] + walker.meta.height_m + 0.25, st.pos[2]).project(this.camera);
@@ -754,7 +806,7 @@ export function verdict(r, onPhone) {
   return { ok, tight, rows, guessed: !onPhone, line: ok ? (tight > 3 ? "Comfortable on a mid- to low-range phone" : "Fits a mid- to low-range phone, without much to spare") : "Too heavy for a mid- to low-range phone as it stands" };
 }
 
-export function cottagePage({ h, wanted }) {
+export function cottagePage({ h, wanted, made = null }) {   // `made`: a level made on the spot (the catalogue page's), in place of a file
   const id = wanted || "santa";
   const pane = h("div", { class: "pane cottage-pane" }, h("div", { class: "status" }, "Setting the cottage out…"));
   const stage = h("div", { class: "stage clay-surface cottage-stage" }, pane);
@@ -832,12 +884,17 @@ export function cottagePage({ h, wanted }) {
 
   (async () => {
     try {
-      const [level, catalogue, manifest] = await Promise.all([
-        fetch(`cottage/levels/${id}.json`).then((r) => r.json()), fetch("cottage/catalogue.json").then((r) => r.json()),
+      const [level, [shared, own], manifest] = await Promise.all([
+        made ? made.level : fetch(`cottage/levels/${id}.json`).then((r) => r.json()),
+        // the resort's shared catalogue, with the cottage levels' own story pieces laid over it
+        Promise.all([made?.catalogue || loadCatalogue(), fetch("cottage/catalogue.json").then((r) => r.json())]),
         fetch("cottage/meshes/manifest.json").then((r) => (r.ok ? r.json() : { meshes: {} })).catch(() => ({ meshes: {} })),
       ]);
       pane.replaceChildren();
       title.textContent = level.name;
+      // a level says whose catalogue it is furnished from: the resort's alone (a showroom), or with the cottage's own
+      // story pieces laid over (Santa's household)
+      const catalogue = forCottage(shared, /resort(\.json)?$/.test(level.catalogue || "") ? null : own);
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
       dusk.value = String(cottage.state.dusk);
@@ -887,14 +944,15 @@ export function cottagePage({ h, wanted }) {
   })();
 
   const page = h("section", { class: "cottage-page" },
-    h("a", { href: "#/", class: "back" }, "← Everything"),
-    title,
-    h("p", { class: "cottage-lede" }, "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."),
+    made ? null : h("a", { href: "#/", class: "back" }, "← Everything"),
+    made ? h("h2", {}, made.title || made.level.name) : title,
+    h("p", { class: "cottage-lede" }, made?.lede || (id === "santa" ? "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."
+      : "A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come.")),
     stage,
     h("div", { class: "cottage-controls" },
       turnRow, group("Show", ...peelChips), focusRow,
       group("Evening", dusk, clock),
-      group("Santa", ...figureChips), group("Line", ...lineChips), group("Pixels", ...pixelChips),
+      made ? null : group("Santa", ...figureChips), group("Line", ...lineChips), group("Pixels", ...pixelChips),
       group("Motion", day, live, again)),
     h("h2", {}, "What it costs to draw"), says, facts, ways, about);
   page.dispose = () => { clearInterval(timer); cottage?.dispose(); delete window.forgeCottage; };

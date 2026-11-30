@@ -733,7 +733,20 @@ forge-addon-remove:
 # The cottage (a level of the dollhouse game, #/cottage/santa). Free: check the level file, then open the page in a headless phone.
 cottage-check port="8065":
     node scripts/cottage/test_level.mjs
+    node scripts/cottage/test_level.mjs showroom
+    node scripts/catalogue/test_catalogue.mjs
     python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
+    python3 scripts/cottage/sweep.py --port {{port}} --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level showroom --check
+
+# Free: the layering sweep on its own (every view, cutaway and hour, and Santa at every stop), keeping the pictures.
+cottage-sweep out="evidence/cottage/sweep" port="8065":
+    python3 scripts/cottage/sweep.py --port {{port}} --out {{out}} --check
+
+# Free: the resort's shared catalogue and the showroom level, made again from the rooms branch's engine data and this repo's art table.
+catalogue-build:
+    node scripts/catalogue/build.mjs
+    node scripts/catalogue/test_catalogue.mjs
 
 # Free: draw the cottage's pictures with Codex (every one not drawn yet), and keep small copies for git.
 cottage-draw *names:

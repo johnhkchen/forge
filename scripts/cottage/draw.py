@@ -140,6 +140,47 @@ FIGURES = {
                            + CLAY.replace("nothing held, ", "").replace(SEAMS_HIS, SEAMS_HERS) + THREE_QUARTER + PLAIN),
 }
 
+# Round three: the resort's own furnishings, one shared catalogue for inn rooms, bungalows and the cottage. Named by the
+# needs engine's catalogue ids (gallery/rooms-data.js on the rooms branch). All in the house palette (sage, cream,
+# copper-brown), so a colourway is a swap of the sage.
+SAGE = "pale sage-green"
+THINGS.update({
+    "bed-single": f"A sturdy single bed, low and chunky: a copper-brown wooden frame with a fat rounded headboard and a low footboard, a deep mattress, one fat cream pillow, and a thick puffy quilt in {MOTIF} folded back at the top. Empty.",
+    "bed-double": f"A sturdy double bed, wide and low and chunky: a copper-brown wooden frame with a fat rounded headboard and a low footboard, a deep mattress, two fat cream pillows side by side, and a thick puffy quilt in {MOTIF} folded back at the top. Empty.",
+    "bed-child": f"A small, low child's bed like a toy cot with no bars: a copper-brown wooden frame with a fat rounded headboard, a low footboard and a low rounded side rail, one small cream pillow and a puffy quilt in {MOTIF}. On the pillow, joined to it, one small fat cream toy rabbit lying flat. Empty of people.",
+    "bedside-table": "A small, squat, square bedside table of copper-brown wood with one drawer with a fat round cream knob and one open shelf below it, on four stubby feet. Nothing on top: a plain flat top.",
+    "lamp-bedside": f"A fat, squat bedside table lamp: a round cream ceramic base like a small pumpkin and a wide, short drum lampshade in {SAGE}, painted opaque, with one thin copper-brown band near its lower edge. No cord.",
+    "lamp-desk": f"A chunky desk lamp like a toy: a heavy round copper-brown base, one short, very thick bent arm as fat as a thumb, and a big rounded dome shade in {SAGE} pointing down, painted opaque. No cord, no springs.",
+    "lamp-wall": f"A chunky wall lamp: a thick round copper-brown backplate, one short fat arm, and a wide cone lampshade in {SAGE} with a cream inside, painted opaque. The backplate is flat to hang on a wall. No cord.",
+    "desk": "A sturdy writing desk, wide and chunky: a thick copper-brown wooden top on two fat slab ends, with one wide shallow drawer under the top with two round cream knobs, and a thick stretcher bar near the floor joining the ends, with one narrow band of pale sage-green painted along the front edge of the top. Every part is the same copper-brown wood: no other colours, no green ends, no yellow, no blue, no painted flowers. Nothing on it.",
+    "chair-desk": f"A sturdy wooden desk chair like a toy: four short thick copper-brown legs, a fat round seat cushion in {SAGE}, and a low solid curved backrest of copper-brown wood with one heart-shaped hole replaced by a painted cream heart. No arms.",
+    "luggage-rack": f"A low, wide luggage rack like a chunky folding stool: two fat copper-brown X-shaped ends joined by thick rails, with three wide flat straps across the top in {SAGE}. On it, joined to it, one fat rounded suitcase in cream with two copper-brown straps and a fat handle.",
+    "bench": f"A long, low end-of-bed bench: a thick padded seat upholstered in {MOTIF} on a copper-brown wooden base with four stubby feet and a solid shelf underneath. Nothing on it.",
+    "wardrobe": f"A tall, wide, sturdy wardrobe of cream-painted wood with a thick copper-brown top and plinth: two big doors each with a fat round knob and one painted panel in {SAGE}, and one wide drawer along the bottom. The back is flat.",
+    "coat-hooks": f"A chunky wall-mounted coat rail: a thick copper-brown wooden board with three fat round pegs. Hanging from one peg, flat against the board and joined to it, one thick padded coat in {SAGE} with a cream collar, solid like carved wood. The back is flat to hang on a wall.",
+    "mirror": "A tall standing mirror like a toy: a thick copper-brown wooden frame with a rounded top on a wide heavy foot, and the glass painted OPAQUE flat pale blue-grey with two short white diagonal shine marks. The back is flat. No reflections.",
+    "folding-screen": f"A folding privacy screen of three thick, tall panels standing in a gentle zigzag, each panel a chunky copper-brown wooden frame filled with a solid board painted in {MOTIF}. Thick, heavy and solid; the panels are joined edge to edge.",
+    "framed-print": "A thick rectangular picture frame of copper-brown wood holding a flat painted print: a cream ground with broad pale sage-green stripes, and in the middle one small copper kettle and one sprig of mint, painted flat and simple. A fat, chunky frame. The back is flat to hang on a wall.",
+    "plant": "A potted fern like a toy: a fat round terracotta-brown pot on a small saucer, and a dense, rounded dome of deep green fronds made of about ten fat, thick leaf shapes like tongues, all joined into one solid mound. No thin stems, no loose fronds.",
+    "flowers": "A fat round cream jar with a sage-green band, holding a tight, rounded bunch of five chunky flowers, three warm yellow and two cream, with fat round heads packed close together into one solid posy on a short thick green neck. No thin stems.",
+    "fan": f"A chunky standing fan like a toy: a wide heavy round copper-brown base, a short thick post as fat as an arm, and a big round head in {SAGE} whose front is a solid disc with three fat cream blade shapes painted flat on it inside a thick rim. No wire cage, no cord.",
+    "blanket": f"One thick woollen blanket folded into a fat, neat rectangle like a cushion, in {MOTIF}, with a plain copper-brown blanket-stitch edge painted on. Soft rounded corners. Alone.",
+    "tea-tray": f"A tea tray: a thick oval copper-brown wooden tray with two fat handle bumps, and on it, joined to it, one fat round copper kettle with a short thick spout, one fat cream teapot-shaped cup, and one small round tin in {SAGE}. Low and compact.",
+    "clock": f"A fat little alarm clock like a toy: a round body in {SAGE} on two stubby feet, with a cream face painted flat with two thick dark hands and four dots, and two fat round bells on top joined by a thick bar.",
+    "patio-chair": f"A chunky garden armchair: a thick slatted copper-brown wooden frame with fat arms and a slightly reclined back, on four short thick legs, with one fat seat cushion and one back cushion in {SAGE}. Solid and heavy.",
+    "patio-table": "A low, round garden table: a thick copper-brown slatted wooden top on one fat central pedestal with a wide round foot. On it, joined to it, one fat cream cup on a saucer.",
+    "patio-lounger": f"A long, low sun lounger: a chunky copper-brown wooden frame on four short thick legs, with a raised sloping backrest, and one long thick mattress cushion in {MOTIF} running its whole length, with a fat rolled towel in cream at the head end joined to it.",
+    "bistro-set": f"A small bistro set as one piece: a round cream-topped cafe table on one fat copper-brown pedestal with a wide foot, and two small chunky chairs with round seats in {SAGE} and low solid backs, tucked in tight against the table on opposite sides, touching it.",
+    "planter-tall": "A tall privacy planter: a long, deep rectangular box of thick copper-brown planks on a plinth, filled along its whole length with a tall, dense, flat-topped hedge clipped into one solid rounded block of deep green, about twice as tall as the box. No thin twigs.",
+    "lantern": f"A fat, squat patio lantern that stands on the ground: a square lantern box with a thick frame in {SAGE}, four panes painted OPAQUE warm yellow, a little pitched roof in copper-brown with a fat round knob on top, on a thick base. No handle, no chain.",
+    "towel-rack": f"A chunky standing towel rack: two fat copper-brown wooden ends on wide feet joined by two thick rails. Over the top rail hang two thick folded towels side by side, one cream and one in {SAGE}, solid and padded, joined to the rail.",
+    "sofa": f"A small two-seat sofa, low and deep and chunky: fat rolled arms, a padded back, two thick seat cushions, upholstered in {MOTIF}, on a copper-brown wooden base with four stubby round feet. One fat square cushion in plain cream sits in one corner, joined to it. Empty.",
+    "resort-dresser": f"A sturdy chest of drawers, wide and waist-high and chunky: cream-painted wood with a thick copper-brown top and plinth, three wide drawers each with two fat round copper-brown knobs, and the middle drawer front painted in {SAGE}. Nothing on top: a plain flat top. The back is flat.",
+    "resort-floor-lamp": f"A chunky standing floor lamp like a toy: a wide heavy round copper-brown base, one straight post as thick as an arm, and a big wide drum lampshade in {SAGE}, painted opaque, with one cream band near its lower edge. No cord, nothing thin.",
+    "resort-daybed": f"A daybed, long and low and chunky: a copper-brown wooden frame with a low solid back along one long side and a fat rounded arm at each end, one long thick mattress cushion in {MOTIF}, and two fat round bolster cushions in plain cream, one at each end, joined to it. Empty.",
+    "night-light": "A fat little plug-in night light like a toy: a small round cream base and a dome painted OPAQUE soft warm yellow with one small crescent moon shape in pale cream on its front. Compact and rounded.",
+})
+
 
 def prompt_for(name: str) -> str:
     if name in FIGURES:

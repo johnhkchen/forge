@@ -23,6 +23,12 @@ export const PAINT = {
   sage: hex("#a9c39a"), cream: hex("#f1e6c8"), trim: hex("#fff6df"), copper: hex("#b5683a"), copperDark: hex("#8a4c28"),
   red: hex("#b5483f"), teal: hex("#2f6f73"), mustard: hex("#d9a441"), straw: hex("#e0b84a"), cut: hex("#4a3a34"),
   glass: hex("#ffd98a"), pine: hex("#2f5d3a"), far: hex("#56628c"), farRoof: hex("#aab6d6"),
+  roofTop: hex("#f3f6fb"), roofShade: hex("#d5deee"),
+};
+// What the ground and the roofs wear: snow in winter, a lawn and shingles in summer (a level's site.season).
+const SEASONS = {
+  winter: { snow: PAINT.snow, snowShade: PAINT.snowShade, snowDeep: PAINT.snowDeep, roofTop: PAINT.roofTop, roofShade: PAINT.roofShade },
+  summer: { snow: hex("#b7d79a"), snowShade: hex("#a3c987"), snowDeep: hex("#8cb673"), roofTop: hex("#c98a6a"), roofShade: hex("#a86e52") },
 };
 const FLOORS = {
   "boards-honey": ["#c98f55", "#bd834b", "#d39a60"], "boards-pale": ["#dcbf92", "#d2b384", "#e4c99f"], "boards-dark": ["#8f6240", "#84583a", "#9a6b47"],
@@ -116,13 +122,39 @@ export function groundAt(level, x, y) {
   return (row[Math.max(0, Math.min(row.length - 1, Math.floor(x / t.cell)))] || 0) * t.step;
 }
 
+// What lies on what, from the snow up. Each layer has its own height, well apart, so no two are ever drawn in one place:
+//   the snow; a path on it (PATH_UP, and each stretch of path a little over the last); a ground floor's boards
+//   (FLOOR_UP, proud of the snow and of any path that runs up to the door); a rug or a mat on the boards (its own
+//   thickness); the dark patch under a chair (SHADOW_UP over whatever it stands on).
+export const FLOOR_UP = 0.05, PATH_UP = 0.012, PATH_STEP = 0.004, PATIO_UP = 0.12, SHADOW_UP = 0.04;   // the patch clears a rug (3 cm)
+
+/** What is underfoot out of doors: a patio's boards where there are some, or the snow. */
+export function outdoorsAt(level, x, z) {
+  const patio = (level.landscape?.patios || []).find((p) => x >= p.x0 && x <= p.x1 && z >= p.y0 && z <= p.y1);
+  return patio ? groundAt(level, patio.x0, patio.y0) + PATIO_UP : groundAt(level, x, z);
+}
+
+/** The top of a floor's boards: where furniture stands and feet go. */
+export function floorTop(level, index) {
+  const floor = level.floors.find((f) => f.index === index) || level.floors[0];
+  return floor.z + (floor.index === 0 ? FLOOR_UP : 0);
+}
+
+/** What someone at a place stands on: the boards indoors (a doorway counts), the snow out of doors. */
+export function standAt(level, floor, x, z) {
+  if (floor > 0) return floorTop(level, floor);
+  const t = level.build?.wall?.thick || 0;
+  const indoors = level.rooms.some((r) => r.floor === 0 && x >= r.at[0] - t && x <= r.at[0] + r.w + t && z >= r.at[1] - t && z <= r.at[1] + r.d + t);
+  return indoors ? floorTop(level, 0) : outdoorsAt(level, x, z);
+}
+
 /** An item's place in the drawn world: where its middle stands, its turn about the upright, and its group. */
 export function placeOf(level, item, kind, index) {
   const room = item.room ? level.rooms.find((r) => r.id === item.room) : null;
   const roomIndex = room ? level.rooms.indexOf(room) : -1;
   const floor = level.floors.find((f) => f.index === (item.floor ?? room?.floor ?? 0)) || level.floors[0];
   const x = (room ? room.at[0] : 0) + item.x, z = (room ? room.at[1] : 0) + item.y;
-  const y = (room ? floor.z : groundAt(level, x, z)) + (item.h || 0);
+  const y = (room ? floorTop(level, floor.index) : outdoorsAt(level, x, z)) + (item.h ?? kind?.hang ?? 0);
   let group = floor.index > 0 ? GROUP.loft : GROUP.always;
   if (room && (kind?.mount === "wall" || kind?.mount === "window") && floor.index === 0) {
     // hung on a wall: it goes when that wall is cut away
@@ -157,7 +189,7 @@ export function lightsOf(level, kinds) {
     const source = kind?.fire || kind?.lamp;
     if (!source) continue;
     const place = placeOf(level, item, kind, n);
-    add({ id: `${item.kind}-${n}`, item: n, kind: kind.fire ? "fire" : "lamp", pos: pointOn(place, kind, ...source.at), colour: hex(source.colour), range: source.range,
+    add({ id: `${item.kind}-${n}`, item: n, kind: kind.fire ? "fire" : "lamp", pos: pointOn(place, kind, ...(source.at || [0.5, 0.5, 0.85])), colour: hex(source.colour || "#ffd08a"), range: source.range || 2,   // (the needs engine's lamps say how bright and how far, not where or what colour: its shade, warm)
       onAt: kind.fire ? -1 : 0.44 + 0.2 * rnd(++lampNumber * 3.7), floor: place.floor, room: place.room?.id || null, ...boxOfRoom(place.room) });
   }
   for (const [n, fit] of (level.lights?.fittings || []).entries()) {
@@ -182,19 +214,20 @@ export function lightsOf(level, kinds) {
  *  walls with their doors and windows, stairs, roofs. */
 export function buildWorld(level, kinds, lighting) {
   const g = new Geo();
+  Object.assign(PAINT, SEASONS[level.site?.season] || SEASONS.winter);
   const t = level.build.wall.thick, cut = level.build.wall.cut;
   const glowOf = (roomId) => (lighting.roomLight[roomId] ?? lighting.farSlot) + 1;
   const topFloor = (room) => !level.rooms.some((r) => r.floor > room.floor && r.at[0] === room.at[0] && r.at[1] === room.at[1]);
   const building = (room) => level.buildings.findIndex((b) => b.rooms.includes(room.id));
 
   ground(g, level);
-  for (const path of level.landscape.paths || []) pathStrip(g, level, path);
+  (level.landscape.paths || []).forEach((path, n) => pathStrip(g, level, path, n));
   for (const patio of level.landscape.patios || []) {
     const y = groundAt(level, patio.x0, patio.y0);
     const n = Math.round((patio.x1 - patio.x0) / 0.375);
     for (let k = 0; k < n; k++) {
       const x0 = patio.x0 + (k * (patio.x1 - patio.x0)) / n, x1 = patio.x0 + ((k + 1) * (patio.x1 - patio.x0)) / n;
-      g.box(x0, y, patio.y0, x1 - 0.02, y + 0.12, patio.y1, mul(PAINT.copper, 0.9 + 0.12 * rnd(k)));
+      g.box(x0, y, patio.y0, x1 - 0.02, y + PATIO_UP, patio.y1, mul(patio.surface === "pale" ? hex("#e9e2d2") : PAINT.copper, 0.9 + 0.12 * rnd(k)));   // a deck, or a showroom's pale boards
     }
   }
   for (const fence of level.landscape.fences || []) fenceRun(g, level, fence);
@@ -202,7 +235,7 @@ export function buildWorld(level, kinds, lighting) {
 
   level.rooms.forEach((room, r) => {
     const b = roomBox(room), floor = level.floors.find((f) => f.index === room.floor), y0 = floor.z;
-    const lift = room.floor === 0 ? 0.03 : 0;   // a ground floor stands a little proud of the snow it is laid on
+    const lift = room.floor === 0 ? FLOOR_UP : 0;   // a ground floor stands a little proud of the snow it is laid on
     const base = room.floor > 0 ? GROUP.loft : GROUP.always;
     const finish = room.finish || {};
     const inside = hex(WALLS[finish.wall] || "#f1e6c8"), outside = hex(WALLS[finish.outside] || "#9db58c");
@@ -252,12 +285,15 @@ export function buildWorld(level, kinds, lighting) {
         };
         if (low < cut) { solid(low, Math.min(cut, highA), Math.min(cut, highC), base); if (Math.max(highA, highC) > cut) solid(cut, highA, highC, upper); } else solid(low, highA, highC, upper);
       };
-      const wallColours = { all: inside, top: PAINT.cut, sides: [inside, inside, outside, inside] };
+      const wallColours = { all: inside, top: PAINT.cut, sides: along ? [inside, outside, outside, outside] : [inside, PAINT.cut, outside, PAINT.cut] };   // inner face, an end, outer face, the other end
       const heightAt = (s) => { const q = side === "N" ? [b.x0 + s, b.z0] : side === "S" ? [b.x0 + s, b.z1] : side === "W" ? [b.x0, b.z0 + s] : [b.x1, b.z0 + s]; return wallTop(q[0], q[1]); };
       const openings = [...(room.door && room.door.wall === side ? [{ ...room.door, door: true }] : []), ...(room.doors || []).filter((d) => d.wall === side).map((d) => ({ ...d, door: true })),
         ...(room.windows || []).filter((w) => w.wall === side)].sort((p, q) => p.at - q.at);
       // the solid runs between openings, broken wherever the roof line turns (the ridge), with the corners filled
-      const breaks = new Set([-t, len + t]);
+      // a corner belongs to one wall: the north or south one, unless that side is another room's to build
+      const shared = room.shared || [];
+      const ends = along ? [shared.includes("W") ? 0 : -t, shared.includes("E") ? len : len + t] : [shared.includes("N") ? -t : 0, shared.includes("S") ? len + t : len];   // (and stops short of a corner the room next door builds)
+      const breaks = new Set(ends);
       if (top && roof) breaks.add(len / 2);
       for (const o of openings) { breaks.add(o.at); breaks.add(o.at + o.width); }
       const marks = [...breaks].sort((p, q) => p - q);
@@ -311,13 +347,18 @@ export function buildWorld(level, kinds, lighting) {
     // curtains: an item on a window (the needs engine's `mount: "window"`)
     for (const item of level.layout.items.filter((it) => it.room === room.id && kinds[it.kind]?.curtain && it.window != null)) {
       const w = room.windows[item.window], side = w.wall, upper = GROUP.upper(r, side);
-      const cloth = item.motif ? PAINT.sage : hex("#5a5560");
+      // blackout cloth is dark, or the house stripe's colour where the guest asked for the motif; a sheer is pale, and
+      // hangs nearer the room than a blackout on the same window, so the two are never in one place
+      const sheer = kinds[item.kind].curtain === "sheer", accent = item.paint?.sage || PAINT.sage;
+      const cloth = sheer ? mix(PAINT.trim, accent, item.motif ? 0.45 : 0.12) : item.motif ? accent : hex("#5a5560");
+      const [near, far] = sheer ? [0.1, 0.13] : [0.02, 0.08];
       const panel = (a, c) => {
         const q = (s, off) => (side === "N" ? [b.x0 + s, b.z0 + off] : side === "S" ? [b.x0 + s, b.z1 - off] : side === "W" ? [b.x0 + off, b.z0 + s] : [b.x1 - off, b.z0 + s]);
-        const p = [q(a, 0.02), q(c, 0.02), q(c, 0.08), q(a, 0.08)];
+        const p = [q(a, near), q(c, near), q(c, far), q(a, far)];
         g.hexa(p.map((v) => [v[0], y0 + w.sill - 0.1, v[1]]), p.map((v) => [v[0], y0 + w.head + 0.1, v[1]]), { all: cloth, top: mul(cloth, 0.8) }, [upper, 0, 0, 0]);
       };
       if (item.drawn) panel(w.at - 0.1, w.at + w.width + 0.1);
+      else if (sheer) { panel(w.at - 0.06, w.at + w.width * 0.3); panel(w.at + w.width * 0.7, w.at + w.width + 0.06); }   // drawn back, inside the blackout's
       else { panel(w.at - 0.18, w.at + 0.14); panel(w.at + w.width - 0.14, w.at + w.width + 0.18); }
     }
 
@@ -328,7 +369,7 @@ export function buildWorld(level, kinds, lighting) {
 
   for (const stair of level.build.stairs || []) {
     const room = level.rooms.find((r) => r.id === stair.room), b = roomBox(room);
-    const from = level.floors.find((f) => f.index === stair.floors[0]).z, to = level.floors.find((f) => f.index === stair.floors[1]).z;
+    const from = floorTop(level, stair.floors[0]), to = floorTop(level, stair.floors[1]);
     const rise = (to - from) / stair.steps, going = stair.run / stair.steps;
     const dir = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[stair.climbs];
     const cx = b.x0 + stair.x, cz = b.z0 + stair.y;
@@ -345,7 +386,7 @@ export function buildWorld(level, kinds, lighting) {
     for (const roof of b.roofs || []) roofOver(g, roof, GROUP.roof(n));
     for (const ch of b.chimneys || []) {
       g.box(ch.x - ch.w / 2, ch.from, ch.y - ch.d / 2, ch.x + ch.w / 2, ch.top, ch.y + ch.d / 2, PAINT.stone, [GROUP.roof(n)]);
-      g.box(ch.x - ch.w / 2 - 0.05, ch.top, ch.y - ch.d / 2 - 0.05, ch.x + ch.w / 2 + 0.05, ch.top + 0.12, ch.y + ch.d / 2 + 0.05, PAINT.snow, [GROUP.roof(n)]);
+      g.box(ch.x - ch.w / 2 - 0.05, ch.top, ch.y - ch.d / 2 - 0.05, ch.x + ch.w / 2 + 0.05, ch.top + 0.12, ch.y + ch.d / 2 + 0.05, PAINT.roofTop, [GROUP.roof(n)]);
     }
   });
   return g;
@@ -365,7 +406,7 @@ export function roofHeight(roof, x, z) {
 function roofOver(g, roof, group) {
   const [x0, z0, x1, z1] = roof.over, o = roof.overhang, th = 0.16;
   const data = [group, 0, 0, 0];
-  const colours = { all: PAINT.copperDark, top: PAINT.snow, sides: [PAINT.snowShade, PAINT.snowShade, PAINT.snowShade, PAINT.snowShade] };
+  const colours = { all: PAINT.copperDark, top: PAINT.roofTop, sides: [PAINT.roofShade, PAINT.roofShade, PAINT.roofShade, PAINT.roofShade] };
   // one sloping slab from a low edge to a high edge, both given as two points
   const slab = (lowA, lowB, highB, highA) => {
     const bottom = [lowA, lowB, highB, highA];
@@ -381,12 +422,12 @@ function roofOver(g, roof, group) {
     const zm = (z0 + z1) / 2, slope = roof.rise / ((z1 - z0) / 2), ridge = roof.eaves + roof.rise, low = roof.eaves - o * slope;
     slab([x1 + o, low, z1 + o], [x0 - o, low, z1 + o], [x0 - o, ridge, zm], [x1 + o, ridge, zm]);
     slab([x0 - o, low, z0 - o], [x1 + o, low, z0 - o], [x1 + o, ridge, zm], [x0 - o, ridge, zm]);
-    g.box(x0 - o, ridge + th - 0.04, zm - 0.14, x1 + o, ridge + th + 0.06, zm + 0.14, { all: PAINT.snow, bottom: null }, data);
+    g.box(x0 - o, ridge + th - 0.04, zm - 0.14, x1 + o, ridge + th + 0.06, zm + 0.14, { all: PAINT.roofTop, bottom: null }, data);
   } else {
     const xm = (x0 + x1) / 2, slope = roof.rise / ((x1 - x0) / 2), ridge = roof.eaves + roof.rise, low = roof.eaves - o * slope;
     slab([x1 + o, low, z0 - o], [x1 + o, low, z1 + o], [xm, ridge, z1 + o], [xm, ridge, z0 - o]);
     slab([x0 - o, low, z1 + o], [x0 - o, low, z0 - o], [xm, ridge, z0 - o], [xm, ridge, z1 + o]);
-    g.box(xm - 0.14, ridge + th - 0.04, z0 - o, xm + 0.14, ridge + th + 0.06, z1 + o, { all: PAINT.snow, bottom: null }, data);
+    g.box(xm - 0.14, ridge + th - 0.04, z0 - o, xm + 0.14, ridge + th + 0.06, z1 + o, { all: PAINT.roofTop, bottom: null }, data);
   }
 }
 
@@ -415,7 +456,9 @@ function ground(g, level) {
   }
 }
 
-function pathStrip(g, level, path) {
+function pathStrip(g, level, path, n = 0) {
+  // each stretch of a path, and each corner patch, on a layer of its own: where two cross, one is plainly on top
+  const layer = (k) => PATH_UP + PATH_STEP * ((n % 3) * 3 + k);
   const half = path.width / 2, stone = PAINT.stone;
   for (let k = 0; k + 1 < path.pts.length; k++) {
     const a = path.pts[k], b = path.pts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -423,11 +466,11 @@ function pathStrip(g, level, path) {
     const slabs = Math.max(1, Math.round(len / 0.75));
     for (let s = 0; s < slabs; s++) {
       const p = [a[0] + dir[0] * (len * s) / slabs, a[1] + dir[1] * (len * s) / slabs], q = [a[0] + dir[0] * (len * (s + 1)) / slabs, a[1] + dir[1] * (len * (s + 1)) / slabs];
-      const y = groundAt(level, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2) + 0.02 + 0.001 * (k % 3);
+      const y = groundAt(level, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2) + layer(k % 2);
       const colour = mul(stone, 0.9 + 0.14 * rnd(k * 7 + s * 1.3));
       g.face([p[0] + side[0], y, p[1] + side[1]], [p[0] - side[0], y, p[1] - side[1]], [q[0] - side[0], y, q[1] - side[1]], [q[0] + side[0], y, q[1] + side[1]], colour, [0, 0, 0, 0], [p[0], y - 1, p[1]]);
     }
-    const y = groundAt(level, b[0], b[1]) + 0.021;
+    const y = groundAt(level, b[0], b[1]) + layer(2);
     g.face([b[0] - half, y, b[1] - half], [b[0] - half, y, b[1] + half], [b[0] + half, y, b[1] + half], [b[0] + half, y, b[1] - half], mul(stone, 0.97), [0, 0, 0, 0], [b[0], y - 1, b[1]]);
   }
 }
@@ -441,7 +484,7 @@ function fenceRun(g, level, fence) {
     const posts = Math.max(1, Math.round(len / 1.5));
     for (let s = 0; s <= posts; s++) {
       const d = (len * s) / posts, x = a[0] + dir[0] * d, z = a[1] + dir[1] * d, y = groundAt(level, x, z);
-      g.box(x - 0.07, y, z - 0.07, x + 0.07, y + fence.h, z + 0.07, { all: wood, top: PAINT.snow, bottom: null });
+      g.box(x - 0.07, y, z - 0.07, x + 0.07, y + fence.h, z + 0.07, { all: wood, top: PAINT.roofTop, bottom: null });
       if (s === posts) continue;
       const d1 = (len * (s + 1)) / posts;
       if (gates.some((gate) => d < gate.at + gate.width && d1 > gate.at)) continue;
@@ -487,8 +530,21 @@ export function authoredPiece(g, kind, id, item, data, to) {
     [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]].map(to), [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]].map(to), colours, data);
   if (kind.authored === "rug") {
     const n = 8;
-    box(-w / 2, 0, -d / 2, w / 2, 0.02, d / 2, { all: PAINT.copper, bottom: null });
-    for (let k = 0; k < n; k++) box(-w / 2 + 0.1 + (k * (w - 0.2)) / n, 0.02, -d / 2 + 0.1, -w / 2 + 0.1 + ((k + 1) * (w - 0.2)) / n, 0.03, d / 2 - 0.1, { all: k % 2 ? PAINT.cream : PAINT.sage, bottom: null });
+    const stripe = item.paint?.sage || PAINT.sage, edge = item.paint?.copper || PAINT.copper;   // (a colourway's own, where the item has one)
+    box(-w / 2, 0, -d / 2, w / 2, 0.02, d / 2, { all: edge, bottom: null });
+    for (let k = 0; k < n; k++) box(-w / 2 + 0.1 + (k * (w - 0.2)) / n, 0.02, -d / 2 + 0.1, -w / 2 + 0.1 + ((k + 1) * (w - 0.2)) / n, 0.03, d / 2 - 0.1, { all: k % 2 ? PAINT.cream : stripe, bottom: null });
+    return;
+  }
+  if (kind.authored === "screen") {
+    // a folding screen: three framed panels, each set a little before or behind the last, striped in the colourway
+    const stripe = item.paint?.sage || PAINT.sage, wood = item.paint?.copper || PAINT.copper, each = w / 3, thick = Math.min(0.07, d / 3);
+    for (let k = 0; k < 3; k++) {
+      const x0 = -w / 2 + k * each, x1 = x0 + each, z = (k % 2 ? 1 : -1) * (d / 2 - thick) * 0.7, top = h - (k === 1 ? 0 : 0.04);
+      box(x0, 0, z - thick, x0 + 0.05, top, z + thick, wood); box(x1 - 0.05, 0, z - thick, x1, top, z + thick, wood);
+      box(x0 + 0.05, top - 0.07, z - thick, x1 - 0.05, top, z + thick, wood); box(x0 + 0.05, 0.08, z - thick, x1 - 0.05, 0.16, z + thick, wood);
+      const bands = 5, low = 0.16, high = top - 0.07;
+      for (let b = 0; b < bands; b++) box(x0 + 0.05, low + (b * (high - low)) / bands, z - thick * 0.6, x1 - 0.05, low + ((b + 1) * (high - low)) / bands, z + thick * 0.6, b % 2 ? stripe : PAINT.cream);
+    }
     return;
   }
   if (kind.authored === "mat") { box(-w / 2, 0, -d / 2, w / 2, 0.03, d / 2, { all: hex("#8a6a48"), top: hex("#a27c55"), bottom: null }); return; }
@@ -588,12 +644,33 @@ function touches(a, b, side) {
 }
 
 /** Every piece to stand in the level: the layout's items, the landscape's, and the occupants where they are now. */
+/**
+ * A furnishing as it is stood in its room: whatever the level says, nothing is drawn through a wall. A piece on the
+ * floor is moved back inside the room by however much it stood out; a piece that hangs on a wall has its back put
+ * flat against the wall nearest it.
+ */
+export function flushTo(level, item, kind) {
+  const room = item.room ? level.rooms.find((r) => r.id === item.room) : null;
+  if (!room || !kind.w || !kind.d || item.on) return item;
+  const turned = (((item.rot || 0) / 90) % 2 + 2) % 2 === 1, s = item.scale || 1;
+  const w = ((turned ? kind.d : kind.w) * s) / 2, d = ((turned ? kind.w : kind.d) * s) / 2;
+  let x = item.x, y = item.y;
+  if (kind.mount === "wall") {
+    const gaps = { N: y, S: room.d - y, W: x, E: room.w - x }, side = SIDES.reduce((best, k) => (gaps[k] < gaps[best] ? k : best), "N");
+    if (side === "N") y = d; else if (side === "S") y = room.d - d; else if (side === "W") x = w; else x = room.w - w;
+  }
+  if (room.w >= 2 * w) x = Math.max(w, Math.min(room.w - w, x));
+  if (room.d >= 2 * d) y = Math.max(d, Math.min(room.d - d, y));
+  return x === item.x && y === item.y ? item : { ...item, x, y };
+}
+
 export function piecesOf(level, kinds) {
   const pieces = [];
   const push = (item, n) => {
     const kind = kinds[item.kind];
     if (!kind) throw new Error(`no such thing in the catalogue: ${item.kind}`);
     if (kind.curtain) return; // drawn with its window
+    item = flushTo(level, item, kind);
     pieces.push({ id: item.kind, kind, item, place: placeOf(level, item, kind, n) });
   };
   level.layout.items.forEach((it, n) => push(it, n));
@@ -684,7 +761,7 @@ export function walkGrid(level, kinds) {
     const alongX = dir[0] !== 0;
     fill(stair.floors[0], cx - (alongX ? half : stair.w / 2), cz - (alongX ? stair.w / 2 : half), cx + (alongX ? half : stair.w / 2), cz + (alongX ? stair.w / 2 : half), 1);
     const foot = [cx - dir[0] * (half + 0.2), cz - dir[1] * (half + 0.2)], head = [cx + dir[0] * (half + 0.3), cz + dir[1] * (half + 0.3)];
-    return { id: stair.id, floors: stair.floors, foot, head, from: level.floors.find((f) => f.index === stair.floors[0]).z, to: level.floors.find((f) => f.index === stair.floors[1]).z };
+    return { id: stair.id, floors: stair.floors, foot, head, from: floorTop(level, stair.floors[0]), to: floorTop(level, stair.floors[1]) };
   });
   for (const stair of stairs) {   // the foot and the head of a stair are always somewhere to stand
     for (const [floor, p] of [[stair.floors[0], stair.foot], [stair.floors[1], stair.head]]) { const [c, r] = cellOf(p[0], p[1]); floors[floor].blocked[r * cols + c] = 0; }

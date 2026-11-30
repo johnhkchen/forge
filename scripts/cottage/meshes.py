@@ -31,7 +31,7 @@ LEDGER = os.path.join(RAW, "jobs.json")
 PIPELINE = os.path.join(COTTAGE, "pipeline.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 MAIN = os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude")
-CAP = 56   # jobs, counting every send: well inside the $6 the director approved (a job is about 3 cents)
+CAP = 88   # jobs, counting every send: the 48 of the first rounds, and the 40 the director approved for the furnishings (a job is about 3 cents)
 USD_PER_S = 0.00031      # an RTX 4090 on RunPod serverless, a second: the same assumption as scripts/casting/casting.py
 WARM_S, COLD_S = 95, 300  # what a job took on 2026-11-29 (evidence/course-trellis/jobs.json): warm, and from a cold start
 
@@ -119,7 +119,9 @@ def clean_one(name: str, raw: str, stand_in: str | None = None, profile: str = "
             "--project-min", str(s.get("project_min", 0.88))]
     if os.path.exists(picture) and s.get("match_picture", True):
         look += ["--picture", picture, "--palette-from-picture"] + (["--project"] if s.get("project") else [])
-    kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]
+    # which way its long side should lie: from its footprint in the resort's shared catalogue, or the cottage's own
+    shared = os.path.join(REPO, "catalogue", "resort.json")
+    kinds = {**(json.load(open(shared))["kinds"] if os.path.exists(shared) else {}), **json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]}
     kind = next((k for k in kinds.values() if k.get("mesh") == name), None)
     lie = ["--long", "x" if kind["w"] >= kind["d"] else "y"] if kind and kind.get("w") and not s.get("as_it_came") else []
     done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, out,
