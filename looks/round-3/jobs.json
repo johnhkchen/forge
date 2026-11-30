@@ -1,0 +1,120 @@
+{
+ "g-rice-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-rice-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-rice-postcard.png"
+  ]
+ },
+ "g-stonehenge-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-stonehenge-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-stonehenge-postcard.png"
+  ]
+ },
+ "g-nile-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-nile-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-nile-postcard.png"
+  ]
+ },
+ "g-wayfinding-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-wayfinding-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-wayfinding-postcard.png"
+  ]
+ },
+ "g-caravanserai-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-caravanserai-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-caravanserai-postcard.png"
+  ]
+ },
+ "g-inca-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-inca-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-inca-postcard.png"
+  ]
+ },
+ "g-press-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-press-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-press-postcard.png"
+  ]
+ },
+ "g-flight-postcard": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ },
+ "g-flight-play": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "looks/round-3/full/g-flight-postcard.png"
+  ]
+ },
+ "g-rice-harvest": {
+  "attach": [
+   "$RUNS/2026-11-20T22-46-17-plain-young-villager/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-3/full/g-rice-postcard.png"
+  ]
+ },
+ "g-course": {
+  "attach": [
+   "$RUNS/2026-11-20T13-52-46-stocky-pirate-deckhand/render.png",
+   "$RUNS/2026-11-20T06-16-35-cave-troll/render.png",
+   "looks/round-1/full/p-pirate-dream.png"
+  ]
+ }
+}

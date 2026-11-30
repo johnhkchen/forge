@@ -1881,6 +1881,14 @@ function castingSlot() {
   return slot;
 }
 
+// The look lab's newest round, on the front page (filled in once gallery/looklab.js and /api/looks have come).
+function lookLabSlot() {
+  const slot = h("div", { class: "looklab-slot" });
+  Promise.all([import("./looklab.js"), fetch("api/looks").then((r) => r.json()).catch(() => null)])
+    .then(([looklab, lab]) => { const card = looklab.lookLabCard(lab, h); if (card) slot.replaceChildren(card); });
+  return slot;
+}
+
 // ---------- routing ----------
 
 async function route() {
@@ -1984,6 +1992,16 @@ async function route() {
     window.scrollTo(0, 0);
     return;
   }
+  // #/looks[/<round>]: the look lab, where the game's look is chosen a round at a time (gallery/looklab.js, fetched when asked for).
+  const atLooks = location.hash.match(/^#\/looks(?:\/(\d+))?$/);
+  if (atLooks) {
+    viewer?.dispose();
+    viewer = null;
+    const [looklab, lab] = await Promise.all([import("./looklab.js"), fetch("api/looks").then((r) => r.json()).catch(() => null)]);
+    app.replaceChildren(looklab.lookLabPage({ lab, wanted: atLooks[1], h }));
+    window.scrollTo(0, 0);
+    return;
+  }
   // #/casting[/<role>[/<candidate>[/<take>]]]: finding a new member of the cast (gallery/casting.js, fetched when asked for).
   const atCasting = location.hash.match(/^#\/casting(?:\/([^/]+))?(?:\/([^/]+))?(?:\/(\d+))?$/);
   if (atCasting) {
@@ -2008,7 +2026,7 @@ async function route() {
   viewer = null;
   const run = match && runs.find((r) => r.id === decodeURIComponent(match[1]));
   const set = onSet && sets.find((x) => x.id === decodeURIComponent(onSet[1]));
-  const page = set ? [setPage(set, onSet[2] && decodeURIComponent(onSet[2]), onSet[3])] : run ? [objectPage(run, match[2])] : [stateOfTheWorld(), comicShelf(), castingSlot(), shelfHeading(), shelf(), videoShelf()];
+  const page = set ? [setPage(set, onSet[2] && decodeURIComponent(onSet[2]), onSet[3])] : run ? [objectPage(run, match[2])] : [stateOfTheWorld(), lookLabSlot(), comicShelf(), castingSlot(), shelfHeading(), shelf(), videoShelf()];
   app.replaceChildren(...page.filter(Boolean));
   window.scrollTo(0, 0);
 }
