@@ -118,5 +118,30 @@
       "decimation_target": 300000,
       "texture_size": 2048
     }
+  },
+  {
+    "name": "santa2-sheet",
+    "queued": "2026-11-30T01:25:26",
+    "ok": true,
+    "wall_seconds": 253,
+    "job_id": "a7bcf02b-1eaa-40fd-99aa-abe4423a9f08-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 13165824,
+    "seconds": {
+      "export": 26.5,
+      "generate": 43.5,
+      "load_at_boot": 158.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "bed",
+    "queued": "2026-11-30T01:29:39",
+    "ok": false
   }
 ]

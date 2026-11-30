@@ -76,7 +76,9 @@ tree = BVHTree.FromBMesh(bm)
 crotch = 0.05 * tall
 while crotch < 0.6 * tall and tree.ray_cast(Vector((0, -5, crotch)), Vector((0, 1, 0)))[0] is None:
     crotch += 0.005 * tall
-below = [abs(p.x) for p in pts if crotch + 0.04 * tall < p.z < arm_z - 0.8 * thick]
+# how wide the trunk is just under the arms (the armpit), not at its widest: a round belly or a long cardigan is
+# wider than the shoulders, and cutting there leaves the arms short
+below = [abs(p.x) for p in pts if arm_z - 1.05 * thick < p.z < arm_z - 0.7 * thick]
 trunk = max(below) if below else 0.3 * reach
 if trunk > 0.6 * reach:
     trunk = 0.35 * reach

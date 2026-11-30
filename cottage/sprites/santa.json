@@ -10,7 +10,7 @@
  "feet_m": 0.35,
  "elevation": 30,
  "sheet": [
-  720,
+  912,
   392
  ],
  "dirs": [
@@ -43,6 +43,11 @@
    "column": 13,
    "frames": 2,
    "seconds": 4
+  },
+  "settle": {
+   "column": 15,
+   "frames": 4,
+   "seconds": 0.7
   }
  },
  "sizes": {
@@ -104,29 +109,29 @@
  },
  "walk": {
   "seconds": 0.7,
-  "stride_m": 0.65
+  "stride_m": 0.7
  },
  "colours": 17,
- "lift": 0.68,
+ "lift": 1,
  "palette": [
-  "#9c887b",
-  "#473d38",
-  "#d2c8be",
-  "#ebe0d5",
-  "#dfd4ca",
-  "#f8e2c8",
-  "#8c1614",
-  "#a45047",
-  "#941818",
-  "#e7cfb6",
-  "#dfd4ca",
-  "#efd9c2",
-  "#d6b6a0",
-  "#941818",
-  "#941818",
-  "#8e7d72"
+  "#7c6859",
+  "#251d1b",
+  "#d9ceca",
+  "#221510",
+  "#e08d6f",
+  "#e8cdbb",
+  "#8b0909",
+  "#aa3832",
+  "#dec2a2",
+  "#f1d4b2",
+  "#f4e8e5",
+  "#f1d4b2",
+  "#a50c0d",
+  "#980b0b",
+  "#a50c0d",
+  "#6d5e51"
  ],
- "memory_mb": 1.129,
- "frames": 30,
- "png_bytes": 64586
+ "memory_mb": 1.43,
+ "frames": 38,
+ "png_bytes": 80789
 }

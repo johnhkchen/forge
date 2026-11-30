@@ -1,6 +1,6 @@
 """Bakes a rigged, walking toon into a pixel sprite sheet for the cottage. Free: a headless Chrome and the page's own code.
 
-    python3 scripts/cottage/bake_sprites.py ID GLB_URL [--height 1.78] [--colours 16] [--lift 0.7] [--stride 0.65] [--port 8065]
+    python3 scripts/cottage/bake_sprites.py ID GLB_URL [--height 1.78] [--colours 16] [--lift 0.7] [--head 1.1] [--stride 0.65] [--port 8065]
 
 GLB_URL is where the gallery on --port serves the rigged .glb (runs/<run>/profiles/lowpoly-walk.glb, or
 cottage/figures/<id>/<id>-walk.glb). The picturing is gallery/cottage-sprites.js `bake()`: the game's own fixed camera,
@@ -27,6 +27,8 @@ def main():
         page.open("#/")
         page.until("document.readyState === 'complete'", 30)
         ask = {"url": url, "id": name, "colours": int(opt("--colours", "16"))}
+        if "--head" in args:
+            ask["head"] = float(opt("--head", "1"))
         if "--lift" in args:
             ask["lift"] = float(opt("--lift", "1"))
         if "--height" in args:

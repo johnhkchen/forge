@@ -115,6 +115,10 @@ THREE_QUARTER = ("Seen from a three-quarter view slightly above, whole figure ce
 OFFDUTY = os.path.join(os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude"), "evidence", "concepts", "santa", "offduty.png")
 FIGURES = {
     "santa-sheet": (OFFDUTY, SHEET + "A plump, kindly old man as a toy figure. " + SANTA + CLAY + PLAIN),
+    # The second go at his T-pose, after the first mesh: TRELLIS painted a deep red nearly maroon and the arms came out
+    # short, so the red is asked for light and the arms long; a bigger head and cap, to read when he is 40 pixels tall.
+    "santa2-sheet": (OFFDUTY, SHEET + "A plump, kindly old man as a toy figure. " + SANTA.replace("a deep-red cardigan", "a BRIGHT, LIGHT tomato-red cardigan (a clear warm poster red like a ripe tomato or a pillar box, evenly lit; never dark red, never maroon, never burgundy)").replace("a smooth deep-red bobble cap", "a smooth bobble cap in the same bright light tomato red").replace("three or four broad flat navy and cream bands", "exactly three very broad flat bands, mid-blue, cream, mid-blue")
+                     + CLAY + "His arms are LONG: held straight out, each arm from shoulder to mitten tip is as long as his leg, so that hanging down the mittens would reach the middle of his thighs; clear upper arm, elbow and forearm, with the cardigan sleeve ending in a cream cuff at the wrist. His head with its beard and cap is big, a little more than a quarter of his whole height, and the white beard is wide and bright against the red. " + PLAIN),
     "santa-dozing": (OFFDUTY, "ONE toy figure of a plump, kindly old man, alone, in a SEATED sleeping pose with NOTHING under him: no chair, no "
                      "armchair, no stool, no cushion, no furniture of any kind anywhere in the picture, only the figure on plain white, as "
                      "if the chair had been removed. His back leans a little, thighs level, lower legs stretched forward and level with his "

@@ -19,7 +19,8 @@ export const SIZES = [32, 24, 16, 12, 8];       // pixels to the metre: the came
 const ELEVATION = 30 * Math.PI / 180;
 const CELL_M = [1.5, 2.1], FEET_M = 0.35;       // a frame holds 1.5 m across and 2.1 m up; the feet stand 0.35 m above its foot
 // What is pictured: [name, frames, seconds for the loop]
-export const ANIMS = [["walk", 8, 0], ["idle", 2, 2.4], ["reach", 2, 1.2], ["sit", 1, 1], ["doze", 2, 4.0]];
+// "settle" is the way down into a seat, from standing to dozing; played backwards it is getting up again
+export const ANIMS = [["walk", 8, 0], ["idle", 2, 2.4], ["reach", 2, 1.2], ["sit", 1, 1], ["doze", 2, 4.0], ["settle", 4, 0.7]];
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 
 // Turn a bone about an axis of the room (not its own), where it stands.
@@ -46,7 +47,7 @@ const POSES = {
 };
 
 /** Picture a rigged toon as a sprite sheet. Returns { png (a data URL), meta }. */
-export async function bake({ url, id, height = null, colours = 16, sizes = SIZES, lift = 1 }) {
+export async function bake({ url, id, height = null, colours = 16, sizes = SIZES, lift = 1, head = 1 }) {
   const gltf = await new GLTFLoader().loadAsync(url);
   const root = gltf.scene;
   const scene = new THREE.Scene();
@@ -81,6 +82,15 @@ export async function bake({ url, id, height = null, colours = 16, sizes = SIZES
     root.position.y = -box.min.y * scale;
     if (name === "walk") {
       if (action) { action.play(); mixer.setTime((k / n) * clip.duration); }
+    } else if (name === "settle") {
+      // part of the way from standing to dozing: every bone turned that share of the way, the hips that share of the way down
+      if (action) action.stop();
+      const t = (k + 1) / (n + 1), ease = t * t * (3 - 2 * t);
+      reset(); POSES.idle(bones, 0);
+      const stood = Object.values(bones).map((b) => b.quaternion.clone());
+      reset(); POSES.doze(bones, 0);
+      Object.values(bones).forEach((b, i) => { b.quaternion.copy(stood[i].slerp(b.quaternion, ease)); });
+      root.position.y -= (hipsRest.y - knee - 0.02) * ease;
     } else {
       if (action) action.stop();
       reset();
@@ -88,6 +98,7 @@ export async function bake({ url, id, height = null, colours = 16, sizes = SIZES
       // seated: the hips come down to where the knees were
       if (name === "sit" || name === "doze") root.position.y -= hipsRest.y - knee - 0.02;
     }
+    if (head !== 1 && bones.head) bones.head.scale.setScalar(head);   // a slightly bigger head and cap: what he is known by at 40 pixels
     root.updateMatrixWorld(true);
   };
 
@@ -231,6 +242,7 @@ export class Walker {
 }
 
 const FACE = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+const SETTLE_S = 0.7;   // how long sitting down takes, and getting up
 
 /** An occupant going about their day. `step(seconds)` moves the clock on and him with it. */
 export class Sim {
@@ -251,7 +263,7 @@ export class Sim {
     const at = spotOf(this.level, this.day.stops[this.stop].at);
     this.floor = at.floor; this.xz = [...at.at]; this.trip = null; this.walked = 0; this.since = 0;
     this.facing = FACE[this.day.stops[this.stop].face || "S"];
-    this.arrived = true;
+    this.arrived = true; this.phase = null; this.seated = !!this.day.stops[this.stop].seat;
   }
 
   step(seconds) {
@@ -259,6 +271,14 @@ export class Sim {
     this.since += seconds;
     if (this.hour >= this.day.to) { this.hour = this.day.from; }
     const want = this.stopAt(this.hour);
+    // sitting down and getting up take a moment each: he does not leave a chair in one frame
+    if (this.phase) {
+      this.phase.t += seconds / SETTLE_S;
+      if (this.phase.t < 1) return;
+      this.seated = this.phase.kind === "down";
+      this.phase = null; this.since = 0;
+    }
+    if (want !== this.stop && this.seated) { this.phase = { kind: "up", t: 0, stop: this.day.stops[this.stop] }; this.seated = false; return; }
     if (want !== this.stop) {
       this.stop = want;
       const to = spotOf(this.level, this.day.stops[want].at);
@@ -269,7 +289,11 @@ export class Sim {
     let left = this.arrived ? 0 : this.speed * seconds;
     while (left > 0 && this.trip) {
       const leg = this.trip[this.leg];
-      if (!leg) { this.trip = null; this.arrived = true; this.since = 0; this.facing = FACE[this.day.stops[this.stop].face || "S"]; break; }
+      if (!leg) {
+        this.trip = null; this.arrived = true; this.since = 0; this.facing = FACE[this.day.stops[this.stop].face || "S"];
+        if (this.day.stops[this.stop].seat) this.phase = { kind: "down", t: 0, stop: this.day.stops[this.stop] };
+        break;
+      }
       if (leg.stair) {
         const a = leg.up ? leg.stair.foot : leg.stair.head, b = leg.up ? leg.stair.head : leg.stair.foot, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const go = Math.min(left * 0.6, len - this.along);
@@ -300,12 +324,19 @@ export class Sim {
   /** Where he is and how he is drawn, now. */
   state() {
     const stop = this.day.stops[this.stop], walking = !this.arrived;
-    let xz = this.xz, lift = this.onStair ? this.lift : 0, floor = this.floor;
-    if (!walking && stop.seat) { const seat = spotOf(this.level, stop.seat); xz = seat.at; lift = stop.seat.h || 0; }
+    let xz = this.xz, lift = this.onStair ? this.lift : 0, floor = this.floor, settling = null;
+    if (this.phase && this.meta.anims.settle) {
+      // between standing by the chair and sitting in it: the same share of the way across, and that frame of the way down
+      const seat = spotOf(this.level, this.phase.stop.seat), stood = spotOf(this.level, this.phase.stop.at);
+      const t = this.phase.kind === "down" ? this.phase.t : 1 - this.phase.t;
+      xz = [stood.at[0] + (seat.at[0] - stood.at[0]) * t, stood.at[1] + (seat.at[1] - stood.at[1]) * t]; lift = (this.phase.stop.seat.h || 0) * t;
+      settling = Math.max(0, Math.min(this.meta.anims.settle.frames - 1, Math.floor(t * this.meta.anims.settle.frames)));
+      this.facing = FACE[this.phase.stop.face || "S"];
+    } else if (!walking && stop.seat && this.seated) { const seat = spotOf(this.level, stop.seat); xz = seat.at; lift = stop.seat.h || 0; }
     const base = floor === 0 ? groundAt(this.level, xz[0], xz[1]) : this.floorZ(floor);
-    const anims = this.meta.anims, anim = walking ? "walk" : anims[stop.pose] ? stop.pose : "idle";
+    const anims = this.meta.anims, anim = settling !== null ? "settle" : walking ? "walk" : stop.seat && !this.seated ? "idle" : anims[stop.pose] ? stop.pose : "idle";
     const a = anims[anim];
-    const frame = walking ? Math.floor((this.walked / this.stride) * a.frames) % a.frames : Math.floor(this.since / (a.seconds / a.frames)) % a.frames;
+    const frame = settling !== null ? settling : walking ? Math.floor((this.walked / this.stride) * a.frames) % a.frames : Math.floor(this.since / (a.seconds / a.frames)) % a.frames;
     return { pos: [xz[0], base + lift, xz[1]], floor: this.onStair && this.upper ? this.onStair.floors[1] : floor, walking, anim, frame, facing: this.facing, stop, hour: this.hour,
       says: walking ? { going: true, title: stop.label } : { going: false, title: stop.moodlet?.title || stop.label, why: stop.moodlet?.why, need: stop.moodlet?.need, score: stop.moodlet?.score } };
   }

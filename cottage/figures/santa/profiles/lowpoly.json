@@ -1,5 +1,5 @@
 {
-  "raw_triangles": 287326,
+  "raw_triangles": 290193,
   "triangles": 3000,
   "vertices": 1502,
   "picture": [
@@ -9,9 +9,9 @@
   "colours": 16,
   "yaw": 0.0,
   "size": [
-    1.6284,
-    0.6537,
+    1.7815,
+    0.6063,
     1.78
   ],
-  "bytes": 116076
+  "bytes": 114380
 }
