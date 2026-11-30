@@ -1,0 +1,215 @@
+{
+  "round": 3,
+  "title": "Golf through history",
+  "short": "History golf",
+  "made": "2026-11-29",
+  "cover": "img/g-stonehenge-postcard.jpg",
+  "intro": "Your idea: golfing through major moments of history. The design frame is one moment, many flavours. The golf swing never changes; each hole is the flavour. A hole's layout and hazards come from what happened there, so playing the hole is how you feel the moment. Here are eight holes, each with a postcard (the dream of the hole) and a gameplay view (the toy: the camera behind the ball). They are drawn in the manner you kept in round 1, the ninja on the roof and the pirate in the beer garden: a storybook picture, a thinner line, a real sky, warm light. The golfer is the villager and the caddie is the troll, drawn from their renders. Every hole has one true fact for its plaque, hedged where historians are unsure. All of it is a proposal: nothing is built and nothing is canon. Costs are rough guesses.",
+  "next": "The next round takes the holes you kept and lays one out properly: a plan of the hole, its pars and hazards, and what it would take to make it playable.",
+  "sections": [
+    {
+      "id": "course",
+      "title": "The course",
+      "short": "The course",
+      "lede": "Where the course lives, and how it stays inside the one world.",
+      "options": [
+        {
+          "id": "g-course",
+          "name": "The diorama course in town",
+          "line": "A canon-friendly way to do it: a museum crazy-golf course on the town lawn. Each hole is a diorama of a moment in time on a plinth with a brass plaque. Nobody travels in time; you step into a model.",
+          "pictures": [
+            {"file": "img/g-course.jpg", "caption": "The course on the lawn. The pirate is buying a tee time here, from a ticket seller Codex made up; the troll is the caddie; two plinths at the back are still grey blocks.", "prompt": "img/g-course.prompt", "shown": "the pirate's and troll's renders, and round 1's pirate picture for its manner"}
+          ],
+          "play": {
+            "does": "You buy a tee time, pick a plinth, and play its hole with a caddie who tells you one true thing about the place.",
+            "feels": "A museum visit you can play. The dioramas are small on the lawn and enormous once you're in them.",
+            "back": "A new plinth is unveiled now and then; the two grey ones are a promise. Seasons change a hole's colours and its hazards.",
+            "tech": "The canon already keeps moments as dioramas on a plinth with a brass label. A hole is a set, built the way the standing sets are. The swing is one move for every toon, on the one shared skeleton. The postcard is the dream of the hole; the hole you play is the toy.",
+            "made": "Everything ahead of time, by us: the hole, its postcard and the swing. On the phone: the swing's timing, the ball's flight and the wind. Nothing is generated while you play.",
+            "cost": "No running cost per player. Each hole is about a set's worth of work, plus a few set pieces through the pipeline at a few dollars each, as a guess. The history must be checked by a person for every plaque.",
+            "canon": "Yes, three: is there a diorama course in town, and where; who is the caddie (the troll here, as a stand-in: he likes things done properly); and whether Elsewhere Travel, itself only a proposal, sells the tee times."
+          }
+        }
+      ]
+    },
+    {
+      "id": "holes",
+      "title": "Eight holes",
+      "short": "The holes",
+      "layout": "frames",
+      "lede": "For each hole: the postcard, the view you play from, and the plaque. The toons are visitors. People of the period, where they appear at all, are small, distant and at their ordinary work. There are no wars, conquests or politics on this course.",
+      "options": [
+        {
+          "id": "g-rice",
+          "name": "The first rice fields",
+          "line": "The lower Yangtze, about 9,000 years ago. Your example, and the hole that shows the idea best.",
+          "came": "Lovely, and the season swap works: the same place, flooded then gold. But the fields are drawn far tidier than the evidence supports. Neat banked paddies with shoots in rows are thousands of years later than this; the first rice growers tended wet ground by the reeds. A built hole should look wilder. The harvest picture was drawn twice: the first try put the distant harvesters in conical hats, which nobody can vouch for at this date, so I had it drawn again with the fields empty.",
+          "pictures": [
+            {"file": "img/g-rice-postcard.jpg", "caption": "The postcard, at planting time.", "prompt": "img/g-rice-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-rice-harvest.jpg", "caption": "The same postcard at harvest. Only the season changed.", "prompt": "img/g-rice-harvest.prompt", "shown": "the two renders and the planting postcard"},
+            {"file": "img/g-rice-play.jpg", "caption": "As played: the banks are the fairway, the paddies the water.", "prompt": "img/g-rice-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "People living by the lower Yangtze River were gathering wild rice, and beginning to grow it, around 9,000 to 10,000 years ago. Turning it into the crop we know took thousands of years more.",
+            "moment": "Rice becoming a crop in the wetlands of what is now eastern China. The oldest paddy fields found so far are a few thousand years younger than the first signs of rice growing, and hillside terraces came much later still, so this hole is drawn as low wet fields, not terraces.",
+            "hole": "You play along the narrow earth banks between flooded fields. The water is the hazard and the banks are thin, so it is a hole of short, careful shots. At planting the fields are flooded and every miss is wet. At harvest they are drained and golden: a miss is playable, but the tall rice hides your ball.",
+            "swing": "Unchanged. The same swing as every hole; only where it's safe to land differs.",
+            "tech": "A flat set with water and a few thatched houses. The two seasons are one hole with two palettes and a flag for \"water or rough\".",
+            "made": "Ahead of time. The season can follow the real calendar.",
+            "cost": "Low for a hole: it is nearly flat, and its set pieces are few. The season swap is close to free.",
+            "canon": "Only the course itself. The plaque wording should be checked by someone who knows the archaeology."
+          }
+        },
+        {
+          "id": "g-stonehenge",
+          "name": "Midsummer at the stones",
+          "line": "Stonehenge, about 4,500 years ago, at sunrise on the longest day. The sun gives you your line.",
+          "came": "The clearest hole of the eight: you can see how to play it without a word. The stones are drawn as a complete ring with every lintel in place. That is the usual reconstruction, though whether the ring was ever fully finished is still debated.",
+          "pictures": [
+            {"file": "img/g-stonehenge-postcard.jpg", "caption": "The postcard: the sun in the gap, and a path of light to the tee.", "prompt": "img/g-stonehenge-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-stonehenge-play.jpg", "caption": "As played: aim down the light.", "prompt": "img/g-stonehenge-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "The great stone circle at Stonehenge was raised about 4,500 years ago. It is lined up with the sunrise on the longest day of the year and the sunset on the shortest.",
+            "moment": "Midsummer sunrise at the newly finished circle. What its builders did there, and why, is not known for certain; the alignment is.",
+            "hole": "The tee shot goes through a gap between the stones, straight at the rising sun. The path of light on the grass is the fairway; the stones and their shadows are what you must miss. The sun climbs as you play, so the line is easiest on your first shot.",
+            "swing": "Unchanged. The stones only narrow where it can go.",
+            "tech": "A set of about thirty big simple stones on open grass: shapes the pipeline makes well. The sun is one light on a slow path.",
+            "made": "Ahead of time. It could open only around the real midsummer, which would tie it to the arcade's Midsummer game.",
+            "cost": "Low. Big rigid shapes, no water, no figures.",
+            "canon": "Only the course itself, and whether it shares a day with the arcade's Midsummer game."
+          }
+        },
+        {
+          "id": "g-nile",
+          "name": "The Nile in flood",
+          "line": "Egypt, about 4,500 years ago, in flood season, with a pyramid going up in the distance. The fairway changes with the river.",
+          "pictures": [
+            {"file": "img/g-nile-postcard.jpg", "caption": "The postcard: islands in the floodwater, and the ramp far off.", "prompt": "img/g-nile-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-nile-play.jpg", "caption": "As played: island to island.", "prompt": "img/g-nile-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "Every summer the Nile rose and spread over its banks, and left behind the dark soil that Egypt's farms grew from. The great pyramids at Giza were built about 4,500 years ago by crews of workers who lived in a town beside the site.",
+            "moment": "The yearly flood, with the pyramid builders at work far off. How the stones were raised is still argued over; ramps of some kind are the usual answer, and one is drawn here in the distance, not as a certainty.",
+            "hole": "In flood, the hole is a chain of islands and causeways: you hop the ball across. When the water goes down, the same hole is one broad green fairway of new fields, wide and forgiving. The same hole is hard for part of the year and gentle for the rest.",
+            "swing": "Unchanged. The river decides how much land there is to hit.",
+            "tech": "One set with a water level that moves. The pyramid and ramp are a painted backdrop, as the standing sets already have.",
+            "made": "Ahead of time. The water level can follow the calendar.",
+            "cost": "Low to moderate. A moving waterline needs the hole checked at each level.",
+            "canon": "Only the course itself. The distant workers should stay small and plain: ordinary people at work."
+          }
+        },
+        {
+          "id": "g-wayfinding",
+          "name": "Wayfinding by the stars",
+          "line": "A Pacific lagoon at dusk, about a thousand years ago. Island-hopping par-3s, and a star to aim at.",
+          "came": "The star over the flag is there in both views and does its job. The canoes are a general impression of a double-hulled voyaging canoe, not any one island group's, and would need proper reference before anything is built.",
+          "pictures": [
+            {"file": "img/g-wayfinding-postcard.jpg", "caption": "The postcard: three islands, the first stars, a voyaging canoe on the beach.", "prompt": "img/g-wayfinding-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-wayfinding-play.jpg", "caption": "As played: the star over the flag is your line.", "prompt": "img/g-wayfinding-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "Polynesian navigators crossed thousands of miles of open ocean in double-hulled canoes with no instruments. They steered by where the stars rise and set, and by the swells, the winds and the birds.",
+            "moment": "The age of the long Pacific voyages. Exactly when each island group was reached is still being worked out; roughly a thousand years ago for the eastern Pacific is a common estimate.",
+            "hole": "Three short holes over water, island to island. At dusk you can't see the far green well, so you aim the way a navigator would: at the star that stands over it. As the evening goes on that star sets and the next one rises in its place, and your mark moves.",
+            "swing": "Unchanged. What changes is what you aim at.",
+            "tech": "Three small island sets and a sky. The stars are a painted dome that turns slowly.",
+            "made": "Ahead of time.",
+            "cost": "Low. Small islands, water, one canoe.",
+            "canon": "Only the course itself. This is a living tradition, taught and sailed today, so the plaque and the canoe should be checked with care."
+          }
+        },
+        {
+          "id": "g-caravanserai",
+          "name": "The caravanserai",
+          "line": "A desert trade road in Central Asia, about a thousand years ago. One very long hole over the dunes, to an inn at evening.",
+          "pictures": [
+            {"file": "img/g-caravanserai-postcard.jpg", "caption": "The postcard: a ribbon of firm ground through the dunes, lamps being lit at the gate.", "prompt": "img/g-caravanserai-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-caravanserai-play.jpg", "caption": "As played: a long way to go.", "prompt": "img/g-caravanserai-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "Caravanserais were walled inns along the trade roads of Asia, often about a day's journey apart, where merchants and their animals could rest safely for the night.",
+            "moment": "Evening on one of the roads later called the Silk Road, a name given to them only in the 1800s. It was many roads, carrying far more than silk.",
+            "hole": "The long hole: a par 5. A day's journey is the point, so the green starts out of sight and the inn's gate grows slowly as you go. Sand is everywhere off the firm ribbon of road. The reward at the end is arrival: the lamps, the courtyard, the rest.",
+            "swing": "Unchanged. There are just more of them.",
+            "tech": "Dunes are smooth shapes; the inn is one building, made like a standing set. The resting caravan is a few still figures.",
+            "made": "Ahead of time.",
+            "cost": "Moderate, for the length: a long hole is a lot of ground to make look good.",
+            "canon": "Only the course itself. It rhymes with the inn idea from round 2: both are about arriving."
+          }
+        },
+        {
+          "id": "g-inca",
+          "name": "The terraces",
+          "line": "The Andes, about 550 years ago. A hole that climbs a mountain one step at a time.",
+          "pictures": [
+            {"file": "img/g-inca-postcard.jpg", "caption": "The postcard: a staircase of green, clouds below the peaks.", "prompt": "img/g-inca-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-inca-play.jpg", "caption": "As played: every terrace is a landing, every wall a step.", "prompt": "img/g-inca-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "In the 1400s the Inca built farming terraces up the steep sides of the Andes. Each has a fitted stone wall, with layers of stone, gravel and soil behind it so that heavy rain drains away and the hillside holds.",
+            "moment": "A mountainside of working farm terraces in the time of the Inca.",
+            "hole": "The only way is up. Each terrace is a narrow shelf to land on and each wall is a step you must clear. Fall short and the ball rolls back down to the terrace below. It is the hole that teaches you to judge height.",
+            "swing": "Unchanged. The ground is what's tilted.",
+            "tech": "Stepped shelves and walls are rigid, simple shapes: easy for the pipeline. The mountains behind are a painted backdrop.",
+            "made": "Ahead of time.",
+            "cost": "Low to moderate. A ball rolling back down steps needs careful tuning to be fun, not cruel.",
+            "canon": "Only the course itself."
+          }
+        },
+        {
+          "id": "g-press",
+          "name": "The printing press",
+          "line": "A workshop in a German town, about 1450. The crazy-golf hole: the ball goes through the press.",
+          "came": "The most toy-like hole, and the one that looks most like something we could build. The gameplay view shows a full backswing; in play this is a putt.",
+          "pictures": [
+            {"file": "img/g-press-postcard.jpg", "caption": "The postcard: felt along the floorboards, up a ramp and through the press.", "prompt": "img/g-press-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-press-play.jpg", "caption": "As played: a putt, timed to the press.", "prompt": "img/g-press-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "Around 1450 in Mainz, Johannes Gutenberg began printing with movable metal type on a wooden press, and books became far quicker to make. Movable type had been invented in China some four hundred years earlier, and books were being printed from metal type in Korea by the 1370s.",
+            "moment": "A printing workshop in its first years. No particular person is shown.",
+            "hole": "A putting hole indoors. The press comes down and lifts again in a steady rhythm, and your ball has to roll through while it is open. Time it well and the ball comes out the far side; a sheet on the line overhead then shows a little picture of your shot.",
+            "swing": "Unchanged. It is the same swing, played softly as a putt; the press only asks you to choose your moment.",
+            "tech": "One room and one moving part. The press is a hard, jointed wooden machine: exactly the kind of object our pipeline is good at.",
+            "made": "Ahead of time.",
+            "cost": "Low. The smallest hole on the course, and the best one to build first as a test.",
+            "canon": "Only the course itself. A workshop full of printed sheets with no readable words on them needs a rule for how writing is shown in the game."
+          }
+        },
+        {
+          "id": "g-flight",
+          "name": "The first flight",
+          "line": "Windy dunes in North Carolina, a December morning in 1903. The wind is the hazard.",
+          "came": "The wind reads well in the grass and the flag. Two things are off. I asked for nobody near the flyer, and Codex drew its pilot and a few tiny figures by the shed. And the postcard has it flying far too high: the real first flight stayed about as high as a ceiling.",
+          "pictures": [
+            {"file": "img/g-flight-postcard.jpg", "caption": "The postcard: sand streaming off the dunes, and the flyer just leaving its rail.", "prompt": "img/g-flight-postcard.prompt", "shown": "the villager's and troll's renders, and round 1's pirate picture for its manner"},
+            {"file": "img/g-flight-play.jpg", "caption": "As played: the grass and the flag show you the wind.", "prompt": "img/g-flight-play.prompt", "shown": "the villager's render and the postcard"}
+          ],
+          "play": {
+            "plaque": "On 17 December 1903, on the dunes near Kitty Hawk, North Carolina, a powered aeroplane flew for the first time. The first flight lasted 12 seconds and covered 120 feet. The place was chosen for its steady wind and soft sand.",
+            "moment": "The morning of the first powered flight. The flyer is shown; its builders are not.",
+            "hole": "The same wind that lifted the flyer pushes your ball. You read it from the bent grass and the flag and aim off to allow for it. A marker in the sand 120 feet from the tee shows how far the first flight went: your first job is to hit the ball further than that.",
+            "swing": "Unchanged. The wind bends what the swing sends.",
+            "tech": "Dunes and one frail machine. Wind is a number that pushes the ball and leans the grass. The flyer itself has thin struts and wires, which our pipeline handles badly, so it would be a painted backdrop or a simplified model.",
+            "made": "Ahead of time. The wind can be different each day.",
+            "cost": "Low for the hole. The flyer is the one awkward object.",
+            "canon": "Only the course itself."
+          }
+        },
+        {
+          "id": "g-more",
+          "name": "Not drawn yet",
+          "line": "Two holes from the list that I left out to stay near twenty pictures. Say if you want them next.",
+          "verdict": false,
+          "ask": "Which of these next? And which moments are missing from the course?",
+          "play": {
+            "moment": "The Atlantic crossing, May 1927: the first solo flight across the ocean, a hundred years ago in 2027. And the Moon landing, July 1969.",
+            "hole": "The Atlantic: one enormous drive toward a green you can't see, over nothing but water, as a topical hole for the centenary, with the pilot not named. The Moon: low gravity, so the same swing sends the ball six times as far and it hangs in the sky; it could cross over with the arcade's moonshot game.",
+            "swing": "Unchanged in both. The Moon is the purest test of the idea: nothing differs but the world."
+          }
+        }
+      ]
+    }
+  ]
+}

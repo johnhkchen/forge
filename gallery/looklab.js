@@ -78,10 +78,14 @@ export function lookLabPage({ lab, wanted, h }) {
     h("dl", {}, list.flatMap((r) => [h("dt", {}, r.rule), h("dd", {}, r.why)]))) : null);
 
   // An experience vignette's caption: what the player does and feels, why they come back, and what it would take.
-  const PLAY_WORDS = [["does", "What you do"], ["feels", "How it feels"], ["back", "Why you come back"], ["tech", "What it runs on"],
+  // (a golf hole of round 3 has the moment, its plaque, how the history becomes the hole, and the check that the swing is unchanged)
+  const PLAY_WORDS = [["moment", "The moment"], ["hole", "How it becomes the hole"], ["swing", "The swing"],
+    ["does", "What you do"], ["feels", "How it feels"], ["back", "Why you come back"], ["tech", "What it runs on"],
     ["made", "When things get made"], ["cost", "Cost and how hard"], ["canon", "A story decision?"]];
-  const experience = (play) => (play ? h("dl", { class: "looklab-play" },
-    PLAY_WORDS.filter(([key]) => play[key]).flatMap(([key, word]) => [h("dt", {}, word), h("dd", {}, play[key])])) : null);
+  const experience = (play) => (play ? h("div", { class: "looklab-caption" },
+    play.plaque ? h("blockquote", { class: "looklab-plaque" }, h("span", {}, "On the plaque"), play.plaque) : null,
+    h("dl", { class: "looklab-play" },
+      PLAY_WORDS.filter(([key]) => play[key]).flatMap(([key, word]) => [h("dt", {}, word), h("dd", {}, play[key])]))) : null);
 
   const answerBox = (option) => {
     const s = state.get(option.id);
