@@ -1,0 +1,48 @@
+/* Cottage: a level of the dollhouse game (gallery/cottage.js). */
+.cottage-page h1 { margin: 4px 0 6px; }
+.cottage-lede { margin: 0 0 14px; color: var(--clay-ink-soft); max-width: 60ch; }
+.cottage-stage { padding: 8px; }
+.cottage-stage .cottage-pane { aspect-ratio: auto; height: min(62vh, 640px); background: #2a2c4e; display: grid; place-items: center; cursor: grab; touch-action: pan-y; }
+/* the picture is drawn small and shown at a whole number of screen pixels to each: square pixels, never smoothed */
+.cottage-pane canvas.cottage-canvas { width: var(--cw, 100%) !important; height: var(--ch, 100%) !important; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: pan-y; }
+.cottage-controls { margin: 10px 0 4px; display: grid; gap: 2px; }
+.cottage-row { align-items: center; padding: 4px 4px 6px; }
+.cottage-row .row-label { flex: none; min-width: 4.6em; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--clay-ink-soft); }
+.cottage-row .chip { flex: none; }
+.cottage-view { flex: none; min-width: 11.5em; text-align: center; font-weight: 600; }
+.cottage-dusk { flex: 1 1 140px; min-width: 120px; max-width: 420px; accent-color: #d9a441; height: 32px; }
+.cottage-clock { flex: none; font-variant-numeric: tabular-nums; color: var(--clay-ink-soft); font-size: 0.9rem; }
+.cottage-verdict { padding: 12px 14px; margin: 8px 0 4px; overflow-x: auto; }
+.cottage-line { margin: 0 0 8px; font-weight: 700; }
+.cottage-line.ok { color: #2f6f4a; }
+.cottage-line.no { color: #a8473c; }
+.cottage-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cottage-table th { text-align: left; font-weight: 600; padding: 4px 10px 4px 0; }
+.cottage-table td { padding: 4px 10px 4px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cottage-table tr.no td, .cottage-table tr.no th { color: #a8473c; }
+.cottage-table td:nth-child(3), .cottage-table td:nth-child(4) { color: var(--clay-ink-soft); }
+.cottage-about h2 { margin: 22px 0 8px; }
+.cottage-who { padding: 12px 16px; margin: 0 0 12px; }
+.cottage-who h3 { margin: 0 0 4px; }
+.cottage-who p { margin: 0 0 6px; }
+.cottage-who ul { margin: 0 0 6px; padding-left: 1.2em; }
+.cottage-like { color: var(--clay-ink-soft); }
+@media (max-width: 720px) {
+  .cottage-stage .cottage-pane { height: 58vh; }
+  .cottage-view { min-width: 9.5em; font-size: 0.92rem; }
+  .cottage-table th { font-weight: 500; }
+}
+.cottage-note { margin: 8px 0 0; color: var(--clay-ink-soft); font-size: 0.85rem; }
+.cottage-table td:last-child { white-space: normal; }
+.cottage-way { display: grid; gap: 1px; padding: 6px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.cottage-way span { font-variant-numeric: tabular-nums; }
+.cottage-way small { color: var(--clay-ink-soft); }
+.cottage-roles { border-top: 1px solid rgba(0, 0, 0, 0.06); margin-top: 8px; padding-top: 8px; font-size: 0.92rem; }
+.cottage-bubble { position: absolute; left: 0; top: 0; max-width: 190px; padding: 5px 9px 6px; border-radius: 10px; background: #fffaf0; color: #3a302c; box-shadow: 0 2px 0 rgba(40, 30, 50, 0.35); font-size: 0.78rem; line-height: 1.25; pointer-events: none; display: grid; gap: 1px; text-align: center; z-index: 2; }
+.cottage-bubble[hidden] { display: none; }
+.cottage-bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.cottage-bubble strong { font-weight: 700; white-space: nowrap; }
+.cottage-bubble small { color: #6b5d55; font-size: 0.7rem; }
+.cottage-bubble.going { background: #eef1f8; padding: 3px 8px 4px; }
+.cottage-bubble.glad strong { color: #2f6f4a; }
+.cottage-bubble.sorry strong { color: #a8473c; }

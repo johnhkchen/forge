@@ -1,0 +1,60 @@
+
+colour difference from raw TRELLIS (Lab)
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                     0.0      3.72       2.5     14.28      10.7     10.92       9.0     11.06      8.74
+figurine-shelf               0.0     11.23      7.11     11.56      7.11      6.97      6.97      7.78      7.78
+fireplace                    0.0       3.3      1.97      13.0     11.14     10.19     10.88      9.11     11.05
+mrs-claus-standing           0.0      6.49      4.82     19.46      7.86       8.0      8.08      8.12      7.81
+santa-in-armchair            0.0      6.76      4.08     19.35     14.42     14.45      14.0     14.91      14.1
+sleigh                       0.0      4.05      3.42     10.74     11.45     11.38      7.94     11.51      8.63
+mean                        0.00      5.92      3.98     14.73     10.45     10.32      9.48     10.42      9.69
+
+colour difference from the Codex picture (Lab)
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                   19.83     19.95     19.82     15.32     11.44     11.47      8.84     11.57      9.48
+figurine-shelf             36.53     34.84     36.19     38.95     36.19     35.99     35.99     35.89     35.89
+fireplace                  20.54     20.88      20.7     22.11     14.24     14.16      6.44     14.55      7.82
+mrs-claus-standing         14.47     17.27     14.75     27.76      9.51      9.43      7.16       9.8      7.58
+santa-in-armchair          25.03     26.11     24.67     22.06     14.51     14.55      9.87     14.58     12.03
+sleigh                     22.47     22.45     22.41     14.31     14.68     14.74      6.15     14.71      6.58
+mean                       23.14     23.58     23.09     23.42     16.76     16.72     12.41     16.85     13.23
+
+speckle at game size (%)
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                    2.49      3.15       2.5      2.41      1.21      2.32       6.4      3.06      5.29
+figurine-shelf             24.53     12.43      13.0     14.34      13.0     13.58     13.58     13.19     13.19
+fireplace                   2.41      3.14      3.14      5.71      2.41      2.51       4.5      2.83      4.76
+mrs-claus-standing          7.43      6.43      2.85      4.01      3.16       3.8      5.27      3.69       5.8
+santa-in-armchair           7.03      8.65      5.68      7.41      4.74       4.4     10.82      5.48     10.03
+sleigh                      1.69       2.5      0.95      1.01      1.08      0.95       2.5      0.98       2.5
+mean                        7.60      6.05      4.69      5.82      4.27      4.59      7.18      4.87      6.93
+
+edge step, close up (Lab)
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                     8.4       9.4       9.4       8.7       8.1       8.1       8.9       8.6       9.0
+figurine-shelf              11.4      13.3      13.6      13.4      13.6      13.6      13.6      14.3      14.3
+fireplace                    9.4      10.1       9.3      10.6      12.6      11.7      10.2      10.4      11.3
+mrs-claus-standing          10.4      11.7      12.0      11.3      11.8      12.5      10.5      12.7      10.4
+santa-in-armchair            9.4      10.6      10.9      11.7      10.6      10.6      10.3      10.9      10.3
+sleigh                      12.0      13.3      13.9      13.3      13.4      13.2      11.1      13.6      11.3
+mean                       10.17     11.40     11.52     11.50     11.68     11.62     10.77     11.75     11.10
+
+picture in memory (MB)
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                  33.554     0.037     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+figurine-shelf            33.554     0.016     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+fireplace                 33.554     0.037     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+mrs-claus-standing        33.554     0.037     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+santa-in-armchair         33.554     0.066     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+sleigh                    33.554     0.037     0.262     0.262     0.262     0.262     0.262     0.066     0.066
+mean                       33.55      0.04      0.26      0.26      0.26      0.26      0.26      0.07      0.07
+
+pieces of the unwrap
+piece                        raw   current     A-big   B-shift C-palette   D-fills E-picture    F-plan G-plan-pi
+armchair                                          97        97        97        78        78        78        78
+figurine-shelf                                    83        83        83        63        63        63        63
+fireplace                                         46        46        46        52        52        52        52
+mrs-claus-standing                               178       178       178       183       183       183       183
+santa-in-armchair                                289       289       289       302       302       302       302
+sleigh                                            86        86        86        83        83        83        83
+mean                                          129.83    129.83    129.83    126.83    126.83    126.83    126.83

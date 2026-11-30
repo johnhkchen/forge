@@ -731,3 +731,50 @@ forge-addon:
 # Remove the Forge tools from Blender
 forge-addon-remove:
     rm -rf "{{blender_startup}}/forge_tools.py" "{{blender_startup}}/forge_tools"
+
+# The cottage (a level of the dollhouse game, #/cottage/santa). Free: check the level file, then open the page in a headless phone.
+cottage-check port="8065":
+    node scripts/cottage/test_level.mjs
+    node scripts/cottage/test_level.mjs showroom
+    node scripts/catalogue/test_catalogue.mjs
+    python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
+    python3 scripts/cottage/sweep.py --port {{port}} --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level showroom --check
+
+# Free: the layering sweep on its own (every view, cutaway and hour, and Santa at every stop), keeping the pictures.
+cottage-sweep out="evidence/cottage/sweep" port="8065":
+    python3 scripts/cottage/sweep.py --port {{port}} --out {{out}} --check
+
+# Free: the resort's shared catalogue and the showroom level, made again from the rooms branch's engine data and this repo's art table.
+catalogue-build:
+    node scripts/catalogue/build.mjs
+    node scripts/catalogue/test_catalogue.mjs
+
+# Free: draw the cottage's pictures with Codex (every one not drawn yet), and keep small copies for git.
+cottage-draw *names:
+    python3 scripts/cottage/draw.py {{ if names == "" { "--all" } else { names } }}
+    python3 scripts/cottage/sheet.py
+
+# What the cottage's TRELLIS.2 jobs would cost. Sends nothing.
+cottage-plan *names:
+    python3 scripts/cottage/meshes.py plan {{names}}
+
+# PAID: one TRELLIS.2 job for each named picture (the cap is in scripts/cottage/meshes.py). Then `just cottage-clean`.
+cottage-trellis +names:
+    python3 scripts/cottage/meshes.py trellis --env "{{justfile_directory()}}/.env" {{names}}
+
+# Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
+cottage-clean *names:
+    python3 scripts/cottage/meshes.py clean {{names}}
+
+# Free: a T-pose figure's raw mesh (cottage/raw/<name>-sheet/mesh.glb) cleaned, given the pipeline's skeleton and walk in a background Blender, and baked into a sprite sheet (needs the gallery on the port).
+cottage-figure name height="1.78" lift="1" port="8065":
+    mkdir -p cottage/figures/{{name}}/profiles
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/clean.py -- cottage/raw/{{name}}-sheet/mesh.glb cottage/figures/{{name}}/profiles/lowpoly.glb --tris 3000 --tex 256 --bake 1024 --colours 16 --height {{height}} --picture cottage/pictures/{{name}}-sheet.png --palette-from-picture --project-min 0.8 2>&1 | grep -E '^CLEAN|Error|Traceback'
+    "{{blender_bin}}" -b --factory-startup --python-exit-code 1 -P scripts/cottage/rig_figure.py -- cottage/figures/{{name}}/profiles/lowpoly.glb cottage/figures/{{name}}/{{name}}-walk.glb 2>&1 | grep -E '^RIGGED|Error|Traceback'
+    python3 scripts/cottage/bake_sprites.py {{name}} cottage/figures/{{name}}/{{name}}-walk.glb --height {{height}} --lift {{lift}} --port {{port}}
+
+# Free: the texture lab. Each piece baked several ways from its raw mesh, pictured beside the raw and measured (evidence/cottage/lab/).
+cottage-lab +pieces:
+    python3 scripts/cottage/lab.py {{pieces}}
+    python3 scripts/cottage/lab.py --table

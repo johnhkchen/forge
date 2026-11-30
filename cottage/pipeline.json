@@ -1,0 +1,186 @@
+{
+ "about": "How each piece is made by scripts/cottage/clean.py. `tris`: triangles. `tex`: the side of its square picture in pixels, brought down by majority from a `bake` that many pixels a side. `colours`: its palette. `unwrap`: faces within that many degrees of one direction share a piece of the unwrap. `mode`: passes of the clean-fill filter. `match_picture`: each colour region takes the colour the Codex picture has where that region shows (the recipe the texture lab chose: evidence/cottage/lab/). `project`: also lay the picture's own pixels onto the faces that look at its camera (off: it speckles where the picture and the mesh disagree). `voxels`: how fine the skin is (the longest side over that many; 0 for an open shell with no back, which is welded and collapsed as it is). `yaw`: a quarter or half turn by eye. `shape`: quad (the skin smoothed, laid back on the raw, and re-drawn as an even grid of quads: the second round of the lab's choice, a third as many pieces to the unwrap), smooth (smoothed, then collapsed) or lumps (collapsed as it comes; all an open shell can have). `paint`: texture (a small picture) or patches (no picture: the colour regions cut into the mesh, each face one flat colour; about twice the triangles).",
+ "default": {
+  "tris": 1200,
+  "colours": 16,
+  "yaw": 0,
+  "unwrap": 80,
+  "mode": 2,
+  "match_picture": true,
+  "project": false,
+  "shape": "quad",
+  "paint": "texture"
+ },
+ "profiles": {
+  "about": "plan: the dollhouse view, where a metre is at most 32 pixels, so 128 pixels is already several texels to a screen pixel. visit: for stepping inside later, and for anything seen close. A piece may set its own under \"profiles\".",
+  "plan": {
+   "tex": 128,
+   "bake": 1024
+  },
+  "visit": {
+   "tex": 256,
+   "bake": 1024
+  }
+ },
+ "pieces": {
+  "santa-in-armchair": {
+   "tris": 3000,
+   "profiles": {
+    "plan": {
+     "tex": 256
+    }
+   }
+  },
+  "santa-dozing": {
+   "tris": 2000
+  },
+  "mrs-claus-standing": {
+   "tris": 2000,
+   "profiles": {
+    "plan": {
+     "tex": 256
+    }
+   }
+  },
+  "reindeer-standing": {
+   "tris": 1500
+  },
+  "reindeer-resting": {
+   "tris": 1500
+  },
+  "reindeer-eating": {
+   "tris": 1500,
+   "yaw": 180
+  },
+  "pigeonholes": {
+   "yaw": 180,
+   "voxels": 0
+  },
+  "suit-peg": {
+   "voxels": 0
+  },
+  "sleigh": {
+   "tris": 1800
+  },
+  "fireplace": {
+   "tris": 1500
+  },
+  "bed": {
+   "tris": 1500
+  },
+  "armchair": {
+   "tris": 1500
+  },
+  "stable": {
+   "tris": 1500
+  },
+  "pine": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "path-lamp": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "cookie-plate": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "nesting-santa": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "lantern-santa": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "figurine-shelf": {
+   "tris": 800
+  },
+  "snowman": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "footrest": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "lamp-bedside": {
+   "tris": 600
+  },
+  "lamp-desk": {
+   "tris": 600
+  },
+  "lamp-wall": {
+   "tris": 600
+  },
+  "night-light": {
+   "tris": 600
+  },
+  "flowers": {
+   "tris": 600
+  },
+  "blanket": {
+   "tris": 600
+  },
+  "tea-tray": {
+   "tris": 600
+  },
+  "clock": {
+   "tris": 600
+  },
+  "lantern": {
+   "tris": 600
+  },
+  "plant": {
+   "tris": 900,
+   "shape": "quad",
+   "voxels": 56
+  },
+  "folding-screen": {
+   "voxels": 240,
+   "tris": 1400
+  },
+  "resort-floor-lamp": {
+   "tris": 600
+  },
+  "patio-chair": {
+   "voxels": 64
+  }
+ }
+}

@@ -1,0 +1,348 @@
+{
+  "format": "forge-level/1",
+  "id": "santa",
+  "name": "Santa's vacation cottage",
+  "about": "The world's busiest host gets hosted: a small winter compound at the toon resort, the week after the big night.",
+  "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0 (as gallery/rooms-engine.js); every position carries a floor",
+  "grid": 0.125,
+  "catalogue": "../catalogue.json",
+  "site": { "w": 30, "d": 24, "season": "winter" },
+  "time": { "hour": 17.25, "dusk": 0.72 },
+  "motif": { "name": "kettle-sprig stripe", "about": "pale sage stripes, a small copper kettle and a sprig of mint" },
+
+  "floors": [
+    { "index": 0, "z": 0, "name": "Ground" },
+    { "index": 1, "z": 2.75, "name": "Loft" }
+  ],
+
+  "buildings": [
+    { "id": "cottage", "name": "The cottage", "rooms": ["living", "mudroom", "loft"], "focus": [15.5, 10.5],
+      "roofs": [
+        { "kind": "gable", "ridge": "EW", "over": [12, 8, 18, 12.5], "eaves": 3.65, "rise": 2.0, "overhang": 0.35 },
+        { "kind": "shed", "falls": "E", "over": [18.125, 9, 20.5, 12.5], "eaves": 2.3, "rise": 0.8, "overhang": 0.3 }
+      ],
+      "chimneys": [{ "x": 14.6, "y": 8.3, "w": 0.75, "d": 0.5, "from": 2.5, "top": 6.3, "smoke": true }] },
+    { "id": "annex", "name": "The chart room and the sorting room", "rooms": ["sorting", "studio"], "focus": [25.5, 6.2],
+      "roofs": [{ "kind": "gable", "ridge": "EW", "over": [21.5, 4, 29.375, 7.75], "eaves": 2.6, "rise": 1.5, "overhang": 0.35 }],
+      "chimneys": [{ "x": 25.3, "y": 4.3, "w": 0.4, "d": 0.4, "from": 2.6, "top": 4.5, "smoke": true }] },
+    { "id": "barn", "name": "The barn", "rooms": ["stable", "workshop"], "focus": [7.5, 16.5],
+      "roofs": [{ "kind": "gable", "ridge": "EW", "over": [2, 14, 12.625, 19], "eaves": 3.0, "rise": 2.1, "overhang": 0.4 }],
+      "chimneys": [{ "x": 7.6, "y": 14.4, "w": 0.4, "d": 0.4, "from": 3.0, "top": 5.2, "smoke": true }] }
+  ],
+
+  "rooms": [
+    { "id": "living", "name": "Living room and kitchen", "kind": "cottage", "floor": 0, "at": [12, 8], "w": 6, "d": 4.5, "ceiling": 2.5,
+      "finish": { "floor": "boards-honey", "wall": "plaster-cream", "outside": "clapboard-sage" },
+      "door": { "wall": "E", "at": 2.9, "width": 0.9, "height": 2.05, "to": "mudroom" },
+      "windows": [
+        { "wall": "N", "at": 4.5, "width": 1.0, "sill": 0.9, "head": 2.05, "looksAt": "the pines", "view": 0.7, "glow": 0.1 },
+        { "wall": "S", "at": 3.55, "width": 1.5, "sill": 1.05, "head": 2.05, "looksAt": "the yard", "view": 0.8, "glow": 0.4, "glowFrom": "the path lamps" },
+        { "wall": "S", "at": 1.1, "width": 1.1, "sill": 0.9, "head": 2.05, "looksAt": "the barn", "view": 0.8, "glow": 0.3 }
+      ],
+      "outlets": [{ "wall": "N", "at": 5.6 }, { "wall": "S", "at": 3.0 }, { "wall": "E", "at": 1.0 }],
+      "temp": [[0, 7, 18], [7, 15, 20], [15, 24, 23]],
+      "site": { "walk": 6, "links": [{ "kind": "stairs", "floors": [0, 1], "stair": "loft-stair" }], "seclusion": 0.9, "about": "the heart of the cottage, by the fire" },
+      "traits": ["A stone fireplace on the north wall", "The loft stair climbs the west wall", "Kitchen under the south window"] },
+
+    { "id": "mudroom", "name": "Mudroom", "kind": "cottage", "floor": 0, "at": [18.125, 9], "w": 2.375, "d": 3.5, "ceiling": 2.3, "shared": ["W"],
+      "finish": { "floor": "tile-slate", "wall": "plaster-cream", "outside": "clapboard-sage" },
+      "door": { "wall": "S", "at": 0.7, "width": 1.0, "height": 2.05, "front": true },
+      "windows": [{ "wall": "E", "at": 0.3, "width": 0.9, "sill": 1.0, "head": 2.0, "looksAt": "the hot tub", "view": 0.6, "glow": 0.2 }],
+      "outlets": [{ "wall": "N", "at": 0.4 }],
+      "site": { "walk": 0, "links": [], "seclusion": 0.6, "about": "the way in: boots, coats and the empty sack stop here" },
+      "traits": ["The front door", "Somewhere for the boots, the red suit and the empty sack"] },
+
+    { "id": "loft", "name": "Loft bedroom", "kind": "cottage", "floor": 1, "at": [12, 8], "w": 6, "d": 4.5, "ceiling": 2.9,
+      "under": { "roof": "gable", "ridge": "EW", "knee": 0.9 },
+      "finish": { "floor": "boards-honey", "wall": "plaster-cream", "outside": "clapboard-sage" },
+      "voids": [{ "x0": 0, "y0": 0.5, "x1": 1.0, "y1": 3.85, "for": "loft-stair" }],
+      "windows": [
+        { "wall": "E", "at": 1.6, "width": 1.25, "sill": 0.8, "head": 1.9, "looksAt": "the sunrise", "view": 0.8, "glow": 0.1 },
+        { "wall": "W", "at": 1.6, "width": 1.25, "sill": 0.8, "head": 1.9, "looksAt": "the paddock", "view": 0.9, "glow": 0.1 }
+      ],
+      "outlets": [{ "wall": "E", "at": 3.6 }, { "wall": "N", "at": 2.0 }],
+      "noise": [{ "name": "the reindeer bells in the paddock", "through": "window", "window": 1, "hours": [[8, 10, 0.2]] }],
+      "temp": [[0, 7, 17], [7, 15, 19], [15, 24, 21]],
+      "site": { "walk": 10, "links": [{ "kind": "stairs", "floors": [0, 1], "stair": "loft-stair" }], "seclusion": 1, "about": "under the roof, up one flight" },
+      "traits": ["Under the gable: full height only down the middle", "East and west windows, both with blackout", "Up one flight of stairs"] },
+
+    { "id": "sorting", "name": "Sorting room", "kind": "annex", "floor": 0, "at": [21.5, 4], "w": 3.25, "d": 3.75, "ceiling": 2.5,
+      "finish": { "floor": "boards-pale", "wall": "plaster-sage", "outside": "clapboard-cream" },
+      "door": { "wall": "S", "at": 1.1, "width": 0.9, "height": 2.05 },
+      "doors": [{ "wall": "E", "at": 1.5, "width": 0.9, "height": 2.05, "to": "studio" }],
+      "windows": [
+        { "wall": "W", "at": 1.5, "width": 1.0, "sill": 0.9, "head": 2.05, "looksAt": "the cottage", "view": 0.6, "glow": 0.3 },
+        { "wall": "S", "at": 2.2, "width": 0.8, "sill": 0.9, "head": 2.05, "looksAt": "the yard", "view": 0.6, "glow": 0.3 }
+      ],
+      "outlets": [{ "wall": "N", "at": 1.6 }],
+      "site": { "walk": 14, "links": [], "seclusion": 0.6, "about": "across the yard: letters and the gift overflow, behind doors that close" },
+      "traits": ["Letters and gift overflow live here, not in the cottage", "Closed cupboards keep it calm"] },
+
+    { "id": "studio", "name": "Mrs. Claus's chart room", "kind": "annex", "floor": 0, "at": [24.875, 4], "w": 4.5, "d": 3.75, "ceiling": 2.6, "shared": ["W"],
+      "finish": { "floor": "boards-pale", "wall": "plaster-teal", "outside": "clapboard-cream" },
+      "door": { "wall": "S", "at": 1.6, "width": 0.9, "height": 2.05 },
+      "windows": [
+        { "wall": "N", "at": 1.9, "width": 1.75, "sill": 0.9, "head": 2.15, "looksAt": "the north sky", "view": 1, "glow": 0.05 },
+        { "wall": "E", "at": 1.0, "width": 1.5, "sill": 0.9, "head": 2.15, "looksAt": "the sunrise over the pines", "view": 0.9, "glow": 0.05 },
+        { "wall": "S", "at": 2.9, "width": 1.3, "sill": 0.9, "head": 2.15, "looksAt": "the yard and the hot tub", "view": 0.8, "glow": 0.3 }
+      ],
+      "outlets": [{ "wall": "W", "at": 0.6 }, { "wall": "N", "at": 4.0 }, { "wall": "S", "at": 0.6 }],
+      "temp": [[0, 7, 17], [7, 15, 20], [15, 24, 21]],
+      "site": { "walk": 14, "links": [], "seclusion": 0.9, "about": "her own door, her own hours, north light on the chart table" },
+      "traits": ["North light over the chart table", "East window: morning sun (she keeps daytime hours)", "Its own door, so her mornings don't wake him"] },
+
+    { "id": "stable", "name": "Reindeer stable", "kind": "barn", "floor": 0, "at": [2, 14], "w": 5, "d": 5, "ceiling": 3.0,
+      "finish": { "floor": "earth-straw", "wall": "plank-brown", "outside": "plank-red" },
+      "door": { "wall": "N", "at": 1.75, "width": 1.5, "height": 2.2, "to": "paddock" },
+      "doors": [{ "wall": "E", "at": 0.9, "width": 1.1, "height": 2.2, "to": "workshop", "open": true }],
+      "windows": [
+        { "wall": "S", "at": 0.4, "width": 0.9, "sill": 1.3, "head": 2.1, "looksAt": "the snow", "view": 0.4, "glow": 0.1 },
+        { "wall": "S", "at": 3.7, "width": 0.9, "sill": 1.3, "head": 2.1, "looksAt": "the snow", "view": 0.4, "glow": 0.1 },
+        { "wall": "W", "at": 1.0, "width": 0.9, "sill": 1.3, "head": 2.1, "looksAt": "the pines", "view": 0.4, "glow": 0.1 }
+      ],
+      "partitions": [
+        { "x0": 1.6, "y0": 2.9, "x1": 1.725, "y1": 5, "h": 1.25, "for": "stall" },
+        { "x0": 3.3, "y0": 2.9, "x1": 3.425, "y1": 5, "h": 1.25, "for": "stall" }
+      ],
+      "site": { "walk": 20, "links": [], "seclusion": 0.8, "about": "three stalls along the south wall, the paddock through the north door" },
+      "traits": ["Three stalls with straw", "Water and oats by the door", "Warmth from the workshop stove through the open doorway"] },
+
+    { "id": "workshop", "name": "Sleigh workshop", "kind": "barn", "floor": 0, "at": [7.125, 14], "w": 5.5, "d": 5, "ceiling": 3.0, "shared": ["W"],
+      "finish": { "floor": "boards-dark", "wall": "plank-brown", "outside": "plank-red" },
+      "door": { "wall": "E", "at": 1.5, "width": 2.0, "height": 2.4, "barn": true },
+      "windows": [
+        { "wall": "S", "at": 0.8, "width": 1.25, "sill": 1.0, "head": 2.1, "looksAt": "the lane", "view": 0.5, "glow": 0.2 },
+        { "wall": "S", "at": 3.4, "width": 1.25, "sill": 1.0, "head": 2.1, "looksAt": "the lane", "view": 0.5, "glow": 0.2 },
+        { "wall": "N", "at": 3.6, "width": 1.25, "sill": 1.0, "head": 2.1, "looksAt": "the paddock", "view": 0.7, "glow": 0.1 }
+      ],
+      "outlets": [{ "wall": "N", "at": 1.0 }, { "wall": "N", "at": 2.8 }],
+      "site": { "walk": 18, "links": [], "seclusion": 0.7, "about": "the sleigh up on stands for the off season, a bench and the tools on the wall" },
+      "traits": ["Big doors to the yard", "The sleigh on stands", "A bench under the tool wall, and the stove"] }
+  ],
+
+  "build": {
+    "wall": { "thick": 0.125, "cut": 0.3 },
+    "stairs": [
+      { "id": "loft-stair", "room": "living", "floors": [0, 1], "x": 0.4375, "y": 2.25, "w": 0.875, "run": 3.0, "climbs": "S", "steps": 12 }
+    ]
+  },
+
+  "layout": {
+    "items": [
+      { "kind": "fireplace", "room": "living", "floor": 0, "x": 2.6, "y": 0.3125, "rot": 0 },
+      { "kind": "nesting-santa", "room": "living", "floor": 0, "x": 2.15, "y": 0.3, "rot": 0, "on": "fireplace", "h": 1.32 },
+      { "kind": "armchair-wing", "room": "living", "floor": 0, "x": 4.0, "y": 0.85, "rot": 0, "motif": true },
+      { "kind": "footrest", "room": "living", "floor": 0, "x": 4.0, "y": 1.8, "rot": 0, "motif": true },
+      { "kind": "lamp-floor", "room": "living", "floor": 0, "x": 5.5, "y": 0.5, "rot": 0 },
+      { "kind": "shelf-board", "room": "living", "floor": 0, "x": 3.95, "y": 0.12, "rot": 0, "h": 1.42 },
+      { "kind": "figurine-shelf", "room": "living", "floor": 0, "x": 3.95, "y": 0.14, "rot": 0, "h": 1.5 },
+      { "kind": "lantern-santa", "room": "living", "floor": 0, "x": 5.0, "y": 0.02, "rot": 0, "window": 0, "h": 0.9 },
+      { "kind": "rug", "room": "living", "floor": 0, "x": 3.8, "y": 1.9, "rot": 0, "motif": true },
+      { "kind": "kitchen-run", "room": "living", "floor": 0, "x": 4.35, "y": 4.1875, "rot": 180 },
+      { "kind": "table-round", "room": "living", "floor": 0, "x": 2.3, "y": 3.2, "rot": 0 },
+      { "kind": "cookie-plate", "room": "living", "floor": 0, "x": 2.3, "y": 3.2, "rot": 0, "on": "table-round", "h": 0.62 },
+
+      { "kind": "bench", "room": "mudroom", "floor": 0, "x": 2.125, "y": 2.4, "rot": 90 },
+      { "kind": "suit-peg", "room": "mudroom", "floor": 0, "x": 1.3, "y": 0.1, "rot": 0, "h": 1.15 },
+      { "kind": "doormat", "room": "mudroom", "floor": 0, "x": 1.2, "y": 3.0, "rot": 0 },
+
+      { "kind": "bed-long", "room": "loft", "floor": 1, "x": 4.875, "y": 2.25, "rot": 90, "motif": true },
+      { "kind": "bedside-set", "room": "loft", "floor": 1, "x": 5.7, "y": 3.45, "rot": 90 },
+      { "kind": "dresser", "room": "loft", "floor": 1, "x": 2.6, "y": 0.3, "rot": 0 },
+      { "kind": "rug", "room": "loft", "floor": 1, "x": 3.1, "y": 2.3, "rot": 90, "motif": true },
+      { "kind": "blackout", "room": "loft", "floor": 1, "window": 0, "drawn": false, "motif": true },
+      { "kind": "blackout", "room": "loft", "floor": 1, "window": 1, "drawn": false, "motif": true },
+
+      { "kind": "pigeonholes", "room": "sorting", "floor": 0, "x": 0.85, "y": 0.25, "rot": 0 },
+      { "kind": "parcel-cupboard", "room": "sorting", "floor": 0, "x": 2.45, "y": 0.25, "rot": 0 },
+      { "kind": "sorting-table", "room": "sorting", "floor": 0, "x": 1.6, "y": 2.2, "rot": 0 },
+
+      { "kind": "chart-table", "room": "studio", "floor": 0, "x": 2.3, "y": 2.0, "rot": 0 },
+      { "kind": "daybed", "room": "studio", "floor": 0, "x": 3.3, "y": 0.4375, "rot": 0 },
+      { "kind": "chart-cabinet", "room": "studio", "floor": 0, "x": 0.25, "y": 1.9, "rot": 270 },
+      { "kind": "woodstove", "room": "studio", "floor": 0, "x": 0.45, "y": 0.45, "rot": 0 },
+      { "kind": "rug", "room": "studio", "floor": 0, "x": 2.4, "y": 2.2, "rot": 0, "motif": true },
+
+      { "kind": "straw-bed", "room": "stable", "floor": 0, "x": 0.8, "y": 3.95, "rot": 0 },
+      { "kind": "straw-bed", "room": "stable", "floor": 0, "x": 2.5, "y": 3.95, "rot": 0 },
+      { "kind": "straw-bed", "room": "stable", "floor": 0, "x": 4.2, "y": 3.95, "rot": 0 },
+      { "kind": "hay-bales", "room": "stable", "floor": 0, "x": 4.2, "y": 0.6, "rot": 0 },
+      { "kind": "water-trough", "room": "stable", "floor": 0, "x": 0.4, "y": 1.6, "rot": 270 },
+      { "kind": "reindeer-resting", "room": "stable", "floor": 0, "x": 0.8, "y": 4.0, "rot": 0, "name": "Dasher" },
+      { "kind": "reindeer-eating", "room": "stable", "floor": 0, "x": 2.5, "y": 3.9, "rot": 0, "name": "Vixen" },
+
+      { "kind": "sleigh", "room": "workshop", "floor": 0, "x": 3.1, "y": 3.1, "rot": 270, "h": 0.5 },
+      { "kind": "sleigh-stand", "room": "workshop", "floor": 0, "x": 2.3, "y": 3.1, "rot": 90 },
+      { "kind": "sleigh-stand", "room": "workshop", "floor": 0, "x": 3.9, "y": 3.1, "rot": 90 },
+      { "kind": "workbench", "room": "workshop", "floor": 0, "x": 2.0, "y": 0.3125, "rot": 0 },
+      { "kind": "tool-wall", "room": "workshop", "floor": 0, "x": 2.0, "y": 0.06, "rot": 0, "h": 1.25 },
+      { "kind": "woodstove", "room": "workshop", "floor": 0, "x": 0.45, "y": 0.45, "rot": 0 }
+    ]
+  },
+
+  "landscape": {
+    "about": "The Landscape layer: one flat ground per floor 0, raised in fixed 0.25 m steps; paths, patios, fences and planting sit on it in site coordinates.",
+    "terrain": {
+      "cell": 2, "step": 0.25,
+      "heights": [
+        [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1],
+        [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1]
+      ]
+    },
+    "paths": [
+      { "id": "lane", "surface": "cleared-stone", "width": 1.25, "pts": [[22, 23.6], [22, 18.5], [19.3, 14.5], [19.3, 12.7]] },
+      { "id": "to-barn", "surface": "cleared-stone", "width": 1.0, "pts": [[19.3, 14.5], [15.5, 16.5], [12.8, 16.5]] },
+      { "id": "to-annex", "surface": "cleared-stone", "width": 1.0, "pts": [[19.3, 14.5], [21.4, 13.2], [21.4, 9.2], [23.05, 9.2], [23.05, 7.9]] },
+      { "id": "to-chart-room", "surface": "cleared-stone", "width": 1.0, "pts": [[23.05, 9.2], [26.9, 9.2], [26.9, 7.9]] }
+    ],
+    "patios": [{ "id": "tub-deck", "surface": "deck", "x0": 22.6, "y0": 10.3, "x1": 25.6, "y1": 13.0 }],
+    "fences": [
+      { "id": "paddock", "kind": "rail-fence", "h": 1.0, "pts": [[9.5, 13.85], [9.5, 7], [2, 7], [2, 13.85]], "gates": [{ "segment": 0, "at": 3.0, "width": 1.25 }] }
+    ],
+    "zones": [{ "id": "paddock", "kind": "paddock", "x0": 2, "y0": 7, "x1": 9.5, "y1": 13.85, "about": "the reindeer paddock" }],
+    "items": [
+      { "kind": "stable-shelter", "x": 3.7, "y": 8.4, "rot": 0 },
+      { "kind": "hay-bales", "x": 8.3, "y": 12.6, "rot": 90 },
+      { "kind": "reindeer-standing", "x": 6.3, "y": 10.3, "rot": 0, "name": "Comet" },
+      { "kind": "reindeer-standing", "x": 4.6, "y": 11.9, "rot": 270, "name": "Cupid" },
+      { "kind": "reindeer-resting", "x": 3.6, "y": 8.7, "rot": 0, "name": "Donder" },
+      { "kind": "reindeer-eating", "x": 7.3, "y": 12.4, "rot": 270, "name": "Blitzen" },
+      { "kind": "hot-tub", "x": 24.1, "y": 11.6, "rot": 0 },
+      { "kind": "woodpile", "x": 20.95, "y": 10.6, "rot": 270 },
+      { "kind": "snowman", "x": 16.6, "y": 14.6, "rot": 0 },
+      { "kind": "gate-arch", "x": 22, "y": 22.6, "rot": 0 },
+      { "kind": "path-lamp", "x": 20.3, "y": 13.5, "rot": 0 },
+      { "kind": "path-lamp", "x": 23.1, "y": 19.6, "rot": 0 },
+      { "kind": "path-lamp", "x": 20.6, "y": 17.2, "rot": 0 },
+      { "kind": "path-lamp", "x": 15.6, "y": 15.5, "rot": 0 },
+      { "kind": "path-lamp", "x": 13.4, "y": 17.5, "rot": 0 },
+      { "kind": "path-lamp", "x": 22.2, "y": 9.9, "rot": 0 },
+      { "kind": "path-lamp", "x": 25.4, "y": 8.5, "rot": 0 },
+      { "kind": "path-lamp", "x": 10.3, "y": 10.6, "rot": 0 },
+      { "kind": "pine", "x": 1.2, "y": 1.6, "rot": 0, "scale": 1.3 },
+      { "kind": "pine", "x": 4.6, "y": 2.8, "rot": 90, "scale": 1.0 },
+      { "kind": "pine", "x": 8.2, "y": 1.4, "rot": 180, "scale": 1.4 },
+      { "kind": "pine", "x": 11.5, "y": 3.6, "rot": 0, "scale": 1.1 },
+      { "kind": "pine", "x": 15.2, "y": 1.8, "rot": 270, "scale": 1.5 },
+      { "kind": "pine", "x": 18.6, "y": 3.2, "rot": 90, "scale": 1.0 },
+      { "kind": "pine", "x": 20.2, "y": 6.3, "rot": 0, "scale": 0.8 },
+      { "kind": "pine", "x": 0.9, "y": 5.4, "rot": 0, "scale": 1.0 },
+      { "kind": "pine", "x": 0.8, "y": 21.5, "rot": 90, "scale": 1.3 },
+      { "kind": "pine", "x": 5.5, "y": 22.3, "rot": 180, "scale": 1.0 },
+      { "kind": "pine", "x": 14.8, "y": 21.6, "rot": 0, "scale": 1.2 },
+      { "kind": "pine", "x": 26.4, "y": 16.2, "rot": 0, "scale": 1.3 },
+      { "kind": "pine", "x": 28.6, "y": 20.6, "rot": 90, "scale": 1.0 },
+      { "kind": "pine", "x": 28.8, "y": 11.2, "rot": 270, "scale": 1.1 },
+      { "kind": "pine", "x": 17.8, "y": 19.8, "rot": 0, "scale": 0.8 }
+    ],
+    "backdrop": {
+      "about": "The resort in the distance: the inn and a row of bungalows beyond the pines, drawn as hazed blocks with lit windows.",
+      "resort": [
+        { "kind": "inn", "x": 10, "y": -9, "w": 9, "d": 4, "h": 5.5, "z": 1.0 },
+        { "kind": "bungalow", "x": 22, "y": -7.5, "w": 3, "d": 2.5, "h": 2.6, "z": 0.75 },
+        { "kind": "bungalow", "x": 27, "y": -8.5, "w": 3, "d": 2.5, "h": 2.6, "z": 0.75 },
+        { "kind": "bungalow", "x": -7.5, "y": 3, "w": 2.5, "d": 3, "h": 2.6, "z": 0.75 },
+        { "kind": "bungalow", "x": -8.5, "y": 9, "w": 2.5, "d": 3, "h": 2.6, "z": 0.5 },
+        { "kind": "bungalow", "x": 37, "y": 13, "w": 2.5, "d": 3, "h": 2.6, "z": 0 },
+        { "kind": "bungalow", "x": 9, "y": 32, "w": 3, "d": 2.5, "h": 2.6, "z": 0 }
+      ]
+    }
+  },
+
+  "lights": {
+    "about": "Lamps and fires come from the catalogue (a kind's `lamp` or `fire`). These are the fittings that are part of the building.",
+    "fittings": [
+      { "id": "porch", "kind": "porch-lantern", "floor": 0, "x": 19.9, "y": 12.75, "h": 2.1, "colour": "#ffc76a", "range": 3.2, "on": "dusk" },
+      { "id": "barn-door", "kind": "porch-lantern", "floor": 0, "x": 12.9, "y": 15.2, "h": 2.5, "colour": "#ffc76a", "range": 3.2, "on": "dusk" },
+      { "id": "kitchen", "kind": "pendant", "floor": 0, "room": "living", "x": 4.3, "y": 3.3, "h": 2.1, "colour": "#ffd08a", "range": 2.8, "on": "dusk" },
+      { "id": "sorting", "kind": "pendant", "floor": 0, "room": "sorting", "x": 1.6, "y": 2.0, "h": 2.1, "colour": "#ffd08a", "range": 2.8, "on": "dusk" },
+      { "id": "stable", "kind": "pendant", "floor": 0, "room": "stable", "x": 2.5, "y": 2.2, "h": 2.4, "colour": "#ffbf66", "range": 3.4, "on": "dusk" },
+      { "id": "workshop", "kind": "pendant", "floor": 0, "room": "workshop", "x": 3.1, "y": 2.4, "h": 2.5, "colour": "#ffd08a", "range": 3.6, "on": "dusk" }
+    ]
+  },
+
+  "occupants": [
+    {
+      "id": "santa", "name": "Santa", "short": "Santa", "colour": "#b5483f", "figure": "santa-dozing",
+      "who": "Home from the world's biggest night shift. The world's busiest host, hosted.",
+      "brief": ["Deep sleep in the daytime: blackout and quiet", "Warmth", "A big supportive armchair and a footrest, for an aching back", "Somewhere for his boots and the empty sack", "A warm bath or a fireside"],
+      "like": "Collects Santas: other people's idea of him, on every shelf. Off duty he wears a cardigan; the red suit hangs on a peg by the door.",
+      "budget": 1400, "radius": 0.42, "height": 1.78, "party": { "adults": 2, "child": 0 }, "sturdy": true, "bedLength": 2.05, "achingBack": true, "sleepsByDay": true,
+      "luggage": [{ "name": "the empty sack", "kind": "kit" }, { "name": "his boots", "kind": "kit" }, { "name": "the red suit", "kind": "kit" }],
+      "storage": { "hang": 2, "fold": 3, "what": "the red suit and three cardigans" },
+      "comfortTemp": [20, 26], "noise": 1.2, "sleepsLight": 1, "walk": { "enjoys": 0.3, "burden": 0.4, "stairs": 0.3 }, "wantsSeclusion": 0.8,
+      "weights": { "sleep": 3, "light": 1, "quiet": 2.5, "privacy": 1, "luggage": 1.5, "arrival": 1, "ease": 2, "calm": 2, "comfort": 3, "character": 1.5 },
+      "schedule": [
+        { "do": "arrive", "label": "Home, boots off in the mudroom", "t0": 7, "t1": 7.5 },
+        { "do": "sleep", "label": "Asleep in the loft with the blackout drawn", "t0": 7.5, "t1": 15, "until": 15 },
+        { "do": "tea", "label": "Tea and a gingerbread Santa", "t0": 15, "t1": 16 },
+        { "do": "sit", "label": "Dozes by the fire with his feet up", "what": "doze", "t0": 16, "t1": 19.5 },
+        { "do": "away", "label": "A soak in the hot tub", "t0": 19.5, "t1": 20.5 },
+        { "do": "bedtime", "label": "Up the stair", "t0": 21, "t1": 21.5 }
+      ],
+      "sprite": "santa",
+      "day": {
+        "about": "His afternoon, as he goes about it: the schedule's shape (do, label, t0, t1 in hours), with where each thing is done (a place to stand, from the room's corner, and which way he faces), how he is drawn there, and what he makes of it (a moodlet with its cause, the shape of the needs engine's checks: need, score 0..1, title, why).",
+        "from": 15, "to": 19.5,
+        "stops": [
+          { "do": "morning", "label": "Wakes in the loft", "t0": 15, "t1": 15.2, "at": { "room": "loft", "x": 3.4, "y": 2.3 }, "face": "S", "pose": "idle",
+            "moodlet": { "need": "sleep", "score": 0.95, "title": "Slept the day through", "why": "blackout on both windows, and nothing above him but the roof" } },
+          { "do": "tea", "label": "Puts the kettle on", "t0": 15.2, "t1": 15.6, "at": { "room": "living", "x": 4.35, "y": 3.55 }, "face": "S", "pose": "reach",
+            "moodlet": { "need": "comfort", "score": 0.85, "title": "Tea, done properly", "why": "the kettle is on the stove, four steps from the stair" } },
+          { "do": "unpack", "label": "Boots on in the mudroom", "t0": 15.6, "t1": 15.9, "at": { "room": "mudroom", "x": 1.45, "y": 2.4 }, "face": "E", "pose": "reach",
+            "moodlet": { "need": "luggage", "score": 0.9, "title": "Everything has a place", "why": "boots on the bench shelf, the sack folded, the red suit on its peg" } },
+          { "do": "away", "label": "Feeds the reindeer", "t0": 15.9, "t1": 16.5, "at": { "room": "stable", "x": 1.1, "y": 1.6 }, "face": "W", "pose": "reach",
+            "moodlet": { "need": "purpose", "score": 0.9, "title": "Oats for Vixen", "why": "water and oats by the stable door; Dasher is asleep in the straw" } },
+          { "do": "desk", "label": "Tinkers at the sleigh", "t0": 16.5, "t1": 17.1, "at": { "room": "workshop", "x": 2.0, "y": 1.05 }, "face": "N", "pose": "reach",
+            "moodlet": { "need": "purpose", "score": 0.7, "title": "A runner wants waxing", "why": "the sleigh is up on its stands with the tools on the wall; it can wait till spring" } },
+          { "do": "sit", "label": "Dozes by the fire", "t0": 17.1, "t1": 19.5, "at": { "room": "living", "x": 3.2, "y": 1.3 }, "seat": { "room": "living", "x": 4.0, "y": 1.02, "h": 0.12 }, "face": "S", "pose": "doze",
+            "moodlet": { "need": "comfort", "score": 1.0, "title": "Feet up, back eased", "why": "a wing armchair with a footrest, a metre and a half from the fire" } }
+        ]
+      },
+      "now": { "do": "sit", "room": "living", "floor": 0, "on": "armchair-wing", "x": 4.0, "y": 1.3, "h": 0.38, "rot": 0, "pose": "dozing", "loops": ["breathe", "nod", "zzz"],
+        "together": { "kind": "santa-in-armchair", "replaces": ["armchair-wing", "footrest"], "forward": 0.4, "about": "pictured as one piece with the armchair and footrest he is using; they are left out while he sits" } }
+    },
+    {
+      "id": "mrs-claus", "name": "Mrs. Claus", "short": "Mrs. Claus", "colour": "#2f6f73", "figure": "mrs-claus-standing",
+      "who": "The navigator: she plotted every mile of the route and read the weather for it. Her holiday starts when the last chart is rolled.",
+      "roles": {
+        "chosen": "navigator",
+        "options": [
+          { "id": "navigator", "name": "The navigator", "about": "Plots the routes and reads the weather. Wants north light on a big table, a clear view of the sky, and her own hours.", "room": "studio as a chart room" },
+          { "id": "engineer", "name": "The sleigh's engineer", "about": "Built it and keeps it flying. Wants the workshop bench, good task light, warm hands and somewhere to wash up.", "room": "the workshop bay, with a drawing desk in the studio" },
+          { "id": "postmistress", "name": "The postmistress", "about": "Reads every letter and runs the answers. Wants the sorting room calm and a door that shuts on it, so the holiday is a holiday.", "room": "the sorting room, with the studio as a reading room" }
+        ]
+      },
+      "brief": ["A room of her own with a door of its own", "Daylight: north light on the table, morning sun", "A big table to spread a chart on, and somewhere to put the charts away", "A daybed for reading, away from his daytime sleep", "A view of the sky at dusk"],
+      "like": "Keeps daytime hours while he sleeps. Knows tomorrow's weather. Has never worn an apron in her life.",
+      "budget": 1100, "radius": 0.32, "height": 1.68, "party": { "adults": 1, "child": 0 }, "likesMorningSun": true, "plugsIn": true,
+      "luggage": [{ "name": "a case of charts", "kind": "case", "w": 0.75, "d": 0.5 }, { "name": "her barometer", "kind": "kit" }],
+      "storage": { "hang": 2, "fold": 2, "what": "a flight jacket and a good scarf" },
+      "comfortTemp": [18, 24], "noise": 1.0, "sleepsLight": 0.6, "walk": { "enjoys": 0.9, "burden": 0.1, "stairs": 0.05 }, "wantsSeclusion": 0.7,
+      "weights": { "sleep": 2, "light": 3, "quiet": 1.5, "privacy": 1.5, "luggage": 1.5, "arrival": 1, "ease": 1, "calm": 2, "comfort": 2, "purpose": 3, "character": 2 },
+      "schedule": [
+        { "do": "morning", "label": "Up with the sun, out by her own door", "t0": 7, "t1": 8 },
+        { "do": "desk", "label": "Rolls up the season's charts", "what": "put the charts away", "t0": 9, "t1": 12 },
+        { "do": "sit", "label": "Reads on the daybed", "what": "read", "t0": 13, "t1": 16 },
+        { "do": "watch", "label": "Watches the weather come in at dusk", "t0": 16.5, "t1": 18 },
+        { "do": "away", "label": "The hot tub, under the first stars", "t0": 19.5, "t1": 20.5 }
+      ],
+      "now": { "do": "watch", "room": "studio", "floor": 0, "x": 3.5, "y": 2.9, "rot": 0, "pose": "standing", "loops": ["breathe", "sway"] }
+    }
+  ],
+
+  "herd": {
+    "about": "Generic reindeer; the names are from the 1823 poem. Quadrupeds get procedural loops only: lying in straw, a head bob, an ear flick, munching.",
+    "elsewhere": ["Dancer", "Prancer"]
+  }
+}

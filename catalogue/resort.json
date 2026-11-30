@@ -1,0 +1,1184 @@
+{
+ "format": "forge-catalogue/1",
+ "id": "resort",
+ "name": "Resort furnishings",
+ "about": "One catalogue for the inn rooms, the bungalows and the cottages. A kind is the needs engine's kind (gallery/rooms-data.js CATALOGUE: w across and d front to back in metres on a 0.125 grid, front to the south at rot 0, price in credits, and the effect fields the engine scores) with how it is drawn added: h (height), art (mesh, authored, or none for a fitting with nothing to see), mesh (cottage/meshes/<mesh>.glb), hang (how high a wall piece hangs), drawn (the size it is drawn at where that differs from its footprint), glow (the part that lights, in its own 0..1 box), colourways (which it comes in) and swaps (which of its colours a colourway changes). `from` says whose it is: engine (copied word for word from the rooms branch) or resort (new here, in the engine's shape). Made by scripts/catalogue/build.mjs; do not edit by hand.",
+ "engine": {
+  "ref": "worktree-agent-a7bde0aeec41b4322",
+  "commit": "52f1783",
+  "kinds": 34
+ },
+ "motif": {
+  "name": "kettle-sprig stripe",
+  "about": "pale sage stripes, a small copper kettle and a sprig of mint"
+ },
+ "house": "kettle-sprig",
+ "colourways": {
+  "kettle-sprig": {
+   "name": "Kettle-sprig",
+   "house": true,
+   "about": "the house palette: pale sage stripes on cream, copper-brown wood",
+   "accent": "#a5b27a",
+   "wood": "#ad4f1b"
+  },
+  "harbour": {
+   "name": "Harbour",
+   "about": "dusty blue stripes on cream, pale birch",
+   "accent": "#8fb2d0",
+   "wood": "#d2a56e"
+  },
+  "berry": {
+   "name": "Winter berry",
+   "about": "soft cranberry stripes on cream, dark walnut",
+   "accent": "#cf7f86",
+   "wood": "#7c4a30"
+  }
+ },
+ "swap": {
+  "accent": {
+   "hue": [
+    50,
+    165
+   ],
+   "sat": [
+    0.18,
+    0.6
+   ],
+   "val": [
+    0.38,
+    1
+   ]
+  },
+  "wood": {
+   "hue": [
+    9,
+    33
+   ],
+   "sat": [
+    0.45,
+    1
+   ],
+   "val": [
+    0.2,
+    0.83
+   ]
+  }
+ },
+ "groups": [
+  "Beds",
+  "Light",
+  "Sit and work",
+  "Luggage and clothes",
+  "Windows and walls",
+  "Comforts",
+  "Patio"
+ ],
+ "kinds": {
+  "bed-single": {
+   "name": "Single bed",
+   "group": "Beds",
+   "w": 1,
+   "d": 2,
+   "price": 149,
+   "vis": 1.2,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.95,
+    "comfort": 0.8
+   },
+   "h": 0.85,
+   "mesh": "bed-single",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-double": {
+   "name": "Double bed",
+   "group": "Beds",
+   "w": 1.5,
+   "d": 2,
+   "price": 249,
+   "vis": 1.5,
+   "soft": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 1.95,
+    "comfort": 0.9
+   },
+   "h": 0.9,
+   "mesh": "bed-double",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-long": {
+   "name": "Long sturdy bed",
+   "group": "Beds",
+   "w": 1.75,
+   "d": 2.25,
+   "price": 379,
+   "vis": 1.7,
+   "soft": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 2.2,
+    "comfort": 1,
+    "sturdy": true
+   },
+   "h": 0.95,
+   "mesh": "bed-double",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-child": {
+   "name": "Child's bed",
+   "group": "Beds",
+   "w": 0.75,
+   "d": 1.5,
+   "price": 89,
+   "vis": 1,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.45,
+    "comfort": 0.8,
+    "child": true
+   },
+   "h": 0.65,
+   "mesh": "bed-child",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bedside": {
+   "name": "Bedside table",
+   "group": "Beds",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.5,
+   "surface": {
+    "h": 0.55
+   },
+   "storage": {
+    "fold": 1
+   },
+   "h": 0.55,
+   "mesh": "bedside-table",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-bedside": {
+   "name": "Bedside lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 19,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "lamp": {
+    "lux": 180,
+    "range": 1.4,
+    "small": true
+   },
+   "h": 0.4,
+   "mesh": "lamp-bedside",
+   "drawn": {
+    "w": 0.3,
+    "h": 0.4
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-desk": {
+   "name": "Desk lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 25,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "lamp": {
+    "lux": 420,
+    "range": 0.9,
+    "task": true
+   },
+   "h": 0.42,
+   "mesh": "lamp-desk",
+   "drawn": {
+    "w": 0.3,
+    "h": 0.42
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-floor": {
+   "name": "Floor lamp",
+   "group": "Light",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 45,
+   "vis": 0.7,
+   "power": true,
+   "tippy": true,
+   "lamp": {
+    "lux": 260,
+    "range": 2.2
+   },
+   "h": 1.2,
+   "mesh": "resort-floor-lamp",
+   "drawn": {
+    "w": 0.5,
+    "h": 1.3
+   },
+   "glow": {
+    "box": [
+     0.05,
+     0.05,
+     0.68,
+     0.95,
+     0.95,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-wall": {
+   "name": "Wall lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.125,
+   "price": 29,
+   "vis": 0.4,
+   "mount": "wall",
+   "power": true,
+   "lamp": {
+    "lux": 200,
+    "range": 1.5,
+    "small": true
+   },
+   "h": 0.3,
+   "mesh": "lamp-wall",
+   "hang": 1.5,
+   "drawn": {
+    "w": 0.3,
+    "h": 0.32
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "night-light": {
+   "name": "Night light",
+   "group": "Light",
+   "w": 0.125,
+   "d": 0.125,
+   "price": 9,
+   "vis": 0.1,
+   "mount": "wall",
+   "power": true,
+   "cord": 0.45,
+   "lamp": {
+    "lux": 8,
+    "range": 2.5,
+    "night": true,
+    "small": true
+   },
+   "h": 0.16,
+   "mesh": "night-light",
+   "hang": 0.3,
+   "drawn": {
+    "w": 0.14,
+    "h": 0.16
+   },
+   "glow": {
+    "box": [
+     0,
+     0,
+     0.3,
+     1,
+     1,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "desk": {
+   "name": "Desk",
+   "group": "Sit and work",
+   "w": 1.25,
+   "d": 0.625,
+   "price": 89,
+   "vis": 1,
+   "surface": {
+    "h": 0.75,
+    "work": true
+   },
+   "h": 0.75,
+   "mesh": "desk",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "chair-desk": {
+   "name": "Desk chair",
+   "group": "Sit and work",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 55,
+   "vis": 0.6,
+   "seat": {
+    "comfort": 0.5
+   },
+   "h": 0.85,
+   "mesh": "chair-desk",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "armchair": {
+   "name": "Armchair",
+   "group": "Sit and work",
+   "w": 0.875,
+   "d": 0.875,
+   "price": 139,
+   "vis": 1,
+   "soft": true,
+   "motifable": true,
+   "seat": {
+    "comfort": 1,
+    "arms": true
+   },
+   "h": 1,
+   "mesh": "armchair",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "rack": {
+   "name": "Luggage rack",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.6,
+   "luggage": {
+    "cases": 1
+   },
+   "h": 0.8,
+   "mesh": "luggage-rack",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bench": {
+   "name": "End-of-bed bench",
+   "group": "Luggage and clothes",
+   "w": 1.25,
+   "d": 0.5,
+   "price": 69,
+   "vis": 0.7,
+   "luggage": {
+    "cases": 1,
+    "trunk": true
+   },
+   "seat": {
+    "comfort": 0.45
+   },
+   "h": 0.5,
+   "mesh": "bench",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "wardrobe": {
+   "name": "Wardrobe",
+   "group": "Luggage and clothes",
+   "w": 1,
+   "d": 0.625,
+   "price": 199,
+   "vis": 1.4,
+   "mass": true,
+   "tall": true,
+   "storage": {
+    "hang": 10,
+    "long": true,
+    "fold": 2
+   },
+   "h": 1.9,
+   "mesh": "wardrobe",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "dresser": {
+   "name": "Chest of drawers",
+   "group": "Luggage and clothes",
+   "w": 1,
+   "d": 0.5,
+   "price": 119,
+   "vis": 1,
+   "mass": true,
+   "surface": {
+    "h": 0.85
+   },
+   "storage": {
+    "fold": 6
+   },
+   "h": 0.95,
+   "mesh": "resort-dresser",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "hooks": {
+   "name": "Coat hooks",
+   "group": "Luggage and clothes",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 12,
+   "vis": 0.3,
+   "mount": "wall",
+   "storage": {
+    "hang": 3
+   },
+   "h": 0.55,
+   "mesh": "coat-hooks",
+   "hang": 1.25,
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "blackout": {
+   "name": "Blackout curtains",
+   "group": "Windows and walls",
+   "price": 39,
+   "vis": 0.6,
+   "mount": "window",
+   "curtain": "blackout",
+   "motifable": true,
+   "authored": "curtain",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "sheer": {
+   "name": "Sheer curtains",
+   "group": "Windows and walls",
+   "price": 19,
+   "vis": 0.3,
+   "mount": "window",
+   "curtain": "sheer",
+   "motifable": true,
+   "authored": "curtain",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "rug": {
+   "name": "Rug",
+   "group": "Windows and walls",
+   "w": 2,
+   "d": 1.5,
+   "price": 59,
+   "vis": 0.8,
+   "flat": true,
+   "motifable": true,
+   "h": 0.03,
+   "authored": "rug",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "mirror": {
+   "name": "Tall mirror",
+   "group": "Windows and walls",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 35,
+   "vis": 0.4,
+   "mount": "wall",
+   "mirror": true,
+   "h": 1.5,
+   "mesh": "mirror",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "screen": {
+   "name": "Folding screen",
+   "group": "Windows and walls",
+   "w": 1.25,
+   "d": 0.25,
+   "price": 75,
+   "vis": 1,
+   "tall": true,
+   "outdoor": "both",
+   "motifable": true,
+   "h": 1.7,
+   "authored": "screen",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "picture": {
+   "name": "Framed print",
+   "group": "Windows and walls",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 15,
+   "vis": 0.4,
+   "mount": "wall",
+   "touch": "picture",
+   "motifable": true,
+   "h": 0.45,
+   "mesh": "framed-print",
+   "hang": 1.35,
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "door-seal": {
+   "name": "Door draught seal",
+   "group": "Windows and walls",
+   "price": 15,
+   "vis": 0,
+   "mount": "fitted",
+   "seal": true,
+   "art": "none",
+   "from": "engine"
+  },
+  "outlet-covers": {
+   "name": "Outlet covers",
+   "group": "Windows and walls",
+   "price": 6,
+   "vis": 0,
+   "mount": "fitted",
+   "covers": true,
+   "art": "none",
+   "from": "engine"
+  },
+  "plant": {
+   "name": "Potted fern",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 25,
+   "vis": 0.5,
+   "touch": "plant",
+   "outdoor": "both",
+   "h": 0.6,
+   "mesh": "plant",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "flowers": {
+   "name": "Jar of flowers",
+   "group": "Comforts",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 8,
+   "vis": 0.3,
+   "mount": "top",
+   "touch": "flowers",
+   "h": 0.3,
+   "mesh": "flowers",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "fan": {
+   "name": "Standing fan",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 35,
+   "vis": 0.6,
+   "power": true,
+   "fan": true,
+   "tippy": true,
+   "h": 1.1,
+   "mesh": "fan",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "blanket": {
+   "name": "Extra blanket",
+   "group": "Comforts",
+   "w": 0.5,
+   "d": 0.375,
+   "price": 25,
+   "vis": 0.3,
+   "mount": "top",
+   "tops": "soft",
+   "blanket": true,
+   "motifable": true,
+   "h": 0.14,
+   "mesh": "blanket",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "kettle": {
+   "name": "Kettle and tea tray",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.25,
+   "price": 29,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "kettle": true,
+   "h": 0.22,
+   "mesh": "tea-tray",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "clock": {
+   "name": "Alarm clock",
+   "group": "Comforts",
+   "w": 0.125,
+   "d": 0.125,
+   "price": 12,
+   "vis": 0.2,
+   "mount": "top",
+   "clock": true,
+   "h": 0.16,
+   "mesh": "clock",
+   "drawn": {
+    "w": 0.16,
+    "h": 0.16
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-chair": {
+   "name": "Garden chair",
+   "group": "Patio",
+   "w": 0.625,
+   "d": 0.625,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "soft": true,
+   "seat": {
+    "comfort": 0.8,
+    "arms": true
+   },
+   "h": 0.85,
+   "mesh": "patio-chair",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-table": {
+   "name": "Garden table",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 39,
+   "vis": 0.6,
+   "outdoor": "only",
+   "surface": {
+    "h": 0.7
+   },
+   "h": 0.55,
+   "mesh": "patio-table",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "sofa": {
+   "name": "Two-seat sofa",
+   "group": "Sit and work",
+   "w": 1.5,
+   "d": 0.875,
+   "price": 189,
+   "vis": 1.3,
+   "soft": true,
+   "seat": {
+    "comfort": 0.9,
+    "arms": true
+   },
+   "motifable": true,
+   "h": 0.85,
+   "mesh": "sofa",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "daybed": {
+   "name": "Daybed",
+   "group": "Beds",
+   "w": 2,
+   "d": 0.875,
+   "price": 219,
+   "vis": 1.3,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.9,
+    "comfort": 0.7
+   },
+   "seat": {
+    "comfort": 0.85
+   },
+   "motifable": true,
+   "h": 0.75,
+   "mesh": "resort-daybed",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "towel-rack": {
+   "name": "Towel rack",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.375,
+   "price": 29,
+   "vis": 0.5,
+   "outdoor": "both",
+   "h": 0.9,
+   "mesh": "towel-rack",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-lounger": {
+   "name": "Sun lounger",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 1.875,
+   "price": 85,
+   "vis": 1,
+   "outdoor": "only",
+   "soft": true,
+   "seat": {
+    "comfort": 0.95
+   },
+   "motifable": true,
+   "h": 0.7,
+   "mesh": "patio-lounger",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bistro-set": {
+   "name": "Bistro table and two chairs",
+   "group": "Patio",
+   "w": 1.375,
+   "d": 0.75,
+   "price": 95,
+   "vis": 1,
+   "outdoor": "only",
+   "surface": true,
+   "seat": {
+    "comfort": 0.6
+   },
+   "h": 0.8,
+   "mesh": "bistro-set",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "planter-tall": {
+   "name": "Tall hedge planter",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 0.375,
+   "price": 65,
+   "vis": 1,
+   "outdoor": "only",
+   "tall": true,
+   "h": 1.4,
+   "mesh": "planter-tall",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "lantern": {
+   "name": "Patio lantern",
+   "group": "Patio",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 22,
+   "vis": 0.5,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 60,
+    "range": 2,
+    "small": true
+   },
+   "h": 0.5,
+   "mesh": "lantern",
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.2,
+     0.9,
+     0.9,
+     0.65
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  }
+ }
+}

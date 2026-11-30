@@ -35,6 +35,12 @@ motion/library/.joined/
 casting/*/screen/.cast/
 casting/*/screen/*.log
 
+# The cottage: Codex's full-size pictures and the raw TRELLIS meshes stay on this Mac; git keeps a 512-pixel JPEG
+# of each picture (scripts/cottage/sheet.py), the ledger of paid jobs, and the cleaned meshes
+cottage/pictures/*.png
+cottage/raw/*/
+cottage/figures/*/mesh.glb
+
 # Codex's full-size headshots stay on this Mac; git keeps a 1024-pixel JPEG of each (screen.py keep)
 casting/*/headshots/full/
 
