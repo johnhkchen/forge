@@ -1,7 +1,8 @@
 {
- "format": "forge-sprite/1",
+ "format": "forge-sprite/2",
  "id": "santa",
  "source": "cottage/figures/santa/santa-walk.glb",
+ "lit": true,
  "height_m": 1.78,
  "cell_m": [
   1.5,
@@ -10,8 +11,8 @@
  "feet_m": 0.35,
  "elevation": 30,
  "sheet": [
-  912,
-  392
+  1824,
+  864
  ],
  "dirs": [
   "front",
@@ -52,7 +53,7 @@
  },
  "sizes": {
   "8": {
-   "y": 358,
+   "y": 830,
    "cell": [
     12,
     17
@@ -63,7 +64,7 @@
    ]
   },
   "12": {
-   "y": 306,
+   "y": 778,
    "cell": [
     18,
     26
@@ -74,7 +75,7 @@
    ]
   },
   "16": {
-   "y": 238,
+   "y": 710,
    "cell": [
     24,
     34
@@ -85,7 +86,7 @@
    ]
   },
   "24": {
-   "y": 136,
+   "y": 608,
    "cell": [
     36,
     51
@@ -96,7 +97,7 @@
    ]
   },
   "32": {
-   "y": 0,
+   "y": 472,
    "cell": [
     48,
     68
@@ -105,33 +106,41 @@
     24,
     11
    ]
+  },
+  "48": {
+   "y": 270,
+   "cell": [
+    72,
+    101
+   ],
+   "feet": [
+    36,
+    17
+   ]
+  },
+  "64": {
+   "y": 0,
+   "cell": [
+    96,
+    135
+   ],
+   "feet": [
+    48,
+    22
+   ]
   }
  },
  "walk": {
   "seconds": 0.667,
   "stride_m": 0.7
  },
- "colours": 17,
- "lift": 1,
- "palette": [
-  "#796a61",
-  "#453d37",
-  "#f29878",
-  "#5a4c42",
-  "#f0e8e2",
-  "#cf261b",
-  "#f1daba",
-  "#d0c0ac",
-  "#285676",
-  "#85756a",
-  "#ded7d1",
-  "#e12a1e",
-  "#eb412c",
-  "#e12a1e",
-  "#e12a1e",
-  "#4d443e"
- ],
- "memory_mb": 1.43,
+ "sample": 4,
+ "head": 1.2,
+ "limbs": 1.12,
+ "line": "one pixel, a darker shade of the paint beside it, at half alpha",
+ "colours": 12,
+ "memory_mb": 12.607,
  "frames": 38,
- "png_bytes": 74607
+ "normals_bytes": 840630,
+ "png_bytes": 191688
 }

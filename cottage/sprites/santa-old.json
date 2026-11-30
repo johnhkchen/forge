@@ -1,0 +1,159 @@
+{
+ "format": "forge-sprite/1",
+ "id": "santa-old",
+ "source": "cottage/figures/santa/santa-walk.glb",
+ "height_m": 1.78,
+ "cell_m": [
+  1.5,
+  2.1
+ ],
+ "feet_m": 0.35,
+ "elevation": 30,
+ "sheet": [
+  1824,
+  864
+ ],
+ "dirs": [
+  "front",
+  "back"
+ ],
+ "mirrored": true,
+ "anims": {
+  "walk": {
+   "column": 0,
+   "frames": 8,
+   "seconds": 0.667
+  },
+  "idle": {
+   "column": 8,
+   "frames": 2,
+   "seconds": 2.4
+  },
+  "reach": {
+   "column": 10,
+   "frames": 2,
+   "seconds": 1.2
+  },
+  "sit": {
+   "column": 12,
+   "frames": 1,
+   "seconds": 1
+  },
+  "doze": {
+   "column": 13,
+   "frames": 2,
+   "seconds": 4
+  },
+  "settle": {
+   "column": 15,
+   "frames": 4,
+   "seconds": 0.7
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 830,
+   "cell": [
+    12,
+    17
+   ],
+   "feet": [
+    6,
+    3
+   ]
+  },
+  "12": {
+   "y": 778,
+   "cell": [
+    18,
+    26
+   ],
+   "feet": [
+    9,
+    4
+   ]
+  },
+  "16": {
+   "y": 710,
+   "cell": [
+    24,
+    34
+   ],
+   "feet": [
+    12,
+    6
+   ]
+  },
+  "24": {
+   "y": 608,
+   "cell": [
+    36,
+    51
+   ],
+   "feet": [
+    18,
+    8
+   ]
+  },
+  "32": {
+   "y": 472,
+   "cell": [
+    48,
+    68
+   ],
+   "feet": [
+    24,
+    11
+   ]
+  },
+  "48": {
+   "y": 270,
+   "cell": [
+    72,
+    101
+   ],
+   "feet": [
+    36,
+    17
+   ]
+  },
+  "64": {
+   "y": 0,
+   "cell": [
+    96,
+    135
+   ],
+   "feet": [
+    48,
+    22
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 0.667,
+  "stride_m": 0.7
+ },
+ "colours": 17,
+ "lift": 1,
+ "palette": [
+  "#e5cfb0",
+  "#4d443e",
+  "#cf261b",
+  "#f29878",
+  "#dcd5cf",
+  "#e12a1e",
+  "#f0422d",
+  "#403833",
+  "#285675",
+  "#463e38",
+  "#e12a1e",
+  "#7e6e65",
+  "#f8e1bf",
+  "#e12a1e",
+  "#de3c29",
+  "#f0e8e2"
+ ],
+ "memory_mb": 6.304,
+ "frames": 38,
+ "png_bytes": 218830
+}

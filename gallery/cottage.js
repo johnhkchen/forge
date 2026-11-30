@@ -59,19 +59,44 @@ const VERT = /* glsl */ `
     if (uShow[int(aData.x + 0.5)] < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);    // put away: off the picture
   }`;
 
-const FRAG = /* glsl */ `
-  precision highp float;             // places are in metres across a 30 m site: a phone's medium precision would band the lamplight
-  uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol, uHazeCol;
+// The light on a surface: which way it faces and where it is in, light out. One piece of shader, used by everything
+// that is lit: the Build pieces, the furniture, and Santa's sprite (which hands it the facing its sheet holds).
+export const LIGHT_GLSL = /* glsl */ `
+  uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol;
   uniform vec4 uLPos[${LIGHTS}];     // where, and how far it reaches
   uniform vec4 uLCol[${LIGHTS}];     // colour times how bright it is now; w: 1 for a light indoors
   uniform vec4 uLBox[${LIGHTS}];     // the room it is in (x0, z0, x1, z1)
   uniform vec2 uLY[${LIGHTS}];       // and that room's floor to ceiling
-  uniform float uGlow[${LIGHTS + 2}];
   uniform int uCount;
+  vec3 lightOn(vec3 n, vec3 at) {
+    float d = dot(n, uSunDir);
+    float band = d > 0.5 ? 1.0 : d > 0.0 ? 0.55 : 0.0;                             // three flat tones
+    vec3 light = mix(uGroundCol, uSkyCol, n.y * 0.5 + 0.5) + uSunCol * band;
+    for (int i = 0; i < ${LIGHTS}; i++) {
+      if (i >= uCount) break;
+      vec3 to = uLPos[i].xyz - at;
+      float far = length(to);
+      float reach = clamp(1.0 - far / uLPos[i].w, 0.0, 1.0);
+      if (reach <= 0.0) continue;
+      float inX = step(uLBox[i].x, at.x) * step(at.x, uLBox[i].z) * step(uLBox[i].y, at.z) * step(at.z, uLBox[i].w);
+      float inY = step(uLY[i].x, at.y) * step(at.y, uLY[i].y);
+      // a lamp indoors lights its own room, and spills a little onto the snow outside
+      float where = inX * inY + (1.0 - inX) * inY * step(0.5, n.y) * 0.4 * uLCol[i].w;
+      float facing = max(dot(n, to / far), 0.0) * 0.65 + 0.35;
+      light += uLCol[i].rgb * floor(reach * sqrt(reach) * facing * 5.0 + 0.5) / 5.0 * where;
+    }
+    return light;
+  }`;
+
+const FRAG = /* glsl */ `
+  precision highp float;             // places are in metres across a 30 m site: a phone's medium precision would band the lamplight
+  uniform vec3 uHazeCol;
+  uniform float uGlow[${LIGHTS + 2}];
   varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec3 vFx;
   #ifdef USE_SHEET
     uniform sampler2D uSheet; varying vec2 vUv;
   #endif
+  ${LIGHT_GLSL}
   void main() {
     vec3 base = vCol;
     #ifdef USE_SHEET
@@ -83,25 +108,22 @@ const FRAG = /* glsl */ `
     #ifdef BOTH_SIDES
       if (!gl_FrontFacing) n = -n;      // a thin piece's skin can face either way: light whichever side is seen
     #endif
-    float d = dot(n, uSunDir);
-    float band = d > 0.5 ? 1.0 : d > 0.0 ? 0.55 : 0.0;                             // three flat tones
-    vec3 light = mix(uGroundCol, uSkyCol, n.y * 0.5 + 0.5) + uSunCol * band;
-    for (int i = 0; i < ${LIGHTS}; i++) {
-      if (i >= uCount) break;
-      vec3 to = uLPos[i].xyz - vW;
-      float far = length(to);
-      float reach = clamp(1.0 - far / uLPos[i].w, 0.0, 1.0);
-      if (reach <= 0.0) continue;
-      float inX = step(uLBox[i].x, vW.x) * step(vW.x, uLBox[i].z) * step(uLBox[i].y, vW.z) * step(vW.z, uLBox[i].w);
-      float inY = step(uLY[i].x, vW.y) * step(vW.y, uLY[i].y);
-      // a lamp indoors lights its own room, and spills a little onto the snow outside
-      float where = inX * inY + (1.0 - inX) * inY * step(0.5, n.y) * 0.4 * uLCol[i].w;
-      float facing = max(dot(n, to / far), 0.0) * 0.65 + 0.35;
-      light += uLCol[i].rgb * floor(reach * sqrt(reach) * facing * 5.0 + 0.5) / 5.0 * where;
-    }
-    vec3 col = base * light + base * glow * (vFx.x > 0.5 ? 1.0 : 0.0) * (vFx.y > 0.5 ? 0.9 : 0.75);
+    vec3 col = base * lightOn(n, vW) + base * glow * (vFx.x > 0.5 ? 1.0 : 0.0) * (vFx.y > 0.5 ? 0.9 : 0.75);
     col = mix(col, uHazeCol, vFx.z);
     gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0);                      // a few levels a colour, like a palette
+  }`;
+
+// The line, when everything has one: drawn on the finished picture, one picture pixel wide, wherever a thing stands
+// in front of what is behind it, and never one flat colour: each pixel of it is a darker shade of the thing's own.
+const LINE_FRAG = /* glsl */ `
+  precision highp float;
+  uniform sampler2D tColour, tDepth; uniform vec2 uPx; uniform float uSpan, uStep; varying vec2 vUv;
+  void main() {
+    vec4 c = texture2D(tColour, vUv);
+    float d = texture2D(tDepth, vUv).r;
+    float behind = max(max(texture2D(tDepth, vUv + vec2(uPx.x, 0.0)).r, texture2D(tDepth, vUv - vec2(uPx.x, 0.0)).r), max(texture2D(tDepth, vUv + vec2(0.0, uPx.y)).r, texture2D(tDepth, vUv - vec2(0.0, uPx.y)).r));
+    float edge = step(uStep, (behind - d) * uSpan);
+    gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(0.50, 0.44, 0.56), edge), 1.0);
   }`;
 
 const SHADOW_VERT = /* glsl */ `
@@ -148,7 +170,8 @@ const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a
 class Cottage {
   constructor(pane, level, catalogue, manifest) {
     Object.assign(this, { pane, level, kinds: catalogue.kinds, manifest });
-    this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0] };
+    this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0],
+      figure: "lit", line: "all", pixels: "medium" };   // how Santa is drawn, who has a line round them, how big a picture pixel is
     this.canvas = document.createElement("canvas");
     this.canvas.className = "cottage-canvas";
     pane.append(this.canvas);
@@ -225,17 +248,29 @@ class Cottage {
     for (const who of level.occupants || []) {
       if (!who.day || !who.sprite) continue;
       let sheet = null;
+      const picture = (file) => new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = `cottage/sprites/${file}`; });
       for (const name of [who.sprite, "stand-in"]) {
         const meta = await fetch(`cottage/sprites/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!meta) continue;
-        const image = await new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = `cottage/sprites/${name}.png`; });
-        if (image) { sheet = { name, meta, image }; break; }
+        const image = await picture(`${name}.png`), normals = meta.lit ? await picture(`${name}-normals.png`) : null;
+        if (image) { sheet = { name, meta, image, normals }; break; }
       }
       if (!sheet) continue;
       this.grid = this.grid || walkGrid(level, kinds);
-      const walker = new Walker(sheet.image, sheet.meta);
+      const room = { glsl: LIGHT_GLSL, uniforms: this.uniforms };
+      const walker = new Walker(sheet.image, sheet.meta, { normals: sheet.normals, room });
       this.scene.add(walker.mesh);
-      this.walkers.push({ who, walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta) });
+      const entry = { who, walker, lit: walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta) };
+      // the sheet he had before (lit once in the bake, tinted as a whole, a flat line), kept to set beside the new one
+      entry.older = async () => {
+        if (entry.flat !== undefined) return entry.flat;
+        const meta = await fetch(`cottage/sprites/${who.sprite}-old.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        const image = meta ? await picture(`${who.sprite}-old.png`) : null;
+        entry.flat = image ? new Walker(image, meta) : null;
+        if (entry.flat) { entry.flat.mesh.visible = false; this.scene.add(entry.flat.mesh); }
+        return entry.flat;
+      };
+      this.walkers.push(entry);
       for (const piece of pieces) if (piece.item.occupant === who.id) hidden.add(piece);
       for (const piece of [...hidden]) if (piece.item.occupant !== who.id && who.now?.together?.replaces.includes(piece.id)) hidden.delete(piece);   // his chair stays: he walks to it
     }
@@ -419,8 +454,9 @@ class Cottage {
     const box = this.pane.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const ratio = window.devicePixelRatio || 1, device = box.width * ratio;
-    const across = box.width < 700 ? 300 : 520;
-    this.zoom = Math.max(2, Math.round(device / across));     // never finer than two screen pixels: the chunky picture is the look
+    // how many screen pixels to a picture pixel: chunky (3 on most phones, 4 on the sharpest), medium (two thirds of that), fine (half)
+    const chunky = Math.max(2, Math.round(device / (box.width < 700 ? 300 : 520)));
+    this.zoom = Math.max(1, Math.round(chunky * ({ chunky: 1, medium: 2 / 3, fine: 1 / 2 }[this.state.pixels] || 1) * 2) / 2);   // whole screen pixels where it can be, halves where it must
     const w = Math.max(64, Math.floor((box.width * ratio) / this.zoom)), h = Math.max(64, Math.floor((box.height * ratio) / this.zoom));
     this.renderer.setSize(w, h, false);
     this.canvas.style.setProperty("--cw", `${(w * this.zoom) / ratio}px`);
@@ -459,7 +495,7 @@ class Cottage {
     }
     let ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
     // with a sprite in the picture, only the sizes it was pictured at: one sprite pixel is always one picture pixel
-    if (this.walkers?.length) ppm = SIZES.find((size) => size <= ppm) || SIZES[SIZES.length - 1];
+    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; ppm = sizes.find((size) => size <= ppm) || sizes[sizes.length - 1]; }
     this.ppm = ppm;
     this.view = { from, right, up };
     const centre = right.clone().multiplyScalar((minR + maxR) / 2 - this.state.pan[0] / ppm).add(up.clone().multiplyScalar((minU + maxU) / 2 + this.state.pan[1] / ppm));
@@ -501,6 +537,45 @@ class Cottage {
 
   invalidate() { this.dirty = true; }
 
+  // The picture drawn aside first, with how far away each pixel is, then put on the screen with the line added.
+  drawLined() {
+    const [w, h] = this.size;
+    if (!this.aside || this.aside.width !== w || this.aside.height !== h) {
+      this.aside?.dispose();
+      this.aside = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
+      this.aside.depthTexture = new THREE.DepthTexture(w, h);
+      this.aside.texture.colorSpace = THREE.NoColorSpace;
+      if (!this.liner) {
+        const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: LINE_FRAG, depthTest: false, depthWrite: false,
+          uniforms: { tColour: { value: null }, tDepth: { value: null }, uPx: { value: new THREE.Vector2() }, uSpan: { value: 1 }, uStep: { value: 0.3 } } }));
+        quad.frustumCulled = false;
+        this.liner = { scene: new THREE.Scene(), camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad };
+        this.liner.scene.add(quad);
+      }
+      const u = this.liner.quad.material.uniforms;
+      u.tColour.value = this.aside.texture; u.tDepth.value = this.aside.depthTexture; u.uPx.value.set(1 / w, 1 / h);
+    }
+    const u = this.liner.quad.material.uniforms;
+    u.uSpan.value = this.camera.far - this.camera.near;
+    u.uStep.value = Math.max(0.3, 3.5 / this.ppm);   // a step back of 30 cm is an edge; more when a pixel of flat floor is already that deep
+    this.renderer.setRenderTarget(this.aside);
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.setRenderTarget(null);
+    this.renderer.render(this.liner.scene, this.liner.camera);
+  }
+
+  // Which of Santa's two sheets is drawn (the one lit by the room, or the one he had before).
+  async useFigure(which) {
+    for (const entry of this.walkers || []) {
+      const flat = which === "flat" ? await entry.older() : null;
+      entry.walker = flat || entry.lit;
+      entry.lit.mesh.visible = entry.walker === entry.lit;
+      if (entry.flat) entry.flat.mesh.visible = entry.walker === entry.flat;
+    }
+    this.state.figure = which;
+    this.invalidate();
+  }
+
   // The light where a walker stands, worked out here the way the shader works it out for a floor: sky, sun, and each lamp in reach.
   lightAt(pos) {
     const u = this.uniforms, sky = u.uSkyCol.value, ground = u.uGroundCol.value, sun = u.uSunCol.value;
@@ -522,7 +597,7 @@ class Cottage {
     for (const { who, walker, sim } of this.walkers || []) {
       const st = sim.state(), { from, right } = this.view;
       const front = st.facing[0] * from.x + st.facing[1] * from.z > 0, flip = st.facing[0] * right.x + st.facing[1] * right.z < 0;
-      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: this.lightAt(st.pos), ppm: this.ppm, res: this.size });
+      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.ppm, res: this.size, view: this.view, line: this.state.line === "santa" });
       walker.mesh.visible = !(st.floor > 0 && this.state.peel === "ground");
       // where his bubble goes on the picture, in picture pixels from its top left
       const head = new THREE.Vector3(st.pos[0], st.pos[1] + walker.meta.height_m + 0.25, st.pos[2]).project(this.camera);
@@ -538,10 +613,10 @@ class Cottage {
     this.uniforms.uShow.value = showFor(this.level, this.state.view, this.state.peel);
     this.uniforms.uTime.value = this.clock;
     this.light(this.clock);
-    for (const { walker, sim } of this.walkers || []) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
+    for (const { walker, sim } of this.walkers || []) if (!walker.lit) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
     const began = performance.now();
     this.renderer.info.reset();
-    this.renderer.render(this.scene, this.camera);
+    if (this.state.line === "all") this.drawLined(); else this.renderer.render(this.scene, this.camera);
     this.last = { ms: performance.now() - began, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles + (this.renderer.info.render.points || 0) };
     this.times.push(this.last.ms); if (this.times.length > 60) this.times.shift();
     this.drawn.push(began); this.frames++;
@@ -591,8 +666,9 @@ class Cottage {
   memory() {
     const [w, h] = this.size;
     const geometry = [this.world, this.still, this.moving, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
-    const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);
-    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, sprites: sprites / 1e6, picture: (w * h * 4 * 3) / 1e6, total: (geometry + this.sheet.bytes + sprites + w * h * 12) / 1e6 };
+    const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared)
+    const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0);        // and the picture drawn aside, when everything has a line
+    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + sprites + picture) / 1e6 };
   }
 
   // Meshes or cards? What the pieces that have a mesh cost as they are drawn now, and what the same pieces would
@@ -623,7 +699,7 @@ class Cottage {
     this.drawn = this.drawn.filter((at) => now - at < 1000);
     const mean = this.times.reduce((a, b) => a + b, 0) / Math.max(1, this.times.length);
     return {
-      ready: true, error: this.error, level: this.level.id, view: this.state.view, peel: this.state.peel, focus: this.state.focus, dusk: this.state.dusk, live: this.state.live,
+      ready: true, error: this.error, figure: this.state.figure, line: this.state.line, pixel_size: this.state.pixels, level: this.level.id, view: this.state.view, peel: this.state.peel, focus: this.state.focus, dusk: this.state.dusk, live: this.state.live,
       pixels: this.size, zoom: this.zoom, ppm: this.ppm, calls: this.last.calls, triangles: this.last.triangles, draw_ms: mean, measured: this.measured || null,
       drawn_last_second: this.drawn.length, frames: this.frames, memory: this.memory(), lights: this.lighting.lights.length, lamps_lit: this.lit,
       pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
@@ -648,6 +724,7 @@ class Cottage {
   }
 
   set(change) {
+    if ("pixels" in change) { this.state.pixels = change.pixels; this.resize(); }
     if ("dusk" in change && this.walkers?.length && !("keepClock" in change)) for (const { sim } of this.walkers) sim.jump(15 + change.dusk * 5.5);   // the slider is the clock: he is put where he would be by then
     delete change.keepClock;
     Object.assign(this.state, change); if ("focus" in change || "view" in change) this.state.pan = [0, 0]; this.invalidate(); }
@@ -656,7 +733,8 @@ class Cottage {
     this.gone = true;
     this.observer.disconnect(); this.seen.disconnect();
     for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
-    for (const { walker } of this.walkers || []) walker.dispose();
+    for (const entry of this.walkers || []) { entry.lit.dispose(); entry.flat?.dispose(); }
+    this.aside?.dispose(); this.liner?.quad.material.dispose();
     this.sheet?.texture.dispose();
     this.renderer.dispose();
   }
@@ -705,6 +783,11 @@ export function cottagePage({ h, wanted }) {
   const clock = h("span", { class: "cottage-clock" });
   const hour = () => { const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t + 1e-6), mm = Math.floor((t - hh) * 60 / 5) * 5; clock.textContent = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`; };
   const bubble = h("div", { class: "cottage-bubble", hidden: true });
+  // three things to try on the phone itself: how Santa is drawn, who has a line round them, how big a picture pixel is
+  const pick = (choices, chosen, apply) => { const chips = choices.map(([value, label]) => chip(label, value === chosen, () => { press(chips, choices.findIndex((c) => c[0] === value)); apply(value); })); return chips; };
+  const figureChips = pick([["lit", "Lit by the room"], ["flat", "As he was"]], "lit", (v) => cottage.useFigure(v));
+  const lineChips = pick([["all", "Everything"], ["santa", "Santa only"], ["none", "No lines"]], "all", (v) => cottage.set({ line: v }));
+  const pixelChips = pick([["chunky", "Chunky"], ["medium", "Medium"], ["fine", "Fine"]], "medium", (v) => cottage.set({ pixels: v }));
   const day = chip("Santa's day", true, () => { const on = !cottage.state.sim; cottage.set({ sim: on }); day.setAttribute("aria-pressed", String(on)); });
   const live = chip("Idle loops", true, () => { const on = !cottage.state.live; cottage.set({ live: on }); live.setAttribute("aria-pressed", String(on)); });
   const again = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: async () => { again.disabled = true; await cottage.measure(); again.disabled = false; show(); } }, "Measure again");
@@ -743,7 +826,7 @@ export function cottagePage({ h, wanted }) {
     window.forgeCottage = { ...r, verdict: v };
     if (r.sprites.length) {
       const sp = r.sprites[0];
-      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(2)} MB`, `${sp.size[0]} by ${sp.size[1]}, ${sp.frames} frames at ${sp.sizes.length} sizes, ${sp.colours} colours, ${sp.fetch_kb.toFixed(0)} KB to fetch${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
+      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(1)} MB`, `${sp.size[0]} by ${sp.size[1]}${r.figure === "lit" ? ", his paint and which way each pixel faces" : ""}, ${sp.frames} frames at ${sp.sizes.length} sizes, ${sp.colours} colours${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
     }
   };
 
@@ -811,6 +894,7 @@ export function cottagePage({ h, wanted }) {
     h("div", { class: "cottage-controls" },
       turnRow, group("Show", ...peelChips), focusRow,
       group("Evening", dusk, clock),
+      group("Santa", ...figureChips), group("Line", ...lineChips), group("Pixels", ...pixelChips),
       group("Motion", day, live, again)),
     h("h2", {}, "What it costs to draw"), says, facts, ways, about);
   page.dispose = () => { clearInterval(timer); cottage?.dispose(); delete window.forgeCottage; };

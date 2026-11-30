@@ -189,9 +189,194 @@ export async function bake({ url, id, height = null, colours = 16, sizes = SIZES
   return { png: canvas.toDataURL("image/png"), meta };
 }
 
+
+export const LIT_SIZES = [64, 48, 32, 24, 16, 12, 8];   // the finer pixel sizes bring the camera to 48 and 64 pixels a metre
+
+/** Picture a rigged toon as a sprite sheet the room can light: his paint with no light on it, and beside it which
+ *  way every pixel faces. Returns { png, normals (data URLs), meta }.
+ *
+ *  What the first sheet got wrong, and what this does instead:
+ *    light     it was lit once, in the bake, from the camera's left; here nothing is lit, and the page's shader lights
+ *              each pixel by the hour and the lamps, the way it lights a chair
+ *    colours   its palette was gathered after lighting; here the colours are the figure's own paint, untouched
+ *    pixels    each pixel was one point of a small render; here he is rendered `sample` times bigger each way and each
+ *              pixel takes the colour MOST of its patch has, so a thin thing is kept whole or dropped, never speckled
+ *    specks    a pixel no neighbour agrees with takes its neighbours' colour
+ *    face      at this size a rendered face is mush: the eyes and cheeks are stamped on by rule, the same at every
+ *              size (never thinner than the line round him), open or asleep
+ *    line      one pixel, and not one flat colour: each pixel of it is a darker shade of the paint beside it. Kept
+ *              apart (half alpha), so the page can leave it off */
+export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head = 1.2, limbs = 1.12, sample = 4, face = true }) {
+  const gltf = await new GLTFLoader().loadAsync(url);
+  const root = gltf.scene;
+  const scene = new THREE.Scene();
+  scene.add(root);
+  root.updateMatrixWorld(true);
+  const bones = {}, meshes = [];
+  root.traverse((o) => { if (o.isBone) bones[o.name] = o; if (o.isMesh) meshes.push(o); });
+  const facing = new THREE.MeshNormalMaterial();
+  for (const mesh of meshes) {
+    const old = mesh.material;
+    if (old.map) { old.map.magFilter = old.map.minFilter = THREE.NearestFilter; old.map.generateMipmaps = false; }
+    mesh.userData.paint = new THREE.MeshBasicMaterial({ map: old.map || null, color: old.map ? 0xffffff : old.color || 0xffffff, vertexColors: !!mesh.geometry.attributes.color });
+    mesh.frustumCulled = false;
+  }
+  const box = new THREE.Box3().setFromObject(root);
+  const scale = height ? height / (box.max.y - box.min.y) : 1;
+  root.scale.multiplyScalar(scale);
+  root.position.set(-(box.min.x + box.max.x) / 2 * scale, -box.min.y * scale, -(box.min.z + box.max.z) / 2 * scale);
+  root.updateMatrixWorld(true);
+  const tall = (box.max.y - box.min.y) * scale;
+  const rest = Object.values(bones).map((b) => [b, b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
+  const reset = () => { for (const [b, p, q, sc] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(sc); } root.updateMatrixWorld(true); };
+  const clip = gltf.animations.find((a) => /walk/i.test(a.name)) || gltf.animations[0];
+  const mixer = new THREE.AnimationMixer(root);
+  const action = clip ? mixer.clipAction(clip) : null;
+  const hipsRest = bones.hips ? bones.hips.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, tall * 0.5, 0);
+  const knee = bones.shin_l ? bones.shin_l.getWorldPosition(new THREE.Vector3()).y : tall * 0.28;
+  const pose = (name, k, n) => {
+    reset();
+    root.position.y = -box.min.y * scale;
+    if (name === "walk") {
+      if (action) { action.play(); mixer.setTime((k / n) * clip.duration); }
+    } else if (name === "settle") {
+      if (action) action.stop();
+      const t = (k + 1) / (n + 1), ease = t * t * (3 - 2 * t);
+      reset(); POSES.idle(bones, 0);
+      const stood = Object.values(bones).map((b) => b.quaternion.clone());
+      reset(); POSES.doze(bones, 0);
+      Object.values(bones).forEach((b, i) => { b.quaternion.copy(stood[i].slerp(b.quaternion, ease)); });
+      root.position.y -= (hipsRest.y - knee - 0.02) * ease;
+    } else {
+      if (action) action.stop();
+      reset();
+      POSES[name](bones, k);
+      if (name === "sit" || name === "doze") root.position.y -= hipsRest.y - knee - 0.02;
+    }
+    // for a sprite only: a bigger head and cap (what he is known by) and thicker arms and legs, so a limb is never one pixel
+    if (bones.head) bones.head.scale.setScalar(head);
+    for (const limb of ["upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "thigh_l", "thigh_r", "shin_l", "shin_r"]) if (bones[limb]) bones[limb].scale.set(limbs, 1, limbs);
+    root.updateMatrixWorld(true);
+  };
+
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setClearColor(0x000000, 0);
+  const columns = ANIMS.reduce((sum, a) => sum + a[1], 0);
+  const cells = (ppm) => [Math.ceil(CELL_M[0] * ppm / 2) * 2, Math.ceil(CELL_M[1] * ppm)];
+  const sheetW = columns * cells(sizes[0])[0], sheetH = sizes.reduce((sum, ppm) => sum + cells(ppm)[1] * 2, 0);
+  const sheet = new Uint8ClampedArray(sheetW * sheetH * 4), faces = new Uint8ClampedArray(sheetW * sheetH * 4);
+  const meta = { format: "forge-sprite/2", id, source: url, lit: true, height_m: +tall.toFixed(3), cell_m: CELL_M, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
+    dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 }, sample, head, limbs, line: "one pixel, a darker shade of the paint beside it, at half alpha" };
+  let column = 0;
+  for (const [name, frames, seconds] of ANIMS) { meta.anims[name] = { column, frames, seconds: name === "walk" ? meta.walk.seconds : seconds }; column += frames; }
+  const seenColours = new Set();
+  const SKIN = [238, 198, 164], EYE = [58, 44, 52], CHEEK = [233, 150, 140];
+
+  let top = 0;
+  for (const ppm of sizes) {
+    const [w, h] = cells(ppm), S = sample;
+    renderer.setSize(w * S, h * S, false);
+    const camera = new THREE.OrthographicCamera(-w / (2 * ppm), w / (2 * ppm), h / ppm - FEET_M, -FEET_M, 0.1, 50);
+    const gl = renderer.getContext(), big = new Uint8Array(w * S * h * S * 4), bigN = new Uint8Array(w * S * h * S * 4);
+    meta.sizes[ppm] = { y: top, cell: [w, h], feet: [w / 2, Math.round(FEET_M * ppm)] };
+    for (let dir = 0; dir < 2; dir++) {
+      const from = new THREE.Vector3(-Math.SQRT1_2 * Math.cos(ELEVATION), Math.sin(ELEVATION), (dir ? -1 : 1) * Math.SQRT1_2 * Math.cos(ELEVATION));
+      camera.position.copy(from).multiplyScalar(20);
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+      let col = 0;
+      for (const [name, frames] of ANIMS) {
+        for (let k = 0; k < frames; k++, col++) {
+          pose(name, k, frames);
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+          for (const mesh of meshes) mesh.material = mesh.userData.paint;
+          renderer.render(scene, camera);
+          gl.readPixels(0, 0, w * S, h * S, gl.RGBA, gl.UNSIGNED_BYTE, big);
+          renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // a direction is not a colour: it is written as it is
+          for (const mesh of meshes) mesh.material = facing;
+          renderer.render(scene, camera);
+          gl.readPixels(0, 0, w * S, h * S, gl.RGBA, gl.UNSIGNED_BYTE, bigN);
+          // each pixel: the colour most of its patch has, and the middle of the ways that patch faces
+          const key = new Int32Array(w * h).fill(-1), nx = new Float32Array(w * h), ny = new Float32Array(w * h), nz = new Float32Array(w * h);
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const votes = new Map();
+            let solid = 0, ax = 0, ay = 0, az = 0;
+            for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+              const at = (((h - 1 - y) * S + j) * w * S + x * S + i) * 4;
+              if (big[at + 3] < 128) continue;
+              solid++;
+              const c = (big[at] << 16) | (big[at + 1] << 8) | big[at + 2];
+              votes.set(c, (votes.get(c) || 0) + 1);
+              ax += bigN[at] / 127.5 - 1; ay += bigN[at + 1] / 127.5 - 1; az += bigN[at + 2] / 127.5 - 1;
+            }
+            if (solid * 2 < S * S) continue;
+            let best = -1, most = 0;
+            for (const [c, n] of votes) if (n > most) { most = n; best = c; }
+            const len = Math.hypot(ax, ay, az) || 1;
+            key[y * w + x] = best; nx[y * w + x] = ax / len; ny[y * w + x] = ay / len; nz[y * w + x] = az / len;
+          }
+          const at4 = (x, y) => [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < w && b < h).map(([a, b]) => b * w + a);
+          // a pixel none of its neighbours agree with takes theirs; a pixel on its own is dropped
+          const was = key.slice();
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (was[i] < 0) continue;
+            const around = at4(x, y).map((j) => was[j]).filter((c) => c >= 0);
+            if (!around.length) { key[i] = -1; continue; }
+            if (around.length >= 2 && !around.includes(was[i])) {
+              const tally = new Map();
+              for (const c of around) tally.set(c, (tally.get(c) || 0) + 1);
+              key[i] = [...tally].sort((a, b) => b[1] - a[1])[0][0];
+            }
+          }
+          // the face, by rule: found as the skin showing in the top of the figure, coming towards the camera only
+          if (face && dir === 0 && ppm >= 12) {
+            let y0 = h, y1 = 0;
+            for (let i = 0; i < w * h; i++) if (key[i] >= 0) { const y = Math.floor(i / w); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+            const like = (c, to) => Math.abs(((c >> 16) & 255) - to[0]) + Math.abs(((c >> 8) & 255) - to[1]) + Math.abs((c & 255) - to[2]);
+            let sx = 0, sy = 0, n = 0;
+            for (let y = Math.round(y0 + (y1 - y0) * 0.16); y < y0 + (y1 - y0) * 0.42; y++) for (let x = 0; x < w; x++)   // under the bobble (the same colour as his skin), above the mittens if (key[y * w + x] >= 0 && like(key[y * w + x], SKIN) < 70) { sx += x; sy += y; n++; }
+            if (n >= 3) {
+              const cx = Math.round(sx / n), cy = Math.round(sy / n), u = ppm >= 48 ? 2 : 1, gap = ppm >= 48 ? 3 : ppm >= 24 ? 2 : 1;
+              const asleep = name === "doze" || (name === "settle" && k >= 2);
+              const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h && key[y * w + x] >= 0) key[y * w + x] = (c[0] << 16) | (c[1] << 8) | c[2]; };
+              for (const side of [-1, 1]) {
+                const ex = cx + side * gap - (side < 0 ? u - 1 : 0), tallEye = asleep ? u : ppm >= 32 ? 2 * u : u, wide = asleep ? u + 1 : u;
+                for (let j = 0; j < tallEye; j++) for (let i = 0; i < wide; i++) put(ex + i - (asleep && side < 0 ? 1 : 0), cy - tallEye + j + (asleep ? 1 : 0), EYE);
+                if (ppm >= 24) for (let j = 0; j < u; j++) for (let i = 0; i < u; i++) put(cx + side * (gap + u) + i - (side < 0 ? u - 1 : 0), cy + 1 + j, CHEEK);
+              }
+            }
+          }
+          // into the sheet, with the line: each empty pixel beside him, a darker shade of the paint it is beside
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const i = y * w + x, to = ((top + dir * h + y) * sheetW + col * w + x) * 4;
+            let c = key[i], alpha = 255, from = i;
+            if (c < 0) {
+              const beside = at4(x, y).find((j) => key[j] >= 0);
+              if (beside === undefined) continue;
+              from = beside; alpha = 128;
+              c = (Math.round(((key[beside] >> 16) & 255) * 0.42) << 16) | (Math.round(((key[beside] >> 8) & 255) * 0.36) << 8) | Math.round((key[beside] & 255) * 0.46);
+            } else seenColours.add(c);
+            sheet[to] = (c >> 16) & 255; sheet[to + 1] = (c >> 8) & 255; sheet[to + 2] = c & 255; sheet[to + 3] = alpha;
+            faces[to] = Math.round((nx[from] + 1) * 127.5); faces[to + 1] = Math.round((ny[from] + 1) * 127.5); faces[to + 2] = Math.round((nz[from] + 1) * 127.5); faces[to + 3] = 255;
+          }
+        }
+      }
+    }
+    top += h * 2;
+  }
+  renderer.dispose();
+  const toUrl = (data) => { const canvas = document.createElement("canvas"); canvas.width = sheetW; canvas.height = sheetH; canvas.getContext("2d").putImageData(new ImageData(data, sheetW, sheetH), 0, 0); return canvas.toDataURL("image/png"); };
+  meta.colours = seenColours.size;
+  meta.memory_mb = +((sheetW * sheetH * 8) / 1e6).toFixed(3);
+  meta.frames = columns * 2;
+  return { png: toUrl(sheet), normals: toUrl(faces), meta };
+}
+
 const SPRITE_VERT = /* glsl */ `
   uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx; uniform vec4 uUv; uniform float uFlip;
-  varying vec2 vUv;
+  varying vec2 vUv; varying vec3 vAt;
   void main() {
     vec4 at = projectionMatrix * viewMatrix * vec4(uPos, 1.0);
     vec2 px = floor((at.xy * 0.5 + 0.5) * uRes) + vec2(position.x * uCell.x - uFeet.x, position.y * uCell.y - uFeet.y);   // whole pixels: one sprite pixel to one picture pixel
@@ -199,35 +384,53 @@ const SPRITE_VERT = /* glsl */ `
     vec4 up = projectionMatrix * viewMatrix * vec4(uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0), 1.0);
     gl_Position = vec4(px / uRes * 2.0 - 1.0, up.z - 0.0015, 1.0);
     vUv = vec2(uUv.x + (uFlip > 0.5 ? 1.0 - position.x : position.x) * uUv.z, uUv.y + (1.0 - position.y) * uUv.w);
+    vAt = uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0);
   }`;
-const SPRITE_FRAG = /* glsl */ `
+// `light` is the page's own lighting, the very code a chair is lit by (cottage.js LIGHT_GLSL): given which way a pixel
+// faces and where it is, the light on it. A sheet with no normals (the first kind) is tinted as a whole, as before.
+const spriteFrag = (light) => /* glsl */ `
   precision highp float;
-  uniform sampler2D uSheet; uniform vec3 uTint; varying vec2 vUv;
+  uniform sampler2D uSheet, uNormals; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip;
+  varying vec2 vUv; varying vec3 vAt;
+  ${light}
   void main() {
     vec4 c = texture2D(uSheet, vUv);
-    if (c.a < 0.5) discard;
-    gl_FragColor = vec4(floor(min(c.rgb * uTint, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
+    if (c.a < 0.25) discard;
+    if (c.a < 0.75 && uLine < 0.5) discard;                       // the line round him, when it is wanted
+    vec3 col = c.rgb * uTint;
+    if (uLit > 0.5) {
+      vec3 f = texture2D(uNormals, vUv).xyz * 2.0 - 1.0;
+      if (uFlip > 0.5) f.x = -f.x;                                // a mirrored frame faces the other way across
+      col = c.rgb * (lightOn(normalize(f.x * uRight + f.y * uUp + f.z * uTowards), vAt) + vec3(0.12));   // and a little of his own, so he is never lost in a dark corner
+    }
+    gl_FragColor = vec4(floor(min(col, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
   }`;
 
 /** One sprite, drawn where its toon stands. */
 export class Walker {
-  constructor(image, meta) {
+  /** `room`: the page's lighting ({ glsl, uniforms }), and `normals`: the sheet of facings, for a sheet that has one. */
+  constructor(image, meta, { normals = null, room = null } = {}) {
     this.meta = meta;
-    this.texture = new THREE.Texture(image);
-    this.texture.flipY = false; this.texture.magFilter = this.texture.minFilter = THREE.NearestFilter; this.texture.generateMipmaps = false; this.texture.colorSpace = THREE.NoColorSpace; this.texture.needsUpdate = true;
+    const sheetOf = (im) => { const t = new THREE.Texture(im); t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = false; t.needsUpdate = true; return t; };
+    this.texture = sheetOf(image);
+    this.normals = normals ? sheetOf(normals) : null;
+    this.lit = !!(normals && room && meta.lit);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
-    this.uniforms = { uSheet: { value: this.texture }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
-      uUpPerPx: { value: 0.03 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) } };
-    this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: SPRITE_FRAG, uniforms: this.uniforms }));
+    this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uNormals: { value: this.normals || this.texture }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
+      uUpPerPx: { value: 0.03 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
+      uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
+    const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
+    this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
     this.mesh.frustumCulled = false;
     this.mesh.userData.bytes = 4 * 12 + 12;
-    this.bytes = meta.sheet[0] * meta.sheet[1] * 4;
+    this.bytes = meta.sheet[0] * meta.sheet[1] * 4 * (this.normals ? 2 : 1);
+    this.sizes = Object.keys(meta.sizes).map(Number).sort((p, q) => q - p);
   }
 
   /** `ppm` must be one of the sheet's sizes. `front`: is he coming towards the camera; `flip`: mirrored. */
-  show({ pos, anim, frame, front, flip, tint, ppm, res }) {
+  show({ pos, anim, frame, front, flip, tint, ppm, res, view = null, line = true }) {
     const m = this.meta, size = m.sizes[ppm], a = m.anims[anim] || m.anims.idle, u = this.uniforms;
     const [w, h] = size.cell, col = a.column + (frame % a.frames);
     u.uPos.value.set(pos[0], pos[1], pos[2]);
@@ -236,9 +439,11 @@ export class Walker {
     u.uUv.value.set((col * w) / m.sheet[0], (size.y + (front ? 0 : h)) / m.sheet[1], w / m.sheet[0], h / m.sheet[1]);
     u.uFlip.value = flip ? 1 : 0;
     u.uTint.value.set(tint[0], tint[1], tint[2]);
+    u.uLine.value = line ? 1 : 0;
+    if (view) { u.uRight.value.copy(view.right); u.uUp.value.copy(view.up); u.uTowards.value.copy(view.from); }
   }
 
-  dispose() { this.texture.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+  dispose() { this.texture.dispose(); this.normals?.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
 }
 
 const FACE = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
