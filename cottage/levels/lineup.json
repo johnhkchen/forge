@@ -6,7 +6,7 @@
  "catalogue": "../catalogue.json",
  "site": {
   "w": 21.200000000000003,
-  "d": 8.4
+  "d": 24.400000000000002
  },
  "time": {
   "hour": 15,
@@ -100,6 +100,110 @@
      0,
      0,
      0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    ]
   },
@@ -115,53 +219,270 @@
     "scale": 1.83
    },
    {
-    "kind": "cookie-plate",
+    "kind": "bed-long",
     "x": 5.7,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 0.98
+   },
+   {
+    "kind": "bedside-set",
+    "x": 8.9,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 2.32
+   },
+   {
+    "kind": "bench",
+    "x": 12.100000000000001,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 1.76
+   },
+   {
+    "kind": "chart-table",
+    "x": 15.3,
+    "y": 2.5,
+    "rot": 0,
+    "scale": 1.26
+   },
+   {
+    "kind": "cookie-plate",
+    "x": 18.5,
     "y": 2.5,
     "rot": 0,
     "scale": 7.33
    },
    {
-    "kind": "mrs-claus-standing",
+    "kind": "daybed",
+    "x": 2.5,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 1.1
+   },
+   {
+    "kind": "dresser",
+    "x": 5.7,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 2.2
+   },
+   {
+    "kind": "figurine-shelf",
     "x": 8.9,
-    "y": 2.5,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 2.44
+   },
+   {
+    "kind": "fireplace",
+    "x": 12.100000000000001,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 1.38
+   },
+   {
+    "kind": "footrest",
+    "x": 15.3,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 3.52
+   },
+   {
+    "kind": "gate-arch",
+    "x": 18.5,
+    "y": 5.7,
+    "rot": 0,
+    "scale": 0.92
+   },
+   {
+    "kind": "hay-bales",
+    "x": 2.5,
+    "y": 8.9,
+    "rot": 0,
+    "scale": 1.76
+   },
+   {
+    "kind": "hot-tub",
+    "x": 5.7,
+    "y": 8.9,
+    "rot": 0,
+    "scale": 1.1
+   },
+   {
+    "kind": "kitchen-run",
+    "x": 8.9,
+    "y": 8.9,
+    "rot": 0,
+    "scale": 1.26
+   },
+   {
+    "kind": "lamp-floor",
+    "x": 12.100000000000001,
+    "y": 8.9,
+    "rot": 0,
+    "scale": 1.83
+   },
+   {
+    "kind": "lantern-santa",
+    "x": 15.3,
+    "y": 8.9,
+    "rot": 0,
+    "scale": 5.5
+   },
+   {
+    "kind": "mrs-claus-standing",
+    "x": 18.5,
+    "y": 8.9,
     "rot": 0,
     "scale": 1.31
    },
    {
     "kind": "nesting-santa",
-    "x": 12.100000000000001,
-    "y": 2.5,
+    "x": 2.5,
+    "y": 12.100000000000001,
     "rot": 0,
     "scale": 6.88
    },
    {
-    "kind": "reindeer-standing",
+    "kind": "parcel-cupboard",
+    "x": 5.7,
+    "y": 12.100000000000001,
+    "rot": 0,
+    "scale": 1.16
+   },
+   {
+    "kind": "path-lamp",
+    "x": 8.9,
+    "y": 12.100000000000001,
+    "rot": 0,
+    "scale": 1.63
+   },
+   {
+    "kind": "pigeonholes",
+    "x": 12.100000000000001,
+    "y": 12.100000000000001,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "pine",
     "x": 15.3,
-    "y": 2.5,
+    "y": 12.100000000000001,
+    "rot": 0,
+    "scale": 0.85
+   },
+   {
+    "kind": "reindeer-eating",
+    "x": 18.5,
+    "y": 12.100000000000001,
+    "rot": 0,
+    "scale": 1.38
+   },
+   {
+    "kind": "reindeer-resting",
+    "x": 2.5,
+    "y": 15.3,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "reindeer-standing",
+    "x": 5.7,
+    "y": 15.3,
     "rot": 0,
     "scale": 1.47
    },
    {
     "kind": "santa-dozing",
-    "x": 18.5,
-    "y": 2.5,
+    "x": 8.9,
+    "y": 15.3,
     "rot": 0,
     "scale": 1.52
    },
    {
     "kind": "santa-in-armchair",
-    "x": 2.5,
-    "y": 5.7,
+    "x": 12.100000000000001,
+    "y": 15.3,
     "rot": 0,
     "scale": 1.19
    },
    {
-    "kind": "woodstove",
+    "kind": "sleigh",
+    "x": 15.3,
+    "y": 15.3,
+    "rot": 0,
+    "scale": 0.85
+   },
+   {
+    "kind": "snowman",
+    "x": 18.5,
+    "y": 15.3,
+    "rot": 0,
+    "scale": 1.91
+   },
+   {
+    "kind": "sorting-table",
+    "x": 2.5,
+    "y": 18.5,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "stable-shelter",
     "x": 5.7,
-    "y": 5.7,
+    "y": 18.5,
+    "rot": 0,
+    "scale": 0.85
+   },
+   {
+    "kind": "suit-peg",
+    "x": 8.9,
+    "y": 18.5,
     "rot": 0,
     "scale": 2.2
+   },
+   {
+    "kind": "table-round",
+    "x": 12.100000000000001,
+    "y": 18.5,
+    "rot": 0,
+    "scale": 1.76
+   },
+   {
+    "kind": "tool-wall",
+    "x": 15.3,
+    "y": 18.5,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "water-trough",
+    "x": 18.5,
+    "y": 18.5,
+    "rot": 0,
+    "scale": 1.47
+   },
+   {
+    "kind": "woodpile",
+    "x": 2.5,
+    "y": 21.700000000000003,
+    "rot": 0,
+    "scale": 1.38
+   },
+   {
+    "kind": "woodstove",
+    "x": 5.7,
+    "y": 21.700000000000003,
+    "rot": 0,
+    "scale": 2.2
+   },
+   {
+    "kind": "workbench",
+    "x": 8.9,
+    "y": 21.700000000000003,
+    "rot": 0,
+    "scale": 1.26
    }
   ],
   "backdrop": {

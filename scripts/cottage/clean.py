@@ -24,6 +24,8 @@ args = sys.argv[sys.argv.index("--") + 1:]
 opt = lambda flag, default: type(default)(args[args.index(flag) + 1]) if flag in args else default
 raw_path, out_path = os.path.abspath(args[0]), os.path.abspath(args[1])
 TRIS, TEX, COLOURS, YAW = opt("--tris", 1500), opt("--tex", 64), opt("--colours", 12), opt("--yaw", 0.0)
+VOXELS = opt("--voxels", 120)
+LONG = opt("--long", "")       # "x" or "y": which way the piece's long side should lie, from its catalogue footprint ("" leaves it as it came)
 HEIGHT = opt("--height", 0.0)   # a figure: sized to stand this tall, in metres (0: left at the size it came)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -50,15 +52,34 @@ bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.remove_doubles(threshold=1e-5)
 bpy.ops.object.mode_set(mode="OBJECT")
 # TRELLIS meshes come as many loose shells, which will not collapse far: skin the shape as one closed surface first
-remesh = low.modifiers.new("skin", "REMESH")
-remesh.mode = "VOXEL"
-remesh.voxel_size = max(low.dimensions) / 120
-bpy.ops.object.modifier_apply(modifier=remesh.name)
-skinned = sum(len(p.vertices) - 2 for p in low.data.polygons)
-mod = low.modifiers.new("decimate", "DECIMATE")
-mod.ratio = min(1.0, TRIS / max(1, skinned))
-mod.use_collapse_triangulate = True
-bpy.ops.object.modifier_apply(modifier=mod.name)
+# (--voxels says how fine the skin is: the piece's longest side over that many. A piece with thin slats or deep
+# cubbies needs it finer, or the skin comes out in tatters.)
+if VOXELS > 0:
+    remesh = low.modifiers.new("skin", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = max(low.dimensions) / VOXELS
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+else:
+    # --voxels 0: no skin. For an open shell (a relief panel with no back), which has no inside to skin: its loose
+    # shells are welded where they touch instead, and it is collapsed in a few passes
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=max(low.dimensions) / 600)
+    bpy.ops.object.mode_set(mode="OBJECT")
+for _ in range(4 if VOXELS <= 0 else 1):
+    now = sum(len(p.vertices) - 2 for p in low.data.polygons)
+    if now <= TRIS * 1.05:
+        break
+    mod = low.modifiers.new("decimate", "DECIMATE")
+    mod.ratio = min(1.0, TRIS / max(1, now))
+    mod.use_collapse_triangulate = True
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+
+# every face looking outwards (a thin piece can come out of the skinning inside out, and is then drawn as specks)
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.mesh.normals_make_consistent(inside=False)
+bpy.ops.object.mode_set(mode="OBJECT")
 
 # a fresh unwrap for the small picture
 for layer in list(low.data.uv_layers):
@@ -145,7 +166,17 @@ bpy.data.objects.remove(high, do_unlink=True)
 bpy.ops.object.select_all(action="DESELECT")
 low.select_set(True)
 bpy.context.view_layer.objects.active = low
-low.rotation_euler[2] = math.radians(YAW)
+# TRELLIS nearly always stands a thing square, front to the front. When it does not, the piece lies across its
+# catalogue footprint (--long x or y says which way its long side should lie): then it is given a quarter turn.
+# --yaw, a half or quarter turn by eye, brings a front round to the south where that is still needed.
+squared = 0.0
+if LONG:
+    flat = np.array([v.co[:2] for v in low.data.vertices])
+    size = (flat[:, 0].max() - flat[:, 0].min(), flat[:, 1].max() - flat[:, 1].min())
+    if (size[0] >= size[1]) != (LONG == "x") and abs(size[0] - size[1]) > 0.25 * max(size):
+        squared = 90.0
+low.rotation_mode = "XYZ"   # a .glb comes in turned by a quaternion, and a turn written any other way is ignored
+low.rotation_euler[2] = math.radians(squared + YAW)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 co = np.array([v.co[:] for v in low.data.vertices])
 lo, hi = co.min(0), co.max(0)
@@ -160,7 +191,7 @@ if HEIGHT:
 bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", use_selection=True, export_apply=True, export_image_format="AUTO", export_yup=True,
                           export_animations=False, export_skins=False, export_cameras=False, export_lights=False)
 tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
-record = {"raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "yaw": YAW,
+record = {"raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "yaw": YAW, "squared_deg": squared,
           "size": [round(float(v), 4) for v in (hi - lo)], "bytes": os.path.getsize(out_path)}
 with open(os.path.splitext(out_path)[0] + ".json", "w") as f:
     json.dump(record, f, indent=2)

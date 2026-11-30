@@ -1,18 +1,18 @@
 {
-  "raw_triangles": 297258,
-  "triangles": 1500,
-  "vertices": 760,
+  "raw_triangles": 294530,
+  "triangles": 400,
+  "vertices": 200,
   "picture": [
-    64,
-    64
+    48,
+    48
   ],
-  "colours": 12,
+  "colours": 8,
   "yaw": 0.0,
+  "squared_deg": 0.0,
   "size": [
-    0.9969,
-    0.2622,
-    0.1709
+    0.995,
+    1.0013,
+    0.1237
   ],
-  "bytes": 63928,
-  "stand_in": "2026-11-20T05-41-37-sliced-baguette-loaf"
+  "bytes": 26412
 }

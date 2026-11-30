@@ -31,7 +31,7 @@ LEDGER = os.path.join(RAW, "jobs.json")
 PIPELINE = os.path.join(COTTAGE, "pipeline.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 MAIN = os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude")
-CAP = 48
+CAP = 56   # jobs, counting every send: well inside the $6 the director approved (a job is about 3 cents)
 USD_PER_S = 0.00031      # an RTX 4090 on RunPod serverless, a second: the same assumption as scripts/casting/casting.py
 WARM_S, COLD_S = 95, 300  # what a job took on 2026-11-29 (evidence/course-trellis/jobs.json): warm, and from a cold start
 
@@ -110,8 +110,11 @@ def trellis(names: list[str], env_path: str) -> None:
 def clean_one(name: str, raw: str, stand_in: str | None = None) -> dict | None:
     s = settings(name)
     out = os.path.join(MESHES, name + ".glb")
+    kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]
+    kind = next((k for k in kinds.values() if k.get("mesh") == name), None)
+    lie = ["--long", "x" if kind["w"] >= kind["d"] else "y"] if kind and kind.get("w") and not s.get("as_it_came") else []
     done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, out,
-                           "--tris", str(s["tris"]), "--tex", str(s["tex"]), "--colours", str(s["colours"]), "--yaw", str(float(s["yaw"]))],
+                           "--tris", str(s["tris"]), "--tex", str(s["tex"]), "--colours", str(s["colours"]), "--yaw", str(float(s["yaw"])), "--voxels", str(s.get("voxels", 120))] + lie,
                           capture_output=True, text=True)
     line = next((l for l in done.stdout.splitlines() if l.startswith("CLEAN ")), None)
     if not line:
@@ -158,12 +161,12 @@ def write_manifest() -> None:
     print(f"LIST {len(meshes)} meshes, {sum(m.get('triangles', 0) for m in meshes.values())} triangles, {sum(m.get('bytes', 0) for m in meshes.values()) / 1e6:.2f} MB to fetch")
 
 
-def lineup() -> None:
+def lineup(only: list[str] | None = None) -> None:
     """A level with one of every piece that has a mesh, in rows, all at turn 0: open #/cottage/lineup and see which way each faces."""
     kinds = json.load(open(os.path.join(COTTAGE, "catalogue.json")))["kinds"]
     manifest = json.load(open(os.path.join(MESHES, "manifest.json")))["meshes"]
-    have = sorted(k for k, v in kinds.items() if v.get("mesh") in manifest)
-    cols, gap = 6, 3.2
+    have = sorted(k for k, v in kinds.items() if v.get("mesh") in manifest and (not only or k in only))
+    cols, gap = (6, 3.2) if len(have) > 16 else (4, 3.4)
     rows = -(-len(have) // cols)
     # every piece blown up to about two metres, so a figurine can be read as well as a sleigh
     items = [{"kind": k, "x": 2.5 + (n % cols) * gap, "y": 2.5 + (n // cols) * gap, "rot": 0, "scale": round(2.2 / max(kinds[k]["w"], kinds[k]["d"], kinds[k].get("h", 1)), 2)}
@@ -193,13 +196,13 @@ def main() -> None:
             raise SystemExit("trellis needs --env FILE and the names to send (it is PAID; `plan` says what it would cost)")
         trellis(names, env_path)
     elif step == "clean":
-        clean(names or sorted(os.listdir(RAW)) if os.path.isdir(RAW) else [])
+        clean(names or sorted(n for n in os.listdir(RAW) if not n.endswith("-sheet")))  # a T-pose sheet is a figure: scripts/cottage/rig_figure.py
     elif step == "stand-ins":
         stand_ins()
     elif step == "list":
         write_manifest()
     elif step == "lineup":
-        lineup()
+        lineup(names)
     else:
         raise SystemExit(__doc__)
 

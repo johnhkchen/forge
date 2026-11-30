@@ -9,7 +9,7 @@ motion in the library is written for.
 
 What is different here: rig.py places joints by reading a block-out's separate pieces (an arm is its own piece, a leg
 its own), and a TRELLIS mesh is one skin. So the figure is told apart into those pieces where a T-pose shows
-them (arms at the widest the trunk gets below them, legs at the crotch, head at the narrowest above the shoulders),
+them (arms at the armpit, legs at the crotch, head at the narrowest just above the shoulders),
 each piece is measured into the rings a block-out recipe has, rig.py reads that recipe, and then the whole, uncut
 figure is bound to the skeleton it made with Blender's automatic weights. No hand-built low-poly body is needed, and nothing touches an open Blender.
 """

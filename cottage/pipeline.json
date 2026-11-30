@@ -1,5 +1,5 @@
 {
-  "about": "How small each piece is made by scripts/cottage/clean.py: triangles, the side of its square picture in pixels, colours in its palette, and the turn (degrees) that brings its front round to the south. Chosen by what the piece is on screen: at the closest view a metre is about 30 pixels, so a 64-pixel picture already has more pixels than the piece is drawn with.",
+  "about": "How small each piece is made by scripts/cottage/clean.py: triangles, the side of its square picture in pixels, colours in its palette, and the turn (degrees) that brings its front round to the south. Chosen by what the piece is on screen: at the closest view a metre is about 30 pixels, so a 64-pixel picture already has more pixels than the piece is drawn with. `voxels` is how fine the skin is (the longest side over that many; 120 unless said), and 0 means no skin: an open shell, such as a relief panel with no back, is welded and collapsed as it is. `yaw`, after the piece is squared up to its footprint, is a quarter or half turn by eye.",
   "default": { "tris": 1200, "tex": 64, "colours": 12, "yaw": 0 },
   "pieces": {
     "santa-in-armchair": { "tris": 3000, "tex": 128, "colours": 16 },
@@ -7,7 +7,9 @@
     "mrs-claus-standing": { "tris": 2000, "tex": 96, "colours": 12 },
     "reindeer-standing": { "tris": 1500 },
     "reindeer-resting": { "tris": 1500 },
-    "reindeer-eating": { "tris": 1500 },
+    "reindeer-eating": { "tris": 1500, "yaw": 180 },
+    "pigeonholes": { "yaw": 180, "voxels": 0 },
+    "suit-peg": { "voxels": 0 },
     "sleigh": { "tris": 1800, "tex": 96 },
     "fireplace": { "tris": 1500, "tex": 96 },
     "bed": { "tris": 1500, "tex": 96 },

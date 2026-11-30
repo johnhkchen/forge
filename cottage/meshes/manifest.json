@@ -13,18 +13,197 @@
       "bytes": 60356,
       "raw_triangles": 277254
     },
-    "cookie-plate": {
-      "file": "cookie-plate.glb",
+    "bed": {
+      "file": "bed.glb",
       "triangles": 1500,
-      "vertices": 760,
+      "vertices": 752,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 62992,
+      "raw_triangles": 293494
+    },
+    "bedside": {
+      "file": "bedside.glb",
+      "triangles": 1198,
+      "vertices": 606,
       "picture": [
         64,
         64
       ],
       "colours": 12,
-      "bytes": 63928,
-      "raw_triangles": 297258,
-      "stand_in": "2026-11-20T05-41-37-sliced-baguette-loaf"
+      "bytes": 46880,
+      "raw_triangles": 297306
+    },
+    "boot-bench": {
+      "file": "boot-bench.glb",
+      "triangles": 1199,
+      "vertices": 604,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 53448,
+      "raw_triangles": 295087
+    },
+    "chart-table": {
+      "file": "chart-table.glb",
+      "triangles": 1199,
+      "vertices": 604,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 48292,
+      "raw_triangles": 289581
+    },
+    "cookie-plate": {
+      "file": "cookie-plate.glb",
+      "triangles": 400,
+      "vertices": 200,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 8,
+      "bytes": 26412,
+      "raw_triangles": 294530
+    },
+    "daybed": {
+      "file": "daybed.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 49788,
+      "raw_triangles": 299161
+    },
+    "dresser": {
+      "file": "dresser.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 51648,
+      "raw_triangles": 278266
+    },
+    "figurine-shelf": {
+      "file": "figurine-shelf.glb",
+      "triangles": 800,
+      "vertices": 402,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 37364,
+      "raw_triangles": 282221
+    },
+    "fireplace": {
+      "file": "fireplace.glb",
+      "triangles": 1500,
+      "vertices": 752,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 53492,
+      "raw_triangles": 294732
+    },
+    "floor-lamp": {
+      "file": "floor-lamp.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 40996,
+      "raw_triangles": 296497
+    },
+    "footrest": {
+      "file": "footrest.glb",
+      "triangles": 600,
+      "vertices": 302,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 6,
+      "bytes": 23332,
+      "raw_triangles": 280386
+    },
+    "gate-arch": {
+      "file": "gate-arch.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 46528,
+      "raw_triangles": 291194
+    },
+    "hay-bales": {
+      "file": "hay-bales.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 45736,
+      "raw_triangles": 288262
+    },
+    "hot-tub": {
+      "file": "hot-tub.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 40924,
+      "raw_triangles": 291818
+    },
+    "kitchen": {
+      "file": "kitchen.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 47816,
+      "raw_triangles": 277443
+    },
+    "lantern-santa": {
+      "file": "lantern-santa.glb",
+      "triangles": 400,
+      "vertices": 202,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 8,
+      "bytes": 20256,
+      "raw_triangles": 285096
     },
     "mrs-claus-standing": {
       "file": "mrs-claus-standing.glb",
@@ -40,16 +219,87 @@
     },
     "nesting-santa": {
       "file": "nesting-santa.glb",
-      "triangles": 1498,
-      "vertices": 751,
+      "triangles": 400,
+      "vertices": 202,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 8,
+      "bytes": 14288,
+      "raw_triangles": 288641
+    },
+    "parcel-cupboard": {
+      "file": "parcel-cupboard.glb",
+      "triangles": 1200,
+      "vertices": 602,
       "picture": [
         64,
         64
       ],
       "colours": 12,
-      "bytes": 63320,
-      "raw_triangles": 291372,
-      "stand_in": "2026-11-26T23-35-06-tin-toy-robot"
+      "bytes": 48072,
+      "raw_triangles": 295885
+    },
+    "path-lamp": {
+      "file": "path-lamp.glb",
+      "triangles": 400,
+      "vertices": 202,
+      "picture": [
+        32,
+        32
+      ],
+      "colours": 6,
+      "bytes": 20636,
+      "raw_triangles": 292791
+    },
+    "pigeonholes": {
+      "file": "pigeonholes.glb",
+      "triangles": 8768,
+      "vertices": 3687,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 530628,
+      "raw_triangles": 290411
+    },
+    "pine": {
+      "file": "pine.glb",
+      "triangles": 500,
+      "vertices": 252,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 6,
+      "bytes": 21876,
+      "raw_triangles": 283273
+    },
+    "reindeer-eating": {
+      "file": "reindeer-eating.glb",
+      "triangles": 1499,
+      "vertices": 752,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 55520,
+      "raw_triangles": 286465
+    },
+    "reindeer-resting": {
+      "file": "reindeer-resting.glb",
+      "triangles": 1500,
+      "vertices": 752,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 58884,
+      "raw_triangles": 295293
     },
     "reindeer-standing": {
       "file": "reindeer-standing.glb",
@@ -87,18 +337,137 @@
       "bytes": 132212,
       "raw_triangles": 299217
     },
-    "woodstove": {
-      "file": "woodstove.glb",
-      "triangles": 1500,
-      "vertices": 750,
+    "sleigh": {
+      "file": "sleigh.glb",
+      "triangles": 1800,
+      "vertices": 902,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 68184,
+      "raw_triangles": 296860
+    },
+    "snowman": {
+      "file": "snowman.glb",
+      "triangles": 600,
+      "vertices": 302,
+      "picture": [
+        48,
+        48
+      ],
+      "colours": 6,
+      "bytes": 22304,
+      "raw_triangles": 290254
+    },
+    "sorting-table": {
+      "file": "sorting-table.glb",
+      "triangles": 1199,
+      "vertices": 598,
       "picture": [
         64,
         64
       ],
       "colours": 12,
-      "bytes": 56056,
-      "raw_triangles": 283426,
-      "stand_in": "2026-11-20T03-22-22-iron-kettle"
+      "bytes": 52408,
+      "raw_triangles": 293567
+    },
+    "stable": {
+      "file": "stable.glb",
+      "triangles": 1499,
+      "vertices": 754,
+      "picture": [
+        96,
+        96
+      ],
+      "colours": 12,
+      "bytes": 52860,
+      "raw_triangles": 292591
+    },
+    "suit-peg": {
+      "file": "suit-peg.glb",
+      "triangles": 1200,
+      "vertices": 590,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 63640,
+      "raw_triangles": 293293
+    },
+    "table": {
+      "file": "table.glb",
+      "triangles": 1200,
+      "vertices": 598,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 57920,
+      "raw_triangles": 289450
+    },
+    "tool-wall": {
+      "file": "tool-wall.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 57292,
+      "raw_triangles": 282819
+    },
+    "water-trough": {
+      "file": "water-trough.glb",
+      "triangles": 1200,
+      "vertices": 602,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 44972,
+      "raw_triangles": 281794
+    },
+    "woodpile": {
+      "file": "woodpile.glb",
+      "triangles": 1200,
+      "vertices": 578,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 57784,
+      "raw_triangles": 289558
+    },
+    "woodstove": {
+      "file": "woodstove.glb",
+      "triangles": 1200,
+      "vertices": 592,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 51832,
+      "raw_triangles": 296203
+    },
+    "workbench": {
+      "file": "workbench.glb",
+      "triangles": 1200,
+      "vertices": 592,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 59012,
+      "raw_triangles": 295636
     }
   }
 }

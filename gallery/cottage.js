@@ -80,6 +80,9 @@ const FRAG = /* glsl */ `
     float glow = uGlow[int(vFx.x + 0.5)];
     if (vFx.y > 0.5) base = mix(vec3(0.42, 0.52, 0.66), base, glow);               // window glass: sky by day, lamplight by night
     vec3 n = normalize(vN);
+    #ifdef BOTH_SIDES
+      if (!gl_FrontFacing) n = -n;      // a thin piece's skin can face either way: light whichever side is seen
+    #endif
     float d = dot(n, uSunDir);
     float band = d > 0.5 ? 1.0 : d > 0.0 ? 0.55 : 0.0;                             // three flat tones
     vec3 light = mix(uGroundCol, uSkyCol, n.y * 0.5 + 0.5) + uSunCol * band;
@@ -181,7 +184,7 @@ class Cottage {
   }
 
   material(defines) {
-    return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, defines });
+    return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, defines, side: "BOTH_SIDES" in defines ? THREE.DoubleSide : THREE.FrontSide });
   }
 
   mesh(geo, defines) {
@@ -270,7 +273,13 @@ class Cottage {
         const box = new THREE.Box3();
         for (const part of source.parts) box.union(new THREE.Box3().setFromBufferAttribute(part.geometry.attributes.position).applyMatrix4(part.matrixWorld));
         const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-        const f = Math.min(kind.w / size.x, kind.d / size.z, (kind.h || 1e9) / size.y);
+        // fitted by its two biggest measures (a wall piece by its width and height, a bed by its footprint): the
+        // third is whatever the mesh makes it, so a thin or a squat mesh is never shrunk to nothing
+        // (`drawn` in the catalogue is the size it is drawn at where that differs from the footprint the needs engine counts:
+        // a squat toy lamp is wider than the floor it takes up)
+        const dw = kind.drawn?.w ?? kind.w, dd = kind.drawn?.d ?? kind.drawn?.w ?? kind.d, dh = kind.drawn?.h ?? kind.h;
+        const ratios = [[dw, dw / size.x], [dd, dd / size.z], [dh || 0, (dh || 1e9) / size.y]].sort((a, b) => b[0] - a[0]);
+        const f = Math.min(ratios[0][1], ratios[1][1]);
         fit = { w: size.x * f, d: size.z * f, h: size.y * f };
         const rect = sheet.rects[kind.mesh], v = new THREE.Vector3(), nn = new THREE.Vector3(), nm = new THREE.Matrix3();
         for (const part of source.parts) {
@@ -324,8 +333,8 @@ class Cottage {
         shadows.push({ group: place.group, quad: [corner(-w, -d), corner(-w, d), corner(w, d), corner(w, -d)] });
       }
     });
-    this.still = this.mesh(still, { USE_SHEET: "" });
-    this.moving = this.mesh(moving, { USE_SHEET: "", USE_LOOPS: "" });
+    this.still = this.mesh(still, { USE_SHEET: "", BOTH_SIDES: "" });
+    this.moving = this.mesh(moving, { USE_SHEET: "", USE_LOOPS: "", BOTH_SIDES: "" });
     this.addShadows(shadows);
     this.addDots();
     this.ready = true;
