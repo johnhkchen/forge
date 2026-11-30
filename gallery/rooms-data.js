@@ -1,0 +1,381 @@
+// Rooms: what the game is made of. The catalogue (plain flat-pack things), the rooms, the guests, the zone
+// kits, and one worked design. Data only; gallery/rooms-engine.js does the judging.
+//
+// Measures are metres and prices are credits. A thing's `w` is across it and `d` is front to back; at turn 0
+// its front faces south (down the plan). A bed's head is at its back.
+
+// The house pattern: the inn's own, repeated lightly through every room. Pale sage stripes with a small copper
+// kettle and a sprig of mint between them. Textiles and prints can be had in it for the same price.
+export const MOTIF = { name: "kettle-sprig stripe", about: "pale sage stripes, a small copper kettle and a sprig of mint" };
+
+export const CATALOGUE = {
+  // beds
+  "bed-single": { name: "Single bed", group: "Beds", w: 1.0, d: 2.0, price: 149, vis: 1.2, soft: true, bed: { sleeps: 1, len: 1.95, comfort: 0.8 } },
+  "bed-double": { name: "Double bed", group: "Beds", w: 1.5, d: 2.0, price: 249, vis: 1.5, soft: true, bed: { sleeps: 2, len: 1.95, comfort: 0.9 } },
+  "bed-long": { name: "Long sturdy bed", group: "Beds", w: 1.75, d: 2.25, price: 379, vis: 1.7, soft: true, bed: { sleeps: 2, len: 2.2, comfort: 1, sturdy: true } },
+  "bed-child": { name: "Child's bed", group: "Beds", w: 0.75, d: 1.5, price: 89, vis: 1.0, soft: true, bed: { sleeps: 1, len: 1.45, comfort: 0.8, child: true } },
+  "bedside": { name: "Bedside table", group: "Beds", w: 0.5, d: 0.5, price: 35, vis: 0.5, surface: { h: 0.55 }, storage: { fold: 1 } },
+  // light
+  "lamp-bedside": { name: "Bedside lamp", group: "Light", w: 0.25, d: 0.25, price: 19, vis: 0.4, mount: "top", power: true, lamp: { lux: 180, range: 1.4, small: true } },
+  "lamp-desk": { name: "Desk lamp", group: "Light", w: 0.25, d: 0.25, price: 25, vis: 0.4, mount: "top", power: true, lamp: { lux: 420, range: 0.9, task: true } },
+  "lamp-floor": { name: "Floor lamp", group: "Light", w: 0.375, d: 0.375, price: 45, vis: 0.7, power: true, tippy: true, lamp: { lux: 260, range: 2.2 } },
+  "lamp-wall": { name: "Wall lamp", group: "Light", w: 0.25, d: 0.125, price: 29, vis: 0.4, mount: "wall", power: true, lamp: { lux: 200, range: 1.5, small: true } },
+  "night-light": { name: "Night light", group: "Light", w: 0.125, d: 0.125, price: 9, vis: 0.1, mount: "wall", power: true, cord: 0.45, lamp: { lux: 8, range: 2.5, night: true, small: true } },
+  // sitting and working
+  "desk": { name: "Desk", group: "Sit and work", w: 1.25, d: 0.625, price: 89, vis: 1.0, surface: { h: 0.75, work: true } },
+  "chair-desk": { name: "Desk chair", group: "Sit and work", w: 0.5, d: 0.5, price: 55, vis: 0.6, seat: { comfort: 0.5 } },
+  "armchair": { name: "Armchair", group: "Sit and work", w: 0.875, d: 0.875, price: 139, vis: 1.0, soft: true, motifable: true, seat: { comfort: 1, arms: true } },
+  // luggage and clothes
+  "rack": { name: "Luggage rack", group: "Luggage and clothes", w: 0.75, d: 0.5, price: 35, vis: 0.6, luggage: { cases: 1 } },
+  "bench": { name: "End-of-bed bench", group: "Luggage and clothes", w: 1.25, d: 0.5, price: 69, vis: 0.7, luggage: { cases: 1, trunk: true }, seat: { comfort: 0.45 } },
+  "wardrobe": { name: "Wardrobe", group: "Luggage and clothes", w: 1.0, d: 0.625, price: 199, vis: 1.4, mass: true, tall: true, storage: { hang: 10, long: true, fold: 2 } },
+  "dresser": { name: "Chest of drawers", group: "Luggage and clothes", w: 1.0, d: 0.5, price: 119, vis: 1.0, mass: true, surface: { h: 0.85 }, storage: { fold: 6 } },
+  "hooks": { name: "Coat hooks", group: "Luggage and clothes", w: 0.5, d: 0.125, price: 12, vis: 0.3, mount: "wall", storage: { hang: 3 } },
+  // windows, floor, walls
+  "blackout": { name: "Blackout curtains", group: "Windows and walls", price: 39, vis: 0.6, mount: "window", curtain: "blackout", motifable: true },
+  "sheer": { name: "Sheer curtains", group: "Windows and walls", price: 19, vis: 0.3, mount: "window", curtain: "sheer", motifable: true },
+  "rug": { name: "Rug", group: "Windows and walls", w: 2.0, d: 1.5, price: 59, vis: 0.8, flat: true, motifable: true },
+  "mirror": { name: "Tall mirror", group: "Windows and walls", w: 0.5, d: 0.125, price: 35, vis: 0.4, mount: "wall", mirror: true },
+  "screen": { name: "Folding screen", group: "Windows and walls", w: 1.25, d: 0.25, price: 75, vis: 1.0, tall: true, outdoor: "both", motifable: true },
+  "picture": { name: "Framed print", group: "Windows and walls", w: 0.5, d: 0.125, price: 15, vis: 0.4, mount: "wall", touch: "picture", motifable: true },
+  "door-seal": { name: "Door draught seal", group: "Windows and walls", price: 15, vis: 0, mount: "fitted", seal: true },
+  "outlet-covers": { name: "Outlet covers", group: "Windows and walls", price: 6, vis: 0, mount: "fitted", covers: true },
+  // comforts
+  "plant": { name: "Potted fern", group: "Comforts", w: 0.375, d: 0.375, price: 25, vis: 0.5, touch: "plant", outdoor: "both" },
+  "flowers": { name: "Jar of flowers", group: "Comforts", w: 0.25, d: 0.25, price: 8, vis: 0.3, mount: "top", touch: "flowers" },
+  "fan": { name: "Standing fan", group: "Comforts", w: 0.375, d: 0.375, price: 35, vis: 0.6, power: true, fan: true, tippy: true },
+  "blanket": { name: "Extra blanket", group: "Comforts", w: 0.5, d: 0.375, price: 25, vis: 0.3, mount: "top", tops: "soft", blanket: true, motifable: true },
+  "kettle": { name: "Kettle and tea tray", group: "Comforts", w: 0.375, d: 0.25, price: 29, vis: 0.4, mount: "top", power: true, kettle: true },
+  "clock": { name: "Alarm clock", group: "Comforts", w: 0.125, d: 0.125, price: 12, vis: 0.2, mount: "top", clock: true },
+  // the patio
+  "patio-chair": { name: "Garden chair", group: "Patio", w: 0.625, d: 0.625, price: 45, vis: 0.6, outdoor: "only", seat: { comfort: 0.8, arms: true } },
+  "patio-table": { name: "Garden table", group: "Patio", w: 0.75, d: 0.75, price: 39, vis: 0.6, outdoor: "only", surface: { h: 0.7 } },
+};
+
+// Zone kits: a few things that belong together, set down in one go. Each piece: its kind, where it sits from
+// the kit's middle, and its turn. They can be moved apart afterwards.
+export const KITS = [
+  { id: "bedside-set", name: "Bedside set", about: "a table, a lamp and an alarm clock", pieces: [["bedside", 0, 0, 0], ["lamp-bedside", -0.125, -0.125, 0], ["clock", 0.125, 0.125, 0]] },
+  { id: "call-setup", name: "Desk setup", about: "a desk, a chair and a desk lamp", pieces: [["desk", 0, -0.3125, 0], ["chair-desk", 0, 0.3125, 180], ["lamp-desk", -0.4375, -0.375, 0]] },
+  { id: "reading-corner", name: "Reading corner", about: "an armchair and a floor lamp", pieces: [["armchair", 0.1875, 0, 0], ["lamp-floor", -0.4375, -0.25, 0]] },
+  { id: "suitcase-spot", name: "Suitcase spot", about: "a luggage rack with hooks above it", pieces: [["rack", 0, 0, 0], ["hooks", 0, -0.3125, 0]] },
+  { id: "tea-corner", name: "Tea corner", about: "a chest of drawers with the tea tray and flowers on it", pieces: [["dresser", 0, 0, 0], ["kettle", -0.25, 0, 0], ["flowers", 0.3125, 0, 0]] },
+  { id: "patio-for-two", name: "Patio for two", about: "two garden chairs and a table", pieces: [["patio-table", 0, 0, 0], ["patio-chair", -0.75, 0, 0], ["patio-chair", 0.75, 0, 0]], outdoor: true },
+];
+
+// ---------- rooms ----------
+
+const BUNGALOW = {
+  kind: "bungalow", floor: 0, w: 5.0, d: 4.5, ceiling: 3.3,
+  door: { wall: "N", at: 3.5, width: 1.0, height: 2.3 },
+  bath: { wall: "E", at: 2.5, width: 0.8 },
+  bathroom: { step: false, about: "a level walk-in shower" },
+  outlets: [{ wall: "N", at: 2.75 }, { wall: "W", at: 0.5 }, { wall: "W", at: 3.5 }, { wall: "E", at: 1.0 }, { wall: "S", at: 4.0 }, { wall: "E", at: 4.0 }],
+};
+
+export const ROOMS = [
+  {
+    id: "room-2", name: "Room 2", where: "ground floor, next to the lounge", kind: "inn", floor: 0, w: 4.5, d: 4.0, ceiling: 2.5,
+    door: { wall: "S", at: 0.5, width: 0.9, height: 2.0 },
+    bath: { wall: "E", at: 2.75, width: 0.8 },
+    bathroom: { step: true, about: "a bath with a shower over it" },
+    windows: [{ wall: "W", at: 1.0, width: 1.5, sill: 0.9, head: 2.1, looksAt: "the street", view: 0.5, glow: 0.6, glowFrom: "the street lamp", overlooked: 0.5 }],
+    outlets: [{ wall: "N", at: 1.0 }, { wall: "N", at: 3.5 }, { wall: "E", at: 1.25 }, { wall: "S", at: 3.0 }],
+    noise: [
+      { name: "the lounge next door", wall: "N", hours: [[17, 19, 0.4], [19, 24, 0.85], [0, 1, 0.5]] },
+      { name: "the corridor", through: "door", hours: [[7, 9.5, 0.55], [22, 23.5, 0.4]] },
+      { name: "the delivery cart in the street", through: "window", window: 0, hours: [[6, 8, 0.35]] },
+      { name: "footsteps in the room above", through: "ceiling", hours: [[22, 23, 0.12]] },
+    ],
+    temp: [[0, 7, 20], [7, 12, 22], [12, 19, 25], [19, 24, 23]],
+    site: { walk: 12, links: [], seclusion: 0.25, about: "next door to the lounge, on the ground floor" },
+    neighbours: { below: 0, walls: [{ wall: "E", level: 0.55, name: "Room 3" }] },
+    traits: ["West window: sun from about 2 pm till dusk", "The lounge is through the north wall, busy from 7 till midnight", "A street lamp outside the window", "A bath to step into", "A 2 m doorway and a 2.5 m ceiling"],
+  },
+  {
+    id: "room-7", name: "Room 7", where: "upstairs, at the end of the hall", kind: "inn", floor: 1, w: 3.75, d: 3.75, ceiling: 2.4,
+    door: { wall: "W", at: 2.5, width: 0.9, height: 2.0 },
+    bath: { wall: "S", at: 2.25, width: 0.8 },
+    bathroom: { step: false, about: "a level walk-in shower" },
+    windows: [{ wall: "E", at: 1.0, width: 1.25, sill: 0.9, head: 2.1, looksAt: "the orchard", view: 0.8, glow: 0.1, overlooked: 0 }],
+    outlets: [{ wall: "N", at: 1.0 }, { wall: "N", at: 2.75 }, { wall: "E", at: 3.0 }, { wall: "W", at: 1.0 }],
+    noise: [
+      { name: "the corridor", through: "door", hours: [[7, 9, 0.3]] },
+      { name: "the birds in the orchard", through: "window", window: 0, hours: [[5, 6.5, 0.35]] },
+      { name: "Room 6 next door", wall: "N", hours: [[21, 22.5, 0.25]] },
+    ],
+    temp: [[0, 7, 19], [7, 12, 22], [12, 19, 23], [19, 24, 21]],
+    site: { walk: 25, links: [{ kind: "stairs", floors: [0, 1] }], seclusion: 0.6, about: "upstairs at the quiet end of the hall" },
+    neighbours: { below: 0.85, belowName: "the kitchen below", walls: [{ wall: "N", level: 0.4, name: "Room 6" }] },
+    traits: ["East window: sun from 6 till about noon", "Quiet, up one flight of stairs", "A level walk-in shower", "Small: 3.75 m square", "A 2 m doorway and a 2.4 m ceiling"],
+  },
+  {
+    ...BUNGALOW, id: "bungalow-1", name: "Fern Bungalow", where: "first on the garden path, 20 m from the lounge",
+    windows: [
+      { wall: "N", at: 1.0, width: 1.25, sill: 0.9, head: 2.1, looksAt: "the garden path", view: 0.6, glow: 0.5, glowFrom: "the path lantern", overlooked: 0.8 },
+      { wall: "W", at: 1.25, width: 1.75, sill: 0.9, head: 2.1, looksAt: "the fern garden", view: 1, glow: 0.1, overlooked: 0.2, garden: true },
+      { wall: "S", at: 1.5, width: 1.5, sill: 0, head: 2.1, looksAt: "the patio", view: 0.9, glow: 0.1, overlooked: 0.3, garden: true, door: true },
+    ],
+    noise: [
+      { name: "the lounge across the lawn", through: "window", window: 0, hours: [[19, 24, 0.5]] },
+      { name: "people on the path", through: "window", window: 0, hours: [[8, 11, 0.3], [17, 19, 0.3]] },
+    ],
+    temp: [[0, 7, 19], [7, 11, 21], [11, 19, 23], [19, 24, 21]],
+    site: { walk: 20, garden: true, links: [], seclusion: 0.5, about: "the first bungalow on the path, 20 m from the lounge" },
+    neighbours: { below: 0, walls: [] },
+    patio: { x0: 0, y0: 4.75, x1: 5.0, y1: 6.75, overlooked: 0.65, seenFrom: [5.6, 5.75] },
+    traits: ["A short walk: 20 m of garden path", "The path and the lounge are on the north side", "West window onto the fern garden; glass door south to the patio", "The patio can be seen from the path", "A level walk-in shower, a 2.3 m door, a 3.3 m ceiling"],
+  },
+  {
+    ...BUNGALOW, id: "bungalow-5", name: "Mint Bungalow", where: "last on the garden path, 110 m from the lounge",
+    windows: [
+      { wall: "N", at: 1.0, width: 1.25, sill: 0.9, head: 2.1, looksAt: "the garden path", view: 0.6, glow: 0.3, glowFrom: "the lantern at its own door", overlooked: 0.15 },
+      { wall: "W", at: 1.25, width: 1.75, sill: 0.9, head: 2.1, looksAt: "the mint beds", view: 1, glow: 0.05, overlooked: 0.1, garden: true },
+      { wall: "S", at: 1.5, width: 1.5, sill: 0, head: 2.1, looksAt: "the patio", view: 0.9, glow: 0.05, overlooked: 0, garden: true, door: true },
+    ],
+    noise: [{ name: "the birds in the garden", through: "window", window: 1, hours: [[5, 6.5, 0.3]] }],
+    temp: [[0, 7, 15.5], [7, 11, 20], [11, 19, 23], [19, 24, 19]],
+    site: { walk: 110, garden: true, links: [], seclusion: 1, about: "the last bungalow, 110 m down the path, with the garden to itself" },
+    neighbours: { below: 0, walls: [] },
+    patio: { x0: 0, y0: 4.75, x1: 5.0, y1: 6.75, overlooked: 0.05, seenFrom: [5.6, 5.75] },
+    traits: ["A long walk: 110 m of garden path", "Nobody passes; the lounge can't be heard", "Cool at night (about 15°)", "West window onto the mint beds; glass door south to the patio", "A level walk-in shower, a 2.3 m door, a 3.3 m ceiling"],
+  },
+];
+
+// ---------- guests ----------
+// Needs are the ones real travellers have. The jokes are in who the toons are, never in what they need.
+
+export const GUESTS = [
+  {
+    id: "lincoln", name: "Young Lincoln", short: "Lincoln", colour: "#5b6f8f",
+    who: "Up at half past four to walk the long road to his counter.",
+    brief: ["A desk with good light, to write up the day's ledger", "Quiet, and an early night", "An alarm he can reach, for 4:30", "A bed long enough for a tall man", "A socket by the desk"],
+    like: "Tall, patient, honest to the penny. He will tell you exactly what the room was like, at length.",
+    budget: 760, radius: 0.3, height: 1.93, party: { adults: 1, child: 0 }, bedLength: 2.05, alarm: true, plugsIn: true,
+    luggage: [{ name: "a carpet bag", kind: "case", w: 0.75, d: 0.5 }, { name: "his ledger", kind: "kit" }],
+    storage: { hang: 3, fold: 0, what: "a coat and a tall hat" },
+    comfortTemp: [17, 25], noise: 1.1, sleepsLight: 0.7, walk: { enjoys: 0.6, burden: 0.15, stairs: 0 }, wantsSeclusion: 0.6,
+    weights: { sleep: 3, light: 2, quiet: 2.5, privacy: 0.5, luggage: 1.5, arrival: 1, ease: 1.5, calm: 1.5, comfort: 1, purpose: 3, character: 1 },
+    schedule: [
+      { do: "arrive", label: "Arrives with his carpet bag", t0: 17, t1: 17.25 },
+      { do: "unpack", label: "Unpacks", t0: 17.25, t1: 17.75 },
+      { do: "desk", label: "Writes up the day's ledger", what: "write up the ledger", t0: 17.75, t1: 19.75 },
+      { do: "sit", label: "Reads a while", what: "read", t0: 19.75, t1: 21 },
+      { do: "bedtime", label: "A chapter in bed", t0: 21, t1: 21.5 },
+      { do: "sleep", label: "Asleep", t0: 21.5, t1: 26, until: 28.5 },
+      { do: "night", label: "Up in the night", t0: 26, t1: 26.25 },
+      { do: "asleep", label: "Asleep again", t0: 26.25, t1: 28.5 },
+      { do: "morning", label: "The alarm: up and dressed in the dark", t0: 28.5, t1: 29 },
+      { do: "leave", label: "Off before dawn", t0: 29, t1: 29.25 },
+    ],
+    voice: {
+      by: "Young Lincoln",
+      open: { high: "I have slept in a good many rooms and I will say plainly that this was among the best of them.", mid: "An honest room deserves an honest account, and here is mine.", low: "I would not have a kind host think I was ungrateful, so let me be fair and exact." },
+      praise: "I was glad of {things}.",
+      wish: "If I may, and I say it only to be useful: next time I should be glad of {things}.",
+      close: { high: "I left on time, rested, and owing nobody a penny. Thank you.", mid: "I thank you for the trouble taken; it showed.", low: "I thank you all the same. The welcome was better than the night." },
+    },
+  },
+  {
+    id: "lamplighters", name: "Odile and Bram, the lamplighters", short: "the lamplighters", colour: "#b0706a",
+    who: "A year to the day since they lit their first lamp together.",
+    brief: ["A lovely first look when the door opens", "Somewhere for two to sit at dusk, ideally outside", "Privacy: nobody looking in, nobody passing", "A lamp each, not the big light", "To sleep in, in the dark, till eight"],
+    like: "They finish each other's sentences and notice every lamp in a room, professionally.",
+    budget: 1050, radius: 0.3, height: 1.7, party: { adults: 2, child: 0 }, dresses: true, likesMorningSun: true,
+    luggage: [{ name: "a shared suitcase", kind: "case", w: 0.75, d: 0.5 }, { name: "a lamplighter's pole", kind: "kit" }],
+    storage: { hang: 6, fold: 3, what: "two sets of evening clothes" },
+    comfortTemp: [18, 25], noise: 0.9, sleepsLight: 1, walk: { enjoys: 1, burden: 0.15, stairs: 0.05 }, wantsSeclusion: 0.95,
+    weights: { sleep: 2, light: 1.5, quiet: 1.5, privacy: 3, luggage: 1.5, arrival: 3, ease: 1, calm: 2, comfort: 3, character: 2 },
+    schedule: [
+      { do: "arrive", label: "Arrive, hand in hand", t0: 15, t1: 15.25 },
+      { do: "unpack", label: "Unpack", t0: 15.25, t1: 16 },
+      { do: "sit", label: "A quiet hour together", what: "sit together", two: true, t0: 16, t1: 17 },
+      { do: "patio", label: "Sit out as the sun goes down", what: "watch the sun go down", two: true, t0: 17, t1: 19.5 },
+      { do: "away", label: "Out to dinner", t0: 19.5, t1: 22 },
+      { do: "bedtime", label: "Reading in bed", two: true, t0: 22, t1: 23 },
+      { do: "sleep", label: "Asleep", t0: 23, t1: 27, until: 32 },
+      { do: "night", label: "Up in the night", t0: 27, t1: 27.25 },
+      { do: "asleep", label: "Asleep again", t0: 27.25, t1: 32 },
+      { do: "morning", label: "A slow morning", t0: 32, t1: 33 },
+      { do: "tea", label: "Tea before they go", t0: 33, t1: 34 },
+      { do: "leave", label: "Check out", t0: 34, t1: 34.25 },
+    ],
+    voice: {
+      by: "Odile and Bram",
+      open: { high: "We light lamps for a living, so believe us: somebody thought about this room.", mid: "A sweet place to spend our day, with a thing or two we would do differently.", low: "We had each other, which is the main thing, and the staff could not have been kinder." },
+      praise: "What we will remember: {things}.",
+      wish: "For next year (we are coming back), we would love {things}.",
+      close: { high: "One year down. Same room next year, please.", mid: "Thank you for having us on our day.", low: "Thank you for trying so hard for us." },
+    },
+  },
+  {
+    id: "bakers", name: "The Bakers and little Pip", short: "the Bakers", child: "Pip", colour: "#c28f3d",
+    who: "Two tired bakers and a two-year-old who is not tired at all.",
+    brief: ["A small bed for Pip, where they can see it", "Clear floor for Pip to play on", "Safe: sockets covered, nothing hot or tippy in reach", "Lots of storage: they pack for every weather", "Dark at Pip's bedtime, half past seven, with the sun still up"],
+    like: "Up before the birds by trade. Pip names every object in the room, loudly, and is usually right.",
+    budget: 1000, radius: 0.35, height: 1.7, party: { adults: 2, child: 1 }, childBedtime: 19.5,
+    luggage: [{ name: "a big suitcase", kind: "case", w: 0.75, d: 0.5 }, { name: "Pip's suitcase", kind: "case", w: 0.5, d: 0.5 }, { name: "a pushchair", kind: "kit" }],
+    storage: { hang: 6, fold: 8, what: "three people's coats" },
+    comfortTemp: [18, 25], noise: 0.8, sleepsLight: 0.6, walk: { enjoys: 0.4, burden: 0.5, stairs: 0.2 }, wantsSeclusion: 0.5,
+    weights: { sleep: 3, light: 1, quiet: 1, privacy: 0.5, luggage: 3, arrival: 1, ease: 2, calm: 1.5, comfort: 1, purpose: 3, character: 1 },
+    schedule: [
+      { do: "arrive", label: "Arrive with everything", t0: 14, t1: 14.25 },
+      { do: "unpack", label: "Unpack for three", t0: 14.25, t1: 15 },
+      { do: "play", label: "Pip plays on the floor", t0: 15, t1: 17.5 },
+      { do: "away", label: "Out to supper", t0: 17.5, t1: 19.25 },
+      { do: "bedtime", label: "Pip to bed; the grown-ups read", two: true, t0: 19.5, t1: 21.5 },
+      { do: "sleep", label: "Asleep", t0: 21.5, t1: 26, until: 30 },
+      { do: "night", label: "Up in the night with Pip", t0: 26, t1: 26.25 },
+      { do: "asleep", label: "Asleep again", t0: 26.25, t1: 30 },
+      { do: "tea", label: "A cup of tea before Pip wakes", t0: 30, t1: 30.75 },
+      { do: "leave", label: "Check out", t0: 30.75, t1: 31 },
+    ],
+    voice: {
+      by: "The Bakers (and Pip)",
+      open: { high: "Travelling with a two-year-old is a job of work, and this room did half of it for us.", mid: "We managed, and Pip had a lovely time, which is most of it.", low: "Everyone was so kind to Pip that we feel bad saying the room was hard work." },
+      praise: "We were so glad of {things}.",
+      wish: "With a little one, next time we would love {things}.",
+      close: { high: "Pip says \"bed! lamp! door!\" which is high praise.", mid: "Pip says thank you (he said \"kettle\", but he meant it).", low: "Thank you for your patience with us." },
+    },
+  },
+  {
+    id: "alder", name: "Mrs Alder", short: "Mrs Alder", colour: "#7d8f6b",
+    who: "Kept a lighthouse for forty years; now she is seeing the inland.",
+    brief: ["A clear way to the bathroom at night, with a light", "Nothing to trip on: no rug edges or cords across the way", "A chair with arms and a good reading light", "A shower she can walk into", "Not too far to carry a bag, and no stairs if it can be helped"],
+    like: "Has opinions about lamps, earned over forty years. Calls everyone \"captain\".",
+    budget: 820, radius: 0.4, height: 1.6, party: { adults: 1, child: 0 }, unsteady: true, likesMorningSun: true,
+    luggage: [{ name: "a small suitcase", kind: "case", w: 0.75, d: 0.5 }, { name: "a walking stick", kind: "kit" }],
+    storage: { hang: 4, fold: 2, what: "a good coat and two cardigans" },
+    comfortTemp: [20, 26], noise: 1.0, sleepsLight: 0.5, walk: { enjoys: 0.5, burden: 0.9, stairs: 0.4 }, wantsSeclusion: 0.5,
+    weights: { sleep: 2, light: 3, quiet: 2, privacy: 1, luggage: 1.5, arrival: 2, ease: 3, calm: 2, comfort: 2.5, character: 1.5 },
+    schedule: [
+      { do: "arrive", label: "Arrives, taking her time", t0: 15, t1: 15.25 },
+      { do: "unpack", label: "Unpacks", t0: 15.25, t1: 16 },
+      { do: "tea", label: "A cup of tea", t0: 16, t1: 16.5 },
+      { do: "sit", label: "Reads her book", what: "read", target: 300, t0: 16.5, t1: 20.5 },
+      { do: "bedtime", label: "A page or two in bed", t0: 20.5, t1: 21 },
+      { do: "sleep", label: "Asleep", t0: 21, t1: 25, until: 30 },
+      { do: "night", label: "Up in the night", t0: 25, t1: 25.25 },
+      { do: "asleep", label: "Asleep again", t0: 25.25, t1: 28 },
+      { do: "night", label: "Up again", t0: 28, t1: 28.25 },
+      { do: "asleep", label: "Asleep again", t0: 28.25, t1: 30 },
+      { do: "morning", label: "Curtains open", t0: 30, t1: 30.5 },
+      { do: "sit", label: "Sits in the morning light", what: "sit", t0: 30.5, t1: 32 },
+      { do: "leave", label: "Check out", t0: 32, t1: 32.25 },
+    ],
+    voice: {
+      by: "Mrs Alder",
+      open: { high: "Well now, captain. Forty years keeping a light and I know a well-kept room when I am in one.", mid: "A decent berth, captain, with a few things I would trim.", low: "You are good people, captain, and I will tell you straight because you would want me to." },
+      praise: "I did like {things}.",
+      wish: "Mind you, I would have been glad of {things}.",
+      close: { high: "I shall tell the others at the harbour.", mid: "I slept, I read, I was looked after. Thank you.", low: "Thank you for the kindness, which was not in short supply." },
+    },
+  },
+  {
+    id: "troll", name: "The cave troll", short: "the troll", colour: "#6f8f8a",
+    who: "Has left the lizardkin minding the stall and the kettle. His first night away.",
+    brief: ["Room to move: he wants a full metre to walk through", "A sturdy bed, and a doorway he need not duck", "Tea at half past four, done properly", "Cool at night, the way a cave is", "A place for his trunk", "Tidy. He will notice"],
+    like: "Fussy, kind, likes things done properly. Will straighten your pictures and thank you for having him.",
+    budget: 980, radius: 0.5, height: 2.3, party: { adults: 1, child: 0 }, sturdy: true, bedLength: 2.1,
+    luggage: [{ name: "his trunk", kind: "trunk", w: 1.0, d: 0.625 }, { name: "his own teacup", kind: "kit" }],
+    storage: { hang: 2, fold: 3, what: "his apron and his good waistcoat" },
+    comfortTemp: [12, 21], noise: 0.7, sleepsLight: 0.5, walk: { enjoys: 0.7, burden: 0.25, stairs: 0.25 }, wantsSeclusion: 0.7,
+    weights: { sleep: 2.5, light: 1, quiet: 1, privacy: 1, luggage: 2, arrival: 1.5, ease: 3, calm: 2.5, comfort: 3, character: 2 },
+    schedule: [
+      { do: "arrive", label: "Arrives with his trunk", t0: 15.5, t1: 15.75 },
+      { do: "unpack", label: "Unpacks, folding everything twice", t0: 15.75, t1: 16.5 },
+      { do: "tea", label: "Tea, at half past four", weight: 3, t0: 16.5, t1: 17.25 },
+      { do: "sit", label: "Sits and approves of things", what: "sit", t0: 17.25, t1: 19 },
+      { do: "away", label: "Supper at the lounge", t0: 19, t1: 21 },
+      { do: "bedtime", label: "Reads the tea almanac in bed", t0: 21, t1: 22 },
+      { do: "sleep", label: "Asleep", t0: 22, t1: 27, until: 31 },
+      { do: "night", label: "Up in the night", t0: 27, t1: 27.25 },
+      { do: "asleep", label: "Asleep again", t0: 27.25, t1: 31 },
+      { do: "tea", label: "Morning tea", weight: 1.5, t0: 31, t1: 32 },
+      { do: "leave", label: "Check out", t0: 32, t1: 32.25 },
+    ],
+    voice: {
+      by: "The cave troll",
+      open: { high: "Everything was where a thing should be. I checked.", mid: "A good room, with one or two things not quite where a thing should be.", low: "You were very kind to have me. I have made a short list, neatly." },
+      praise: "Done properly: {things}.",
+      wish: "To be done properly next time: {things}.",
+      close: { high: "I have straightened the print by the door. You are welcome. Thank you for having me.", mid: "I have left the towels folded. Thank you for having me.", low: "I have left the towels folded all the same. Thank you for having me." },
+    },
+  },
+  {
+    id: "ninja", name: "The shadow ninja", short: "the ninja", colour: "#3f3f46",
+    who: "Arrives after dark, when nobody is on the path. Has a roll of film to develop.",
+    brief: ["Privacy above everything: far from the lounge, nobody looking in", "A room that goes fully dark, to develop his prints", "A wide surface for the trays, a small lamp, water near", "To sleep late, in the dark", "A seat to watch the garden from without being seen"],
+    like: "Never speaks. Loves films. He will not write a review; he leaves a print.",
+    budget: 560, radius: 0.28, height: 1.65, party: { adults: 1, child: 0 },
+    luggage: [{ name: "a small pack", kind: "case", w: 0.5, d: 0.5 }, { name: "his pinhole camera", kind: "kit" }],
+    storage: { hang: 2, fold: 0, what: "a spare black sash" },
+    comfortTemp: [15, 25], noise: 1.0, sleepsLight: 1, walk: { enjoys: 0.9, burden: 0.05, stairs: 0 }, wantsSeclusion: 1,
+    weights: { sleep: 2, light: 1.5, quiet: 2, privacy: 3, luggage: 0.5, arrival: 1, ease: 1, calm: 2, purpose: 3, character: 1 },
+    schedule: [
+      { do: "arrive", label: "Arrives after dark, unseen", t0: 21, t1: 21.25 },
+      { do: "unpack", label: "Unpacks, which takes no time", t0: 21.25, t1: 21.5 },
+      { do: "darkroom", label: "Develops his prints", t0: 21.5, t1: 24.5 },
+      { do: "sleep", label: "Asleep", t0: 24.5, t1: 28, until: 33.5 },
+      { do: "night", label: "Up in the night", t0: 28, t1: 28.25 },
+      { do: "asleep", label: "Asleep again", t0: 28.25, t1: 33.5 },
+      { do: "watch", label: "Watches the garden", t0: 33.5, t1: 35.5 },
+      { do: "leave", label: "Gone before anyone notices", t0: 35.5, t1: 35.75 },
+    ],
+    voice: {
+      by: "The front desk, for the shadow ninja",
+      open: { high: "He never says a word, so he left a print on the pillow. It is a very good print.", mid: "He never says a word, so he left a print on the pillow.", low: "He never says a word. He left a print on the pillow, a little fogged, and bowed on his way out." },
+      praise: "It shows {things}.",
+      wish: "Pencilled small on the back, a drawing we take to mean {things}.",
+      close: { high: "He stood at the gate a long time, looking back. We think that is five stars.", mid: "He lingered at the gate, which we take kindly.", low: "He bowed twice. He is very polite." },
+    },
+  },
+  {
+    id: "dancer", name: "The flamenco dancer", short: "the dancer", colour: "#b23a48",
+    who: "Performing in the lounge tonight; home after eleven, and she practises at midnight.",
+    brief: ["Two metres of clear floor for her practice board, and a tall mirror facing it", "To dance full out at midnight without waking anyone", "A wardrobe tall enough for her dresses", "Blackout: she sleeps from half past two till half past ten", "A quiet morning"],
+    like: "Proud, warm, patient. Would rather dance on tiptoe all night than wake a neighbour, and would rather not have to.",
+    budget: 900, radius: 0.3, height: 1.7, party: { adults: 1, child: 0 }, dresses: true,
+    luggage: [{ name: "a dress case", kind: "case", w: 0.75, d: 0.5 }, { name: "her practice board", kind: "kit" }, { name: "her microphone", kind: "kit" }],
+    storage: { hang: 8, long: true, fold: 2, what: "her dresses" },
+    comfortTemp: [18, 25], noise: 1.0, sleepsLight: 1, walk: { enjoys: 0.6, burden: 0.3, stairs: 0.1 }, wantsSeclusion: 0.6,
+    weights: { sleep: 2.5, light: 2, quiet: 1.5, privacy: 1, luggage: 2.5, arrival: 1.5, ease: 1, calm: 1, comfort: 1.5, purpose: 3, character: 2 },
+    schedule: [
+      { do: "arrive", label: "Arrives with her dresses", t0: 16, t1: 16.25 },
+      { do: "unpack", label: "Hangs every dress", t0: 16.25, t1: 17 },
+      { do: "sit", label: "Rests before the show", what: "rest", t0: 17, t1: 19 },
+      { do: "morning", label: "Dresses for the show", t0: 19, t1: 19.75 },
+      { do: "away", label: "Performing in the lounge", t0: 19.75, t1: 23.5 },
+      { do: "practice", label: "Practises at midnight", t0: 24, t1: 25.5 },
+      { do: "tea", label: "Tea to wind down", t0: 25.5, t1: 26.25 },
+      { do: "sleep", label: "Asleep", t0: 26.5, t1: 34.5, until: 34.5 },
+      { do: "leave", label: "Check out at noon", t0: 35.5, t1: 35.75 },
+    ],
+    voice: {
+      by: "The flamenco dancer",
+      open: { high: "Bravo. I do not say it often about a room.", mid: "A good house, with heart. Let me tell you what I saw.", low: "You were all so warm that I will be warm too, and honest." },
+      praise: "I loved {things}.",
+      wish: "For my next engagement, I would ask for {things}.",
+      close: { high: "Pull up a chair at my place any time. You have earned it.", mid: "Thank you. Come and see the show.", low: "Thank you, truly. Come and see the show; the seats are better than the floor was." },
+    },
+  },
+];
+
+// Worked designs, so a first look at the page shows a stay that goes well: Lincoln in Room 7, the ninja in the far bungalow.
+// (scripts/rooms/test_rooms.mjs checks it stays a good one.)
+export const EXAMPLES = {
+  "lincoln@room-7": [
+    { kind: "bed-long", x: 2.125, y: 1.125, rot: 0 }, { kind: "bedside", x: 3.25, y: 0.25, rot: 0 }, { kind: "lamp-bedside", x: 3.125, y: 0.125, rot: 0 }, { kind: "clock", x: 3.375, y: 0.375, rot: 0 },
+    { kind: "desk", x: 0.3125, y: 1.0, rot: 270 }, { kind: "chair-desk", x: 0.875, y: 1.0, rot: 90 }, { kind: "lamp-desk", x: 0.25, y: 0.75, rot: 0 }, { kind: "flowers", x: 0.25, y: 1.375, rot: 0 },
+    { kind: "rack", x: 3.5, y: 3.375, rot: 90 }, { kind: "hooks", x: 0.0625, y: 2.0, rot: 270 },
+    { kind: "picture", x: 3.6875, y: 2.625, rot: 90, motif: true }, { kind: "sheer", window: 0, motif: true },
+    { kind: "night-light", x: 3.6875, y: 2.9375, rot: 90 }, { kind: "door-seal" },
+  ],
+  "ninja@bungalow-5": [
+    { kind: "bed-single", x: 0.5, y: 3.5, rot: 180 }, { kind: "bedside", x: 1.25, y: 4.25, rot: 0 }, { kind: "lamp-bedside", x: 1.25, y: 4.25, rot: 0 },
+    { kind: "chair-desk", x: 0.375, y: 1.75, rot: 270 },
+    { kind: "desk", x: 3.875, y: 4.1875, rot: 180 }, { kind: "lamp-bedside", x: 4.25, y: 4.25, rot: 0 },
+    { kind: "rack", x: 2.875, y: 0.25, rot: 0 }, { kind: "hooks", x: 4.9375, y: 0.75, rot: 90 }, { kind: "night-light", x: 4.9375, y: 3.75, rot: 90 },
+    { kind: "blackout", window: 0, motif: true }, { kind: "blackout", window: 1 }, { kind: "blackout", window: 2 }, { kind: "sheer", window: 1, motif: true },
+  ],
+};
