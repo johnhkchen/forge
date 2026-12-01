@@ -97,6 +97,18 @@
       "bytes": 39068,
       "raw_triangles": 294001
     },
+    "bird-bath": {
+      "file": "bird-bath.glb",
+      "triangles": 422,
+      "vertices": 213,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 18028,
+      "raw_triangles": 279118
+    },
     "bistro-set": {
       "file": "bistro-set.glb",
       "triangles": 1152,
@@ -313,6 +325,18 @@
       "bytes": 41612,
       "raw_triangles": 288951
     },
+    "fern-clump": {
+      "file": "fern-clump.glb",
+      "triangles": 590,
+      "vertices": 297,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 24588,
+      "raw_triangles": 298179
+    },
     "field-desk": {
       "file": "field-desk.glb",
       "triangles": 891,
@@ -360,6 +384,18 @@
       "colours": 15,
       "bytes": 40968,
       "raw_triangles": 296497
+    },
+    "flower-bed": {
+      "file": "flower-bed.glb",
+      "triangles": 799,
+      "vertices": 404,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 34764,
+      "raw_triangles": 299514
     },
     "flowers": {
       "file": "flowers.glb",
@@ -420,6 +456,18 @@
       "colours": 11,
       "bytes": 17040,
       "raw_triangles": 291616
+    },
+    "grass-tuft": {
+      "file": "grass-tuft.glb",
+      "triangles": 593,
+      "vertices": 316,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 9,
+      "bytes": 29920,
+      "raw_triangles": 278403
     },
     "hay-bales": {
       "file": "hay-bales.glb",
@@ -829,6 +877,30 @@
       "bytes": 13896,
       "raw_triangles": 293107
     },
+    "rock-cluster": {
+      "file": "rock-cluster.glb",
+      "triangles": 378,
+      "vertices": 191,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 14220,
+      "raw_triangles": 297245
+    },
+    "rose-arch": {
+      "file": "rose-arch.glb",
+      "triangles": 1144,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 40572,
+      "raw_triangles": 280266
+    },
     "santa-dozing": {
       "file": "santa-dozing.glb",
       "triangles": 1999,
@@ -852,6 +924,30 @@
       "colours": 16,
       "bytes": 102368,
       "raw_triangles": 299217
+    },
+    "shrub-flowering": {
+      "file": "shrub-flowering.glb",
+      "triangles": 594,
+      "vertices": 299,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 21692,
+      "raw_triangles": 287453
+    },
+    "shrub-round": {
+      "file": "shrub-round.glb",
+      "triangles": 460,
+      "vertices": 232,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 6,
+      "bytes": 15928,
+      "raw_triangles": 287658
     },
     "sleigh": {
       "file": "sleigh.glb",
@@ -996,6 +1092,78 @@
       "colours": 15,
       "bytes": 47016,
       "raw_triangles": 288280
+    },
+    "tree-apple": {
+      "file": "tree-apple.glb",
+      "triangles": 800,
+      "vertices": 402,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 36348,
+      "raw_triangles": 276374
+    },
+    "tree-birch": {
+      "file": "tree-birch.glb",
+      "triangles": 592,
+      "vertices": 298,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 9,
+      "bytes": 19960,
+      "raw_triangles": 286088
+    },
+    "tree-broadleaf": {
+      "file": "tree-broadleaf.glb",
+      "triangles": 638,
+      "vertices": 321,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 14,
+      "bytes": 23924,
+      "raw_triangles": 292540
+    },
+    "tree-fir": {
+      "file": "tree-fir.glb",
+      "triangles": 699,
+      "vertices": 354,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 13,
+      "bytes": 28520,
+      "raw_triangles": 279212
+    },
+    "tree-palm": {
+      "file": "tree-palm.glb",
+      "triangles": 858,
+      "vertices": 431,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 33568,
+      "raw_triangles": 297600
+    },
+    "tree-stump": {
+      "file": "tree-stump.glb",
+      "triangles": 399,
+      "vertices": 204,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 18852,
+      "raw_triangles": 278541
     },
     "wardrobe": {
       "file": "wardrobe.glb",

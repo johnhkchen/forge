@@ -63,7 +63,10 @@ export function swapColour(rgb, doc, way, families = ["accent", "wood"]) {
   if (!way || way === doc.house) return rgb;
   const family = familyOf(rgb, doc, families);
   if (!family) return rgb;
-  const from = toHsv(hex(doc.colourways[doc.house][family])), to = toHsv(hex(doc.colourways[way][family])), [h, s, v] = toHsv(rgb);
+  // (a season is a swap like a colourway, of the leaf family only: from summer's leaf, the house season, to its own)
+  const table = family === "leaf" ? doc.seasons : doc.colourways, home = family === "leaf" ? "summer" : doc.house;
+  if (!table?.[way]?.[family] || way === home) return rgb;
+  const from = toHsv(hex(table[home][family])), to = toHsv(hex(table[way][family])), [h, s, v] = toHsv(rgb);
   return fromHsv([to[0] + Math.max(-12, Math.min(12, h - from[0])), Math.max(0, Math.min(1, s * (to[1] / from[1]))), Math.max(0, Math.min(1, v * (to[2] / from[2])))]);
 }
 
@@ -89,7 +92,8 @@ export function swapPixels(data, doc, way, families) {
 /** The two paints a piece made of simple shapes takes from a colourway (a rug's stripe and its edge). */
 export function paintsOf(doc, way) {
   const w = doc.colourways[way] || doc.colourways[doc.house];
-  return { sage: hex(w.accent), copper: hex(w.wood) };
+  const leaf = (doc.seasons?.[way] || doc.seasons?.summer)?.leaf;   // (a season brings its leaf; a colourway leaves it as summer's)
+  return { sage: hex(w.accent), copper: hex(w.wood), ...(leaf ? { leaf: hex(leaf) } : {}) };
 }
 
 export function drawnKinds(doc, group = null) {

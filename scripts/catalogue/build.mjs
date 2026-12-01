@@ -87,8 +87,24 @@ const NEW = {
   washstand: { name: "Washstand with a basin and jug", group: "Luggage and clothes", w: 0.75, d: 0.5, price: 40, vis: 0.6, outdoor: "both", surface: { h: 0.8 }, look: { h: 0.95, mesh: "washstand", ways: ["wood"] } },
   "lantern-post": { name: "Lantern on a post", group: "Patio", w: 0.5, d: 0.5, price: 45, vis: 0.6, outdoor: "only", lamp: { lux: 120, range: 3.4, colour: "#ffc45e", at: [0.5, 0.5, 0.85] }, look: { h: 1.9, mesh: "lantern-post", drawn: { w: 1.2, d: 0.5, h: 1.9 }, glow: { kind: "lamp", box: [0.15, 0.15, 0.62, 0.85, 0.85, 0.9] }, ways: ["wood"] } },
   "string-post": { name: "Post with a string of bulbs", group: "Patio", w: 0.25, d: 0.25, price: 30, vis: 0.5, outdoor: "only", lamp: { lux: 60, range: 2.8, colour: "#ffd08a", at: [0.5, 0.5, 0.95] }, look: { h: 1.3, mesh: "string-post", drawn: { w: 1.0, d: 0.375, h: 1.3 }, glow: { kind: "lamp", box: [0, 0, 0.8, 1, 1, 1] }, ways: ["wood"] } },
-  oak: { name: "Round oak", group: "Patio", w: 3, d: 3, price: 40, vis: 1, outdoor: "only", planting: true, look: { h: 3.6, mesh: "oak", ways: [] } },
+  oak: { name: "Round oak", group: "Patio", w: 3, d: 3, price: 40, vis: 1, outdoor: "only", planting: true, look: { h: 3.6, mesh: "oak", crown: "round", seasons: true } },
   boulder: { name: "Grey boulder", group: "Patio", w: 0.875, d: 0.75, price: 5, vis: 0.3, outdoor: "only", look: { h: 0.45, mesh: "boulder", ways: [] } },
+  // the Landscape kit (landscape/KIT.md): trees, shrubs, beds and garden pieces any outdoor level can use. A leafy piece
+  // comes in the four seasons, its one leaf colour swapped (SEASONS, below); `crown` is its greybox's shape until its mesh exists
+  "tree-broadleaf": { name: "Tall broadleaf tree", group: "Patio", w: 3, d: 3, price: 60, vis: 1, outdoor: "only", planting: true, look: { h: 4.5, mesh: "tree-broadleaf", crown: "round", seasons: true } },
+  "tree-fir": { name: "Fir tree", group: "Patio", w: 2.25, d: 2.25, price: 55, vis: 1, outdoor: "only", planting: true, look: { h: 4.5, mesh: "tree-fir", crown: "cone", seasons: true } },
+  "tree-apple": { name: "Apple tree", group: "Patio", w: 2.5, d: 2.5, price: 70, vis: 1, outdoor: "only", planting: true, touch: "fruit", look: { h: 3, mesh: "tree-apple", crown: "round", seasons: true } },
+  "tree-birch": { name: "Birch tree", group: "Patio", w: 1.75, d: 1.75, price: 50, vis: 0.9, outdoor: "only", planting: true, look: { h: 4, mesh: "tree-birch", crown: "column", bark: "#efeae0", seasons: true } },
+  "tree-palm": { name: "Palm tree", group: "Patio", w: 2.5, d: 2.5, price: 80, vis: 1, outdoor: "only", planting: true, look: { h: 4, mesh: "tree-palm", crown: "palm", seasons: true } },
+  "shrub-round": { name: "Round shrub", group: "Patio", w: 1, d: 1, price: 20, vis: 0.5, outdoor: "only", planting: true, look: { h: 0.875, mesh: "shrub-round", crown: "mound", seasons: true } },
+  "shrub-flowering": { name: "Flowering shrub", group: "Patio", w: 1.25, d: 1.25, price: 30, vis: 0.7, outdoor: "only", planting: true, touch: "flowers", look: { h: 1, mesh: "shrub-flowering", crown: "mound", seasons: true } },
+  "flower-bed": { name: "Raised flower bed", group: "Patio", w: 1.5, d: 0.75, price: 35, vis: 0.7, outdoor: "only", touch: "flowers", look: { h: 0.5, mesh: "flower-bed", proxy: "#b5683a", seasons: true } },
+  "grass-tuft": { name: "Tall grass", group: "Patio", w: 0.75, d: 0.75, price: 8, vis: 0.3, outdoor: "only", planting: true, look: { h: 0.75, mesh: "grass-tuft", crown: "mound", seasons: true } },
+  "fern-clump": { name: "Ferns", group: "Patio", w: 0.875, d: 0.875, price: 10, vis: 0.3, outdoor: "only", planting: true, look: { h: 0.5, mesh: "fern-clump", crown: "mound", seasons: true } },
+  "rock-cluster": { name: "Three rocks", group: "Patio", w: 1.25, d: 1, price: 8, vis: 0.3, outdoor: "only", look: { h: 0.5, mesh: "rock-cluster", proxy: "#a9a296", ways: [] } },
+  "bird-bath": { name: "Bird bath", group: "Patio", w: 0.625, d: 0.625, price: 45, vis: 0.6, outdoor: "only", touch: "birds", look: { h: 0.875, mesh: "bird-bath", proxy: "#c9c6bf", ways: [] } },
+  "rose-arch": { name: "Rose arch", group: "Patio", w: 1.75, d: 0.625, price: 90, vis: 1, outdoor: "only", touch: "flowers", look: { h: 2.25, mesh: "rose-arch", crown: "arch", seasons: true } },
+  "tree-stump": { name: "Tree stump seat", group: "Patio", w: 0.75, d: 0.75, price: 12, vis: 0.4, outdoor: "only", seat: { comfort: 0.35 }, look: { h: 0.5, mesh: "tree-stump", proxy: "#8f6240", ways: ["wood"] } },
   "woodpile-summer": { name: "Woodpile", group: "Patio", w: 1.625, d: 0.625, price: 20, vis: 0.5, outdoor: "only", look: { h: 0.95, mesh: "woodpile-summer", ways: ["wood"] } },
 };
 
@@ -100,17 +116,43 @@ const COLOURWAYS = {
 // Which colours of a piece's little picture are the stripe (the accent) and which the wood: by hue, how strong, how
 // light (HSV; hue in degrees). A colourway moves those to its own, keeping each one's light and shade; cream, glass,
 // brass and leaf are left alone. gallery/catalogue.js does the sum.
+// The seasons: one more palette swap, of the leaf family only, for the Landscape kit's pieces. The house leaf is summer's
+// (as the pictures paint it); a level's site.season says which a piece is drawn in. Winter frosts the leaves white.
+const SEASONS = {
+  spring: { name: "Spring", leaf: "#9ccc4c", about: "fresh yellow-green" },
+  summer: { name: "Summer", leaf: "#5e9a3c", about: "the pictures' own mid green", house: true },
+  autumn: { name: "Autumn", leaf: "#d4782e", about: "orange and rust" },
+  winter: { name: "Winter", leaf: "#e6edf2", about: "frost and snow on every leaf" },
+};
+// What the Landscape tool draws itself from simple shapes (gallery/cottage-build.js), priced by the metre or the square metre:
+// the runs that edge a garden (they tile: drawn post to post along a line, so a corner is two runs meeting) and the ground it is laid with.
+const LANDSCAPE = {
+  runs: {
+    hedge: { name: "Clipped hedge", h: 1.0, thick: 0.7, price_m: 18, seasons: true },
+    picket: { name: "Picket fence", h: 0.9, price_m: 12, gates: true },
+    "rail-fence": { name: "Rail fence", h: 1.0, price_m: 8, gates: true },
+    "stone-wall": { name: "Dry-stone wall", h: 0.7, thick: 0.45, price_m: 25, gates: true },
+  },
+  surfaces: {
+    paths: { "cleared-stone": "Stone slabs", gravel: "Gravel", brick: "Brick", flag: "Flagstones", stepping: "Stepping stones" },
+    tiles: { mown: "Mown lawn", sand: "Sand", flag: "Flagstones", felt: "Felt", deck: "Decking", pale: "Pale boards", bed: "Planted bed (flowers in season)", pond: "Pond with a stone rim" },
+  },
+};
 const SWAP = {
   accent: { hue: [50, 165], sat: [0.18, 0.6], val: [0.38, 1] },
   wood: { hue: [9, 33], sat: [0.45, 1], val: [0.2, 0.83] },
+  leaf: { hue: [62, 165], sat: [0.28, 1], val: [0.15, 1] },   // the seasons' family: only a piece that says `seasons` is swapped by it
 };
 
 const kinds = {};
 const allWays = Object.keys(COLOURWAYS);
+// Kinds whose mesh waits for its paid TRELLIS job: drawn as greyboxes (their `crown`) until then. Empty this when the meshes are made.
+const PENDING = new Set([]);   // (the Landscape kit's 14 were made on 2026-11-30: landscape/KIT.md)
 const put = (id, does, look, from) => {
   const art = look.mesh ? "mesh" : look.authored ? "authored" : "none";
-  const { ways, ...rest } = look;
-  kinds[id] = { ...does, ...rest, art, from, ...(art === "none" ? {} : { colourways: allWays, swaps: ways || ["accent", "wood"] }) };
+  const { ways, seasons, ...rest } = look;
+  // a leafy piece comes in the seasons (its leaf swapped), not in the house colourways
+  kinds[id] = { ...does, ...rest, art, from, ...(PENDING.has(id) ? { pending: "the Landscape kit's TRELLIS job (landscape/KIT.md)" } : {}), ...(art === "none" ? {} : seasons ? { colourways: Object.keys(SEASONS), swaps: ["leaf"], seasons: true } : { colourways: allWays, swaps: ways || ["accent", "wood"] }) };
 };
 for (const [id, does] of Object.entries(rooms.CATALOGUE)) {
   if (!LOOKS[id]) throw new Error(`the engine has a kind this script has no look for: ${id}`);
@@ -128,6 +170,8 @@ const catalogue = {
   house: "kettle-sprig",
   colourways: COLOURWAYS,
   swap: SWAP,
+  seasons: SEASONS,
+  landscape: LANDSCAPE,
   groups: [...new Set(Object.values(kinds).map((k) => k.group))],
   kinds,
 };

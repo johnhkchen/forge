@@ -1,0 +1,176 @@
+{
+ "reading": {
+  "ready": true,
+  "error": null,
+  "figure": "lit",
+  "line": "all",
+  "pixel_size": "medium",
+  "level": "landscape-kit",
+  "view": 0,
+  "peel": "ground",
+  "focus": "shed",
+  "dusk": 0.3,
+  "live": true,
+  "pixels": [
+   382,
+   540
+  ],
+  "zoom": 2,
+  "ppm": 56,
+  "calls": 6,
+  "triangles": 30180,
+  "draw_ms": 0.7099999904632568,
+  "measured": {
+   "median": 1.5999999046325684,
+   "slow": 2.799999952316284,
+   "count": 40
+  },
+  "drawn_last_second": 50,
+  "frames": 50,
+  "memory": {
+   "geometry": 1.07479,
+   "sheet": 1.073152,
+   "sprites": 0,
+   "picture": 4.1256,
+   "total": 6.273542
+  },
+  "lights": 3,
+  "lamps_lit": 0,
+  "pieces": {
+   "meshes": 39,
+   "greybox": 0,
+   "authored": 0,
+   "kinds": {
+    "workbench": 1,
+    "plant": 2,
+    "flowers": 1,
+    "tree-fir": 2,
+    "tree-broadleaf": 1,
+    "oak": 1,
+    "tree-birch": 3,
+    "woodpile-summer": 1,
+    "shrub-flowering": 2,
+    "tree-stump": 2,
+    "shrub-round": 3,
+    "rose-arch": 1,
+    "lantern-post": 2,
+    "tree-apple": 2,
+    "flower-bed": 3,
+    "bird-bath": 1,
+    "fern-clump": 2,
+    "grass-tuft": 3,
+    "rock-cluster": 1,
+    "boulder": 3,
+    "tree-palm": 1,
+    "patio-lounger": 1
+   }
+  },
+  "sheet": {
+   "w": 512,
+   "h": 524,
+   "tiles": 22
+  },
+  "ways": {
+   "kinds": 22,
+   "pieces": 39,
+   "ppm": 32,
+   "mesh": {
+    "mb": 1.680044,
+    "geometry_mb": 0.895308,
+    "pictures_mb": 0.784736,
+    "triangles": 24598,
+    "draws": 2
+   },
+   "cards_fixed_light": {
+    "mb": 1.837876,
+    "triangles": 78,
+    "draws": 1
+   },
+   "cards_relit": {
+    "mb": 3.669668,
+    "triangles": 78,
+    "draws": 1
+   }
+  },
+  "sim": false,
+  "says": [],
+  "sprites": [],
+  "batches": {
+   "world": 5184,
+   "still": 24598,
+   "moving": 0
+  },
+  "verdict": {
+   "ok": true,
+   "tight": 6.626905235255136,
+   "rows": [
+    {
+     "what": "Memory on the graphics card",
+     "value": "6.3 MB",
+     "limit": "70 MB",
+     "ok": true,
+     "room": 11.157971047296726
+    },
+    {
+     "what": "Draws a picture",
+     "value": "6",
+     "limit": "40",
+     "ok": true,
+     "room": 6.666666666666667
+    },
+    {
+     "what": "Triangles a picture",
+     "value": "30,180",
+     "limit": "200,000",
+     "ok": true,
+     "room": 6.626905235255136
+    },
+    {
+     "what": "Time to draw a picture, here",
+     "value": "2.8 ms",
+     "limit": "33 ms",
+     "ok": true,
+     "room": 11.892857345391295
+    }
+   ],
+   "guessed": false,
+   "line": "Comfortable on a mid- to low-range phone"
+  }
+ },
+ "verdict": {
+  "ok": true,
+  "tight": 6.626905235255136,
+  "rows": [
+   {
+    "what": "Memory on the graphics card",
+    "value": "6.3 MB",
+    "limit": "70 MB",
+    "ok": true,
+    "room": 11.157971047296726
+   },
+   {
+    "what": "Draws a picture",
+    "value": "6",
+    "limit": "40",
+    "ok": true,
+    "room": 6.666666666666667
+   },
+   {
+    "what": "Triangles a picture",
+    "value": "30,180",
+    "limit": "200,000",
+    "ok": true,
+    "room": 6.626905235255136
+   },
+   {
+    "what": "Time to draw a picture, here",
+    "value": "2.8 ms",
+    "limit": "33 ms",
+    "ok": true,
+    "room": 11.892857345391295
+   }
+  ],
+  "guessed": false,
+  "line": "Comfortable on a mid- to low-range phone"
+ }
+}

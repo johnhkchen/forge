@@ -5,7 +5,7 @@
  "about": "One catalogue for the inn rooms, the bungalows and the cottages. A kind is the needs engine's kind (gallery/rooms-data.js CATALOGUE: w across and d front to back in metres on a 0.125 grid, front to the south at rot 0, price in credits, and the effect fields the engine scores) with how it is drawn added: h (height), art (mesh, authored, or none for a fitting with nothing to see), mesh (cottage/meshes/<mesh>.glb), hang (how high a wall piece hangs), drawn (the size it is drawn at where that differs from its footprint), glow (the part that lights, in its own 0..1 box), colourways (which it comes in) and swaps (which of its colours a colourway changes). `from` says whose it is: engine (copied word for word from the rooms branch) or resort (new here, in the engine's shape). Made by scripts/catalogue/build.mjs; do not edit by hand.",
  "engine": {
   "ref": "HEAD",
-  "commit": "6162b3d",
+  "commit": "abf2c5c",
   "kinds": 34
  },
  "motif": {
@@ -62,6 +62,92 @@
     0.2,
     0.83
    ]
+  },
+  "leaf": {
+   "hue": [
+    62,
+    165
+   ],
+   "sat": [
+    0.28,
+    1
+   ],
+   "val": [
+    0.15,
+    1
+   ]
+  }
+ },
+ "seasons": {
+  "spring": {
+   "name": "Spring",
+   "leaf": "#9ccc4c",
+   "about": "fresh yellow-green"
+  },
+  "summer": {
+   "name": "Summer",
+   "leaf": "#5e9a3c",
+   "about": "the pictures' own mid green",
+   "house": true
+  },
+  "autumn": {
+   "name": "Autumn",
+   "leaf": "#d4782e",
+   "about": "orange and rust"
+  },
+  "winter": {
+   "name": "Winter",
+   "leaf": "#e6edf2",
+   "about": "frost and snow on every leaf"
+  }
+ },
+ "landscape": {
+  "runs": {
+   "hedge": {
+    "name": "Clipped hedge",
+    "h": 1,
+    "thick": 0.7,
+    "price_m": 18,
+    "seasons": true
+   },
+   "picket": {
+    "name": "Picket fence",
+    "h": 0.9,
+    "price_m": 12,
+    "gates": true
+   },
+   "rail-fence": {
+    "name": "Rail fence",
+    "h": 1,
+    "price_m": 8,
+    "gates": true
+   },
+   "stone-wall": {
+    "name": "Dry-stone wall",
+    "h": 0.7,
+    "thick": 0.45,
+    "price_m": 25,
+    "gates": true
+   }
+  },
+  "surfaces": {
+   "paths": {
+    "cleared-stone": "Stone slabs",
+    "gravel": "Gravel",
+    "brick": "Brick",
+    "flag": "Flagstones",
+    "stepping": "Stepping stones"
+   },
+   "tiles": {
+    "mown": "Mown lawn",
+    "sand": "Sand",
+    "flag": "Flagstones",
+    "felt": "Felt",
+    "deck": "Decking",
+    "pale": "Pale boards",
+    "bed": "Planted bed (flowers in season)",
+    "pond": "Pond with a stone rim"
+   }
   }
  },
  "groups": [
@@ -1471,14 +1557,19 @@
    "planting": true,
    "h": 3.6,
    "mesh": "oak",
+   "crown": "round",
    "art": "mesh",
    "from": "resort",
    "colourways": [
-    "kettle-sprig",
-    "harbour",
-    "berry"
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
    ],
-   "swaps": []
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
   },
   "boulder": {
    "name": "Grey boulder",
@@ -1498,6 +1589,350 @@
     "berry"
    ],
    "swaps": []
+  },
+  "tree-broadleaf": {
+   "name": "Tall broadleaf tree",
+   "group": "Patio",
+   "w": 3,
+   "d": 3,
+   "price": 60,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4.5,
+   "mesh": "tree-broadleaf",
+   "crown": "round",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-fir": {
+   "name": "Fir tree",
+   "group": "Patio",
+   "w": 2.25,
+   "d": 2.25,
+   "price": 55,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4.5,
+   "mesh": "tree-fir",
+   "crown": "cone",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-apple": {
+   "name": "Apple tree",
+   "group": "Patio",
+   "w": 2.5,
+   "d": 2.5,
+   "price": 70,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "touch": "fruit",
+   "h": 3,
+   "mesh": "tree-apple",
+   "crown": "round",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-birch": {
+   "name": "Birch tree",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 1.75,
+   "price": 50,
+   "vis": 0.9,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4,
+   "mesh": "tree-birch",
+   "crown": "column",
+   "bark": "#efeae0",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-palm": {
+   "name": "Palm tree",
+   "group": "Patio",
+   "w": 2.5,
+   "d": 2.5,
+   "price": 80,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4,
+   "mesh": "tree-palm",
+   "crown": "palm",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "shrub-round": {
+   "name": "Round shrub",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.875,
+   "mesh": "shrub-round",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "shrub-flowering": {
+   "name": "Flowering shrub",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 1.25,
+   "price": 30,
+   "vis": 0.7,
+   "outdoor": "only",
+   "planting": true,
+   "touch": "flowers",
+   "h": 1,
+   "mesh": "shrub-flowering",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "flower-bed": {
+   "name": "Raised flower bed",
+   "group": "Patio",
+   "w": 1.5,
+   "d": 0.75,
+   "price": 35,
+   "vis": 0.7,
+   "outdoor": "only",
+   "touch": "flowers",
+   "h": 0.5,
+   "mesh": "flower-bed",
+   "proxy": "#b5683a",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "grass-tuft": {
+   "name": "Tall grass",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 8,
+   "vis": 0.3,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.75,
+   "mesh": "grass-tuft",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "fern-clump": {
+   "name": "Ferns",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.875,
+   "price": 10,
+   "vis": 0.3,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.5,
+   "mesh": "fern-clump",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "rock-cluster": {
+   "name": "Three rocks",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 1,
+   "price": 8,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.5,
+   "mesh": "rock-cluster",
+   "proxy": "#a9a296",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "bird-bath": {
+   "name": "Bird bath",
+   "group": "Patio",
+   "w": 0.625,
+   "d": 0.625,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "touch": "birds",
+   "h": 0.875,
+   "mesh": "bird-bath",
+   "proxy": "#c9c6bf",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "rose-arch": {
+   "name": "Rose arch",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 0.625,
+   "price": 90,
+   "vis": 1,
+   "outdoor": "only",
+   "touch": "flowers",
+   "h": 2.25,
+   "mesh": "rose-arch",
+   "crown": "arch",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-stump": {
+   "name": "Tree stump seat",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 12,
+   "vis": 0.4,
+   "outdoor": "only",
+   "seat": {
+    "comfort": 0.35
+   },
+   "h": 0.5,
+   "mesh": "tree-stump",
+   "proxy": "#8f6240",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
   },
   "woodpile-summer": {
    "name": "Woodpile",

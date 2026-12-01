@@ -1953,5 +1953,285 @@
       "decimation_target": 300000,
       "texture_size": 2048
     }
+  },
+  {
+    "name": "tree-broadleaf",
+    "queued": "2026-11-30T22:30:30",
+    "ok": true,
+    "wall_seconds": 233,
+    "job_id": "d200dc97-faa7-4dfc-95a9-d48f8ffaecdd-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10255720,
+    "seconds": {
+      "export": 30.8,
+      "generate": 36.4,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "tree-fir",
+    "queued": "2026-11-30T22:34:23",
+    "ok": true,
+    "wall_seconds": 62,
+    "job_id": "6333c8dd-e298-4253-9468-94498554ed09-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9260260,
+    "seconds": {
+      "export": 16.6,
+      "generate": 29.9,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "tree-apple",
+    "queued": "2026-11-30T22:35:25",
+    "ok": true,
+    "wall_seconds": 52,
+    "job_id": "2a8dfde9-b967-4ff6-a1b8-fe672f240ae0-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9286912,
+    "seconds": {
+      "export": 11.0,
+      "generate": 30.5,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "tree-birch",
+    "queued": "2026-11-30T22:36:17",
+    "ok": true,
+    "wall_seconds": 42,
+    "job_id": "d4c84e13-2424-4208-87f2-414f5f8008ea-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10166800,
+    "seconds": {
+      "export": 11.6,
+      "generate": 15.4,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "tree-palm",
+    "queued": "2026-11-30T22:36:58",
+    "ok": true,
+    "wall_seconds": 51,
+    "job_id": "a517d439-0662-414d-a5d1-120786c40061-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10416148,
+    "seconds": {
+      "export": 10.8,
+      "generate": 28.9,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "shrub-round",
+    "queued": "2026-11-30T22:37:49",
+    "ok": true,
+    "wall_seconds": 82,
+    "job_id": "757bc4bf-6cc3-4815-b89e-4196d2436087-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9431128,
+    "seconds": {
+      "export": 30.9,
+      "generate": 40.2,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "shrub-flowering",
+    "queued": "2026-11-30T22:39:11",
+    "ok": true,
+    "wall_seconds": 71,
+    "job_id": "aa15e623-e651-456a-9998-1363422f9eba-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9679904,
+    "seconds": {
+      "export": 19.8,
+      "generate": 39.6,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "flower-bed",
+    "queued": "2026-11-30T22:40:22",
+    "ok": true,
+    "wall_seconds": 48,
+    "job_id": "0c91171e-fa1e-4ee1-924e-53fbf9e9b406-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10406044,
+    "seconds": {
+      "export": 14.7,
+      "generate": 23.0,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "grass-tuft",
+    "queued": "2026-11-30T22:41:10",
+    "ok": true,
+    "wall_seconds": 81,
+    "job_id": "64519430-9e22-4da9-bc5e-b2a1ce074bcc-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9022988,
+    "seconds": {
+      "export": 36.8,
+      "generate": 29.5,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "fern-clump",
+    "queued": "2026-11-30T22:42:31",
+    "ok": true,
+    "wall_seconds": 62,
+    "job_id": "c16f9c75-4dbd-43d6-943a-af1db6093bdd-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9780096,
+    "seconds": {
+      "export": 35.8,
+      "generate": 15.0,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "rock-cluster",
+    "queued": "2026-11-30T22:43:33",
+    "ok": true,
+    "wall_seconds": 59,
+    "job_id": "a2d858c9-7358-4986-a7fc-3660097ac51c-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9701608,
+    "seconds": {
+      "export": 12.6,
+      "generate": 35.3,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "bird-bath",
+    "queued": "2026-11-30T22:44:32",
+    "ok": true,
+    "wall_seconds": 68,
+    "job_id": "ab7fa56e-4ec0-440c-ad33-f9df1162f6d5-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 8759532,
+    "seconds": {
+      "export": 12.9,
+      "generate": 43.2,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "rose-arch",
+    "queued": "2026-11-30T22:45:40",
+    "ok": true,
+    "wall_seconds": 66,
+    "job_id": "683ff4a3-31e0-4793-90f2-efc52c102813-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9222484,
+    "seconds": {
+      "export": 24.1,
+      "generate": 27.2,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "tree-stump",
+    "queued": "2026-11-30T22:46:46",
+    "ok": true,
+    "wall_seconds": 58,
+    "job_id": "13391093-015e-47b7-bde6-c9b6e6cb42ed-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9647700,
+    "seconds": {
+      "export": 21.4,
+      "generate": 26.3,
+      "load_at_boot": 146.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
   }
 ]
