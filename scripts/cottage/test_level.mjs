@@ -10,7 +10,7 @@ import { buildWorld, lightsOf, piecesOf, showFor, GROUP, NEAR } from "../../gall
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const id = process.argv[2] || "santa";
 const level = JSON.parse(readFileSync(join(root, "cottage", "levels", `${id}.json`), "utf8"));
-const kinds = { ...JSON.parse(readFileSync(join(root, "catalogue", "resort.json"), "utf8")).kinds, ...JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds };   // the shared catalogue, with the cottage's own laid over
+const kinds = { ...JSON.parse(readFileSync(join(root, "catalogue", "resort.json"), "utf8")).kinds, ...JSON.parse(readFileSync(join(root, "cottage", "catalogue.json"), "utf8")).kinds, ...(level.kinds || {}) };   // the shared catalogue, with the cottage's own laid over, and the level's own stand-ins over both
 let failed = 0;
 const check = (label, ok, detail = "") => { console.log(`    ${ok ? "ok  " : "FAIL"}  ${label}${ok || !detail ? "" : `  (${detail})`}`); if (!ok) failed++; };
 

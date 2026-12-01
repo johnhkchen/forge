@@ -100,7 +100,7 @@ def main():
         if stops: moments.append(("sitting-down", "c.set({ sim: true, dusk: %s }); for (let k = 0; k < 900 && !c.walkers[0].sim.phase; k++) c.walkers[0].sim.step(1 / 12); for (let k = 0; k < 4; k++) c.walkers[0].sim.step(1 / 12); c.set({ sim: false, keepClock: true });" % ((stops[-1][1] - 0.001 - 15) / 5.5)))
         for do, place in moments:
             for view in range(4):
-                got = json.loads(cottage(page, "%s c.set({ focus: 'santa', view: %d, keepClock: true }); c.draw(); %s" % (place, view, SANTA)))
+                got = json.loads(cottage(page, "%s c.set({ focus: c.walkers[0].who.id, view: %d, keepClock: true }); c.draw(); %s" % (place, view, SANTA)))
                 name = "santa-%s-%d" % (do, view)
                 keep(name, got["url"])
                 rows.append((name, None, got["seen"]))
