@@ -49,3 +49,7 @@ evidence/course-trellis/full/
 
 # Codex full-size pictures stay on this Mac; git keeps a 1600-pixel JPEG of each (scripts/looks/draw.py)
 looks/*/full/
+
+# Concept art: git keeps a 1600-pixel JPEG beside each prompt; the full-size Codex PNGs stay on this Mac
+evidence/concepts/**/*.png
+!evidence/concepts/santa/santa-64px.png
