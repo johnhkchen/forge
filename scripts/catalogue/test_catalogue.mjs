@@ -72,7 +72,9 @@ const noHeight = drawn.filter(([, k]) => !k.curtain && !k.h).map(([id]) => id);
 check("every piece that stands has a height", noHeight.length === 0, noHeight.join(", "));
 const fewWays = drawn.filter(([, k]) => (k.colourways || []).length < 2).map(([id]) => id);
 check("every piece comes in at least two colourways", fewWays.length === 0, fewWays.join(", "));
-const meshed = drawn.filter(([, k]) => k.art === "mesh");
+const meshed = drawn.filter(([, k]) => k.art === "mesh" && !k.pending);   // (a pending kind is drawn as a greybox until its paid TRELLIS job is run)
+const pending = drawn.filter(([, k]) => k.pending).map(([id]) => id);
+if (pending.length) console.log(`    note  ${pending.length} kinds wait for their meshes and are greyboxes until then: ${pending.join(", ")}`);
 const missing = meshed.filter(([, k]) => !manifest.meshes[k.mesh]).map(([id, k]) => `${id} (${k.mesh})`);
 check(`all ${meshed.length} meshes exist (cottage/meshes/manifest.json)`, missing.length === 0, missing.join(", "));
 const heavy = meshed.filter(([, k]) => manifest.meshes[k.mesh]?.triangles > 2600).map(([id, k]) => `${id} ${manifest.meshes[k.mesh].triangles}`);

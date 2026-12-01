@@ -237,7 +237,11 @@ class Cottage {
     const level = this.level, kinds = this.kinds, doc = this.catalogue;
     // a furnishing in a colourway other than the house's: the paints an authored piece is made of, in that colourway
     const swaps = doc.colourways && doc.swap;
-    const wayOf = (item, kind) => (swaps && item.way && item.way !== doc.house && doc.colourways[item.way] && (kind.colourways || []).includes(item.way) ? item.way : null);
+    const wayOf = (item, kind) => {
+      // a leafy piece of the Landscape kit is drawn in the season (the level's, or its own), its leaf colour swapped
+      if (doc.seasons && kind.seasons) { const season = item.season || level.site?.season; return season && season !== "summer" && doc.seasons[season] ? season : null; }
+      return swaps && item.way && item.way !== doc.house && doc.colourways[item.way] && (kind.colourways || []).includes(item.way) ? item.way : null;
+    };
     for (const item of [...level.layout.items, ...level.landscape.items]) {
       const way = kinds[item.kind] && wayOf(item, kinds[item.kind]);
       if (way) item.paint = paintsOf(doc, way);
@@ -587,7 +591,10 @@ class Cottage {
       const dozing = !this.walkers?.length || this.walkers.some(({ sim }) => { const st = sim.state(); return !st.walking && st.anim === "doze"; });
       this.dotUniforms.uOn.value[1] = this.state.peel === "ground" && dozing ? 1 : 0;   // Z's only over someone asleep
       this.dotUniforms.uOn.value[2] = this.state.peel === "roof" ? 1 : 0;
-      this.dotUniforms.uOn.value[0] = this.level.site?.season === "summer" ? 0 : 1;   // no snow falls in summer
+      // snow falls in winter (and in a level that names no season), leaves in autumn; nothing in spring or summer
+      const season = this.level.site?.season || "winter";
+      this.dotUniforms.uOn.value[0] = season === "winter" || season === "autumn" ? 1 : 0;
+      if (season === "autumn") this.dotUniforms.uTint.value[0].set(0.95, 0.55, 0.22);
       if (this.level.site?.fireflies) {   // but a summer site may have fireflies, out as the light goes
         this.dotUniforms.uOn.value[0] = smooth(0.55, 0.8, t);
         this.dotUniforms.uTint.value[0].set(1.0, 0.92, 0.45);
@@ -820,7 +827,7 @@ export function verdict(r, onPhone) {
 }
 
 export function cottagePage({ h, wanted, made = null }) {   // `made`: a level made on the spot (the catalogue page's), in place of a file
-  const id = wanted || "santa";
+  const [id, seasonWanted] = (wanted || "santa").split("@");
   const pane = h("div", { class: "pane cottage-pane" }, h("div", { class: "status" }, "Setting the cottage out…"));
   const stage = h("div", { class: "stage clay-surface cottage-stage" }, pane);
   const facts = h("div", { class: "facts cottage-facts" });
@@ -841,6 +848,8 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
   const turn = (by) => { const view = (cottage.state.view + by + 4) % 4; cottage.set({ view }); viewName.textContent = VIEWS[view]; };
   const turnRow = group("Turn", h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn left", onclick: () => turn(-1) }, "◀"), viewName,
     h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn right", onclick: () => turn(1) }, "▶"));
+  const seasonRow = group("Season");
+  seasonRow.hidden = true;
   const PEELS = [["roof", "Roofs on"], ["loft", "Loft"], ["ground", "Ground floor"]];
   const peelChips = PEELS.map(([peel, label], i) => chip(label, peel === "ground", () => { press(peelChips, i); cottage.set({ peel }); }));
   const focusChips = [];
@@ -913,6 +922,12 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       // and a level's own stand-ins for kinds not made yet (greyboxes until their meshes exist), laid over both
       if (level.kinds) catalogue.kinds = { ...catalogue.kinds, ...level.kinds };
       if (level.lede) lede.textContent = level.lede;
+      if (level.seasons) {
+        if (seasonWanted && level.seasons.includes(seasonWanted)) level.site.season = seasonWanted;
+        const now = level.site.season;
+        seasonRow.append(...level.seasons.map((season) => chip(season[0].toUpperCase() + season.slice(1), season === now, () => { location.hash = `#/cottage/${id}${season === (level.home_season || "summer") ? "" : `@${season}`}`; })));
+        seasonRow.hidden = false;
+      }
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
       dusk.value = String(cottage.state.dusk);
@@ -970,7 +985,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
     stage,
     h("div", { class: "cottage-controls" },
       turnRow, group("Show", ...peelChips), focusRow,
-      group("Evening", dusk, clock),
+      group("Evening", dusk, clock), seasonRow,
       made ? null : group("Santa", ...figureChips), group("Line", ...lineChips), group("Pixels", ...pixelChips),
       group("Motion", day, live, again)),
     h("h2", {}, "What it costs to draw"), says, facts, ways, about);

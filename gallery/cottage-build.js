@@ -27,8 +27,11 @@ export const PAINT = {
 };
 // What the ground and the roofs wear: snow in winter, a lawn and shingles in summer (a level's site.season).
 const SEASONS = {
-  winter: { snow: PAINT.snow, snowShade: PAINT.snowShade, snowDeep: PAINT.snowDeep, roofTop: PAINT.roofTop, roofShade: PAINT.roofShade },
-  summer: { snow: hex("#b7d79a"), snowShade: hex("#a3c987"), snowDeep: hex("#8cb673"), roofTop: hex("#c98a6a"), roofShade: hex("#a86e52") },
+  winter: { snow: PAINT.snow, snowShade: PAINT.snowShade, snowDeep: PAINT.snowDeep, roofTop: PAINT.roofTop, roofShade: PAINT.roofShade, leaf: hex("#dfe9e6"), bloom: false },
+  summer: { snow: hex("#b7d79a"), snowShade: hex("#a3c987"), snowDeep: hex("#8cb673"), roofTop: hex("#c98a6a"), roofShade: hex("#a86e52"), leaf: hex("#5e9a3c"), bloom: true },
+  // (the Landscape kit's other two: one mesh serves every season, its leaf colour swapped; catalogue/resort.json `seasons`)
+  spring: { snow: hex("#c6e6a2"), snowShade: hex("#b4db8e"), snowDeep: hex("#9cc777"), roofTop: hex("#c98a6a"), roofShade: hex("#a86e52"), leaf: hex("#9ccc4c"), bloom: true },
+  autumn: { snow: hex("#cfc58e"), snowShade: hex("#c1b47c"), snowDeep: hex("#a99c66"), roofTop: hex("#c98a6a"), roofShade: hex("#a86e52"), leaf: hex("#d4782e"), bloom: false },
 };
 const FLOORS = {
   "boards-honey": ["#c98f55", "#bd834b", "#d39a60"], "boards-pale": ["#dcbf92", "#d2b384", "#e4c99f"], "boards-dark": ["#8f6240", "#84583a", "#9a6b47"],
@@ -236,10 +239,13 @@ export function buildWorld(level, kinds, lighting) {
     const n = Math.round((patio.x1 - patio.x0) / 0.375);
     for (let k = 0; k < n; k++) {
       const x0 = patio.x0 + (k * (patio.x1 - patio.x0)) / n, x1 = patio.x0 + ((k + 1) * (patio.x1 - patio.x0)) / n;
+      if (patio.surface === "pond" || patio.surface === "bed") { if (k === 0) gardenTile(g, level, patio); continue; }
       const felt = PATIOS[patio.surface];
       if (felt && patio.surface !== "pale") {
         // a felt tile: the same strips, alternating like a mown lawn (or a sand pit, or flagstones), its top only a touch proud
-        g.box(x0, y, patio.y0, x1, y + (patio.up ?? PATIO_UP), patio.y1, { all: mul(hex(felt[k % felt.length]), 0.86), top: mul(hex(felt[k % felt.length]), 0.97 + 0.05 * rnd(k)), bottom: null });
+        // (a mown lawn is the season's own ground in light and dark stripes: green in summer, gold in autumn, snow in winter)
+        const strip = patio.surface === "mown" ? (k % 2 ? PAINT.snowShade : mix(PAINT.snow, [1, 1, 1], 0.12)) : hex(felt[k % felt.length]);
+        g.box(x0, y, patio.y0, x1, y + (patio.up ?? PATIO_UP), patio.y1, { all: mul(strip, 0.86), top: mul(strip, 0.97 + 0.05 * rnd(k)), bottom: null });
         continue;
       }
       g.box(x0, y, patio.y0, x1 - 0.02, y + PATIO_UP, patio.y1, mul(patio.surface === "pale" ? hex("#e9e2d2") : PAINT.copper, 0.9 + 0.12 * rnd(k)));   // a deck, or a showroom's pale boards
@@ -473,18 +479,62 @@ function ground(g, level) {
   }
 }
 
+/** A pond (a rim of rounded stones round still water, lily pads) or a planted bed (dark soil, low mounds of leaf,
+ *  flowers when the season has them), laid on the ground like a patio tile. */
+function gardenTile(g, level, patio) {
+  const y = groundAt(level, patio.x0, patio.y0), { x0, y0: z0, x1, y1: z1 } = patio;
+  if (patio.surface === "pond") {
+    const rim = 0.3, water = hex(level.site?.season === "winter" ? "#d8e6f0" : "#79aec4");   // frozen white-blue in winter
+    g.box(x0 + rim, y, z0 + rim, x1 - rim, y + 0.03, z1 - rim, { all: mul(water, 0.85), top: water, bottom: null });
+    // the rim: stones of a few sizes and greys, end to end round the edge
+    const edge = [[x0, z0, x1, z0 + rim], [x0, z1 - rim, x1, z1], [x0, z0 + rim, x0 + rim, z1 - rim], [x1 - rim, z0 + rim, x1, z1 - rim]];
+    edge.forEach(([a0, b0, a1, b1], e) => {
+      const along = a1 - a0 > b1 - b0, len = along ? a1 - a0 : b1 - b0, n = Math.max(1, Math.round(len / 0.45));
+      for (let k = 0; k < n; k++) {
+        const t0 = (k * len) / n + 0.02, t1 = ((k + 1) * len) / n - 0.02, hi = 0.1 + 0.06 * rnd(k * 3.1 + e);
+        const c = mul(PAINT.stone, 0.86 + 0.2 * rnd(k * 1.7 + e * 5));
+        if (along) g.box(a0 + t0, y, b0 + 0.02, a0 + t1, y + hi, b1 - 0.02, { all: mul(c, 0.85), top: c, bottom: null });
+        else g.box(a0 + 0.02, y, b0 + t0, a1 - 0.02, y + hi, b0 + t1, { all: mul(c, 0.85), top: c, bottom: null });
+      }
+    });
+    if (level.site?.season !== "winter") for (let k = 0; k < 3; k++) {   // lily pads
+      const cx = x0 + rim + 0.3 + rnd(k * 9.3) * Math.max(0.1, x1 - x0 - 2 * rim - 0.6), cz = z0 + rim + 0.3 + rnd(k * 4.1 + 2) * Math.max(0.1, z1 - z0 - 2 * rim - 0.6);
+      g.box(cx - 0.16, y + 0.03, cz - 0.16, cx + 0.16, y + 0.05, cz + 0.16, { all: mul(PAINT.leaf, 0.8), top: PAINT.leaf, bottom: null });
+    }
+    return;
+  }
+  const soil = hex("#7a5a3c");
+  g.box(x0, y, z0, x1, y + 0.06, z1, { all: mul(soil, 0.8), top: soil, bottom: null });
+  const step = 0.375, flowers = [hex("#f2a7c3"), hex("#f6d65a"), hex("#fbf6ee"), hex("#c98ad6")];
+  for (let x = x0 + step / 2; x < x1 - 0.1; x += step) {
+    for (let z = z0 + step / 2; z < z1 - 0.1; z += step) {
+      const r = rnd(x * 7.7 + z * 3.3), hi = 0.12 + 0.12 * r, half = 0.13 + 0.04 * r;
+      g.box(x - half, y + 0.06, z - half, x + half, y + 0.06 + hi, z + half, { all: mul(PAINT.leaf, 0.82), top: mul(PAINT.leaf, 1.05), bottom: null });
+      if (PAINT.bloom && r > 0.35) {
+        const f = flowers[Math.floor(rnd(x * 1.3 + z * 9.1) * flowers.length)];
+        g.box(x - 0.06, y + 0.06 + hi, z - 0.06, x + 0.06, y + 0.12 + hi, z + 0.06, { all: mul(f, 0.88), top: f, bottom: null });
+      }
+    }
+  }
+}
+
 function pathStrip(g, level, path, n = 0) {
   // each stretch of a path, and each corner patch, on a layer of its own: where two cross, one is plainly on top
   const layer = (k) => PATH_UP + PATH_STEP * ((n % 3) * 3 + k);
-  const half = path.width / 2, stone = PAINT.stone;
+  const half = path.width / 2;
+  if (path.surface === "stepping") { steppingStones(g, level, path, layer(0)); return; }
+  // what it is laid with: the slab length and the colours it takes turns with
+  const LAID = { gravel: [0.5, ["#cbbf9f", "#c2b593", "#d4c9ab"]], brick: [0.25, ["#b5604a", "#a85642", "#bf6c52"]], flag: [0.6, ["#b9b2a6", "#aaa398", "#c6bfb2"]] };
+  const [slab, colours] = LAID[path.surface] || [0.75, null];
+  const stone = PAINT.stone;
   for (let k = 0; k + 1 < path.pts.length; k++) {
     const a = path.pts[k], b = path.pts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const dir = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], side = [-dir[1] * half, dir[0] * half];
-    const slabs = Math.max(1, Math.round(len / 0.75));
+    const slabs = Math.max(1, Math.round(len / slab));
     for (let s = 0; s < slabs; s++) {
       const p = [a[0] + dir[0] * (len * s) / slabs, a[1] + dir[1] * (len * s) / slabs], q = [a[0] + dir[0] * (len * (s + 1)) / slabs, a[1] + dir[1] * (len * (s + 1)) / slabs];
       const y = groundAt(level, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2) + layer(k % 2);
-      const colour = mul(stone, 0.9 + 0.14 * rnd(k * 7 + s * 1.3));
+      const colour = colours ? mul(hex(colours[(s + k) % colours.length]), 0.95 + 0.08 * rnd(k * 7 + s * 1.3)) : mul(stone, 0.9 + 0.14 * rnd(k * 7 + s * 1.3));
       g.face([p[0] + side[0], y, p[1] + side[1]], [p[0] - side[0], y, p[1] - side[1]], [q[0] - side[0], y, q[1] - side[1]], [q[0] + side[0], y, q[1] + side[1]], colour, [0, 0, 0, 0], [p[0], y - 1, p[1]]);
     }
     const y = groundAt(level, b[0], b[1]) + layer(2);
@@ -492,7 +542,30 @@ function pathStrip(g, level, path, n = 0) {
   }
 }
 
+/** Stepping stones: round flat stones along the path's line, a stride apart, the grass between them. */
+function steppingStones(g, level, path, up) {
+  const r = Math.min(0.32, path.width / 2);
+  let carry = 0.4, n = 0;
+  for (let k = 0; k + 1 < path.pts.length; k++) {
+    const a = path.pts[k], b = path.pts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = carry; d <= len; d += 0.75, n++) {
+      const x = a[0] + ((b[0] - a[0]) * d) / len, z = a[1] + ((b[1] - a[1]) * d) / len, y = groundAt(level, x, z), top = y + up + 0.03;
+      const c = mul(PAINT.stone, 0.9 + 0.16 * rnd(n * 3.7)), rr = r * (0.85 + 0.2 * rnd(n * 1.9));
+      const ring = Array.from({ length: 8 }, (_, i) => [x + rr * Math.cos((i + 0.5) * Math.PI / 4), z + rr * Math.sin((i + 0.5) * Math.PI / 4)]);
+      const middle = g.vert([x, top, z], [0, 1, 0], c, [0, 0, 0, 0]);
+      const rim = ring.map((q) => g.vert([q[0], top, q[1]], [0, 1, 0], c, [0, 0, 0, 0]));
+      for (let i = 0; i < 8; i++) g.i.push(middle, rim[(i + 1) % 8], rim[i]);
+      for (let i = 0; i < 8; i++) { const p = ring[i], q = ring[(i + 1) % 8]; g.face([p[0], top, p[1]], [q[0], top, q[1]], [q[0], y, q[1]], [p[0], y, p[1]], mul(c, 0.8), [0, 0, 0, 0], [x, top, z]); }
+      carry = 0;
+    }
+    carry = Math.max(0, carry - len);
+  }
+}
+
+/** A run of the Landscape kit's edges, by its kind: a rail fence (the first), a white picket fence, a dry-stone wall,
+ *  or a clipped hedge. Each tiles: it is drawn post to post along the line, so a corner is two runs meeting. */
 function fenceRun(g, level, fence) {
+  if (fence.kind === "picket" || fence.kind === "stone-wall" || fence.kind === "hedge") { edgeRun(g, level, fence); return; }
   const wood = PAINT.copper;
   for (let k = 0; k + 1 < fence.pts.length; k++) {
     const a = fence.pts[k], b = fence.pts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -510,6 +583,68 @@ function fenceRun(g, level, fence) {
         const w = 0.035;
         g.box(Math.min(x, x1) - (dir[0] ? 0 : w), y + h, Math.min(z, z1) - (dir[1] ? 0 : w), Math.max(x, x1) + (dir[0] ? 0 : w), y + h + 0.09, Math.max(z, z1) + (dir[1] ? 0 : w), { all: mul(wood, 0.92), top: PAINT.snow, bottom: null });
       }
+    }
+  }
+}
+
+function edgeRun(g, level, fence) {
+  const white = hex("#f4efe2"), wood = PAINT.copper;
+  for (let k = 0; k + 1 < fence.pts.length; k++) {
+    const a = fence.pts[k], b = fence.pts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const dir = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], side = [-dir[1], dir[0]];
+    const gates = (fence.gates || []).filter((x) => x.segment === k);
+    const at = (d, off = 0) => [a[0] + dir[0] * d + side[0] * off, a[1] + dir[1] * d + side[1] * off];
+    // a block along the run from d0 to d1, `thick` across, y0..y1: four corners turned with the run
+    const block = (d0, d1, thick, y0, y1, colours) => {
+      const p = [at(d0, -thick / 2), at(d1, -thick / 2), at(d1, thick / 2), at(d0, thick / 2)];
+      g.hexa(p.map((q) => [q[0], y0, q[1]]), p.map((q) => [q[0], y1, q[1]]), colours);
+    };
+    const open = (d0, d1) => gates.some((gate) => d0 < gate.at + gate.width && d1 > gate.at);
+    const y = groundAt(level, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), h = fence.h;
+    if (fence.kind === "picket") {
+      for (const d of [0, len]) block(d - 0.06, d + 0.06, 0.12, y, y + h + 0.08, { all: white, top: mul(white, 1.04), bottom: null });   // corner posts
+      for (const gate of gates) for (const d of [gate.at, gate.at + gate.width]) block(d - 0.07, d + 0.07, 0.14, y, y + h + 0.14, { all: white, bottom: null });
+      for (let d = 0.12; d < len - 0.1; d += 0.2) {
+        if (open(d - 0.05, d + 0.05)) continue;
+        block(d - 0.045, d + 0.045, 0.04, y, y + h - 0.06 * ((Math.round(d / 0.2) % 2)), { all: mul(white, 0.96), top: white, bottom: null });
+      }
+      for (const hh of [0.25, h - 0.25]) {   // the two rails behind the pickets, broken at a gate
+        // (set behind the pickets, not through them, so no face of one lies in a face of the other)
+        const rail = (d0, d1) => { if (d1 - d0 < 0.05) return; const p = [at(d0, 0.03), at(d1, 0.03), at(d1, 0.07), at(d0, 0.07)]; g.hexa(p.map((q) => [q[0], y + hh, q[1]]), p.map((q) => [q[0], y + hh + 0.07, q[1]]), mul(white, 0.9)); };
+        let d0 = 0;
+        for (const gate of [...gates].sort((p, q) => p.at - q.at)) { rail(d0, gate.at); d0 = gate.at + gate.width; }
+        rail(d0, len);
+      }
+      continue;
+    }
+    if (fence.kind === "stone-wall") {
+      const thick = 0.45, course = 0.22;
+      for (let row = 0; row * course < h - 0.05; row++) {
+        let d = row % 2 ? -0.2 : 0;
+        for (let s = 0; d < len; s++) {
+          const piece = 0.35 + 0.3 * rnd(row * 13.1 + s * 3.7 + k);
+          const d0 = Math.max(0, d), d1 = Math.min(len, d + piece);
+          if (d1 - d0 > 0.04 && !open(d0, d1)) {
+            const c = mul(PAINT.stone, 0.82 + 0.24 * rnd(row * 5.3 + s * 1.1 + k * 2));
+            block(d0 + 0.015, d1 - 0.015, thick - 0.03 * rnd(s + row), y + row * course, y + Math.min(h, (row + 1) * course) - 0.01, { all: mul(c, 0.88), top: c, bottom: null });
+          }
+          d += piece;
+        }
+      }
+      let d0 = 0;   // the cope: one flat run of stones along the top
+      for (const gate of [...gates].sort((p, q) => p.at - q.at).concat([{ at: len, width: 0 }])) {
+        if (gate.at - d0 > 0.05) block(d0, gate.at, thick + 0.06, y + h - 0.01, y + h + 0.08, { all: mul(PAINT.stoneDark, 1.05), top: PAINT.stone, bottom: null });
+        d0 = gate.at + gate.width;
+      }
+      continue;
+    }
+    // a hedge: a clipped block of leaf, its top a little uneven, the season's colour
+    const thick = fence.thick || 0.7;
+    for (let d = 0, s = 0; d < len - 0.01; d += 0.5, s++) {
+      const d1 = Math.min(len, d + 0.5);
+      if (open(d, d1)) continue;
+      const hi = h - 0.06 * rnd(s * 2.3 + k * 7), c = mul(PAINT.leaf, 0.92 + 0.12 * rnd(s * 4.1 + k));
+      block(d, d1, thick, y, y + hi, { all: mul(c, 0.8), top: mul(c, 1.08), bottom: null });
     }
   }
 }
@@ -582,6 +717,27 @@ export function authoredPiece(g, kind, id, item, data, to) {
   }
   const paint = hex(kind.proxy || "#b9b2a6");
   if (kind.figure) { figure(box, id.includes("dozing"), paint); return; }
+  if (kind.crown) {
+    // a kit tree or shrub until its mesh exists: a trunk and a crown of the right shape, in the season's leaf (or the
+    // colourway's, where the item carries one)
+    const leaf = item.paint?.leaf || PAINT.leaf, top = mul(leaf, 1.12), side = mul(leaf, 0.85), bark = kind.bark ? hex(kind.bark) : PAINT.copperDark;
+    const crown = (x, y0, y1) => box(-x, y0, -x, x, y1, x, { all: side, top });
+    const r = Math.min(w, d) / 2;
+    if (kind.crown === "round") { box(-0.12 * r, 0, -0.12 * r, 0.12 * r, h * 0.45, 0.12 * r, bark); crown(r * 0.95, h * 0.35, h * 0.8); crown(r * 0.65, h * 0.8, h); return; }
+    if (kind.crown === "column") { box(-0.1 * r, 0, -0.1 * r, 0.1 * r, h * 0.5, 0.1 * r, bark); crown(r * 0.7, h * 0.4, h * 0.85); crown(r * 0.45, h * 0.85, h); return; }
+    if (kind.crown === "palm") { box(-0.09 * r, 0, -0.09 * r, 0.09 * r, h * 0.85, 0.09 * r, bark); crown(r, h * 0.8, h * 0.88); crown(r * 0.4, h * 0.88, h); return; }
+    if (kind.crown === "cone") {
+      box(-0.1 * r, 0, -0.1 * r, 0.1 * r, h * 0.2, 0.1 * r, bark);
+      for (let t = 0; t < 3; t++) { const rr = r * (1 - t * 0.27), y = h * (0.16 + t * 0.27); g.hexa([[-rr, y, -rr], [rr, y, -rr], [rr, y, rr], [-rr, y, rr]].map(to), [[-rr * 0.35, y + h * 0.3, -rr * 0.35], [rr * 0.35, y + h * 0.3, -rr * 0.35], [rr * 0.35, y + h * 0.3, rr * 0.35], [-rr * 0.35, y + h * 0.3, rr * 0.35]].map(to), { all: side, top }, data); }
+      return;
+    }
+    if (kind.crown === "arch") {   // a garden arch: two posts and the covered top
+      box(-w / 2, 0, -d / 2, -w / 2 + 0.18, h * 0.8, d / 2, hex("#f1e6c8")); box(w / 2 - 0.18, 0, -d / 2, w / 2, h * 0.8, d / 2, hex("#f1e6c8"));
+      box(-w / 2 - 0.05, h * 0.72, -d / 2 - 0.05, w / 2 + 0.05, h, d / 2 + 0.05, { all: side, top }); return;
+    }
+    crown(r * 0.95, 0, h * 0.75); crown(r * 0.7, h * 0.75, h);   // a mound: a shrub, a tuft of grass, a fern
+    return;
+  }
   if (kind.planting) {
     // a tree until its mesh exists: three tiers, each with snow on it
     box(-0.12, 0, -0.12, 0.12, h * 0.2, 0.12, PAINT.copperDark);

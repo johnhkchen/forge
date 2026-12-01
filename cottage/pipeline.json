@@ -296,6 +296,120 @@
   "pup-tent": {
    "tris": 800,
    "voxels": 0
+  },
+  "tree-broadleaf": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-fir": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-apple": {
+   "tris": 800,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-birch": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-palm": {
+   "tris": 900,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "shrub-round": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "shrub-flowering": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "flower-bed": {
+   "tris": 800
+  },
+  "grass-tuft": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "fern-clump": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "rock-cluster": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "bird-bath": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "rose-arch": {
+   "tris": 1200
+  },
+  "tree-stump": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
   }
  }
 }
