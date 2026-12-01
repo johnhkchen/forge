@@ -5,7 +5,7 @@
  "about": "One catalogue for the inn rooms, the bungalows and the cottages. A kind is the needs engine's kind (gallery/rooms-data.js CATALOGUE: w across and d front to back in metres on a 0.125 grid, front to the south at rot 0, price in credits, and the effect fields the engine scores) with how it is drawn added: h (height), art (mesh, authored, or none for a fitting with nothing to see), mesh (cottage/meshes/<mesh>.glb), hang (how high a wall piece hangs), drawn (the size it is drawn at where that differs from its footprint), glow (the part that lights, in its own 0..1 box), colourways (which it comes in) and swaps (which of its colours a colourway changes). `from` says whose it is: engine (copied word for word from the rooms branch) or resort (new here, in the engine's shape). Made by scripts/catalogue/build.mjs; do not edit by hand.",
  "engine": {
   "ref": "HEAD",
-  "commit": "e101764",
+  "commit": "abf2c5c",
   "kinds": 34
  },
  "motif": {
@@ -1604,7 +1604,6 @@
    "crown": "round",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1630,7 +1629,6 @@
    "crown": "cone",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1657,7 +1655,6 @@
    "crown": "round",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1684,7 +1681,6 @@
    "bark": "#efeae0",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1710,7 +1706,6 @@
    "crown": "palm",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1736,7 +1731,6 @@
    "crown": "mound",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1763,7 +1757,6 @@
    "crown": "mound",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1789,7 +1782,6 @@
    "proxy": "#b5683a",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1815,7 +1807,6 @@
    "crown": "mound",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1841,7 +1832,6 @@
    "crown": "mound",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1866,7 +1856,6 @@
    "proxy": "#a9a296",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "kettle-sprig",
     "harbour",
@@ -1888,7 +1877,6 @@
    "proxy": "#c9c6bf",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "kettle-sprig",
     "harbour",
@@ -1910,7 +1898,6 @@
    "crown": "arch",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "spring",
     "summer",
@@ -1938,7 +1925,6 @@
    "proxy": "#8f6240",
    "art": "mesh",
    "from": "resort",
-   "pending": "the Landscape kit's TRELLIS job (landscape/KIT.md)",
    "colourways": [
     "kettle-sprig",
     "harbour",

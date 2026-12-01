@@ -317,10 +317,11 @@
   },
   "tree-apple": {
    "tris": 800,
+   "shape": "lumps",
    "profiles": {
     "plan": {
-     "tex": 64,
-     "bake": 512
+     "tex": 128,
+     "bake": 1024
     }
    }
   },
@@ -340,7 +341,8 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "voxels": 48
   },
   "shrub-round": {
    "tris": 500,
@@ -370,7 +372,8 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "voxels": 48
   },
   "fern-clump": {
    "tris": 600,

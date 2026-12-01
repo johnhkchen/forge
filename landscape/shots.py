@@ -36,6 +36,22 @@ def main():
     os.makedirs(out, exist_ok=True)
     page = Page("http://localhost:%s/" % opt("--port", "8070"), gpu=True)
     try:
+        if "--pieces" in args:   # the kit's meshes set out, in every season, from the south-east
+            page.size(1400, 1000, 1, False)
+            for season in ["summer", "spring", "autumn", "winter"]:
+                page.open("#/cottage/landscape-pieces" + ("" if season == "summer" else "@" + season))
+                time.sleep(0.5)
+                page.until(SET, 90)
+                cottage(page, "c.set({ focus: 'all', peel: 'roof', view: 0 }); c.state.dusk = 0.1; c.state.live = false; c.clock = 100; c.state.pan = [0, 0];")
+                time.sleep(0.2)
+                data = cottage(page, "c.draw(); return c.canvas.toDataURL('image/png');")
+                small = os.path.join(out, "pieces-%s-1x.png" % season)
+                with open(small, "wb") as f:
+                    f.write(base64.b64decode(data.split(",", 1)[1]))
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", small, "-vf", "scale=iw*2:ih*2:flags=neighbor", os.path.join(out, "pieces-%s.png" % season)], check=True)
+                os.remove(small)
+                print("SHOT landscape/shots/pieces-%s.png" % season)
+            return
         page.size(*PHONE)
         page.open("#/cottage/landscape-kit")
         page.until(SET, 90)

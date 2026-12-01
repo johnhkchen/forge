@@ -90,27 +90,55 @@ points, and every run tiles.
 - **Shapes that don't change:** a palette swap cannot strip a tree bare, so a winter tree is a frosted one. That suits
   a toy world.
 
-## The paid step
+## The paid step, done (2026-11-30)
 
-Nothing has been sent. The pictures are in `cottage/pictures/<name>.png`, with 512-pixel copies in
-`cottage/pictures/small/` and the contact sheet in `landscape/kit-sheet.jpg`. The prompts are in `landscape/prompts/`.
+**What ran.** The director ran the 14 first tries (jobs 102 to 115 of 118). All 14 came back. They took 1,035 seconds
+end to end, which is at most about $0.32. No retries were sent, so 3 of the cap's jobs are unused.
 
-**First tries, 14 jobs:** `meshes.py plan` prices them at about **$0.48**. The job cap in `scripts/cottage/meshes.py` is
-raised from 109 to 118. With 101 used, that leaves 17: the 14 first tries and 3 retries, for the birch, the palm and
-the rose arch.
+**Every raw mesh was good.** As with the campground, the misses were in the clean-up, not in TRELLIS:
 
-```
-python3 scripts/cottage/meshes.py trellis --env <main checkout>/.env tree-broadleaf tree-fir tree-apple tree-birch tree-palm shrub-round shrub-flowering flower-bed grass-tuft fern-clump rock-cluster bird-bath rose-arch tree-stump
-```
+- **The palm and the tall grass** came out as dust. Like the campground's trunk, their raw shells have small holes, and
+  the coarser skin (`voxels: 48` in `cottage/pipeline.json`) mends them.
+- **The apple tree** lost its apples. The usual "quad" clean-up re-draws the surface as an even grid, and the small red
+  beads were smoothed into the green. The texture lab (`evidence/cottage/lab/tree-apple.jpg`) showed that the "lumps"
+  way keeps them. With `shape: "lumps"` at 128 pixels, the apples are back.
 
-**After the jobs:**
-1. Clean the meshes: `python3 scripts/cottage/meshes.py clean <the same names>`.
-2. Judge each one against its picture, as with the campground. Thin shells may need `voxels: 48` in
-   `cottage/pipeline.json`.
-3. Empty `PENDING` in `scripts/catalogue/build.mjs` and rebuild the catalogue.
+| Kind | Verdict | Triangles |
+|---|---|---|
+| Tall broadleaf tree | Good. Its grassy foot takes the season too (snow in winter) | 638 |
+| Fir tree | Good | 699 |
+| Apple tree | Good after the lumps clean-up: red apples in every season | 800 |
+| Birch tree | Good: white banded trunk, clumped crown | 592 |
+| Palm tree | Good after the coarser skin | 858 |
+| Round shrub | Good | 460 |
+| Flowering shrub | Good: the pink pompoms keep their colour in every season | 594 |
+| Raised flower bed | Good. The flowers stay in winter (on frosted leaves) | 799 |
+| Tall grass | Good after the coarser skin | 593 |
+| Ferns | Good | 590 |
+| Three rocks | Good. The moss stays green in winter, as moss does | 378 |
+| Bird bath | Good, sparrow and all | 422 |
+| Rose arch | Good: posts, a covered arch, roses | 1,144 |
+| Tree stump seat | Good, mushroom and all | 399 |
 
-Until then, each of the 14 is drawn as a greybox in its crown's shape (round, cone, column, palm, mound or arch) and in
-the season's leaf colour.
+**No retry is needed.**
+
+**The seasons work on the real meshes.** The green survived the bake. Every leafy piece swaps cleanly in all four
+seasons: fresh green in spring, orange and rust in autumn, frost-white in winter. The apples, roses, pink flowers,
+birch bark and trunks keep their own colours. See `landscape/shots/pieces-<season>.png` (the kit set out at
+`#/cottage/landscape-pieces`, also with `@spring`, `@autumn` and `@winter`) and the garden's own
+`landscape/shots/<season>.png`.
+
+**The catalogue.** `PENDING` in `scripts/catalogue/build.mjs` is empty, so all 14 are ordinary resort kinds with meshes.
+
+**Before and after** (the garden, from the page's own readout):
+
+| | With greyboxes | With the meshes | Phone limit |
+|---|---|---|---|
+| Memory | 5.2 MB | 6.3 MB | 70 MB |
+| Draws | 6 | 6 | 40 |
+| Triangles | 14,252 | 30,180 | 200,000 |
+
+The page still says "Comfortable on a mid- to low-range phone".
 
 ## The garden (the showcase)
 
@@ -132,5 +160,4 @@ The garden is made by `landscape/make_level.py` and is 20 × 16 metres. It has:
 
 Pictures of it in each season are in `landscape/shots/`.
 
-**Budget, with greyboxes:** 5.2 MB, 6 draws and about 14,000 triangles. After the meshes, a fair guess is about
-7 MB and 30,000 triangles: still far inside the phone's limits.
+**Budget:** 6.3 MB, 6 draws and 30,180 triangles with the meshes (5.2 MB and 14,252 with greyboxes).

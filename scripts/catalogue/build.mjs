@@ -147,7 +147,7 @@ const SWAP = {
 const kinds = {};
 const allWays = Object.keys(COLOURWAYS);
 // Kinds whose mesh waits for its paid TRELLIS job: drawn as greyboxes (their `crown`) until then. Empty this when the meshes are made.
-const PENDING = new Set(["tree-broadleaf", "tree-fir", "tree-apple", "tree-birch", "tree-palm", "shrub-round", "shrub-flowering", "flower-bed", "grass-tuft", "fern-clump", "rock-cluster", "bird-bath", "rose-arch", "tree-stump"]);
+const PENDING = new Set([]);   // (the Landscape kit's 14 were made on 2026-11-30: landscape/KIT.md)
 const put = (id, does, look, from) => {
   const art = look.mesh ? "mesh" : look.authored ? "authored" : "none";
   const { ways, seasons, ...rest } = look;

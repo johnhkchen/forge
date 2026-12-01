@@ -104,3 +104,26 @@ with open(OUT, "w") as f:
     json.dump(level, f, indent=1)
     f.write("\n")
 print("LEVEL written cottage/levels/landscape-kit.json", f"{len(ITEMS)} pieces, {len(RUNS)} runs, {len(PATHS)} paths, {len(PATIOS)} tiles")
+
+# ---------- the kit's meshes set out to be judged: #/cottage/landscape-pieces (and @autumn, @winter...) ----------
+# Each once, front to the south, blown up to about two metres, on pale boards; landscape/shots.py --pieces pictures it in every season.
+KINDS = json.load(open(os.path.join(os.path.dirname(HERE), "catalogue", "resort.json")))["kinds"]
+PIECES = ["tree-broadleaf", "tree-fir", "tree-apple", "tree-birch", "tree-palm", "shrub-round", "shrub-flowering", "flower-bed", "grass-tuft", "fern-clump",
+          "rock-cluster", "bird-bath", "rose-arch", "tree-stump", "oak"]
+COLS, GAP = 5, 3.4
+rows = -(-len(PIECES) // COLS)
+pw, pd = 2 + COLS * GAP, 2 + rows * GAP
+pieces = {
+    "format": "forge-level/1", "id": "landscape-pieces", "name": "The Landscape kit's meshes, front to the south", "grid": 0.125, "catalogue": "../catalogue.json",
+    "site": {"w": pw, "d": pd, "season": "summer", "top": 2.4}, "seasons": ["spring", "summer", "autumn", "winter"], "time": {"hour": 15, "dusk": 0.1},
+    "floors": [{"index": 0, "z": 0, "name": "Ground"}], "buildings": [], "rooms": [], "build": {"wall": {"thick": 0.125, "cut": 0.3}, "stairs": []}, "layout": {"items": []},
+    "landscape": {"terrain": {"cell": 2, "step": 0.25, "heights": [[0] * (int(pw // 2) + 1) for _ in range(int(pd // 2) + 1)]},
+                  "paths": [], "patios": [{"id": "floor", "surface": "pale", "x0": 0.1, "y0": 0.1, "x1": pw - 0.1, "y1": pd - 0.1}], "fences": [],
+                  "items": [{"kind": k, "x": 2.7 + (n % COLS) * GAP, "y": 2.7 + (n // COLS) * GAP, "rot": 0, "scale": round(2.4 / max(KINDS[k]["w"], KINDS[k]["d"], KINDS[k]["h"]), 2)}
+                            for n, k in enumerate(PIECES)], "backdrop": {"resort": []}},
+    "lights": {"fittings": []}, "occupants": [],
+}
+with open(os.path.join(os.path.dirname(OUT), "landscape-pieces.json"), "w") as f:
+    json.dump(pieces, f, indent=1)
+    f.write("\n")
+print("LEVEL written cottage/levels/landscape-pieces.json", len(PIECES), "pieces")
