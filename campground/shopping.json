@@ -1,8 +1,8 @@
 {
  "about": "The campground's paid step: TRELLIS.2 jobs, budgeted with retries. Nothing here has been sent.",
  "usd_a_job": 0.03,
- "jobs": 30,
- "usd_total": 0.96,
+ "jobs": 27,
+ "usd_total": 0.87,
  "kinds": [
   {
    "name": "campfire",
@@ -155,14 +155,6 @@
    "tris": 800,
    "tex": 128,
    "why": "a tent you do not go into, for new arrivals' first night: a solid block; the guy ropes left out"
-  },
-  {
-   "name": "roosevelt-camp-sheet",
-   "tries": 3,
-   "usd": 0.09,
-   "tris": null,
-   "tex": null,
-   "why": "the sprite sheet (the cottage-figure recipe: clean, rig, bake); 3 tries as for Santa's figure"
   }
  ]
 }

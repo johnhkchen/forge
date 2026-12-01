@@ -78,6 +78,18 @@ const NEW = {
   "bistro-set": { name: "Bistro table and two chairs", group: "Patio", w: 1.375, d: 0.75, price: 95, vis: 1, outdoor: "only", surface: true, seat: { comfort: 0.6 }, look: { h: 0.8, mesh: "bistro-set" } },
   "planter-tall": { name: "Tall hedge planter", group: "Patio", w: 1.25, d: 0.375, price: 65, vis: 1, outdoor: "only", tall: true, look: { h: 1.4, mesh: "planter-tall", ways: ["wood"] } },
   lantern: { name: "Patio lantern", group: "Patio", w: 0.375, d: 0.375, price: 22, vis: 0.5, outdoor: "only", lamp: { lux: 60, range: 2, small: true }, look: { h: 0.5, mesh: "lantern", glow: { box: [0.1, 0.1, 0.2, 0.9, 0.9, 0.65] } } },
+  // the campground's (campground/DESIGN.md): pieces any outdoor place or cabin could use; the story pieces are in cottage/catalogue.json
+  campfire: { name: "Campfire in a ring of stones", group: "Patio", w: 1, d: 1, price: 40, vis: 0.8, outdoor: "only", fire: { warmth: 6, range: 5.5, colour: "#ff9a3c", at: [0.5, 0.5, 0.6] }, smoke: true, look: { h: 0.55, mesh: "campfire", glow: { kind: "fire", box: [0.2, 0.2, 0.25, 0.8, 0.8, 1] }, ways: [] } },
+  "log-bench": { name: "Log bench", group: "Patio", w: 1.75, d: 0.5, price: 35, vis: 0.6, outdoor: "only", seat: { comfort: 0.5 }, look: { h: 0.45, mesh: "log-bench", ways: ["wood"] } },
+  "camp-lantern": { name: "Camp lantern", group: "Light", w: 0.25, d: 0.25, price: 18, vis: 0.2, mount: "top", outdoor: "both", lamp: { lux: 140, range: 2.6, colour: "#ffc76a", small: true, at: [0.5, 0.5, 0.6] }, look: { h: 0.35, mesh: "camp-lantern", glow: { kind: "lamp", box: [0.1, 0.1, 0.2, 0.9, 0.9, 0.8] }, ways: [] } },
+  "camp-trunk": { name: "Explorer's trunk", group: "Luggage and clothes", w: 0.875, d: 0.5, price: 60, vis: 0.5, luggage: { cases: 1, trunk: true }, storage: { fold: 4 }, look: { h: 0.5, mesh: "camp-trunk", ways: ["wood"] } },
+  "bunk-bed": { name: "Bunk bed", group: "Beds", w: 1, d: 2, price: 160, vis: 1.3, tall: true, bed: { sleeps: 2, len: 1.95, comfort: 0.6 }, motifable: true, look: { h: 1.6, mesh: "bunk-bed" } },
+  washstand: { name: "Washstand with a basin and jug", group: "Luggage and clothes", w: 0.75, d: 0.5, price: 40, vis: 0.6, outdoor: "both", surface: { h: 0.8 }, look: { h: 0.95, mesh: "washstand", ways: ["wood"] } },
+  "lantern-post": { name: "Lantern on a post", group: "Patio", w: 0.5, d: 0.5, price: 45, vis: 0.6, outdoor: "only", lamp: { lux: 120, range: 3.4, colour: "#ffc45e", at: [0.5, 0.5, 0.85] }, look: { h: 1.9, mesh: "lantern-post", drawn: { w: 1.2, d: 0.5, h: 1.9 }, glow: { kind: "lamp", box: [0.15, 0.15, 0.62, 0.85, 0.85, 0.9] }, ways: ["wood"] } },
+  "string-post": { name: "Post with a string of bulbs", group: "Patio", w: 0.25, d: 0.25, price: 30, vis: 0.5, outdoor: "only", lamp: { lux: 60, range: 2.8, colour: "#ffd08a", at: [0.5, 0.5, 0.95] }, look: { h: 1.3, mesh: "string-post", drawn: { w: 1.0, d: 0.375, h: 1.3 }, glow: { kind: "lamp", box: [0, 0, 0.8, 1, 1, 1] }, ways: ["wood"] } },
+  oak: { name: "Round oak", group: "Patio", w: 3, d: 3, price: 40, vis: 1, outdoor: "only", planting: true, look: { h: 3.6, mesh: "oak", ways: [] } },
+  boulder: { name: "Grey boulder", group: "Patio", w: 0.875, d: 0.75, price: 5, vis: 0.3, outdoor: "only", look: { h: 0.45, mesh: "boulder", ways: [] } },
+  "woodpile-summer": { name: "Woodpile", group: "Patio", w: 1.625, d: 0.625, price: 20, vis: 0.5, outdoor: "only", look: { h: 0.95, mesh: "woodpile-summer", ways: ["wood"] } },
 };
 
 const COLOURWAYS = {

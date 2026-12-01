@@ -181,6 +181,121 @@
   },
   "patio-chair": {
    "voxels": 64
+  },
+  "campfire": {
+   "tris": 800
+  },
+  "log-bench": {
+   "tris": 600
+  },
+  "field-desk": {
+   "tris": 900
+  },
+  "camp-lantern": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "camp-trunk": {
+   "tris": 600,
+   "voxels": 48
+  },
+  "specimen-shelf": {
+   "tris": 800
+  },
+  "glove-peg": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "bunk-bed": {
+   "tris": 1500,
+   "voxels": 48
+  },
+  "chuck-box": {
+   "tris": 1200
+  },
+  "lantern-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "string-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "nest-box-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "ring-stake": {
+   "tris": 300,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "washstand": {
+   "tris": 800,
+   "voxels": 48
+  },
+  "oak": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "boulder": {
+   "tris": 300,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "way-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "woodpile-summer": {
+   "tris": 600
+  },
+  "pup-tent": {
+   "tris": 800,
+   "voxels": 0
   }
  }
 }

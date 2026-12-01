@@ -133,6 +133,66 @@
       "bytes": 55200,
       "raw_triangles": 295087
     },
+    "boulder": {
+      "file": "boulder.glb",
+      "triangles": 372,
+      "vertices": 188,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 14684,
+      "raw_triangles": 296386
+    },
+    "bunk-bed": {
+      "file": "bunk-bed.glb",
+      "triangles": 1528,
+      "vertices": 764,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 46136,
+      "raw_triangles": 284622
+    },
+    "camp-lantern": {
+      "file": "camp-lantern.glb",
+      "triangles": 348,
+      "vertices": 176,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 15004,
+      "raw_triangles": 285890
+    },
+    "camp-trunk": {
+      "file": "camp-trunk.glb",
+      "triangles": 580,
+      "vertices": 292,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 24332,
+      "raw_triangles": 289083
+    },
+    "campfire": {
+      "file": "campfire.glb",
+      "triangles": 1505,
+      "vertices": 3361,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 144780,
+      "raw_triangles": 285534
+    },
     "chair-desk": {
       "file": "chair-desk.glb",
       "triangles": 1228,
@@ -156,6 +216,18 @@
       "colours": 13,
       "bytes": 43380,
       "raw_triangles": 289581
+    },
+    "chuck-box": {
+      "file": "chuck-box.glb",
+      "triangles": 1160,
+      "vertices": 584,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45580,
+      "raw_triangles": 290983
     },
     "clock": {
       "file": "clock.glb",
@@ -241,6 +313,18 @@
       "bytes": 41612,
       "raw_triangles": 288951
     },
+    "field-desk": {
+      "file": "field-desk.glb",
+      "triangles": 891,
+      "vertices": 468,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39324,
+      "raw_triangles": 297254
+    },
     "figurine-shelf": {
       "file": "figurine-shelf.glb",
       "triangles": 686,
@@ -325,6 +409,18 @@
       "bytes": 44392,
       "raw_triangles": 291194
     },
+    "glove-peg": {
+      "file": "glove-peg.glb",
+      "triangles": 404,
+      "vertices": 202,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 17040,
+      "raw_triangles": 291616
+    },
     "hay-bales": {
       "file": "hay-bales.glb",
       "triangles": 1136,
@@ -397,6 +493,18 @@
       "bytes": 23484,
       "raw_triangles": 299753
     },
+    "lantern-post": {
+      "file": "lantern-post.glb",
+      "triangles": 468,
+      "vertices": 236,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 14,
+      "bytes": 19900,
+      "raw_triangles": 281678
+    },
     "lantern-santa": {
       "file": "lantern-santa.glb",
       "triangles": 264,
@@ -420,6 +528,18 @@
       "colours": 10,
       "bytes": 33568,
       "raw_triangles": 288757
+    },
+    "log-bench": {
+      "file": "log-bench.glb",
+      "triangles": 484,
+      "vertices": 244,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 21332,
+      "raw_triangles": 293456
     },
     "luggage-rack": {
       "file": "luggage-rack.glb",
@@ -457,6 +577,18 @@
       "bytes": 69172,
       "raw_triangles": 283951
     },
+    "nest-box-post": {
+      "file": "nest-box-post.glb",
+      "triangles": 500,
+      "vertices": 252,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 19160,
+      "raw_triangles": 293894
+    },
     "nesting-santa": {
       "file": "nesting-santa.glb",
       "triangles": 320,
@@ -480,6 +612,18 @@
       "colours": 14,
       "bytes": 22012,
       "raw_triangles": 291447
+    },
+    "oak": {
+      "file": "oak.glb",
+      "triangles": 542,
+      "vertices": 273,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 20752,
+      "raw_triangles": 298262
     },
     "parcel-cupboard": {
       "file": "parcel-cupboard.glb",
@@ -589,6 +733,18 @@
       "bytes": 32008,
       "raw_triangles": 283829
     },
+    "pup-tent": {
+      "file": "pup-tent.glb",
+      "triangles": 4735,
+      "vertices": 2189,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 293016,
+      "raw_triangles": 279554
+    },
     "reindeer-eating": {
       "file": "reindeer-eating.glb",
       "triangles": 1499,
@@ -660,6 +816,18 @@
       "colours": 12,
       "bytes": 23716,
       "raw_triangles": 279908
+    },
+    "ring-stake": {
+      "file": "ring-stake.glb",
+      "triangles": 384,
+      "vertices": 194,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 13896,
+      "raw_triangles": 293107
     },
     "santa-dozing": {
       "file": "santa-dozing.glb",
@@ -733,6 +901,18 @@
       "bytes": 51932,
       "raw_triangles": 293567
     },
+    "specimen-shelf": {
+      "file": "specimen-shelf.glb",
+      "triangles": 799,
+      "vertices": 396,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 39516,
+      "raw_triangles": 281545
+    },
     "stable": {
       "file": "stable.glb",
       "triangles": 1499,
@@ -744,6 +924,18 @@
       "colours": 16,
       "bytes": 53652,
       "raw_triangles": 292591
+    },
+    "string-post": {
+      "file": "string-post.glb",
+      "triangles": 542,
+      "vertices": 273,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 20112,
+      "raw_triangles": 294603
     },
     "suit-peg": {
       "file": "suit-peg.glb",
@@ -817,6 +1009,18 @@
       "bytes": 34720,
       "raw_triangles": 297327
     },
+    "washstand": {
+      "file": "washstand.glb",
+      "triangles": 782,
+      "vertices": 387,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 9,
+      "bytes": 36148,
+      "raw_triangles": 292367
+    },
     "water-trough": {
       "file": "water-trough.glb",
       "triangles": 1178,
@@ -828,6 +1032,30 @@
       "colours": 12,
       "bytes": 41388,
       "raw_triangles": 281794
+    },
+    "way-post": {
+      "file": "way-post.glb",
+      "triangles": 550,
+      "vertices": 277,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 23432,
+      "raw_triangles": 297528
+    },
+    "woodpile-summer": {
+      "file": "woodpile-summer.glb",
+      "triangles": 598,
+      "vertices": 301,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 22236,
+      "raw_triangles": 286352
     },
     "woodpile": {
       "file": "woodpile.glb",

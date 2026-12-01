@@ -79,7 +79,7 @@ def prompt_for(name):
 def plan():
     os.makedirs(PROMPTS, exist_ok=True)
     rows, jobs = [], 0
-    for name in list(LIST) + list(FIGURES):
+    for name in list(LIST):   # (the Roosevelt sheet is dropped: the director keeps his look for now; its prompt is kept below)
         tries = (FIGURES[name][0] if name in FIGURES else LIST[name][0])
         jobs += tries
         with open(os.path.join(PROMPTS, name + ".txt"), "w") as f:
