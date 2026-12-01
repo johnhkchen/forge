@@ -1,0 +1,224 @@
+{
+ "reading": {
+  "ready": true,
+  "error": null,
+  "figure": "lit",
+  "line": "all",
+  "pixel_size": "medium",
+  "level": "campground",
+  "view": 0,
+  "peel": "ground",
+  "focus": "roosevelt",
+  "dusk": 0.002525252525252597,
+  "live": true,
+  "pixels": [
+   382,
+   540
+  ],
+  "zoom": 2,
+  "ppm": 32,
+  "calls": 7,
+  "triangles": 25780,
+  "draw_ms": 5.746808521291043,
+  "measured": {
+   "median": 0.5,
+   "slow": 1.2999999523162842,
+   "count": 40
+  },
+  "drawn_last_second": 47,
+  "frames": 47,
+  "memory": {
+   "geometry": 1.016697,
+   "sheet": 1.335296,
+   "sprites": 1.12896,
+   "picture": 4.1256,
+   "total": 7.606553
+  },
+  "lights": 15,
+  "lamps_lit": 0,
+  "pieces": {
+   "meshes": 17,
+   "greybox": 34,
+   "authored": 4,
+   "kinds": {
+    "bed-single": 1,
+    "camp-trunk": 1,
+    "field-desk": 1,
+    "chair-desk": 1,
+    "camp-lantern": 1,
+    "specimen-shelf": 1,
+    "glove-peg": 1,
+    "rug": 2,
+    "bunk-bed": 2,
+    "woodstove": 1,
+    "table-round": 2,
+    "hooks": 1,
+    "rack": 1,
+    "campfire": 1,
+    "log-bench": 1,
+    "hay-bales": 2,
+    "chuck-box": 1,
+    "kettle": 1,
+    "lantern-post": 6,
+    "screen": 2,
+    "washstand": 1,
+    "towel-rack": 1,
+    "ring-stake": 4,
+    "lantern": 2,
+    "way-post": 1,
+    "nest-box-post": 1,
+    "oak": 5,
+    "patio-lounger": 1,
+    "boulder": 3,
+    "plant": 1,
+    "bistro-set": 2,
+    "string-post": 3
+   }
+  },
+  "sheet": {
+   "w": 512,
+   "h": 652,
+   "tiles": 13
+  },
+  "ways": {
+   "kinds": 13,
+   "pieces": 17,
+   "ppm": 32,
+   "mesh": {
+    "mb": 1.528384,
+    "geometry_mb": 0.649584,
+    "pictures_mb": 0.8788,
+    "triangles": 17718,
+    "draws": 2
+   },
+   "cards_fixed_light": {
+    "mb": 0.308556,
+    "triangles": 34,
+    "draws": 1
+   },
+   "cards_relit": {
+    "mb": 0.61446,
+    "triangles": 34,
+    "draws": 1
+   }
+  },
+  "sim": true,
+  "says": [
+   {
+    "who": "roosevelt",
+    "name": "Roosevelt",
+    "shown": true,
+    "x": 190.99999999999983,
+    "y": 244.06080710584828,
+    "going": false,
+    "title": "Room to stride!",
+    "why": "a loop all the way round, and nothing standing in the middle of the grass",
+    "need": "room",
+    "score": 1,
+    "hour": 15.138888888888909,
+    "floor": 0,
+    "walking": false,
+    "anim": "idle"
+   }
+  ],
+  "sprites": [
+   {
+    "who": "roosevelt",
+    "sheet": "stand-in",
+    "size": [
+     720,
+     392
+    ],
+    "frames": 30,
+    "colours": 17,
+    "sizes": [
+     8,
+     12,
+     16,
+     24,
+     32
+    ],
+    "by_size_mb": null,
+    "memory_mb": 1.12896,
+    "fetch_kb": 54.68
+   }
+  ],
+  "batches": {
+   "world": 5746,
+   "still": 19604,
+   "moving": 0
+  },
+  "verdict": {
+   "ok": true,
+   "tight": 5.714285714285714,
+   "rows": [
+    {
+     "what": "Memory on the graphics card",
+     "value": "7.6 MB",
+     "limit": "70 MB",
+     "ok": true,
+     "room": 9.2025915023533
+    },
+    {
+     "what": "Draws a picture",
+     "value": "7",
+     "limit": "40",
+     "ok": true,
+     "room": 5.714285714285714
+    },
+    {
+     "what": "Triangles a picture",
+     "value": "25,780",
+     "limit": "200,000",
+     "ok": true,
+     "room": 7.757951900698216
+    },
+    {
+     "what": "Time to draw a picture, here",
+     "value": "1.3 ms",
+     "limit": "33 ms",
+     "ok": true,
+     "room": 25.615385554951356
+    }
+   ],
+   "guessed": false,
+   "line": "Comfortable on a mid- to low-range phone"
+  }
+ },
+ "verdict": {
+  "ok": true,
+  "tight": 5.714285714285714,
+  "rows": [
+   {
+    "what": "Memory on the graphics card",
+    "value": "7.6 MB",
+    "limit": "70 MB",
+    "ok": true,
+    "room": 9.2025915023533
+   },
+   {
+    "what": "Draws a picture",
+    "value": "7",
+    "limit": "40",
+    "ok": true,
+    "room": 5.714285714285714
+   },
+   {
+    "what": "Triangles a picture",
+    "value": "25,780",
+    "limit": "200,000",
+    "ok": true,
+    "room": 7.757951900698216
+   },
+   {
+    "what": "Time to draw a picture, here",
+    "value": "1.3 ms",
+    "limit": "33 ms",
+    "ok": true,
+    "room": 25.615385554951356
+   }
+  ],
+  "guessed": false,
+  "line": "Comfortable on a mid- to low-range phone"
+ }
+}

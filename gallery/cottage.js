@@ -137,11 +137,16 @@ const SHADOW_VERT = /* glsl */ `
 // Snow, the Z's over a sleeper and chimney smoke: single pixels, placed by the shader.
 const DOT_VERT = /* glsl */ `
   attribute vec2 aOff; attribute vec4 aDot;      // a pixel offset; kind, phase, speed, size
-  uniform float uTime; uniform vec2 uRes; uniform vec3 uTint[3]; uniform float uOn[3];
+  uniform float uTime; uniform vec2 uRes; uniform vec3 uTint[3]; uniform float uOn[3]; uniform float uFly;
   varying vec4 vCol;
   void main() {
     vec3 p = position; float k = fract(uTime * aDot.z + aDot.y); float a = 1.0;
-    if (aDot.x < 0.5) { p.y = position.y - k * 9.0; p.x += sin(uTime * 0.7 + aDot.y * 40.0) * 0.35; a = uOn[0]; }
+    if (aDot.x < 0.5 && uFly > 0.5) {
+      // a summer night's fireflies instead of snow: low over the grass, drifting, each blinking on its own beat
+      p.y = 0.35 + 1.1 * fract(aDot.y * 7.31) + 0.2 * sin(uTime * 0.9 + aDot.y * 30.0);
+      p.x += sin(uTime * 0.31 + aDot.y * 21.0) * 0.7; p.z += cos(uTime * 0.27 + aDot.y * 17.0) * 0.7;
+      a = uOn[0] * smoothstep(0.35, 0.9, sin(uTime * (1.1 + aDot.z * 9.0) + aDot.y * 53.0));
+    } else if (aDot.x < 0.5) { p.y = position.y - k * 9.0; p.x += sin(uTime * 0.7 + aDot.y * 40.0) * 0.35; a = uOn[0]; }
     else if (aDot.x < 1.5) { p.y += k * 0.7; a = uOn[1] * step(k, 0.85); }
     else { p += vec3(k * 0.9, k * 2.4, 0.0); a = uOn[2] * (1.0 - k) * 0.7; }
     vec4 at = projectionMatrix * viewMatrix * vec4(p, 1.0);
@@ -480,11 +485,15 @@ class Cottage {
       if (!ch.smoke) continue;
       for (let k = 0; k < 5; k++) { p.push(ch.x, ch.top + 0.2, ch.y); off.push(0, 0); dot.push(2, k / 5, 0.16, 2); }
     }
+    for (const item of level.landscape.items) {   // a campfire smokes like a chimney (a kind with `smoke`)
+      if (!this.kinds[item.kind]?.smoke) continue;
+      for (let k = 0; k < 5; k++) { p.push(item.x, 0.7, item.y); off.push(0, 0); dot.push(2, k / 5, 0.16, 2); }
+    }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(p), 3));
     g.setAttribute("aOff", new THREE.BufferAttribute(new Float32Array(off), 2));
     g.setAttribute("aDot", new THREE.BufferAttribute(new Float32Array(dot), 4));
-    this.dotUniforms = { uTime: this.uniforms.uTime, uRes: { value: new THREE.Vector2(1, 1) }, uTint: { value: [new THREE.Vector3(1, 1, 1), new THREE.Vector3(0.82, 0.9, 1), new THREE.Vector3(0.8, 0.8, 0.86)] }, uOn: { value: [1, 1, 1] } };
+    this.dotUniforms = { uTime: this.uniforms.uTime, uRes: { value: new THREE.Vector2(1, 1) }, uTint: { value: [new THREE.Vector3(1, 1, 1), new THREE.Vector3(0.82, 0.9, 1), new THREE.Vector3(0.8, 0.8, 0.86)] }, uOn: { value: [1, 1, 1] }, uFly: { value: this.level.site?.fireflies ? 1 : 0 } };
     this.dots = new THREE.Points(g, new THREE.ShaderMaterial({ vertexShader: DOT_VERT, fragmentShader: DOT_FRAG, uniforms: this.dotUniforms, transparent: true, depthWrite: false }));
     this.dots.frustumCulled = false;
     this.dots.userData.bytes = p.length * 4 + off.length * 4 + dot.length * 4;
@@ -579,6 +588,10 @@ class Cottage {
       this.dotUniforms.uOn.value[1] = this.state.peel === "ground" && dozing ? 1 : 0;   // Z's only over someone asleep
       this.dotUniforms.uOn.value[2] = this.state.peel === "roof" ? 1 : 0;
       this.dotUniforms.uOn.value[0] = this.level.site?.season === "summer" ? 0 : 1;   // no snow falls in summer
+      if (this.level.site?.fireflies) {   // but a summer site may have fireflies, out as the light goes
+        this.dotUniforms.uOn.value[0] = smooth(0.55, 0.8, t);
+        this.dotUniforms.uTint.value[0].set(1.0, 0.92, 0.45);
+      }
     }
   }
 
@@ -814,6 +827,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
   const says = h("div", { class: "cottage-verdict clay-surface" });
   const about = h("div", { class: "cottage-about" });
   const title = h("h1", {}, "Santa's vacation cottage");
+  let lede = null;   // (the line under the title: a level may bring its own)
   const ways = h("div", { class: "cottage-verdict clay-surface" });
   const chip = (label, pressed, onclick) => h("button", { class: "chip clay-chip", type: "button", "aria-pressed": String(pressed), onclick }, label);
   const press = (chips, i) => chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
@@ -878,7 +892,8 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
     window.forgeCottage = { ...r, verdict: v };
     if (r.sprites.length) {
       const sp = r.sprites[0];
-      facts.append(fact("Santa's sprite sheet", `${sp.memory_mb.toFixed(1)} MB`, `one sheet, ${sp.size[0]} by ${sp.size[1]}${r.figure === "lit" ? ": which way each pixel faces and which of his colours it is" : ""}; ${sp.frames} frames at ${sp.sizes.length} sizes (${Math.min(...sp.sizes)} to ${Math.max(...sp.sizes)} pixels a metre), ${sp.colours} colours${sp.sheet === "stand-in" ? "; a stand-in toon until Santa is made" : ""}`));
+      const whose = cottage.walkers[0]?.who.short || "Santa";   // (the stand-in sheet is Roosevelt's own walk: a stand-in only for anyone else)
+      facts.append(fact(`${whose}'s sprite sheet`, `${sp.memory_mb.toFixed(1)} MB`, `one sheet, ${sp.size[0]} by ${sp.size[1]}${r.figure === "lit" ? ": which way each pixel faces and which of his colours it is" : ""}; ${sp.frames} frames at ${sp.sizes.length} sizes (${Math.min(...sp.sizes)} to ${Math.max(...sp.sizes)} pixels a metre), ${sp.colours} colours${sp.sheet === "stand-in" && whose === "Santa" ? "; a stand-in toon until Santa is made" : ""}`));
     }
   };
 
@@ -895,6 +910,9 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       // a level says whose catalogue it is furnished from: the resort's alone (a showroom), or with the cottage's own
       // story pieces laid over (Santa's household)
       const catalogue = forCottage(shared, /resort(\.json)?$/.test(level.catalogue || "") ? null : own);
+      // and a level's own stand-ins for kinds not made yet (greyboxes until their meshes exist), laid over both
+      if (level.kinds) catalogue.kinds = { ...catalogue.kinds, ...level.kinds };
+      if (level.lede) lede.textContent = level.lede;
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
       dusk.value = String(cottage.state.dusk);
@@ -915,6 +933,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         const c = chip(`Follow ${who.short}`, false, () => { press(focusChips, i); cottage.set({ focus: who.id }); });
         focusChips.push(c); focusRow.insertBefore(c, focusRow.children[1] || null);
       });
+      if (cottage.walkers.length && cottage.walkers[0].who.id !== "santa") { const short = cottage.walkers[0].who.short; day.textContent = `${short}'s day`; lineChips[1].textContent = `${short} only`; }
       if (cottage.walkers.length) { press(focusChips, focusChips.length - cottage.walkers.length); cottage.set({ focus: cottage.walkers[0].who.id, keepClock: true }); pane.append(bubble); } else day.hidden = true;
       cottage.onDraw = () => {
         // the clock, the cutaway and the bubble follow what was just drawn
@@ -946,7 +965,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
   const page = h("section", { class: "cottage-page" },
     made ? null : h("a", { href: "#/", class: "back" }, "← Everything"),
     made ? h("h2", {}, made.title || made.level.name) : title,
-    h("p", { class: "cottage-lede" }, made?.lede || (id === "santa" ? "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."
+    lede = h("p", { class: "cottage-lede" }, made?.lede || (id === "santa" ? "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."
       : "A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come.")),
     stage,
     h("div", { class: "cottage-controls" },

@@ -33,10 +33,19 @@ const SEASONS = {
 const FLOORS = {
   "boards-honey": ["#c98f55", "#bd834b", "#d39a60"], "boards-pale": ["#dcbf92", "#d2b384", "#e4c99f"], "boards-dark": ["#8f6240", "#84583a", "#9a6b47"],
   "tile-slate": ["#7d8794", "#6f7986"], "earth-straw": ["#a8854f", "#9d7a47", "#b39058"],
+  // the campground's: a tent's canvas groundsheet, and a cabin's rough-sawn camp boards
+  "groundsheet": ["#c9b98f", "#c2b287", "#cfc097"], "boards-camp": ["#a9764a", "#9d6c42", "#b47f51"],
 };
 const WALLS = {
   "plaster-cream": "#f1e6c8", "plaster-sage": "#cfdcc0", "plaster-teal": "#a9c9c4", "plank-brown": "#b07a4a",
   "clapboard-sage": "#9db58c", "clapboard-cream": "#efe3c0", "plank-red": "#a8473c",
+  // canvas for a tent (its lines every 0.45 m read as seams), logs for a cabin (the same lines read as courses)
+  "canvas-cream": "#eadfc2", "canvas-sage": "#b9c79e", "log-honey": "#b7834f", "log-brown": "#8f6240",
+};
+// What a patio is laid with: felt tiles on the baseboard, in the toy-scale ground's own colours.
+const PATIOS = {
+  deck: null, pale: ["#e9e2d2"], mown: ["#c6e0a4", "#b3d38e"], sand: ["#e8d3a2", "#dfc893"], flag: ["#b9b2a6", "#a9a296", "#c4bdb0"],
+  felt: ["#d9c38e", "#cfb883"],
 };
 
 /** A batch of triangles: position, normal, colour, and four numbers a point carries (its cutaway group, which
@@ -131,7 +140,7 @@ export const FLOOR_UP = 0.05, PATH_UP = 0.012, PATH_STEP = 0.004, PATIO_UP = 0.1
 /** What is underfoot out of doors: a patio's boards where there are some, or the snow. */
 export function outdoorsAt(level, x, z) {
   const patio = (level.landscape?.patios || []).find((p) => x >= p.x0 && x <= p.x1 && z >= p.y0 && z <= p.y1);
-  return patio ? groundAt(level, patio.x0, patio.y0) + PATIO_UP : groundAt(level, x, z);
+  return patio ? groundAt(level, patio.x0, patio.y0) + (patio.up ?? PATIO_UP) : groundAt(level, x, z);
 }
 
 /** The top of a floor's boards: where furniture stands and feet go. */
@@ -227,6 +236,12 @@ export function buildWorld(level, kinds, lighting) {
     const n = Math.round((patio.x1 - patio.x0) / 0.375);
     for (let k = 0; k < n; k++) {
       const x0 = patio.x0 + (k * (patio.x1 - patio.x0)) / n, x1 = patio.x0 + ((k + 1) * (patio.x1 - patio.x0)) / n;
+      const felt = PATIOS[patio.surface];
+      if (felt && patio.surface !== "pale") {
+        // a felt tile: the same strips, alternating like a mown lawn (or a sand pit, or flagstones), its top only a touch proud
+        g.box(x0, y, patio.y0, x1, y + (patio.up ?? PATIO_UP), patio.y1, { all: mul(hex(felt[k % felt.length]), 0.86), top: mul(hex(felt[k % felt.length]), 0.97 + 0.05 * rnd(k)), bottom: null });
+        continue;
+      }
       g.box(x0, y, patio.y0, x1 - 0.02, y + PATIO_UP, patio.y1, mul(patio.surface === "pale" ? hex("#e9e2d2") : PAINT.copper, 0.9 + 0.12 * rnd(k)));   // a deck, or a showroom's pale boards
     }
   }
@@ -383,7 +398,7 @@ export function buildWorld(level, kinds, lighting) {
   }
 
   level.buildings.forEach((b, n) => {
-    for (const roof of b.roofs || []) roofOver(g, roof, GROUP.roof(n));
+    for (const roof of b.roofs || []) roofOver(g, roof, GROUP.roof(n), roof.paint ? roof.paint.map(hex) : null);
     for (const ch of b.chimneys || []) {
       g.box(ch.x - ch.w / 2, ch.from, ch.y - ch.d / 2, ch.x + ch.w / 2, ch.top, ch.y + ch.d / 2, PAINT.stone, [GROUP.roof(n)]);
       g.box(ch.x - ch.w / 2 - 0.05, ch.top, ch.y - ch.d / 2 - 0.05, ch.x + ch.w / 2 + 0.05, ch.top + 0.12, ch.y + ch.d / 2 + 0.05, PAINT.roofTop, [GROUP.roof(n)]);
@@ -403,10 +418,12 @@ export function roofHeight(roof, x, z) {
   return roof.eaves + roof.rise * Math.max(0, Math.min(1, k));
 }
 
-function roofOver(g, roof, group) {
-  const [x0, z0, x1, z1] = roof.over, o = roof.overhang, th = 0.16;
+function roofOver(g, roof, group, paint = null) {
+  const [x0, z0, x1, z1] = roof.over, o = roof.overhang, th = roof.thick ?? 0.16;
   const data = [group, 0, 0, 0];
-  const colours = { all: PAINT.copperDark, top: PAINT.roofTop, sides: [PAINT.roofShade, PAINT.roofShade, PAINT.roofShade, PAINT.roofShade] };
+  // what it is covered with: the season's (shingles, or snow), or its own ([top, edge], a tent's canvas)
+  const [top, shade] = paint || [PAINT.roofTop, PAINT.roofShade];
+  const colours = { all: paint ? mul(shade, 0.9) : PAINT.copperDark, top, sides: [shade, shade, shade, shade] };
   // one sloping slab from a low edge to a high edge, both given as two points
   const slab = (lowA, lowB, highB, highA) => {
     const bottom = [lowA, lowB, highB, highA];
@@ -422,12 +439,12 @@ function roofOver(g, roof, group) {
     const zm = (z0 + z1) / 2, slope = roof.rise / ((z1 - z0) / 2), ridge = roof.eaves + roof.rise, low = roof.eaves - o * slope;
     slab([x1 + o, low, z1 + o], [x0 - o, low, z1 + o], [x0 - o, ridge, zm], [x1 + o, ridge, zm]);
     slab([x0 - o, low, z0 - o], [x1 + o, low, z0 - o], [x1 + o, ridge, zm], [x0 - o, ridge, zm]);
-    g.box(x0 - o, ridge + th - 0.04, zm - 0.14, x1 + o, ridge + th + 0.06, zm + 0.14, { all: PAINT.roofTop, bottom: null }, data);
+    g.box(x0 - o, ridge + th - 0.04, zm - 0.14, x1 + o, ridge + th + 0.06, zm + 0.14, { all: top, bottom: null }, data);
   } else {
     const xm = (x0 + x1) / 2, slope = roof.rise / ((x1 - x0) / 2), ridge = roof.eaves + roof.rise, low = roof.eaves - o * slope;
     slab([x1 + o, low, z0 - o], [x1 + o, low, z1 + o], [xm, ridge, z1 + o], [xm, ridge, z0 - o]);
     slab([x0 - o, low, z1 + o], [x0 - o, low, z0 - o], [xm, ridge, z0 - o], [xm, ridge, z1 + o]);
-    g.box(xm - 0.14, ridge + th - 0.04, z0 - o, xm + 0.14, ridge + th + 0.06, z1 + o, { all: PAINT.roofTop, bottom: null }, data);
+    g.box(xm - 0.14, ridge + th - 0.04, z0 - o, xm + 0.14, ridge + th + 0.06, z1 + o, { all: top, bottom: null }, data);
   }
 }
 
