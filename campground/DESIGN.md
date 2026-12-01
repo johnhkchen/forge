@@ -264,13 +264,13 @@ style and rules (`scripts/cottage/draw.py`). The Codex pictures themselves were 
 | Way-post | 1 | $0.03 |
 | Summer woodpile | 1 | $0.03 |
 | Pup tent | 2 | $0.06 |
-| Roosevelt in camp clothes (sheet) | 3 | $0.09 |
-| **20 kinds** | **30 jobs** | **about $0.96** (with one cold start) |
+| ~~Roosevelt in camp clothes (sheet)~~ | dropped: the director keeps his look for now | ~~$0.09~~ |
+| **19 kinds** | **27 jobs** | **about $0.87** (with one cold start); the 19 first tries alone about $0.62 |
 
-The corner stake and the boulder could be drawn from simple shapes for nothing, which saves $0.06. Note that
-`scripts/cottage/meshes.py` has a cap of 88 jobs and 82 are used, so this needs the cap raised by 30.
+The corner stake and the boulder could be drawn from simple shapes for nothing, which saves $0.06. The job cap in
+`scripts/cottage/meshes.py` is now 109 (82 used + 27).
 
-## Proposed canon (for the director to OK; `canon/CANON.md` is untouched)
+## Canon (OK'd by the director; the coordinator writes it into `canon/CANON.md` on main)
 
 - **Roosevelt's camp.** Roosevelt pitched a canvas wall tent at the west edge of his grass, with a ring of stones for
   a fire, "so the middle can stay open". He strides the loop at dawn, boxes in the mown square, writes long letters at
@@ -285,18 +285,39 @@ The corner stake and the boulder could be drawn from simple shapes for nothing, 
   of tape. "TODO: more world" is written there in pencil.
 - **Summer nights on the grass have fireflies.**
 
-## Open questions for the director
+## The director's decisions (2026-11-30)
+
+- **Scale:** keep true scale. The game opens on Roosevelt, not on the whole board (the level already starts by
+  following him).
+- **The player** is a new toon who arrives from the gachapon. The first minute in the table above stands.
+- **The bunkhouse** is there from the start, in Epoch 0, for now.
+- **Roosevelt's look:** keep the look for now. He stays in his wrestling singlet, so "Roosevelt in camp clothes" is
+  dropped from the shopping list. His sprite stays the sheet baked from his own walk.
+- **The proposed canon is OK'd.** The coordinator is writing it into `canon/CANON.md` on main.
+- **The spend is approved:** the shopping list less the Roosevelt sheet, 19 kinds and 27 jobs at most, with a hard cap
+  of $1.25. The job cap in `scripts/cottage/meshes.py` is raised from 88 to 109 (82 used + 27).
+
+**Where the paid step stands.** The full-size Codex pictures are in place (`cottage/pictures/<name>.png`, kept on this
+Mac as the cottage does; 512-pixel copies in `cottage/pictures/small/`), and `meshes.py plan` prices the 19 first tries
+at about $0.62. The jobs have **not been sent**: this session's permission system refused the paid command, and a
+relayed approval is not something an agent can treat as the user's own. When the user allows it, the run is:
+
+```
+python3 scripts/cottage/meshes.py trellis --env <main checkout>/.env campfire log-bench field-desk camp-lantern \
+  camp-trunk specimen-shelf glove-peg bunk-bed chuck-box lantern-post string-post nest-box-post ring-stake washstand \
+  oak boulder way-post woodpile-summer pup-tent
+python3 scripts/cottage/meshes.py clean <the same names>
+```
+
+then the retries for any that fail (the budget allows 8: two more for the campfire, and one more each for
+the desk, shelf, bunk bed, post with bulbs, oak and pup tent), and the swap: give each stand-in kind its `mesh`.
+
+## Still open
 
 1. **What season is the one world in?** The campground is summer; Santa's cottage is winter "at the toon resort".
    If it is one world, is the resort somewhere else in it, at another time, or do we pick one season?
-2. **True scale or toy scale?** At 44 by 26 metres the whole grass is small on a phone. Keep true scale and open on
-   Roosevelt, or shrink the grass so the whole board fits?
-3. **Is the player a new toon from the gachapon?** It fits the canon and the first minute well.
-4. **Is the bunkhouse in Epoch 0, or the first thing the player builds (Epoch 1)?**
-5. **One level per place, or the whole zone as one?** The budget says one per place.
-6. **Roosevelt's look at camp:** his wrestling singlet (as now) or a camp shirt and braces (as in the concept frames)?
-7. **Approve the shopping list** (about $0.96, 30 jobs) and raise the job cap in `scripts/cottage/meshes.py` by 30?
-8. **A new need, "Room" (open ground)**, for the needs engine: worth adding for him, or fold it into "Their own thing"?
+2. **One level per place, or the whole zone as one?** The budget says one per place.
+3. **A new need, "Room" (open ground)**, for the needs engine: worth adding for him, or fold it into "Their own thing"?
 
 ## Files
 
