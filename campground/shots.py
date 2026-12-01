@@ -49,6 +49,15 @@ def main():
         print("SHOT %s" % os.path.relpath(big, REPO))
 
     try:
+        if "--pieces" in args:   # the new pieces set out (#/cottage/campground-pieces), from the two south corners
+            page.size(1400, 1100, 1, False)
+            page.open("#/cottage/campground-pieces")
+            page.until(SET, 90)
+            for view in (0, 1):
+                cottage(page, "c.set({ focus: 'all', peel: 'roof', view: %d }); c.state.dusk = 0.1; c.state.live = false; c.clock = 100;" % view)
+                time.sleep(0.3)
+                keep("pieces-view-%d" % view, 2)
+            return
         page.size(*PHONE)
         page.open("#/cottage/campground")
         said = json.loads(page.until(SET, 90))

@@ -205,7 +205,8 @@ space.
 **What is in it:** Theodore's grass at true scale; the tent and the bunkhouse as cutaway rooms; four felt tiles; the
 stride loop and four more paths; a rail fence on the west; 15 furnishings, 40 landscape pieces, 15 lights;
 Roosevelt walking his day as a lit sprite; seven hazed neighbours; fireflies and campfire smoke. Every piece is a
-catalogue kind or one of 18 greybox stand-ins kept in the level file (`kinds`).
+catalogue kind. (At first 18 were greybox stand-ins kept in the level file; since the paid step every one is a
+TRELLIS mesh: see "The paid step, done".)
 
 **What it proves:**
 - The cottage engine already holds an outdoor level. The camp needed only small additions, no new renderer.
@@ -297,20 +298,80 @@ The corner stake and the boulder could be drawn from simple shapes for nothing, 
 - **The spend is approved:** the shopping list less the Roosevelt sheet, 19 kinds and 27 jobs at most, with a hard cap
   of $1.25. The job cap in `scripts/cottage/meshes.py` is raised from 88 to 109 (82 used + 27).
 
-**Where the paid step stands.** The full-size Codex pictures are in place (`cottage/pictures/<name>.png`, kept on this
-Mac as the cottage does; 512-pixel copies in `cottage/pictures/small/`), and `meshes.py plan` prices the 19 first tries
-at about $0.62. The jobs have **not been sent**: this session's permission system refused the paid command, and a
-relayed approval is not something an agent can treat as the user's own. When the user allows it, the run is:
+## The paid step, done (2026-11-30)
+
+**What ran.** The director ran the 19 first tries (jobs 83 to 101 of 109). All 19 came back. They took 1,524 seconds
+end to end, which is at most about $0.47 at $0.00031 a second; GPU time alone is less. No retries were sent, so 8 of
+the approved jobs are unused.
+
+**Every raw mesh was good.** TRELLIS gave a fair copy of every picture. Where a piece first came out wrong, the fault
+was in the clean-up, not in TRELLIS:
+
+- **The trunk, the washstand and the bunk bed** came out as cages or dust. Their raw meshes are thin shells with small
+  holes, and the usual fine skin (the longest side over 120 little cubes) followed the holes. A coarser skin (48
+  cubes) closes them, and all three now read well: the trunk's straps and corners, the basin and jug, the ladder on
+  the bunk's end. `cottage/pipeline.json` says `voxels: 48` for them.
+- **The pup tent** went the other way. Its canvas is a single thin sheet, which any skin loses. It is cleaned as an
+  open shell (`voxels: 0`), which keeps it right but leaves it at 4,735 triangles. It is still the cheapest way to have
+  it.
+- **The two posts** (the lantern post and the post with bulbs) and **the way-post** came out squat. The pictures were
+  squat, and the page fits a mesh by its two biggest measures. Each has a `drawn` size now. The post with bulbs is
+  1.3 m tall, not 2.4 m.
+
+The whole set, front to the south, is at `#/cottage/campground-pieces` (`campground/shots/pieces-view-*.png`). The
+texture lab's sheets for the four that broke are in `evidence/cottage/lab/`.
+
+| Kind | Verdict | Triangles |
+|---|---|---|
+| Campfire | Good. The flame is one cone; the engine's glow does the rest | 1,505 |
+| Log bench | Good | 484 |
+| Field desk | Good: book, ink pot, solid ends | 891 |
+| Camp lantern | Good | 348 |
+| Explorer's trunk | Good after the coarser skin | 580 |
+| Naturalist's shelf | Good: book, field glasses, nest | 799 |
+| Peg with boxing gloves | Good | 404 |
+| Bunk bed | Good after the coarser skin: the ladder survived | 1,528 |
+| Chuck box | Good. A little redder than its picture | 1,160 |
+| Lantern post | Good, with a drawn size | 468 |
+| Post with bulbs | Good, with a drawn size; shorter than planned | 542 |
+| Nest box on a post | Good | 500 |
+| Corner stake | Good | 384 |
+| Washstand | Good after the coarser skin | 782 |
+| Round oak | Good. Drawn 3 m across | 542 |
+| Boulder | Good | 372 |
+| Way-post | Fair. The arrow boards are blobby, but read as a sign | 550 |
+| Summer woodpile | Good | 598 |
+| Pup tent | Good, but heavy (open shell) | 4,735 |
+
+**No retry is needed.** If the director wants the way-post's arrows crisper, one retry would be:
 
 ```
-python3 scripts/cottage/meshes.py trellis --env <main checkout>/.env campfire log-bench field-desk camp-lantern \
-  camp-trunk specimen-shelf glove-peg bunk-bed chuck-box lantern-post string-post nest-box-post ring-stake washstand \
-  oak boulder way-post woodpile-summer pup-tent
-python3 scripts/cottage/meshes.py clean <the same names>
+python3 scripts/cottage/meshes.py trellis --env <main checkout>/.env way-post   # after moving cottage/raw/way-post aside
 ```
 
-then the retries for any that fail (the budget allows 8: two more for the campfire, and one more each for
-the desk, shelf, bunk bed, post with bulbs, oak and pup tent), and the swap: give each stand-in kind its `mesh`.
+**Where the kinds went:**
+- **The shared resort catalogue** (`scripts/catalogue/build.mjs` → `catalogue/resort.json`) takes the eleven any
+  outdoor place or cabin could use: campfire, log bench, camp lantern, explorer's trunk, bunk bed, washstand, lantern
+  post, post with bulbs, round oak, boulder and summer woodpile. They use the engine's own groups and the 0.125 m grid.
+  They come in the three colourways where it makes sense (the wood swaps); a fire, a lantern, a tree and a boulder keep
+  their own colours.
+- **The cottage levels' story pieces** (`cottage/catalogue.json`) take the eight that belong to Roosevelt's camp:
+  field desk, naturalist's shelf, peg with gloves, chuck box, nest box, corner stake, way-post and pup tent.
+- The level now keeps only one stand-in of its own, the figure under Roosevelt's sprite. `GREYBOX` in
+  `campground/make_level.py` is where a kind goes back to a greybox if a mesh is ever pulled.
+
+**Before and after** (the page's own readout):
+
+| | With greyboxes | With the meshes | Phone limit |
+|---|---|---|---|
+| Memory | 7.6 MB | 9.4 MB (2.0 shapes, 2.1 pictures, 1.1 Roosevelt, 4.1 screen) | 70 MB |
+| Draws | 7 | 7 | 40 |
+| Triangles | 25,780 | 50,914 | 200,000 |
+| Pieces | 17 meshes, 34 greyboxes | 53 meshes, 0 greyboxes | |
+
+The page still says "Comfortable on a mid- to low-range phone". The draw times measured in the headless Chrome on this
+Mac moved about with the machine's load (Santa's cottage went from 0.7 to 1.3 ms between two runs), so they are not
+compared here.
 
 ## Still open
 

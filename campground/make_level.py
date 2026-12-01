@@ -17,8 +17,10 @@ OUT = os.path.join(os.path.dirname(HERE), "cottage", "levels", "campground.json"
 W, D = 44, 26
 CANVAS = ["#eadfc2", "#cdbf9c"]   # a tent's roof: canvas on top, its shaded edge
 
-# ---------- the level's own kinds: stand-ins until the paid step makes them ----------
-# Same shape as cottage/catalogue.json. `new` marks a kind the shopping list would make; `picture` is its Codex prompt's name.
+# ---------- the greybox stand-ins the level began with ----------
+# Since the paid step these kinds live in catalogue/resort.json (the general ones) and cottage/catalogue.json (the story ones), each with
+# its mesh. The level keeps its own copy (a greybox, no mesh) only of the figure, and of any kind whose mesh is not good enough yet (GREYBOX).
+GREYBOX = set()   # kinds whose TRELLIS mesh was judged not good enough: drawn as greyboxes until a retry (campground/DESIGN.md)
 KINDS = {
     "campfire": {"name": "Campfire in a ring of stones", "group": "Campground", "w": 1.0, "d": 1.0, "h": 0.55, "price": 40, "vis": 0.8, "outdoor": "only",
                  "fire": {"warmth": 6, "range": 5.5, "colour": "#ff9a3c", "at": [0.5, 0.5, 0.6]}, "glow": {"kind": "fire", "box": [0.2, 0.2, 0.25, 0.8, 0.8, 1.0]},
@@ -154,6 +156,9 @@ ITEMS = [
     {"kind": "patio-lounger", "x": 7.6, "y": 7.6, "rot": 270, "way": "harbour"},
     {"kind": "boulder", "x": 16.5, "y": 22.0, "rot": 0}, {"kind": "boulder", "x": 41.0, "y": 9.0, "rot": 90}, {"kind": "boulder", "x": 2.5, "y": 21.0, "rot": 0},
     {"kind": "plant", "x": 6.6, "y": 13.0, "rot": 0},
+    # by the bunkhouse: its woodpile, and a pup tent for the night the gachapon brings two at once
+    {"kind": "woodpile-summer", "x": 16.9, "y": 6.0, "rot": 90},
+    {"kind": "pup-tent", "x": 16.8, "y": 10.0, "rot": 270},
     # the edge of the beer garden, just over the north line: the pirate's favourite place
     {"kind": "bistro-set", "x": 22.5, "y": 1.4, "rot": 0, "way": "berry"},
     {"kind": "bistro-set", "x": 27.0, "y": 1.6, "rot": 0, "way": "berry"},
@@ -232,7 +237,7 @@ level = {
     "site": {"w": W, "d": D, "season": "summer", "fireflies": True, "top": 4},
     "time": {"hour": 18.9, "dusk": 0.7},
     "motif": {"name": "camp stripe", "about": "harbour blue and cream, the blanket on his cot"},
-    "kinds": KINDS,
+    "kinds": {k: v for k, v in KINDS.items() if k == "roosevelt-standing" or k in GREYBOX},
     "floors": [{"index": 0, "z": 0, "name": "Ground"}],
     "buildings": [
         {"id": "camp", "name": "Roosevelt's tent", "rooms": ["tent"], "focus": [5, 10.75],
@@ -258,4 +263,30 @@ level = {
 with open(OUT, "w") as f:
     json.dump(level, f, indent=1)
     f.write("\n")
-print("LEVEL written", os.path.relpath(OUT, os.path.dirname(HERE)), f"{len(LAYOUT)} furnishings, {len(ITEMS)} in the landscape, {len(KINDS)} stand-in kinds")
+print("LEVEL written", os.path.relpath(OUT, os.path.dirname(HERE)), f"{len(LAYOUT)} furnishings, {len(ITEMS)} in the landscape, {len(level['kinds'])} stand-in kinds")
+
+# ---------- the pieces, set out to be judged: #/cottage/campground-pieces ----------
+# Each new piece once, front to the south, blown up to about two metres so a lantern reads as well as a bunk bed;
+# afternoon light. campground/shots.py --pieces pictures it beside its Codex picture.
+PIECES = ["campfire", "log-bench", "field-desk", "camp-lantern", "camp-trunk", "specimen-shelf", "glove-peg", "bunk-bed", "chuck-box", "lantern-post",
+          "string-post", "nest-box-post", "ring-stake", "washstand", "oak", "boulder", "way-post", "woodpile-summer", "pup-tent"]
+COLS, GAP = 5, 3.2
+rows = -(-len(PIECES) // COLS)
+pw, pd = 2 + COLS * GAP, 2 + rows * GAP
+KINDS.setdefault("woodpile-summer", {"w": 1.625, "d": 0.625, "h": 0.95}); KINDS.setdefault("pup-tent", {"w": 1.5, "d": 2.0, "h": 1.0})
+size = {k: max(KINDS[k]["w"], KINDS[k]["d"], KINDS[k]["h"]) for k in PIECES}
+pieces = {
+    "format": "forge-level/1", "id": "campground-pieces", "name": "The campground's new pieces, front to the south", "grid": 0.125, "catalogue": "../catalogue.json",
+    "site": {"w": pw, "d": pd, "season": "summer", "top": 2.4}, "time": {"hour": 15, "dusk": 0.1}, "floors": [{"index": 0, "z": 0, "name": "Ground"}],
+    "kinds": {k: v for k, v in KINDS.items() if k in GREYBOX},
+    "buildings": [], "rooms": [], "build": {"wall": {"thick": 0.125, "cut": 0.3}, "stairs": []}, "layout": {"items": []},
+    "landscape": {"terrain": {"cell": 2, "step": 0.25, "heights": [[0] * (int(pw // 2) + 1) for _ in range(int(pd // 2) + 1)]},
+                  "paths": [], "patios": [{"id": "floor", "surface": "pale", "x0": 0.1, "y0": 0.1, "x1": pw - 0.1, "y1": pd - 0.1}], "fences": [],
+                  "items": [{"kind": k, "x": 2.6 + (n % COLS) * GAP, "y": 2.6 + (n // COLS) * GAP, "rot": 0, "scale": round(2.0 / size[k], 2), **({"h": 0} if KINDS[k].get("mount") else {})}
+                            for n, k in enumerate(PIECES)], "backdrop": {"resort": []}},
+    "lights": {"fittings": []}, "occupants": [],
+}
+with open(os.path.join(os.path.dirname(OUT), "campground-pieces.json"), "w") as f:
+    json.dump(pieces, f, indent=1)
+    f.write("\n")
+print("LEVEL written cottage/levels/campground-pieces.json", len(PIECES), "pieces")

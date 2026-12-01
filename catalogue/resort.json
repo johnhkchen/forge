@@ -4,8 +4,8 @@
  "name": "Resort furnishings",
  "about": "One catalogue for the inn rooms, the bungalows and the cottages. A kind is the needs engine's kind (gallery/rooms-data.js CATALOGUE: w across and d front to back in metres on a 0.125 grid, front to the south at rot 0, price in credits, and the effect fields the engine scores) with how it is drawn added: h (height), art (mesh, authored, or none for a fitting with nothing to see), mesh (cottage/meshes/<mesh>.glb), hang (how high a wall piece hangs), drawn (the size it is drawn at where that differs from its footprint), glow (the part that lights, in its own 0..1 box), colourways (which it comes in) and swaps (which of its colours a colourway changes). `from` says whose it is: engine (copied word for word from the rooms branch) or resort (new here, in the engine's shape). Made by scripts/catalogue/build.mjs; do not edit by hand.",
  "engine": {
-  "ref": "worktree-agent-a7bde0aeec41b4322",
-  "commit": "52f1783",
+  "ref": "HEAD",
+  "commit": "6162b3d",
   "kinds": 34
  },
  "motif": {
@@ -1177,6 +1177,346 @@
    ],
    "swaps": [
     "accent",
+    "wood"
+   ]
+  },
+  "campfire": {
+   "name": "Campfire in a ring of stones",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 40,
+   "vis": 0.8,
+   "outdoor": "only",
+   "fire": {
+    "warmth": 6,
+    "range": 5.5,
+    "colour": "#ff9a3c",
+    "at": [
+     0.5,
+     0.5,
+     0.6
+    ]
+   },
+   "smoke": true,
+   "h": 0.55,
+   "mesh": "campfire",
+   "glow": {
+    "kind": "fire",
+    "box": [
+     0.2,
+     0.2,
+     0.25,
+     0.8,
+     0.8,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "log-bench": {
+   "name": "Log bench",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.6,
+   "outdoor": "only",
+   "seat": {
+    "comfort": 0.5
+   },
+   "h": 0.45,
+   "mesh": "log-bench",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "camp-lantern": {
+   "name": "Camp lantern",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 18,
+   "vis": 0.2,
+   "mount": "top",
+   "outdoor": "both",
+   "lamp": {
+    "lux": 140,
+    "range": 2.6,
+    "colour": "#ffc76a",
+    "small": true,
+    "at": [
+     0.5,
+     0.5,
+     0.6
+    ]
+   },
+   "h": 0.35,
+   "mesh": "camp-lantern",
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0.1,
+     0.1,
+     0.2,
+     0.9,
+     0.9,
+     0.8
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "camp-trunk": {
+   "name": "Explorer's trunk",
+   "group": "Luggage and clothes",
+   "w": 0.875,
+   "d": 0.5,
+   "price": 60,
+   "vis": 0.5,
+   "luggage": {
+    "cases": 1,
+    "trunk": true
+   },
+   "storage": {
+    "fold": 4
+   },
+   "h": 0.5,
+   "mesh": "camp-trunk",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "bunk-bed": {
+   "name": "Bunk bed",
+   "group": "Beds",
+   "w": 1,
+   "d": 2,
+   "price": 160,
+   "vis": 1.3,
+   "tall": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 1.95,
+    "comfort": 0.6
+   },
+   "motifable": true,
+   "h": 1.6,
+   "mesh": "bunk-bed",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "washstand": {
+   "name": "Washstand with a basin and jug",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.5,
+   "price": 40,
+   "vis": 0.6,
+   "outdoor": "both",
+   "surface": {
+    "h": 0.8
+   },
+   "h": 0.95,
+   "mesh": "washstand",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "lantern-post": {
+   "name": "Lantern on a post",
+   "group": "Patio",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 120,
+    "range": 3.4,
+    "colour": "#ffc45e",
+    "at": [
+     0.5,
+     0.5,
+     0.85
+    ]
+   },
+   "h": 1.9,
+   "mesh": "lantern-post",
+   "drawn": {
+    "w": 1.2,
+    "d": 0.5,
+    "h": 1.9
+   },
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0.15,
+     0.15,
+     0.62,
+     0.85,
+     0.85,
+     0.9
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "string-post": {
+   "name": "Post with a string of bulbs",
+   "group": "Patio",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 60,
+    "range": 2.8,
+    "colour": "#ffd08a",
+    "at": [
+     0.5,
+     0.5,
+     0.95
+    ]
+   },
+   "h": 1.3,
+   "mesh": "string-post",
+   "drawn": {
+    "w": 1,
+    "d": 0.375,
+    "h": 1.3
+   },
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0,
+     0,
+     0.8,
+     1,
+     1,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "oak": {
+   "name": "Round oak",
+   "group": "Patio",
+   "w": 3,
+   "d": 3,
+   "price": 40,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 3.6,
+   "mesh": "oak",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "boulder": {
+   "name": "Grey boulder",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.75,
+   "price": 5,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.45,
+   "mesh": "boulder",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "woodpile-summer": {
+   "name": "Woodpile",
+   "group": "Patio",
+   "w": 1.625,
+   "d": 0.625,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "h": 0.95,
+   "mesh": "woodpile-summer",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
     "wood"
    ]
   }

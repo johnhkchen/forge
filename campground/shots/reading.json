@@ -9,7 +9,7 @@
   "view": 0,
   "peel": "ground",
   "focus": "roosevelt",
-  "dusk": 0.002525252525252597,
+  "dusk": 0.00252525252525292,
   "live": true,
   "pixels": [
    382,
@@ -18,27 +18,27 @@
   "zoom": 2,
   "ppm": 32,
   "calls": 7,
-  "triangles": 25780,
-  "draw_ms": 5.746808521291043,
+  "triangles": 50914,
+  "draw_ms": 0.7259999918937683,
   "measured": {
-   "median": 0.5,
-   "slow": 1.2999999523162842,
+   "median": 1.3000000715255737,
+   "slow": 2.8000000715255737,
    "count": 40
   },
-  "drawn_last_second": 47,
-  "frames": 47,
+  "drawn_last_second": 50,
+  "frames": 50,
   "memory": {
-   "geometry": 1.016697,
-   "sheet": 1.335296,
+   "geometry": 1.970901,
+   "sheet": 2.12992,
    "sprites": 1.12896,
    "picture": 4.1256,
-   "total": 7.606553
+   "total": 9.355381
   },
   "lights": 15,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 17,
-   "greybox": 34,
+   "meshes": 53,
+   "greybox": 0,
    "authored": 4,
    "kinds": {
     "bed-single": 1,
@@ -71,34 +71,36 @@
     "patio-lounger": 1,
     "boulder": 3,
     "plant": 1,
+    "woodpile-summer": 1,
+    "pup-tent": 1,
     "bistro-set": 2,
     "string-post": 3
    }
   },
   "sheet": {
-   "w": 512,
-   "h": 652,
-   "tiles": 13
+   "w": 1024,
+   "h": 520,
+   "tiles": 32
   },
   "ways": {
-   "kinds": 13,
-   "pieces": 17,
+   "kinds": 32,
+   "pieces": 53,
    "ppm": 32,
    "mesh": {
-    "mb": 1.528384,
-    "geometry_mb": 0.649584,
-    "pictures_mb": 0.8788,
-    "triangles": 17718,
+    "mb": 3.527336,
+    "geometry_mb": 1.81572,
+    "pictures_mb": 1.711616,
+    "triangles": 43906,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 0.308556,
-    "triangles": 34,
+    "mb": 1.023196,
+    "triangles": 106,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 0.61446,
-    "triangles": 34,
+    "mb": 2.038124,
+    "triangles": 106,
     "draws": 1
    }
   },
@@ -115,7 +117,7 @@
     "why": "a loop all the way round, and nothing standing in the middle of the grass",
     "need": "room",
     "score": 1,
-    "hour": 15.138888888888909,
+    "hour": 15.13888888888891,
     "floor": 0,
     "walking": false,
     "anim": "idle"
@@ -145,19 +147,19 @@
   ],
   "batches": {
    "world": 5746,
-   "still": 19604,
+   "still": 44734,
    "moving": 0
   },
   "verdict": {
    "ok": true,
-   "tight": 5.714285714285714,
+   "tight": 3.9281926385669954,
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "7.6 MB",
+     "value": "9.4 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 9.2025915023533
+     "room": 7.482324878056811
     },
     {
      "what": "Draws a picture",
@@ -168,17 +170,17 @@
     },
     {
      "what": "Triangles a picture",
-     "value": "25,780",
+     "value": "50,914",
      "limit": "200,000",
      "ok": true,
-     "room": 7.757951900698216
+     "room": 3.9281926385669954
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "1.3 ms",
+     "value": "2.8 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 25.615385554951356
+     "room": 11.892856839055925
     }
    ],
    "guessed": false,
@@ -187,14 +189,14 @@
  },
  "verdict": {
   "ok": true,
-  "tight": 5.714285714285714,
+  "tight": 3.9281926385669954,
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "7.6 MB",
+    "value": "9.4 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 9.2025915023533
+    "room": 7.482324878056811
    },
    {
     "what": "Draws a picture",
@@ -205,17 +207,17 @@
    },
    {
     "what": "Triangles a picture",
-    "value": "25,780",
+    "value": "50,914",
     "limit": "200,000",
     "ok": true,
-    "room": 7.757951900698216
+    "room": 3.9281926385669954
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "1.3 ms",
+    "value": "2.8 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 25.615385554951356
+    "room": 11.892856839055925
    }
   ],
   "guessed": false,
