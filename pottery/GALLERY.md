@@ -171,10 +171,16 @@ What Codex did with them, before TRELLIS has seen any:
 - **The pieces set out to judge:** `#/cottage/pottery-pieces` has every piece once, front to the south, at its own
   size (`pottery/shots/pieces.png`).
 
-**The budget** (the page's own reading at phone size, all greyboxes): 7.7 MB on the graphics card, 7 draws and 27,361
-triangles a picture. The page says "Comfortable on a mid- to low-range phone". With the meshes, a fair guess is 26
-pieces at about 1,000 triangles each plus the five shelf copies: about +25,000 triangles and +1.5 MB of pictures,
-which is still well inside the limits (70 MB, 40 draws, 200,000 triangles).
+**The budget** (the page's own reading at phone size):
+
+| | With greyboxes | With the 24 meshes | Phone limit |
+|---|---|---|---|
+| Memory | 7.7 MB | 10.6 MB (2.1 shapes, 3.2 pictures, 1.1 Roosevelt, 4.1 screen) | 70 MB |
+| Draws | 7 | 7 | 40 |
+| Triangles | 27,361 | 60,836 | 200,000 |
+| Pieces | 0 meshes | 54 meshes (with the shelf copies), 3 greyboxes (sgraffito, glass, the figure under Roosevelt) | |
+
+The page still says "Comfortable on a mid- to low-range phone".
 
 **Pictures:** `pottery/shots/`: the whole place by day, in cutaway and at dusk, from the south-west, each spot close, the
 kiln at dusk, and the labels on a phone.
@@ -190,49 +196,87 @@ kiln at dusk, and the labels on a phone.
 
 ### The checks
 
-`just cottage-check 8071` passes with the pottery included: every level check, the catalogue, the cottage page on a
-phone, and the layering sweep for all five levels. The pottery's sweep took 60 pictures of the place, with 0.01%
-shimmer at worst. Roosevelt shows at every stop from both south corners. (The first run found him hidden behind the
+`just cottage-check 8071` passes with the pottery included, before the meshes and again with all 24 in: every level
+check, the catalogue, the cottage page on a phone, and the layering sweep for all five levels. The pottery's sweep
+took 60 pictures of the place, with 0.01% shimmer at worst. Roosevelt shows at every stop from both south corners. (The first run found him hidden behind the
 studio's gable at the kiln from the south-west, so the kiln yard was turned round and he now stands south of the kiln.)
 
-## The paid step (not run)
+## The paid step, done (2026-12-01)
 
-**26 TRELLIS jobs:** the 24 exhibits and the wheel and kiln, first tries only. In a lab, a failure is a result, so no
-retries are budgeted.
+**What ran.** The director ran the 26 first tries (jobs 122 to 147 of the merged ledger; 147 of the cap of 149 are now
+used). Each job took 49 to 338 seconds end to end, 2,479 seconds in all, so at most about $0.77.
+**24 came back. 2 did not:**
 
-**Price:** `meshes.py plan` says about 45 minutes of an RTX 4090, **about $0.83** (one cold start, the rest warm). The
-last two batches actually ran faster (about 75 seconds a job), which would make it about $0.60.
+- **The sgraffito jar:** TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22
+  chunks"). That is a delivery glitch, not a verdict on fine lines.
+- **The glass bottle:** the TRELLIS job itself ended FAILED on the GPU, with no error given. It is the only one of 26
+  that failed, so one try cannot tell a glass problem from a flaky worker.
 
-**The cap:** `scripts/cottage/meshes.py` goes from 118 to **144** (115 used, plus these 26).
-
-The command, from this worktree:
+A retry of both is 2 jobs, about $0.06, which fits the cap exactly (147 + 2 = 149). From this worktree:
 
 ```
-cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a7c7cd425924c8b12
-python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env pot-vase-deep pot-vase-medium pot-vase-shallow pot-vase-painted pot-vase-carved-painted pot-jar-plain pot-jar-wonky pot-jar-glossy pot-jar-drips pot-jar-crackle pot-jar-speckle pot-jar-blocks pot-jar-sgraffito pot-jug-thick pot-jug-thin pot-bowl-open pot-bottle-glass pot-crock-lettered pot-tea-tray fig-roosevelt-camp fig-roosevelt-singlet fig-santa fig-toby-pirate fig-haniwa-ninja studio-wheel studio-kiln
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env pot-jar-sgraffito pot-bottle-glass
 ```
 
-## After the paid step (all free)
+**The clean-up.** Every piece was cleaned with the defaults first. Each fix is its own row in `cottage/pipeline.json`,
+with its reason:
 
-1. **Clean and bake** each piece twice: `python3 scripts/cottage/meshes.py clean <names>` (Plan, 128 px) and
-   `... clean <names> --profile visit` (Visit, 256 px). Use the defaults first, then make each fix as its own row
-   (a coarser skin, an open shell, "lumps").
-2. **Comparison sheets:** `just pottery-compare` makes `pottery/compare/<name>.jpg`, with the picture, raw TRELLIS, the
-   Visit bake and the Plan bake, each close up, at 32 pixels a metre and at 8, plus the numbers (colour difference
-   from the picture, speckle, triangles). It was tried on the Landscape kit's bird bath
-   (`pottery/compare/bird-bath.jpg`), and that already answers one hunch. At 8 pixels a metre the bird bath is seven
-   pixels across: grey, a band of blue, and the sparrow as two brown pixels. So at Plan only the outline and two or
-   three colours are left, and the happy accident survives as a speck.
-3. **On the plinths:** once a mesh is in `cottage/meshes/manifest.json` it replaces its greybox on its own (the kinds
-   already name their meshes).
-4. **The results:** write each into `pottery/results.json` (name: result), and the labels on the page pick them up
-   (`python3 pottery/make_level.py`), and into the tables above.
-5. **What translates:** a short list of rules, below.
+| Piece | The defaults gave | The fix | Now |
+|---|---|---|---|
+| Deep-relief vase, Santa, Toby jug, wheel | The even grid of quads failed; the fallback left 120 to 15,695 texture scraps (the vase 9,037 triangles) | The coarser skin (`voxels: 48`) | 1,150 to 1,450 triangles, a proper grid (the wheel still on the fallback, 119 scraps, but fine) |
+| Both jugs | The quad grid closed the thick handle's hole and erased the thin handle | `shape: "lumps"` | Both loops kept, holes and all |
+| Tea set | A cage at 1,200 triangles in every clean-up tried (coarse skin, open shell, lumps, quads) | Lumps on the usual skin, a 3,000 goal | About 2,000 triangles; reads as a tea set; the thin tray is lost |
+| Santa at a character's budget | The colour bake came back empty with the coarse skin | The usual skin for that bake | 1,999 triangles |
 
-## What translates (to be written from the results)
+**What was made:** a Plan bake (128 px) and a Visit bake (256 px) of all 24, and the five figurines also at a
+character's budget (2,000 triangles, 256 px: the `character` profile in `cottage/pipeline.json`, in
+`cottage/meshes/character/`). The level uses the Plan bakes; the figure garden keeps the pots' budget so all five are
+judged alike.
 
-_Empty until the meshes are in. The bird bath's sheet gives one rule already: at the whole-place size, design for two
-or three colours and an outline; anything smaller than a hand is one pixel._
+**The sheets:** `pottery/compare/<name>.jpg` for each piece (`just pottery-compare`), and all 24 on one page:
+**`pottery/compare/overview.jpg`**.
+
+## What translates
+
+From the 24 sheets. Each rule names the exhibits that show it.
+
+1. **Paint, don't carve.** Relief in one colour is lost in the clean-up at every depth: even carving a tenth of the
+   piece deep, which TRELLIS kept, is gone at 1,200 triangles. Painted pattern survives at every size, down to two
+   pixels at 8 px/m. Carving with paint on it reads because of the paint. (1–5)
+2. **At the whole-place size, design two or three colour blocks with strong contrast.** At 8 px/m a piece is 4 to 12
+   pixels wide. Big blocks, a dark top over a pale foot, a red coat with a black belt: these survive. Three browns
+   don't. (6, 9, 12, 20–22)
+3. **Contrast beats seams for figures.** Costume seams survive at 32 px/m and split a figure into the pieces a rig
+   wants, but whether the figure *reads* is down to colour. The singlet Roosevelt (skin, navy, green) reads better than
+   the seamed camp one (khaki, brown, brown). Give each costume part its own value, not just its own ridge. (20–22)
+4. **A face must be the lightest thing on the piece.** The Toby jug's big head didn't save its face from the dark
+   navy around it. Santa's pale face and beard read at every size. Spectacles, an eye patch and painted features are
+   gone below 32 px/m. (20, 22, 23)
+5. **Fine marks go: speckle, crackle, sgraffito-scale lines, highlights and lettering.** TRELLIS drops some of them
+   (crackle, the letters, which it scrambles itself), and the clean-up's palette drops the rest (speckle, gloss). Put
+   what matters in shapes and blocks. Treat gloss as harmless but invisible. (8, 10, 11, 18)
+6. **Thin parts are lost in the clean-up, not in TRELLIS.** TRELLIS kept both jug handles. The even grid of quads
+   closed one and erased the other, and the "lumps" clean-up keeps both. For any piece with a hole or a loop, try
+   lumps before redrawing it fatter. (14, 15, the Toby jug's handle)
+7. **Tops and insides carry the story; they are the face from this camera.** The bowl's painted inside is the one
+   thing on it that reads at 8 px/m. Draw the picture at the game's angle and paint the top. (16, 9)
+8. **Wobble reads close, not far.** A deliberately wonky pot survives the clean-up with its dents and lean, and looks
+   handmade at Visit. At play sizes it is the plain jar. Charm is a close-up reward. (7)
+9. **A still life needs a still life's budget: about 300 triangles a thing.** Six things in one mesh crumple into a
+   cage at 1,200 triangles. At about 2,000 they read, still in one draw. Thin bases (the tray) are lost either way.
+   (19)
+10. **A face made of shape needs triangles; a face made of paint doesn't.** 1,200 against 2,000 triangles made no
+    visible difference to four figurines. For the haniwa, whose eyes are a cut slot, it is the difference between a
+    dent and a face. (20–24, character budget)
+11. **When the quad grid fails, the coarser skin is the first fix.** 5 of 26 needed it, the same lesson as the
+    campground's. (1, 22, 23, the wheel)
+
+## Before and after, in one line each
+
+Hypotheses that held: Plan keeps only outline and 2–3 blocks; speckle turns to mush; lettering fails; glass broke the
+job (once). Hypotheses that didn't: deep relief does **not** survive at Visit (paint does); thin handles are **not**
+lost in TRELLIS (the clean-up lost them, and lumps keeps them); a big stamped face does **not** survive on its own
+(contrast does); seams do **not** make a figure read (contrast does).
 
 ## Proposed canon (for the director's OK; nothing written into canon/CANON.md)
 
@@ -263,15 +307,17 @@ fine afternoon.
 
 ## Still open
 
-1. **The spend:** 26 jobs, about $0.60 to $0.83, the cap to 144. Approve, trim (the wheel and kiln could stay
-   greyboxes, which saves 2 jobs), or add retries?
+1. **The two retries** (sgraffito and glass, 2 jobs, about $0.06; the command is under "The paid step, done").
+   Worth it: neither failure is a verdict yet.
 2. **Who runs it,** and where it stands in the one world: options above. The level has no hazed neighbours until it is
    placed.
-3. **The figurines' clean-up budget.** For a fair test they get the pots' defaults (1,200 triangles). Characters
-   elsewhere get 2,000 and a 256-pixel Plan picture (Mrs. Claus). Bake both? It is free, and it would show whether the
-   rules or the budget decide.
-4. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and
-   a tea set for any level's shelves and tables?
+3. **A follow-up round, if wanted:** the camp-clothes Roosevelt and the Toby jug redrawn by rules 3 and 4 (each costume
+   part its own value, the face the lightest thing), to check that the rules fix them. 2 jobs.
+4. **The haniwa in the garden at 2,000 triangles?** It is the one figure where the budget shows. The level uses the
+   1,200 bakes so all five are judged alike.
+5. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and
+   a tea set for any level's shelves and tables? The painted vase, the drips, the big-blocks jar, the bowl, the jugs and
+   the tea set would be the ones.
 
 ## Files
 
