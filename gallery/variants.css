@@ -2,13 +2,13 @@
 :root { --variants-w: 268px; --variants-tab-w: 26px; }
 
 /* On a wide screen the page makes room for the bar (open) or its tab (shut), so neither ever covers the page. */
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 501px), (min-width: 700px) and (orientation: portrait) {
   body.has-variants { padding-right: calc(var(--variants-tab-w) + 16px); }
   body.has-variants.variants-open { padding-right: calc(var(--variants-w) + 20px); }
 }
 /* On a phone the bar is a drawer over the page, and its tab lives in the page's own 16 px right margin: the page keeps
    its full width (a narrower cottage picture would be drawn at a finer, dearer zoom), and the tab covers nothing. */
-@media (max-width: 699px) {
+@media (max-width: 699px), (orientation: landscape) and (max-height: 500px) {
   :root { --variants-w: min(300px, 86vw); --variants-tab-w: 16px; }
   body.variants-drawer { overflow: hidden; }
   .variants-tab { height: 128px; font-size: 0.68rem; letter-spacing: 0.02em; }

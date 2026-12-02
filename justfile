@@ -746,6 +746,13 @@ cottage-check port="8065":
     python3 scripts/cottage/sweep.py --port {{port}} --level campground --check
     python3 scripts/cottage/sweep.py --port {{port}} --level landscape-kit --check
     python3 scripts/cottage/sweep.py --port {{port}} --level pottery --check
+    python3 scripts/cottage/test_viewer.py --port {{port}} --gpu
+    python3 scripts/cottage/test_display.py --port {{port}} --gpu
+
+# Free: the cottage viewer's handheld and camera (gallery/cottage-controls.js) with real touches at four phone sizes and a desktop, and the display pass (gallery/cottage-display.js: off, CRT, LCD); pictures into evidence/viewer/ and evidence/viewer/display/ (the gallery must be running on that port)
+viewer-check port="8073":
+    python3 scripts/cottage/test_viewer.py --port {{port}} --gpu --shots evidence/viewer
+    python3 scripts/cottage/test_display.py --port {{port}} --gpu --shots evidence/viewer/display
 
 # Free: the pottery gallery (pottery/GALLERY.md): the exhibits' prompts and list, the level made again, checked, and pictured from the gallery on that port (pottery/shots/)
 pottery port="8071":

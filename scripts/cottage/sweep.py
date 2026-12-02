@@ -36,7 +36,7 @@ SEEN = {"doze": 0.45, "default": 0.5, "tea": 0.25}   # the least of Santa that m
 # One picture, and the same again with the camera's near and far planes moved: nothing in it should care (the camera
 # has no perspective), except where two surfaces are so close that which one wins is down to rounding. Those pixels change.
 LOOK = """
-  c.state.live = false; c.state.sim = false; c.clock = 100; c.state.pan = [0, 0];
+  c.state.live = false; c.state.sim = false; c.clock = 100; c.state.pan = [0, 0]; c.setDisplay('off');   // the scene, not a display's filter
   const gl = c.renderer.getContext(), [w, h] = c.size;
   const grab = () => { c.draw(); const px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); return px; };
   const a = grab(); const url = c.canvas.toDataURL('image/png');
@@ -47,7 +47,7 @@ LOOK = """
 """
 # How much of Santa shows: the picture with him, without him, and with him drawn over everything.
 SANTA = """
-  c.state.live = false; c.state.sim = false; c.clock = 100; c.state.pan = [0, 0];
+  c.state.live = false; c.state.sim = false; c.clock = 100; c.state.pan = [0, 0]; c.setDisplay('off');   // the scene, not a display's filter
   const gl = c.renderer.getContext(), [w, h] = c.size, walker = c.walkers[0].walker;
   const grab = () => { c.draw(); const px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); return px; };
   const differ = (p, q) => { let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 12) n++; return n; };

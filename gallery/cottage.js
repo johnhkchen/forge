@@ -19,6 +19,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { forCottage, loadCatalogue, paintsOf, swapColour, swapPixels } from "./catalogue.js";
 import { Geo, GROUP, SHADOW_UP, authoredPiece, buildWorld, lightsOf, loopAt, piecesOf, pointOn, showFor, roomBox, groundAt, walkGrid } from "./cottage-build.js";
 import { SIZES, Sim, Walker } from "./cottage-sprites.js";
+import { CameraRig, PEEL_NAMES, ICONS, layoutConsole, pixelScale, viewerChrome, wireCamera } from "./cottage-controls.js";
+import { DISPLAYS, Display, rememberDisplay, rememberedDisplay } from "./cottage-display.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
 const TICK = 1 / 12;        // the idle loops move twelve times a second
@@ -176,7 +178,7 @@ const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a
 class Cottage {
   constructor(pane, level, catalogue, manifest) {
     Object.assign(this, { pane, level, catalogue, kinds: catalogue.kinds, manifest });
-    this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0],
+    this.state = { view: 0, peel: "ground", focus: level.buildings[0]?.id || "all", dusk: level.time?.dusk ?? 0.7, live: true, pan: [0, 0], zoom: null, free: null,
       figure: "lit", line: "all", pixels: "medium" };   // how Santa is drawn, who has a line round them, how big a picture pixel is
     this.canvas = document.createElement("canvas");
     this.canvas.className = "cottage-canvas";
@@ -208,7 +210,8 @@ class Cottage {
     this.seen = new IntersectionObserver((entries) => { this.visible = entries[0].isIntersecting; if (this.visible) this.invalidate(); });
     this.seen.observe(pane);
     this.visible = true;
-    this.drag();
+    this.cam = {};   // the camera between rests (gallery/cottage-controls.js): angle, ppm, glide
+    this.display = new Display(this.renderer);   // off (pixel-exact), a CRT or the handheld's LCD (gallery/cottage-display.js)
     this.loop = this.loop.bind(this);
   }
 
@@ -504,20 +507,25 @@ class Cottage {
     this.scene.add(this.dots);
   }
 
-  // The picture is drawn small and shown big: a whole number of screen pixels to each drawn pixel.
+  // The picture is drawn small and shown big: a whole number of the device's own pixels to each drawn pixel (how many
+  // is gallery/cottage-controls.js's viewerConfig), set on whole device pixels, so nothing is ever scaled by a fraction.
   resize() {
     const box = this.pane.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const ratio = window.devicePixelRatio || 1, device = box.width * ratio;
-    // how many screen pixels to a picture pixel: chunky (3 on most phones, 4 on the sharpest), medium (two thirds of that), fine (half)
-    const chunky = Math.max(2, Math.round(device / (box.width < 700 ? 300 : 520)));
-    this.zoom = Math.max(1, Math.round(chunky * ({ chunky: 1, medium: 2 / 3, fine: 1 / 2 }[this.state.pixels] || 1) * 2) / 2);   // whole screen pixels where it can be, halves where it must
-    const w = Math.max(64, Math.floor((box.width * ratio) / this.zoom)), h = Math.max(64, Math.floor((box.height * ratio) / this.zoom));
-    this.renderer.setSize(w, h, false);
+    const ratio = window.devicePixelRatio || 1;
+    this.zoom = pixelScale(this.state.pixels);
+    const w = Math.max(64, Math.floor((box.width * ratio) / this.zoom + 1e-6)), h = Math.max(64, Math.floor((box.height * ratio) / this.zoom + 1e-6));
+    // with a display (a CRT, an LCD) the level is drawn at this size all the same, and the canvas is the device's own pixels
+    if (this.display.on) { this.renderer.setSize(w * this.zoom, h * this.zoom, false); this.display.size(w, h, this.zoom); }
+    else { this.renderer.setSize(w, h, false); this.display.free(); }
     this.canvas.style.setProperty("--cw", `${(w * this.zoom) / ratio}px`);
     this.canvas.style.setProperty("--ch", `${(h * this.zoom) / ratio}px`);
+    // in the middle of the pane, to the device pixel
+    this.canvas.style.setProperty("--cx", `${Math.floor((box.width * ratio - w * this.zoom) / 2) / ratio}px`);
+    this.canvas.style.setProperty("--cy", `${Math.floor((box.height * ratio - h * this.zoom) / 2) / ratio}px`);
     this.size = [w, h];
     if (this.dotUniforms) this.dotUniforms.uRes.value.set(w, h);
+    this.onResize?.();
     this.invalidate();
   }
 
@@ -525,6 +533,8 @@ class Cottage {
   region() {
     const level = this.level, focus = this.state.focus;
     if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: level.site.top ?? 5 };
+    // looking where the viewer dragged it to: a point, kept with its height so nothing jumps
+    if (focus === "free" && this.state.free) { const [x, y, z] = this.state.free; return { x0: x - 3, z0: z - 3, x1: x + 3, z1: z + 3, top: 0, y }; }
     const followed = this.walkers?.find((x) => x.who.id === focus);
     if (followed) { const at = followed.sim.state().pos; return { x0: at[0] - 3, z0: at[2] - 3, x1: at[0] + 3, z1: at[2] + 3, top: 2.2, y: at[1] }; }
     // a spot the level names (a row of plinths, a corner of the yard): its own box, close enough to read the pieces
@@ -537,26 +547,25 @@ class Cottage {
     return { x0: Math.min(...boxes.map((q) => q.x0)) - 0.9, z0: Math.min(...boxes.map((q) => q.z0)) - 0.9, x1: Math.max(...boxes.map((q) => q.x1)) + 0.9, z1: Math.max(...boxes.map((q) => q.z1)) + 0.9, top: tall };
   }
 
+  // The camera: one of four corners at rest (`state.view`), or between two while it turns (`cam.angle`); looking at the
+  // middle of what it is asked to take in (`state.focus`), moved along the ground by `state.pan` (metres); as close as
+  // fits that (`state.zoom` null) or a chosen number of pixels to the metre. gallery/cottage-controls.js drives the
+  // in-betweens through `cam` (angle, ppm, and a glide from where it was looking); at rest `cam` is empty.
   frame() {
-    const [w, h] = this.size, view = this.state.view;
-    const el = ELEVATION * Math.PI / 180;
-    // the camera stands to the south-east at view 0, then south-west, north-west, north-east
-    const from = new THREE.Vector3();
-    const dirs = [[1, 1], [-1, 1], [-1, -1], [1, -1]][view];
-    from.set(dirs[0] * Math.SQRT1_2 * Math.cos(el), Math.sin(el), dirs[1] * Math.SQRT1_2 * Math.cos(el));
-    const forward = from.clone().negate(), right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, forward).normalize();
-    const r = this.region();
-    let minR = Infinity, maxR = -Infinity, minU = Infinity, maxU = -Infinity;
-    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) for (const y of [r.y || 0, (r.y || 0) + r.top]) {
-      const q = new THREE.Vector3(x, y, z), a = q.dot(right), b = q.dot(up);
-      minR = Math.min(minR, a); maxR = Math.max(maxR, a); minU = Math.min(minU, b); maxU = Math.max(maxU, b);
-    }
-    let ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
-    // with a sprite in the picture, only the sizes it was pictured at: one sprite pixel is always one picture pixel
-    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; ppm = sizes.find((size) => size <= ppm) || sizes[sizes.length - 1]; }
-    this.ppm = ppm;
-    this.view = { from, right, up };
-    const centre = right.clone().multiplyScalar((minR + maxR) / 2 - this.state.pan[0] / ppm).add(up.clone().multiplyScalar((minU + maxU) / 2 + this.state.pan[1] / ppm));
+    const [w, h] = this.size, cam = this.cam;
+    const angle = cam.angle ?? this.state.view;
+    this.view = this.viewAt(angle);
+    const { from, right, up } = this.view;
+    this.ppm = cam.ppm ?? this.restingPpm();
+    // with a sprite in the picture, it is drawn at the size it was pictured at nearest this (the same, at rest)
+    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; this.spritePpm = sizes.reduce((best, size) => (Math.abs(Math.log(size / this.ppm)) < Math.abs(Math.log(best / this.ppm)) ? size : best), sizes[0]); }
+    const ppm = this.ppm;
+    const target = this.targetNow();
+    if (cam.glide) target.lerpVectors(cam.glide.from, target, cam.glide.k);
+    this.target = target.clone();
+    // the camera stands on whole picture pixels, so the place moves a whole pixel at a time and never crawls
+    const a = target.dot(right), b = target.dot(up);
+    const centre = target.clone().addScaledVector(right, Math.round(a * ppm) / ppm - a).addScaledVector(up, Math.round(b * ppm) / ppm - b);
     this.camera.left = -w / (2 * ppm); this.camera.right = w / (2 * ppm); this.camera.top = h / (2 * ppm); this.camera.bottom = -h / (2 * ppm);
     // the camera's depth is the place and no more: every bit of it goes on telling near from far
     const reach = this.reach || (this.reach = this.world.geometry.boundingSphere || (this.world.geometry.computeBoundingSphere(), this.world.geometry.boundingSphere));
@@ -567,6 +576,40 @@ class Cottage {
     this.camera.lookAt(centre);
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
+  }
+
+  // Which way the camera looks at a turn of `angle` quarters: 0 from the south-east, then south-west, north-west, north-east.
+  viewAt(angle) {
+    const el = ELEVATION * Math.PI / 180, a = (45 + 90 * angle) * Math.PI / 180;
+    const from = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el));
+    const forward = from.clone().negate(), right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, forward).normalize();
+    return { from, right, up, angle };
+  }
+
+  // As close as the camera can come and still take in the whole of what it is looking at, from the corner it rests at.
+  fitPpm() {
+    const [w, h] = this.size, { right, up } = this.viewAt(Math.round(this.cam.angle ?? this.state.view)), r = this.region();
+    let minR = Infinity, maxR = -Infinity, minU = Infinity, maxU = -Infinity;
+    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) for (const y of [r.y || 0, (r.y || 0) + r.top]) {
+      const q = new THREE.Vector3(x, y, z), a = q.dot(right), b = q.dot(up);
+      minR = Math.min(minR, a); maxR = Math.max(maxR, a); minU = Math.min(minU, b); maxU = Math.max(maxU, b);
+    }
+    let ppm = Math.max(3, Math.floor(Math.min(w / (maxR - minR), h / (maxU - minU))));   // whole pixels to the metre
+    // with a sprite in the picture, only the sizes it was pictured at: one sprite pixel is always one picture pixel
+    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; ppm = sizes.find((size) => size <= ppm) || sizes[sizes.length - 1]; }
+    return ppm;
+  }
+
+  restingPpm() { return this.state.zoom ?? this.fitPpm(); }
+
+  // Where the camera looks: the middle of the region (a box's middle is the middle of its picture), moved by the pan,
+  // and never off the edge of the site.
+  targetNow() {
+    const r = this.region(), site = this.level.site;
+    const base = new THREE.Vector3((r.x0 + r.x1) / 2, (r.y || 0) + r.top / 2, (r.z0 + r.z1) / 2);
+    this.base = base.clone();
+    const pan = this.state.pan || [0, 0];
+    return new THREE.Vector3(Math.max(0, Math.min(site.w, base.x + (pan[0] || 0))), base.y, Math.max(0, Math.min(site.d, base.z + (pan[1] || 0))));
   }
 
   light(time) {
@@ -630,7 +673,7 @@ class Cottage {
     u.uStep.value = Math.max(0.3, 3.5 / this.ppm);   // a step back of 30 cm is an edge; more when a pixel of flat floor is already that deep
     this.renderer.setRenderTarget(this.aside);
     this.renderer.render(this.scene, this.camera);
-    this.renderer.setRenderTarget(null);
+    this.renderer.setRenderTarget(this.display.on ? this.display.target : null);
     this.renderer.render(this.liner.scene, this.liner.camera);
   }
 
@@ -671,7 +714,7 @@ class Cottage {
       // Sitting, he is part of his chair: seen from its front he is drawn in front of it, seat and arms and all; seen
       // from behind, at its middle, so its back covers him to the shoulders.
       const metres = st.seated ? (front ? 0.75 : 0) : 0.3;
-      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.ppm, res: this.size, view: this.view, line: this.state.line === "santa",
+      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.spritePpm ?? this.ppm, res: this.size, view: this.view, line: this.state.line === "santa",
         ahead: (2 * metres) / (this.camera.far - this.camera.near) });
       walker.mesh.visible = !(st.floor > 0 && this.state.peel === "ground");
       // where his bubble goes on the picture, in picture pixels from its top left
@@ -682,16 +725,20 @@ class Cottage {
 
   draw() {
     const led = this.walkers?.find((x) => x.who.id === this.state.focus);
-    if (led) { const floor = led.sim.state().floor; this.state.peel = floor > 0 ? "loft" : "ground"; }   // following him: lift what is over his head
+    if (led) {   // following him: lift what is over his head (outdoors nothing is, and the cutaway is the viewer's)
+      const st = led.sim.state(), indoors = this.level.rooms.some((r) => r.floor === st.floor && (({ x0, z0, x1, z1 }) => st.pos[0] >= x0 && st.pos[0] <= x1 && st.pos[2] >= z0 && st.pos[2] <= z1)(roomBox(r)));
+      if (st.floor > 0) this.state.peel = "loft"; else if (indoors) this.state.peel = "ground";
+    }
     this.frame();
     this.showWalkers();
-    this.uniforms.uShow.value = showFor(this.level, this.state.view, this.state.peel);
+    this.uniforms.uShow.value = showFor(this.level, (((Math.round(this.cam.angle ?? this.state.view)) % 4) + 4) % 4, this.state.peel);   // turning, the walls put away are the nearest corner's
     this.uniforms.uTime.value = this.clock;
     this.light(this.clock);
     for (const { walker, sim } of this.walkers || []) if (!walker.lit) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
     const began = performance.now();
     this.renderer.info.reset();
-    if (this.state.line === "all") this.drawLined(); else this.renderer.render(this.scene, this.camera);
+    if (this.state.line === "all") this.drawLined(); else { this.renderer.setRenderTarget(this.display.on ? this.display.target : null); this.renderer.render(this.scene, this.camera); }
+    if (this.display.on) this.display.present();   // the display's pass: the picture to the screen as a tube or an LCD would show it
     this.last = { ms: performance.now() - began, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles + (this.renderer.info.render.points || 0) };
     this.times.push(this.last.ms); if (this.times.length > 60) this.times.shift();
     this.drawn.push(began); this.frames++;
@@ -742,7 +789,8 @@ class Cottage {
     const [w, h] = this.size;
     const geometry = [this.world, this.still, this.moving, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
     const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared)
-    const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0);        // and the picture drawn aside, when everything has a line
+    const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0)         // and the picture drawn aside, when everything has a line
+      + this.display.bytes(w * this.zoom, h * this.zoom);                               // and a display's targets and its bigger canvas, when there is one
     return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + sprites + picture) / 1e6 };
   }
 
@@ -774,42 +822,41 @@ class Cottage {
     this.drawn = this.drawn.filter((at) => now - at < 1000);
     const mean = this.times.reduce((a, b) => a + b, 0) / Math.max(1, this.times.length);
     return {
-      ready: true, error: this.error, figure: this.state.figure, line: this.state.line, pixel_size: this.state.pixels, level: this.level.id, view: this.state.view, peel: this.state.peel, focus: this.state.focus, dusk: this.state.dusk, live: this.state.live,
+      ready: true, error: this.error, display: { mode: this.display.mode, strength: this.display.strength }, figure: this.state.figure, line: this.state.line, pixel_size: this.state.pixels, level: this.level.id, view: this.state.view, peel: this.state.peel, focus: this.state.focus, dusk: this.state.dusk, live: this.state.live,
       pixels: this.size, zoom: this.zoom, ppm: this.ppm, calls: this.last.calls, triangles: this.last.triangles, draw_ms: mean, measured: this.measured || null,
       drawn_last_second: this.drawn.length, frames: this.frames, memory: this.memory(), lights: this.lighting.lights.length, lamps_lit: this.lit,
       pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
       sim: !!this.state.sim, says: this.says || [],
+      camera: { view: this.state.view, zoom: this.state.zoom, ppm: this.ppm, pan: this.state.pan, focus: this.state.focus, angle: this.cam.angle ?? this.state.view, moving: !!this.cam.moving },
       sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), by_size_mb: x.walker.meta.by_size_mb || null, memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
       batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles },
     };
-  }
-
-  drag() {
-    let from = null;
-    this.canvas.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY, ...this.state.pan]; this.canvas.setPointerCapture(e.pointerId); });
-    this.canvas.addEventListener("pointermove", (e) => {
-      if (!from) return;
-      const k = (window.devicePixelRatio || 1) / this.zoom;
-      this.state.pan = [Math.round(from[2] + (e.clientX - from[0]) * k), Math.round(from[3] + (e.clientY - from[1]) * k)];
-      this.invalidate();
-    });
-    const end = () => { from = null; };
-    this.canvas.addEventListener("pointerup", end);
-    this.canvas.addEventListener("pointercancel", end);
   }
 
   set(change) {
     if ("pixels" in change) { this.state.pixels = change.pixels; this.resize(); }
     if ("dusk" in change && this.walkers?.length && !("keepClock" in change)) for (const { sim } of this.walkers) sim.jump(15 + change.dusk * 5.5);   // the slider is the clock: he is put where he would be by then
     delete change.keepClock;
-    Object.assign(this.state, change); if ("focus" in change || "view" in change) this.state.pan = [0, 0]; this.invalidate(); }
+    // a new thing to look at is looked at from its middle, as close as it fits (unless the change says otherwise)
+    if ("focus" in change && change.focus !== this.state.focus) { if (!("pan" in change)) change.pan = [0, 0]; if (!("zoom" in change)) change.zoom = null; }
+    Object.assign(this.state, change); this.invalidate(); }
+
+  /** The display: "off", "crt" or "lcd", and how strong (0 to 1). */
+  setDisplay(mode, strength = this.display.strength) {
+    const was = this.display.mode;
+    this.display.mode = DISPLAYS.some(([m]) => m === mode) ? mode : "off";
+    this.display.strength = Math.max(0, Math.min(1, strength));
+    this.state.display = this.display.mode;
+    if (was !== this.display.mode) { this.display.fresh = true; this.resize(); }
+    this.invalidate();
+  }
 
   dispose() {
     this.gone = true;
     this.observer.disconnect(); this.seen.disconnect();
     for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
     for (const entry of this.walkers || []) { entry.lit.dispose(); entry.flat?.dispose(); }
-    this.aside?.dispose(); this.liner?.quad.material.dispose();
+    this.aside?.dispose(); this.liner?.quad.material.dispose(); this.display.dispose();
     this.sheet?.texture.dispose();
     this.renderer.dispose();
   }
@@ -832,43 +879,77 @@ export function verdict(r, onPhone) {
 export function cottagePage({ h, wanted, made = null }) {   // `made`: a level made on the spot (the catalogue page's), in place of a file
   const [id, seasonWanted] = (wanted || "santa").split("@");
   const pane = h("div", { class: "pane cottage-pane" }, h("div", { class: "status" }, "Setting the cottage out…"));
-  const stage = h("div", { class: "stage clay-surface cottage-stage" }, pane);
+  const stage = h("div", { class: `stage cottage-stage${made ? " clay-surface" : ""}` }, pane);
   const facts = h("div", { class: "facts cottage-facts" });
   const says = h("div", { class: "cottage-verdict clay-surface" });
   const about = h("div", { class: "cottage-about" });
-  const title = h("h1", {}, "Santa's vacation cottage");
+  const title = made ? h("h2", { class: "cottage-title" }, made.title || made.level.name) : h("h1", { class: "cottage-title" }, "Santa's vacation cottage");
   let lede = null;   // (the line under the title: a level may bring its own)
   const ways = h("div", { class: "cottage-verdict clay-surface" });
   const chip = (label, pressed, onclick) => h("button", { class: "chip clay-chip", type: "button", "aria-pressed": String(pressed), onclick }, label);
   const press = (chips, i) => chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
-  const group = (label, ...kids) => h("div", { class: "versions cottage-row", role: "group", "aria-label": label }, h("span", { class: "row-label" }, label), ...kids);
   const fact = (k, v, small) => h("div", { class: "fact clay-surface" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v, small ? h("small", {}, ` ${small}`) : null));
   const onPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
-  let cottage = null, timer = null;
+  let cottage = null, rig = null, timer = null, syncCamera = () => {};
 
+  // the handheld round the picture (gallery/cottage-controls.js): the pad, the face buttons, the select chips, a sheet
+  const ui = viewerChrome(h, { stage, title, embedded: !!made });
+  const b = ui.buttons, sel = ui.chips;
   const VIEWS = ["From the south-east", "From the south-west", "From the north-west", "From the north-east"];
   const viewName = h("span", { class: "cottage-view" }, VIEWS[0]);
-  const turn = (by) => { const view = (cottage.state.view + by + 4) % 4; cottage.set({ view }); viewName.textContent = VIEWS[view]; };
-  const turnRow = group("Turn", h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn left", onclick: () => turn(-1) }, "◀"), viewName,
-    h("button", { class: "chip clay-chip", type: "button", "aria-label": "Turn right", onclick: () => turn(1) }, "▶"));
-  const seasonRow = group("Season");
-  seasonRow.hidden = true;
   const PEELS = [["roof", "Roofs on"], ["loft", "Loft"], ["ground", "Ground floor"]];
-  const peelChips = PEELS.map(([peel, label], i) => chip(label, peel === "ground", () => { press(peelChips, i); cottage.set({ peel }); }));
-  const focusChips = [];
-  const focusRow = group("Look at");
+  const peelChips = PEELS.map(([peel, label], i) => chip(label, peel === "ground", () => { press(peelChips, i); cottage.set({ peel }); rig?.save(); }));
+  b.cutaway.onclick = () => { if (!cottage) return; const order = PEELS.map((p) => p[0]), peel = order[(order.indexOf(cottage.state.peel) + 1) % 3]; cottage.set({ peel }); rig?.save(); };
+  const focusChips = [], focusIds = [];
+  const focusRow = h("span", { class: "cottage-chips" });
+  const seasonRow = h("span", { class: "cottage-chips" });
   const dusk = h("input", { type: "range", min: "0", max: "1", step: "0.01", value: "0.7", class: "cottage-dusk", "aria-label": "Time of day", oninput: () => { cottage.set({ dusk: Number(dusk.value) }); hour(); } });
   const clock = h("span", { class: "cottage-clock" });
-  const hour = () => { const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t + 1e-6), mm = Math.floor((t - hh) * 60 / 5) * 5; clock.textContent = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`; };
+  const timeWord = sel.time.querySelector("span");
+  const hour = () => {
+    const t = 15 + Number(dusk.value) * 5.5, hh = Math.floor(t + 1e-6), mm = Math.floor((t - hh) * 60 / 5) * 5, said = `${hh > 12 ? hh - 12 : hh}:${String(mm % 60).padStart(2, "0")} pm`;
+    clock.textContent = `${said}${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`;
+    if (timeWord.textContent !== said) { timeWord.textContent = said; const night = Number(dusk.value) > 0.66, icon = sel.time.querySelector("svg"); if (sel.time.dataset.night !== String(night)) { sel.time.dataset.night = String(night); icon.outerHTML = night ? ICONS.moon : ICONS.sun; } }
+  };
   const bubble = h("div", { class: "cottage-bubble", hidden: true });
   // three things to try on the phone itself: how Santa is drawn, who has a line round them, how big a picture pixel is
   const pick = (choices, chosen, apply) => { const chips = choices.map(([value, label]) => chip(label, value === chosen, () => { press(chips, choices.findIndex((c) => c[0] === value)); apply(value); })); return chips; };
   const figureChips = pick([["lit", "Lit by the room"], ["flat", "As he was"]], "lit", (v) => cottage.useFigure(v));
   const lineChips = pick([["all", "Everything"], ["santa", "Santa only"], ["none", "No lines"]], "all", (v) => cottage.set({ line: v }));
-  const pixelChips = pick([["chunky", "Chunky"], ["medium", "Medium"], ["fine", "Fine"]], "medium", (v) => cottage.set({ pixels: v }));
-  const day = chip("Santa's day", true, () => { const on = !cottage.state.sim; cottage.set({ sim: on }); day.setAttribute("aria-pressed", String(on)); });
+  const pixelChips = pick([["chunky", "Chunky"], ["medium", "Medium"], ["fine", "Fine"]], "medium", (v) => { cottage.set({ pixels: v }); fit(); });
+  const dayPlay = () => {
+    const on = !!cottage?.state.sim;
+    if (sel.day.getAttribute("aria-pressed") === String(on)) return;
+    day.setAttribute("aria-pressed", String(on)); sel.day.setAttribute("aria-pressed", String(on)); sel.day.querySelector("svg").outerHTML = on ? ICONS.pause : ICONS.play;
+  };
+  const day = chip("Santa's day", true, () => { cottage.set({ sim: !cottage.state.sim }); dayPlay(); });
+  sel.day.onclick = () => day.click();
   const live = chip("Idle loops", true, () => { const on = !cottage.state.live; cottage.set({ live: on }); live.setAttribute("aria-pressed", String(on)); });
   const again = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: async () => { again.disabled = true; await cottage.measure(); again.disabled = false; show(); } }, "Measure again");
+  // the day's steps: each stop of the toon's day, to jump to
+  const stops = h("span", { class: "cottage-chips cottage-stops" });
+  const reset = h("button", { class: "chip clay-chip", type: "button", onclick: () => { rig?.reset(); ui.open(null, false); } }, "Put the view back");
+  const costs = h("a", { class: "chip clay-chip cottage-costs-link", href: "#cottage-costs", onclick: (e) => { e.preventDefault(); ui.open(null, false); document.getElementById("cottage-costs")?.scrollIntoView({ behavior: "smooth" }); } }, "What it costs to draw ↓");
+  ui.section("time", "Time of day", dusk, clock);
+  const daySection = ui.section("day", "The day", day, stops);
+  ui.section("view", "View", viewName, reset);
+  ui.section("cutaway", "Cutaway", ...peelChips);
+  ui.section("look", "Look at", focusRow);
+  const seasonSection = ui.section("season", "Season", seasonRow);
+  seasonSection.hidden = true;
+  const santaSection = made ? null : ui.section("figure", "Santa", ...figureChips);
+  ui.section("line", "Line", ...lineChips);
+  ui.section("pixels", "Pixels", ...pixelChips);
+  // the display: pixel-exact, a CRT or the handheld's LCD, and how strong; kept per viewer
+  let display = rememberedDisplay();
+  const displayChips = pick(DISPLAYS, display.mode, (mode) => { display = { ...display, mode }; rememberDisplay(display); cottage?.setDisplay(mode, display.strength); strength.disabled = mode === "off"; });
+  const strength = h("input", { type: "range", min: "0", max: "1", step: "0.05", value: String(display.strength), class: "cottage-dusk cottage-strength", "aria-label": "Display strength", disabled: display.mode === "off",
+    oninput: () => { display = { ...display, strength: Number(strength.value) }; rememberDisplay(display); cottage?.setDisplay(display.mode, display.strength); } });
+  ui.section("display", "Display", ...displayChips, h("label", { class: "cottage-strength-label" }, h("span", {}, "Strength"), strength));
+  ui.section("motion", "Motion", live, again, made ? null : costs);
+  // the handheld fits the phone: on every resize, and when the pixel size changes
+  const fit = () => { layoutConsole(ui, pixelScale(cottage?.state.pixels || "medium")); };
+  if (!made) { document.body.classList.add("cottage-viewer"); fit(); window.addEventListener("resize", fit); window.visualViewport?.addEventListener("resize", fit); }
 
   const show = () => {
     if (!cottage?.ready) return;
@@ -881,7 +962,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       fact("Draws a picture", String(r.calls), `${r.triangles.toLocaleString()} triangles`),
       fact("Time to draw a picture", m ? `${m.median.toFixed(1)} ms` : "…", m ? `${m.slow.toFixed(1)} ms in the slow 5%, on this device` : "measuring"),
       fact("Pictures drawn in the last second", String(r.drawn_last_second), r.live ? "idle loops on: 12 a second at most" : "nothing moves: nothing drawn"),
-      fact("Drawn at", `${r.pixels[0]} by ${r.pixels[1]}`, `${r.zoom} screen pixels to each, ${r.ppm} to the metre`),
+      fact("Drawn at", `${r.pixels[0]} by ${r.pixels[1]}`, `${r.zoom} device pixels to each, ${r.ppm} to the metre (${Math.round(r.ppm * r.zoom)} device pixels)`),
       fact("Pieces", String(r.pieces.meshes + r.pieces.greybox + r.pieces.authored), `${r.pieces.meshes} meshes, ${r.pieces.greybox} greyboxes, ${r.pieces.authored} authored; ${r.lights} lights`),
     );
     const v = verdict(r, onPhone);
@@ -901,7 +982,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         row("Cards that can be lit again", w.cards_relit, "colour and facing for each of the four views"),
         h("p", { class: "cottage-note" }, `Cards counted at ${w.ppm} pixels a metre, the closest the camera comes. Either way the pieces are one or two draws, and the picture is small, so neither way is what the time goes on.`));
     }
-    window.forgeCottage = { ...r, verdict: v };
+    window.forgeCottage = { ...r, verdict: v, presets: rig ? rig.presets() : [] };
     if (r.sprites.length) {
       const sp = r.sprites[0];
       const whose = cottage.walkers[0]?.who.short || "Santa";   // (the stand-in sheet is Roosevelt's own walk: a stand-in only for anyone else)
@@ -918,7 +999,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         fetch("cottage/meshes/manifest.json").then((r) => (r.ok ? r.json() : { meshes: {} })).catch(() => ({ meshes: {} })),
       ]);
       pane.replaceChildren();
-      title.textContent = level.name;
+      if (!made) title.textContent = level.name;
       // a level says whose catalogue it is furnished from: the resort's alone (a showroom), or with the cottage's own
       // story pieces laid over (Santa's household)
       const catalogue = forCottage(shared, /resort(\.json)?$/.test(level.catalogue || "") ? null : own);
@@ -929,13 +1010,16 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         if (seasonWanted && level.seasons.includes(seasonWanted)) level.site.season = seasonWanted;
         const now = level.site.season;
         seasonRow.append(...level.seasons.map((season) => chip(season[0].toUpperCase() + season.slice(1), season === now, () => { location.hash = `#/cottage/${id}${season === (level.home_season || "summer") ? "" : `@${season}`}`; })));
-        seasonRow.hidden = false;
+        seasonSection.hidden = false;
+        sel.season.hidden = false;
+        sel.season.querySelector("span").textContent = now[0].toUpperCase() + now.slice(1);
       }
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
+      cottage.setDisplay(display.mode, display.strength);
       dusk.value = String(cottage.state.dusk);
       const targets = [...level.buildings.map((b) => [b.id, b.name.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase())]), ...(level.spots || []).map((s) => [s.id, s.name]), ["all", "The whole place"]];
-      targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); }); focusChips.push(c); focusRow.append(c); });
+      targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); rig?.save(); }); focusChips.push(c); focusIds.push(focus); focusRow.append(c); });
       about.replaceChildren(
         level.occupants.length ? h("h2", {}, "Who is staying") : null,
         ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like),
@@ -954,15 +1038,35 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       // whoever walks their day can be followed, and is, to begin with
       cottage.walkers.forEach(({ who }) => {
         const i = focusChips.length;
-        const c = chip(`Follow ${who.short}`, false, () => { press(focusChips, i); cottage.set({ focus: who.id }); });
-        focusChips.push(c); focusRow.insertBefore(c, focusRow.children[1] || null);
+        const c = chip(`Follow ${who.short}`, false, () => { press(focusChips, i); rig?.follow(who.id); ui.open(null, false); });
+        focusChips.push(c); focusIds.push(who.id); focusRow.insertBefore(c, focusRow.children[0] || null);
       });
-      if (cottage.walkers.length && cottage.walkers[0].who.id !== "santa") { const short = cottage.walkers[0].who.short; day.textContent = `${short}'s day`; lineChips[1].textContent = `${short} only`; }
-      if (cottage.walkers.length) { press(focusChips, focusChips.length - cottage.walkers.length); cottage.set({ focus: cottage.walkers[0].who.id, keepClock: true }); pane.append(bubble); } else day.hidden = true;
+      const toon = cottage.walkers[0]?.who;
+      if (toon && toon.id !== "santa") { day.textContent = `${toon.short}'s day`; lineChips[1].textContent = `${toon.short} only`; if (santaSection) santaSection.querySelector("h3").textContent = toon.short; }
+      if (toon) {
+        sel.day.hidden = false; sel.day.setAttribute("aria-label", `${toon.short}'s day`); sel.day.title = `${toon.short}'s day: play or pause`;
+        daySection.querySelector("h3").textContent = `${toon.short}'s day`;
+        stops.append(...toon.day.stops.map((stop) => h("button", { class: "chip clay-chip", type: "button", onclick: () => { cottage.set({ sim: true, dusk: Math.max(0, Math.min(1, (stop.t0 + 0.02 - 15) / 5.5)) }); dayPlay(); dusk.value = String(cottage.state.dusk); hour(); } },
+          `${Math.floor(stop.t0) > 12 ? Math.floor(stop.t0) - 12 : Math.floor(stop.t0)}:${String(Math.round((stop.t0 % 1) * 60)).padStart(2, "0")} ${stop.label}`)));
+        cottage.set({ focus: toon.id, keepClock: true }); pane.append(bubble);
+      } else daySection.hidden = true;
+      dayPlay();
+      // the camera's controls, and where it opens: on the toon, close (or where this level was last left)
+      rig = new CameraRig(cottage, { surface: pane, persist: made ? null : `forge.cottage.camera.${id}`, defaultFocus: cottage.state.focus,
+        onChange: () => press(focusChips, focusIds.indexOf(cottage.state.focus)) });
+      page.rig = rig;
+      if (!rig.restore() && toon) cottage.state.zoom = rig.openPpm();
+      rig.onChange();
+      syncCamera = wireCamera(ui, rig, { followName: toon?.short });
+      cottage.onResize = () => { rig.cached = null; };
       cottage.onDraw = () => {
-        // the clock, the cutaway and the bubble follow what was just drawn
-        if (cottage.state.sim && cottage.walkers.length) { dusk.value = String(cottage.state.dusk); hour(); }
+        // the clock, the cutaway, the camera's buttons and the bubble follow what was just drawn
+        if (Math.abs(Number(dusk.value) - cottage.state.dusk) > 0.004) dusk.value = String(cottage.state.dusk);
+        hour(); dayPlay();
         PEELS.forEach(([peel], i) => peelChips[i].setAttribute("aria-pressed", String(peel === cottage.state.peel)));
+        if (b.cutaway.dataset.peel !== cottage.state.peel) { b.cutaway.dataset.peel = cottage.state.peel; b.cutaway.innerHTML = ICONS[cottage.state.peel]; b.cutaway.setAttribute("aria-label", `Cutaway: ${PEEL_NAMES[cottage.state.peel]}`); }
+        viewName.textContent = VIEWS[cottage.state.view];
+        syncCamera();
         const say = (cottage.says || [])[0];
         if (!say || !say.shown) { bubble.hidden = true; return; }
         const k = cottage.zoom / (window.devicePixelRatio || 1);
@@ -976,6 +1080,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         const x = Math.max(70, Math.min(pane.clientWidth - 70, cottage.canvas.offsetLeft + say.x * k)), y = Math.max(38, cottage.canvas.offsetTop + say.y * k);
         bubble.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
       };
+      cottage.invalidate();
       await new Promise((r) => setTimeout(r, 300));
       await cottage.measure();
       show();
@@ -986,18 +1091,17 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
     }
   })();
 
-  const page = h("section", { class: "cottage-page" },
-    made ? null : h("a", { href: "#/", class: "back" }, "← Everything"),
-    made ? h("h2", {}, made.title || made.level.name) : title,
-    lede = h("p", { class: "cottage-lede" }, made?.lede || (id === "santa" ? "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."
-      : "A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come.")),
-    stage,
-    h("div", { class: "cottage-controls" },
-      turnRow, group("Show", ...peelChips), focusRow,
-      group("Evening", dusk, clock), seasonRow,
-      made ? null : group("Santa", ...figureChips), group("Line", ...lineChips), group("Pixels", ...pixelChips),
-      group("Motion", day, live, again)),
-    h("h2", {}, "What it costs to draw"), says, facts, ways, about);
-  page.dispose = () => { clearInterval(timer); cottage?.dispose(); delete window.forgeCottage; };
+  lede = h("p", { class: "cottage-lede" }, made?.lede || (id === "santa" ? "The world's busiest host gets hosted. A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."
+    : "A level of the dollhouse game, drawn the way the game will draw it: turn it, lift the roofs, and let the evening come."));
+  const below = h("div", { class: "cottage-below" },
+    made ? null : lede,
+    h("h2", { id: "cottage-costs" }, "What it costs to draw"), says, facts, ways, about);
+  const page = h("section", { class: `cottage-page${made ? "" : " cottage-page--viewer"}` },
+    made ? title : null, made ? lede : null,
+    ui.console, below);
+  page.dispose = () => {
+    clearInterval(timer); rig?.dispose(); cottage?.dispose(); delete window.forgeCottage;
+    if (!made) { document.body.classList.remove("cottage-viewer"); delete document.body.dataset.cottageLayout; window.removeEventListener("resize", fit); window.visualViewport?.removeEventListener("resize", fit); }
+  };
   return page;
 }
