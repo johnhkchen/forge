@@ -34,7 +34,7 @@
   "pot-vase-deep": {"voxels": 48, "why": "the pottery: with the usual skin the even grid of quads failed on the deep cuts and it fell back to 9,037 triangles in 15,695 scraps"},
   "fig-santa": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (120 scraps)"},
   "fig-toby-pirate": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (146 scraps)"},
-  "pot-tea-tray": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (2,139 scraps)"},
+  "pot-tea-tray": {"voxels": 120, "shape": "lumps", "tris": 3000, "why": "the pottery: six things in one mesh. The even grid failed with the usual skin (2,139 scraps), and at 1,200 triangles every clean-up (coarse skin, open shell, lumps, quads) crushed it into a cage; lumps on the usual skin at a 3,000 goal (about 2,000 kept) is the first that reads as a tea set. The thin tray is lost in every way"},
   "studio-wheel": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (2,363 triangles, 2,945 scraps)"},
   "santa-in-armchair": {
    "tris": 3000,

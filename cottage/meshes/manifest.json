@@ -1047,14 +1047,14 @@
     },
     "pot-tea-tray": {
       "file": "pot-tea-tray.glb",
-      "triangles": 1118,
-      "vertices": 610,
+      "triangles": 2015,
+      "vertices": 3438,
       "picture": [
         128,
         128
       ],
       "colours": 16,
-      "bytes": 85532,
+      "bytes": 163936,
       "raw_triangles": 298302
     },
     "pot-vase-carved-painted": {

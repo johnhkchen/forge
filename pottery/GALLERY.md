@@ -93,7 +93,7 @@ The front row, lower, so the camera sees over it. The bowl stands on a low, wide
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 19 | Tea for two, in one piece | a teapot, two cups and saucers and a sugar bowl fused onto one tray | Cheap here: one mesh and one draw, and the tray holds it together. The spout and the cup handles are at risk | to come |
+| 19 | Tea for two, in one piece | a teapot, two cups and saucers and a sugar bowl fused onto one tray | Cheap here: one mesh and one draw, and the tray holds it together. The spout and the cup handles are at risk | The hardest piece to clean, and worth it. TRELLIS made the set well (the tray's rim came out thin and broken). At 1,200 triangles every clean-up crushed it into a cage. With "lumps" at about 2,000 it reads as teapot, two cups and sugar bowl, close and at 32 px/m, in one mesh and one draw. The tray itself is lost and the paint is patchy. A still life needs a still life's budget, about 300 triangles a thing. |
 
 ### The figure garden: toon rules, tested in clay
 

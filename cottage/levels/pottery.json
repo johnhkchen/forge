@@ -821,8 +821,8 @@
   "pot-tea-tray": {
    "name": "19. Tea for two, in one piece",
    "group": "Pottery",
-   "w": 0.798,
-   "d": 0.717,
+   "w": 0.776,
+   "d": 0.691,
    "h": 0.45,
    "price": 30,
    "vis": 0.5,
@@ -2515,7 +2515,7 @@
       "title": "Tea for two, in one piece",
       "variable": "several things fused into one mesh",
       "hypothesis": "Cheap here: one mesh, one draw, the tray holds them together. The spout and cup handles are the parts at risk.",
-      "result": null
+      "result": "The hardest piece to clean, and worth it. TRELLIS made the set well (the tray's rim came out thin and broken). At 1,200 triangles every clean-up crushed it into a cage. With \"lumps\" at about 2,000 it reads as teapot, two cups and sugar bowl, close and at 32 px/m, in one mesh and one draw. The tray itself is lost and the paint is patchy. A still life needs a still life's budget, about 300 triangles a thing."
      }
     ]
    },
