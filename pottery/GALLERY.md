@@ -327,8 +327,8 @@ The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two wer
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 25 | Roosevelt in camp clothes, in contrast | 3: each costume part its own value (the same seams) | Reads at 8 px/m where #20 was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks | to come |
-| 26 | The captain's Toby jug, with a light face | 4: the face the palest thing on the piece | The face reads at 32 px/m and is a pale patch at 8, where #23's was lost in the navy | to come |
+| 25 | Roosevelt in camp clothes, in contrast | 3: each costume part its own value (the same seams) | Reads at 8 px/m where #20 was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks | Rule 3 confirmed: with a pale shirt, dark navy braces and trousers and black boots, he reads at 8 px/m as a light top over a dark bottom, where the khaki-and-brown original (#20) is mush. The seams read at 32 px/m as before. The spectacles are lost again, as rule 4 predicts for small dark features. |
+| 26 | The captain's Toby jug, with a light face | 4: the face the palest thing on the piece | The face reads at 32 px/m and is a pale patch at 8, where #23's was lost in the navy | Not made: the TRELLIS job failed on the GPU ("ended FAILED"). The first Toby jug, with a normal face, came through; this one's near-white face is the change. With the glass and the plate, it points at the picture's pale parts being cut away with the white background. A retry on a grey ground would tell. |
 
 #### Colour blocks at the whole-place size, and paint on new shapes
 
@@ -359,8 +359,8 @@ The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two wer
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 37 | The jar, lid off | 7: an open mouth seen from above, the lid beside it | The blue inside reads as a hole at 32 px/m; the lid as a second lump | to come |
-| 38 | A painted plate, lying flat | 7 on the flattest shape: all top | The bird reads from above at 32 px/m, as the bowl's blue did; the thin rim comes out as a slab | to come |
+| 37 | The jar, lid off | 7: an open mouth seen from above, the lid beside it | The blue inside reads as a hole at 32 px/m; the lid as a second lump | Rule 7 confirmed: the open mouth's blue inside reads close, as a dark blue patch at 32 px/m, and is still the one blue pixel at 8 px/m. The lid beside it reads as a second lump. |
+| 38 | A painted plate, lying flat | 7 on the flattest shape: all top | The bird reads from above at 32 px/m, as the bowl's blue did; the thin rim comes out as a slab | The surprise of round two: TRELLIS kept the painted bird as a flat cut-out and left out the whole cream plate. The plate is pale and thin on a white ground, and the worker cuts each picture out of its background before TRELLIS sees it. The bird itself reads at every size (rule 7 holds for what is left). Pale parts on a white ground are at risk: draw them on grey. |
 
 **The retries:** #13, the sgraffito jar (lost in delivery), and #17, the glass bottle (the job failed on the GPU),
 with their round-one labels.

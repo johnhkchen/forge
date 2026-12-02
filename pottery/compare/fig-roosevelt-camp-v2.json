@@ -1,0 +1,40 @@
+{
+ "piece": "fig-roosevelt-camp-v2",
+ "size_m": 1.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 18.1,
+   "speckle_pct": 6.92,
+   "edge_step": 13.2,
+   "edge_share_pct": 5.59,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.912,
+   "triangles": 281730
+  },
+  "visit": {
+   "from_raw": 9.34,
+   "from_picture": 12.63,
+   "speckle_pct": 3.71,
+   "edge_step": 14.0,
+   "edge_share_pct": 5.37,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.908,
+   "triangles": 1206,
+   "colours": 16,
+   "bytes": 57268
+  },
+  "plan": {
+   "from_raw": 9.62,
+   "from_picture": 12.38,
+   "speckle_pct": 1.95,
+   "edge_step": 13.9,
+   "edge_share_pct": 4.85,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.908,
+   "triangles": 1206,
+   "colours": 16,
+   "bytes": 46148
+  }
+ }
+}

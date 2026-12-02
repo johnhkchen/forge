@@ -409,6 +409,18 @@
       "bytes": 49032,
       "raw_triangles": 286414
     },
+    "fig-roosevelt-camp-v2": {
+      "file": "fig-roosevelt-camp-v2.glb",
+      "triangles": 1206,
+      "vertices": 603,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46148,
+      "raw_triangles": 281730
+    },
     "fig-roosevelt-camp": {
       "file": "fig-roosevelt-camp.glb",
       "triangles": 1164,
@@ -997,6 +1009,18 @@
       "bytes": 41088,
       "raw_triangles": 285345
     },
+    "pot-jar-open": {
+      "file": "pot-jar-open.glb",
+      "triangles": 1140,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45848,
+      "raw_triangles": 295455
+    },
     "pot-jar-plain": {
       "file": "pot-jar-plain.glb",
       "triangles": 1032,
@@ -1104,6 +1128,18 @@
       "colours": 16,
       "bytes": 43320,
       "raw_triangles": 286092
+    },
+    "pot-plate-painted": {
+      "file": "pot-plate-painted.glb",
+      "triangles": 1190,
+      "vertices": 622,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 50480,
+      "raw_triangles": 284145
     },
     "pot-still-six": {
       "file": "pot-still-six.glb",

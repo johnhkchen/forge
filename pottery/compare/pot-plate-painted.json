@@ -1,0 +1,40 @@
+{
+ "piece": "pot-plate-painted",
+ "size_m": 0.9,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 54.51,
+   "speckle_pct": 22.03,
+   "edge_step": 11.3,
+   "edge_share_pct": 11.19,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.422,
+   "triangles": 284145
+  },
+  "visit": {
+   "from_raw": 4.93,
+   "from_picture": 54.89,
+   "speckle_pct": 20.09,
+   "edge_step": 11.9,
+   "edge_share_pct": 11.67,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.416,
+   "triangles": 1190,
+   "colours": 16,
+   "bytes": 66848
+  },
+  "plan": {
+   "from_raw": 5.71,
+   "from_picture": 55.15,
+   "speckle_pct": 16.52,
+   "edge_step": 12.7,
+   "edge_share_pct": 10.83,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.416,
+   "triangles": 1190,
+   "colours": 16,
+   "bytes": 50480
+  }
+ }
+}
