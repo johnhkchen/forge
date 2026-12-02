@@ -1,0 +1,40 @@
+{
+ "piece": "studio-kiln",
+ "size_m": 2.5,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 30.51,
+   "speckle_pct": 0.27,
+   "edge_step": 8.1,
+   "edge_share_pct": 1.13,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.774,
+   "triangles": 276003
+  },
+  "visit": {
+   "from_raw": 2.44,
+   "from_picture": 30.54,
+   "speckle_pct": 0.09,
+   "edge_step": 8.5,
+   "edge_share_pct": 1.44,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.773,
+   "triangles": 1128,
+   "colours": 16,
+   "bytes": 46536
+  },
+  "plan": {
+   "from_raw": 2.74,
+   "from_picture": 30.47,
+   "speckle_pct": 0.15,
+   "edge_step": 8.3,
+   "edge_share_pct": 1.91,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.773,
+   "triangles": 1128,
+   "colours": 15,
+   "bytes": 37472
+  }
+ }
+}

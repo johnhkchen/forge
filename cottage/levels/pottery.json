@@ -2527,35 +2527,35 @@
       "title": "Roosevelt in camp clothes",
       "variable": "costume seams: collar, cuffs, braces, belt and boot tops",
       "hypothesis": "Reads as him at Plan from colour blocks alone; at Visit the seams make each limb a separate piece, the joints a rig would need.",
-      "result": null
+      "result": "The seams survive where we expected: the braces, belt, cuffs and boot tops read close and at 32 px/m as lines that split him into pieces. But at 8 px/m he is brown mush, because khaki, brown and brown are too close. His spectacles are gone from both bakes (the raw still had them at 32 px/m). 2,000 triangles changes nothing that shows."
      },
      {
       "n": 21,
       "title": "Roosevelt in his singlet",
       "variable": "no seams: bare arms and legs",
       "hypothesis": "Bare limbs are one smooth tube from shoulder to wrist: they read at Plan as well as the camp clothes, but give a rig nowhere to bend that hides the join.",
-      "result": null
+      "result": "The surprise of the garden: he reads better than the camp-clothes one at every size, and best at 8 px/m (skin, a navy singlet and a green base as three clean blocks). Seams help a rig, but colour contrast decides whether a figure reads. The bare arms came through whole. 2,000 triangles changes nothing that shows."
      },
      {
       "n": 22,
       "title": "Santa (every rule at once)",
       "variable": "all six toon rules together",
       "hypothesis": "The reference: a rigid decorated coat, belt and cuffs as seams, mittens, legs hidden by the long coat, a bobble that could swing, a big head. Should be the clearest figure at every size.",
-      "result": null
+      "result": "The clearest figure, as expected: the red coat, white trim, black belt and bobble read close, at 32 px/m and even at 8 px/m (the belt is still a dark row of pixels). Every rule at once, in strong contrasting colours. 2,000 triangles makes the bobble a little crisper."
      },
      {
       "n": 23,
       "title": "The captain, as a Toby jug",
       "variable": "a big rigid head with a stamped face",
       "hypothesis": "The face is most of the piece, so it survives where a figure's face would not: eye patch and beard read at Plan.",
-      "result": null
+      "result": "The jug reads (tricorn rim, a fat handle that kept its hole), but the face does not: the eye patch shows close up, and at 32 px/m the face is lost among the dark navy and black, and at 8 px/m it is gone. A big head is not enough. The face needs to be the lightest thing on the piece."
      },
      {
       "n": 24,
       "title": "The ninja, as haniwa",
       "variable": "a face cut as holes, not painted",
       "hypothesis": "The eye slot is a real hole, so it is a shadow in every light and every view; but the clean-up may close it, where paint would have stayed.",
-      "result": null
+      "result": "TRELLIS made the eye slot a shallow recess, not a hole. At 1,200 triangles it is a ragged dent; at a character's 2,000 it is a dark gash at 32 px/m and the one black pixel of a face at 8. The only figure where the budget decides: a face made of shape needs triangles, a face made of paint does not."
      }
     ]
    }

@@ -1,0 +1,52 @@
+{
+ "piece": "fig-santa",
+ "size_m": 1.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 22.97,
+   "speckle_pct": 9.39,
+   "edge_step": 11.0,
+   "edge_share_pct": 6.26,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.892,
+   "triangles": 283987
+  },
+  "visit": {
+   "from_raw": 12.82,
+   "from_picture": 18.79,
+   "speckle_pct": 4.13,
+   "edge_step": 15.0,
+   "edge_share_pct": 4.55,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.898,
+   "triangles": 1144,
+   "colours": 16,
+   "bytes": 49756
+  },
+  "plan": {
+   "from_raw": 13.07,
+   "from_picture": 19.07,
+   "speckle_pct": 2.6,
+   "edge_step": 15.1,
+   "edge_share_pct": 4.6,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.898,
+   "triangles": 1144,
+   "colours": 14,
+   "bytes": 41404
+  },
+  "character": {
+   "from_raw": 10.18,
+   "from_picture": 17.36,
+   "speckle_pct": 4.51,
+   "edge_step": 13.1,
+   "edge_share_pct": 5.1,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.896,
+   "triangles": 1999,
+   "colours": 16,
+   "bytes": 94748
+  }
+ }
+}
