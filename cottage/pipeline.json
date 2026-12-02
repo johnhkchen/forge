@@ -29,6 +29,8 @@
   }
  },
  "pieces": {
+  "pot-jug-thick": {"shape": "lumps", "why": "the pottery: the even grid of quads closed the handle's hole into a lump; collapsed as it comes, the loop and its hole stay"},
+  "pot-jug-thin": {"shape": "lumps", "why": "the pottery: tried as the thick jug, to see whether the thin handle is lost in TRELLIS or in the clean-up"},
   "pot-vase-deep": {"voxels": 48, "why": "the pottery: with the usual skin the even grid of quads failed on the deep cuts and it fell back to 9,037 triangles in 15,695 scraps"},
   "fig-santa": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (120 scraps)"},
   "fig-toby-pirate": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (146 scraps)"},

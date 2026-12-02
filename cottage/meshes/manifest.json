@@ -1023,26 +1023,26 @@
     },
     "pot-jug-thick": {
       "file": "pot-jug-thick.glb",
-      "triangles": 1204,
-      "vertices": 602,
+      "triangles": 1200,
+      "vertices": 600,
       "picture": [
         128,
         128
       ],
       "colours": 16,
-      "bytes": 43232,
+      "bytes": 43720,
       "raw_triangles": 286928
     },
     "pot-jug-thin": {
       "file": "pot-jug-thin.glb",
-      "triangles": 1214,
-      "vertices": 609,
+      "triangles": 1200,
+      "vertices": 600,
       "picture": [
         128,
         128
       ],
       "colours": 16,
-      "bytes": 40420,
+      "bytes": 43780,
       "raw_triangles": 276979
     },
     "pot-tea-tray": {
