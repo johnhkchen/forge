@@ -1,0 +1,40 @@
+{
+ "piece": "pot-urn-low",
+ "size_m": 0.75,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 11.51,
+   "speckle_pct": 3.0,
+   "edge_step": 7.9,
+   "edge_share_pct": 0.27,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.952,
+   "triangles": 289415
+  },
+  "visit": {
+   "from_raw": 7.98,
+   "from_picture": 6.89,
+   "speckle_pct": 2.05,
+   "edge_step": 8.2,
+   "edge_share_pct": 0.68,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.941,
+   "triangles": 1174,
+   "colours": 14,
+   "bytes": 47452
+  },
+  "plan": {
+   "from_raw": 7.52,
+   "from_picture": 7.11,
+   "speckle_pct": 2.93,
+   "edge_step": 8.1,
+   "edge_share_pct": 0.96,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.941,
+   "triangles": 1174,
+   "colours": 16,
+   "bytes": 41344
+  }
+ }
+}

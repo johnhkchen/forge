@@ -666,8 +666,8 @@
   "pot-jar-sgraffito": {
    "name": "13. Fine sgraffito",
    "group": "Pottery",
-   "w": 0.55,
-   "d": 0.55,
+   "w": 0.478,
+   "d": 0.479,
    "h": 0.6,
    "price": 30,
    "vis": 0.5,
@@ -1066,9 +1066,9 @@
   "fig-roosevelt-camp-v2": {
    "name": "25. Roosevelt in camp clothes, in contrast",
    "group": "Pottery",
-   "w": 0.7,
-   "d": 0.55,
-   "h": 1.6,
+   "w": 0.95,
+   "d": 0.809,
+   "h": 1.451,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1138,9 +1138,9 @@
   "pot-urn-two": {
    "name": "27. Two blocks",
    "group": "Pottery",
-   "w": 0.6,
+   "w": 0.598,
    "d": 0.6,
-   "h": 0.75,
+   "h": 0.545,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1170,9 +1170,9 @@
   "pot-urn-three": {
    "name": "28. Three blocks",
    "group": "Pottery",
-   "w": 0.6,
+   "w": 0.599,
    "d": 0.6,
-   "h": 0.75,
+   "h": 0.596,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1203,8 +1203,8 @@
    "name": "29. Three close colours",
    "group": "Pottery",
    "w": 0.6,
-   "d": 0.6,
-   "h": 0.75,
+   "d": 0.598,
+   "h": 0.564,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1234,9 +1234,9 @@
   "pot-jar-scales": {
    "name": "30. The lizardkin's scales",
    "group": "Pottery",
-   "w": 0.55,
-   "d": 0.55,
-   "h": 0.8,
+   "w": 0.598,
+   "d": 0.6,
+   "h": 0.797,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1274,8 +1274,8 @@
   "pot-gourd-painted": {
    "name": "31. A painted gourd",
    "group": "Pottery",
-   "w": 0.5,
-   "d": 0.5,
+   "w": 0.481,
+   "d": 0.481,
    "h": 0.75,
    "price": 30,
    "vis": 0.5,
@@ -1310,8 +1310,8 @@
   "pot-mug-thin": {
    "name": "32. Thin handle, cleaned as lumps",
    "group": "Pottery",
-   "w": 0.45,
-   "d": 0.35,
+   "w": 0.373,
+   "d": 0.477,
    "h": 0.45,
    "price": 30,
    "vis": 0.5,
@@ -1330,8 +1330,8 @@
   "pot-mug-thin-quads": {
    "name": "33. The same mug, cleaned as quads",
    "group": "Pottery",
-   "w": 0.45,
-   "d": 0.35,
+   "w": 0.371,
+   "d": 0.387,
    "h": 0.45,
    "price": 30,
    "vis": 0.5,
@@ -1350,9 +1350,9 @@
   "pot-teapot": {
    "name": "34. A teapot with a real spout",
    "group": "Pottery",
-   "w": 0.7,
-   "d": 0.5,
-   "h": 0.5,
+   "w": 0.396,
+   "d": 0.6,
+   "h": 0.47,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1382,8 +1382,8 @@
   "pot-still-three": {
    "name": "35. Three things, 900 triangles",
    "group": "Pottery",
-   "w": 0.9,
-   "d": 0.7,
+   "w": 0.675,
+   "d": 0.631,
    "h": 0.55,
    "price": 30,
    "vis": 0.5,
@@ -1410,9 +1410,9 @@
   "pot-still-six": {
    "name": "36. Six things, 1,800 triangles",
    "group": "Pottery",
-   "w": 1.5,
-   "d": 0.8,
-   "h": 0.6,
+   "w": 1.6,
+   "d": 0.469,
+   "h": 0.512,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1438,8 +1438,8 @@
   "pot-jar-open": {
    "name": "37. The jar, lid off",
    "group": "Pottery",
-   "w": 0.7,
-   "d": 0.55,
+   "w": 0.812,
+   "d": 0.595,
    "h": 0.6,
    "price": 30,
    "vis": 0.5,
@@ -1470,9 +1470,9 @@
   "pot-plate-painted": {
    "name": "38. A painted plate, lying flat",
    "group": "Pottery",
-   "w": 0.9,
-   "d": 0.9,
-   "h": 0.12,
+   "w": 1.0,
+   "d": 0.935,
+   "h": 0.113,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -2647,7 +2647,7 @@
     "on": "shelf-board",
     "hangsOn": "N",
     "h": 1.4800000000000002,
-    "scale": 0.32,
+    "scale": 0.44,
     "room": "wing",
     "floor": 0
    },
@@ -2659,7 +2659,7 @@
     "on": "shelf-board",
     "hangsOn": "N",
     "h": 1.4800000000000002,
-    "scale": 0.32,
+    "scale": 0.4,
     "room": "wing",
     "floor": 0
    },
@@ -2683,7 +2683,7 @@
     "on": "shelf-board",
     "hangsOn": "N",
     "h": 1.4800000000000002,
-    "scale": 0.32,
+    "scale": 0.34,
     "room": "wing",
     "floor": 0
    },
@@ -3511,7 +3511,7 @@
       "title": "Fine sgraffito",
       "variable": "pattern scale: the same two colours as fine scratched lines",
       "hypothesis": "Goes to an even brown-green blur at both sizes. The same two colours as the big blocks, so only the scale changed.",
-      "result": "Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back (\"got 21 of 22 chunks\"), so this is a delivery glitch, not a verdict. A retry is one job."
+      "result": "The retry came back, and the hypothesis holds: TRELLIS kept a faint all-over pattern, and both bakes are a plain grey-green jar. Only the average of the two colours survives. (Round one's failure was a delivery glitch, as thought.)"
      }
     ]
    },
@@ -3544,7 +3544,7 @@
       "title": "Glass",
       "variable": "transparency",
       "hypothesis": "Fails: TRELLIS makes the glass solid and paints in what it saw through it, or leaves holes. The rules paint glass opaque; this checks that rule.",
-      "result": "Not made: the TRELLIS job itself ended FAILED on the GPU (no error given), the only one of 26 that did. One try cannot tell a glass problem from a flaky worker; a retry is one job. Either way the rule stands: paint glass opaque."
+      "result": "Not made, twice: both TRELLIS jobs ended FAILED on the GPU, the only piece of 41 to fail twice. On a white ground, a clear bottle is nearly nothing to the worker's background cut-out, so this is now a firm result: don't ask TRELLIS for glass. A third try on a grey ground (drawn, free) would tell whether the ground or the glass is to blame."
      },
      {
       "n": 18,
@@ -3615,14 +3615,14 @@
       "title": "Roosevelt in camp clothes, in contrast",
       "variable": "rule 3: each costume part its own value (the same seams)",
       "hypothesis": "Reads at 8 px/m where the first one was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks. The seams still split him into pieces at 32 px/m.",
-      "result": null
+      "result": "Rule 3 confirmed: with a pale shirt, dark navy braces and trousers and black boots, he reads at 8 px/m as a light top over a dark bottom, where the khaki-and-brown original (#20) is mush. The seams read at 32 px/m as before. The spectacles are lost again, as rule 4 predicts for small dark features."
      },
      {
       "n": 26,
       "title": "The captain's Toby jug, with a light face",
       "variable": "rule 4: the face the palest thing on the piece",
       "hypothesis": "The face reads at 32 px/m and is a pale patch at 8, where the first jug's face was lost in the navy.",
-      "result": null
+      "result": "Not made: the TRELLIS job failed on the GPU (\"ended FAILED\"). The first Toby jug, with a normal face, came through; this one's near-white face is the change. With the glass and the plate, it points at the picture's pale parts being cut away with the white background. A retry on a grey ground would tell."
      }
     ]
    },
@@ -3634,35 +3634,35 @@
       "title": "Two blocks",
       "variable": "rule 2: two colours, strongly apart",
       "hypothesis": "Reads at 8 px/m as two blocks, black over white: the best a pot can do at the whole-place size.",
-      "result": null
+      "result": "Survives, with a twist: from 30 degrees up the top is most of what you see, and the black top and dark open mouth take nearly the whole picture at 8 px/m, the white foot only a row of grey pixels. The bake also greyed the white. The clean-up nicked the rim."
      },
      {
       "n": 28,
       "title": "Three blocks",
       "variable": "rule 2: three colours, strongly apart",
       "hypothesis": "Reads at 8 px/m as three bands, one pixel row or two each: three is the most the whole-place size holds.",
-      "result": null
+      "result": "The best of the row: red, cream and black read as three clean bands at 32 px/m and are still three rows of pixels at 8. Rule 2 confirmed: three strongly different colours is what the whole-place size holds."
      },
      {
       "n": 29,
       "title": "Three close colours",
       "variable": "rule 2's other half: three bands close in value",
       "hypothesis": "The control: the same three bands in three browns go to one brown at 8 px/m, as the first camp Roosevelt did.",
-      "result": null
+      "result": "As expected: the three browns are one brown at 8 px/m, and barely two at 32. Contrast, not the number of colours, is what reads."
      },
      {
       "n": 30,
       "title": "The lizardkin's scales",
       "variable": "rule 2 as a pattern: big repeated scales in two greens",
       "hypothesis": "Scales the size of a palm (about eight round the jar) read at 32 px/m as a pattern and at 8 px/m as a dark-and-light green blur; smaller scales would be speckle.",
-      "result": null
+      "result": "Reads as a pattern at 32 px/m (dark scales on light), and as a green jar with a dark band at 8. The light green came out yellower. (The even grid of quads failed; the fallback is fine at 1,198 triangles.)"
      },
      {
       "n": 31,
       "title": "A painted gourd",
       "variable": "rule 1 on a new shape: paint on a narrow, double-curved form",
       "hypothesis": "The painted spiral survives as it did on the vase, at every size; the gourd's waist survives as outline.",
-      "result": null
+      "result": "Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline."
      }
     ]
    },
@@ -3674,21 +3674,21 @@
       "title": "Thin handle, cleaned as lumps",
       "variable": "rule 6: the clean-up, one mesh cleaned two ways (this one: lumps)",
       "hypothesis": "The handle survives close up, a one-pixel line at 32 px/m, as the thin jug's did.",
-      "result": null
+      "result": "Rule 6 confirmed: from the same raw mesh as #33, the lumps clean-up keeps the thin handle as a small loop close up, and a column of dark pixels at 32 px/m. At 8 px/m both mugs are the same blue block."
      },
      {
       "n": 33,
       "title": "The same mug, cleaned as quads",
       "variable": "rule 6: the same mesh as the one beside it, cleaned the default way",
       "hypothesis": "The handle is gone: the even grid of quads erases it. No new job: it is the lumps mug's raw mesh, cleaned again.",
-      "result": null
+      "result": "Rule 6 confirmed: the same raw mesh cleaned the default way has no handle at all, and the rim is nicked. Side by side with #32, the clean-up is the only difference."
      },
      {
       "n": 34,
       "title": "A teapot with a real spout",
       "variable": "rule 6 on spout and handle together",
       "hypothesis": "Cleaned as lumps, the curved spout and the handle both survive close up; at 32 px/m the spout is a two-pixel nub.",
-      "result": null
+      "result": "Cleaned as lumps, the handle keeps its loop and the spout is a short nub close up; at 32 px/m the handle reads and the spout is a pixel or two. At 8 px/m only the pale lid on the blue reads, which is rule 7 again: the top carries it."
      }
     ]
    },
@@ -3700,14 +3700,14 @@
       "title": "Three things, 900 triangles",
       "variable": "rule 9 at its budget: 3 things at 300 triangles each",
       "hypothesis": "Reads as a jug, a bowl and a cup, close and at 32 px/m.",
-      "result": null
+      "result": "Rule 9 confirmed: at 900 triangles the jug, the bowl, the cup and the board all read, close and at 32 px/m, in one mesh. At 8 px/m a mustard top over pale and green."
      },
      {
       "n": 36,
       "title": "Six things, 1,800 triangles",
       "variable": "rule 9 at its budget: 6 things at 300 triangles each",
       "hypothesis": "Reads like the tea set did at 2,000: each of the six pots its own lump, the thin board lost.",
-      "result": null
+      "result": "Rule 9 revised. At its 1,800 budget the tea set's recipe (lumps) shredded it, and so did 3,600. The cups and bowl are hollow and thin-walled, and the coarse skin (voxels 48) that closes them keeps all six at 1,800, as a row of lumps in the right colours; at 8 px/m a striped bar. TRELLIS left out the board. The budget is not the whole rule: thin walls need the coarse skin."
      }
     ]
    },
@@ -3719,14 +3719,14 @@
       "title": "The jar, lid off",
       "variable": "rule 7: an open mouth seen from above (the lid beside it)",
       "hypothesis": "The dark inside reads from above as a hole at 32 px/m, which the closed jar never shows; the lid beside it reads as a second lump.",
-      "result": null
+      "result": "Rule 7 confirmed: the open mouth's blue inside reads close, as a dark blue patch at 32 px/m, and is still the one blue pixel at 8 px/m. The lid beside it reads as a second lump."
      },
      {
       "n": 38,
       "title": "A painted plate, lying flat",
       "variable": "rule 7 on the flattest shape there is: all top",
       "hypothesis": "The painted bird reads from above at 32 px/m as well as the bowl's blue did; the thin rim comes out as a slab.",
-      "result": null
+      "result": "The surprise of round two: TRELLIS kept the painted bird as a flat cut-out and left out the whole cream plate. The plate is pale and thin on a white ground, and the worker cuts each picture out of its background before TRELLIS sees it. The bird itself reads at every size (rule 7 holds for what is left). Pale parts on a white ground are at risk: draw them on grey."
      }
     ]
    }

@@ -1,0 +1,40 @@
+{
+ "piece": "pot-gourd-painted",
+ "size_m": 0.75,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 47.77,
+   "speckle_pct": 6.0,
+   "edge_step": 8.4,
+   "edge_share_pct": 1.69,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.965,
+   "triangles": 278742
+  },
+  "visit": {
+   "from_raw": 33.37,
+   "from_picture": 21.17,
+   "speckle_pct": 7.2,
+   "edge_step": 12.6,
+   "edge_share_pct": 5.44,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.955,
+   "triangles": 1330,
+   "colours": 16,
+   "bytes": 58036
+  },
+  "plan": {
+   "from_raw": 33.92,
+   "from_picture": 21.25,
+   "speckle_pct": 4.4,
+   "edge_step": 14.4,
+   "edge_share_pct": 4.59,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.955,
+   "triangles": 1330,
+   "colours": 16,
+   "bytes": 46616
+  }
+ }
+}

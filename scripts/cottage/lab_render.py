@@ -93,6 +93,9 @@ picture_dir = (math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e
 # the source picture, cropped to the thing and squared, as the flat renders are
 src = read(picture_path)
 white = src[:, :, :3].min(-1) > 0.93
+corner = np.median(np.stack([src[0, 0, :3], src[0, -1, :3], src[-1, 0, :3], src[-1, -1, :3]]), 0)
+if corner.min() <= 0.93:   # a picture on a plain grey or coloured ground (as clean.py reads it)
+    white = np.abs(src[:, :, :3] - corner).max(-1) < 0.06
 ground = np.zeros_like(white)
 ground[0, :], ground[-1, :], ground[:, 0], ground[:, -1] = white[0, :], white[-1, :], white[:, 0], white[:, -1]
 for _ in range(4000):

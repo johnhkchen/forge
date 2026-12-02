@@ -409,6 +409,18 @@
       "bytes": 49032,
       "raw_triangles": 286414
     },
+    "fig-roosevelt-camp-v2": {
+      "file": "fig-roosevelt-camp-v2.glb",
+      "triangles": 1206,
+      "vertices": 603,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46148,
+      "raw_triangles": 281730
+    },
     "fig-roosevelt-camp": {
       "file": "fig-roosevelt-camp.glb",
       "triangles": 1164,
@@ -937,6 +949,18 @@
       "bytes": 38292,
       "raw_triangles": 290946
     },
+    "pot-gourd-painted": {
+      "file": "pot-gourd-painted.glb",
+      "triangles": 1330,
+      "vertices": 667,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46616,
+      "raw_triangles": 278742
+    },
     "pot-jar-blocks": {
       "file": "pot-jar-blocks.glb",
       "triangles": 1134,
@@ -985,6 +1009,18 @@
       "bytes": 41088,
       "raw_triangles": 285345
     },
+    "pot-jar-open": {
+      "file": "pot-jar-open.glb",
+      "triangles": 1140,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45848,
+      "raw_triangles": 295455
+    },
     "pot-jar-plain": {
       "file": "pot-jar-plain.glb",
       "triangles": 1032,
@@ -996,6 +1032,30 @@
       "colours": 14,
       "bytes": 36788,
       "raw_triangles": 281662
+    },
+    "pot-jar-scales": {
+      "file": "pot-jar-scales.glb",
+      "triangles": 1198,
+      "vertices": 606,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 48792,
+      "raw_triangles": 290379
+    },
+    "pot-jar-sgraffito": {
+      "file": "pot-jar-sgraffito.glb",
+      "triangles": 1198,
+      "vertices": 601,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 49332,
+      "raw_triangles": 298929
     },
     "pot-jar-speckle": {
       "file": "pot-jar-speckle.glb",
@@ -1045,6 +1105,66 @@
       "bytes": 43780,
       "raw_triangles": 276979
     },
+    "pot-mug-thin-quads": {
+      "file": "pot-mug-thin-quads.glb",
+      "triangles": 1028,
+      "vertices": 516,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 34840,
+      "raw_triangles": 286092
+    },
+    "pot-mug-thin": {
+      "file": "pot-mug-thin.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43320,
+      "raw_triangles": 286092
+    },
+    "pot-plate-painted": {
+      "file": "pot-plate-painted.glb",
+      "triangles": 1190,
+      "vertices": 622,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 50480,
+      "raw_triangles": 284145
+    },
+    "pot-still-six": {
+      "file": "pot-still-six.glb",
+      "triangles": 1799,
+      "vertices": 876,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 73820,
+      "raw_triangles": 279340
+    },
+    "pot-still-three": {
+      "file": "pot-still-three.glb",
+      "triangles": 900,
+      "vertices": 448,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 42300,
+      "raw_triangles": 290888
+    },
     "pot-tea-tray": {
       "file": "pot-tea-tray.glb",
       "triangles": 2015,
@@ -1056,6 +1176,54 @@
       "colours": 16,
       "bytes": 163936,
       "raw_triangles": 298302
+    },
+    "pot-teapot": {
+      "file": "pot-teapot.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 45740,
+      "raw_triangles": 297262
+    },
+    "pot-urn-low": {
+      "file": "pot-urn-low.glb",
+      "triangles": 1174,
+      "vertices": 589,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41344,
+      "raw_triangles": 289415
+    },
+    "pot-urn-three": {
+      "file": "pot-urn-three.glb",
+      "triangles": 1248,
+      "vertices": 626,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 41396,
+      "raw_triangles": 282095
+    },
+    "pot-urn-two": {
+      "file": "pot-urn-two.glb",
+      "triangles": 1362,
+      "vertices": 683,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 42920,
+      "raw_triangles": 293592
     },
     "pot-vase-carved-painted": {
       "file": "pot-vase-carved-painted.glb",

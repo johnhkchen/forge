@@ -1,0 +1,40 @@
+{
+ "piece": "pot-urn-two",
+ "size_m": 0.75,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 12.29,
+   "speckle_pct": 0.0,
+   "edge_step": 11.3,
+   "edge_share_pct": 0.37,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.964,
+   "triangles": 293592
+  },
+  "visit": {
+   "from_raw": 3.81,
+   "from_picture": 8.31,
+   "speckle_pct": 0.0,
+   "edge_step": 13.4,
+   "edge_share_pct": 0.43,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.966,
+   "triangles": 1362,
+   "colours": 14,
+   "bytes": 50060
+  },
+  "plan": {
+   "from_raw": 3.87,
+   "from_picture": 8.39,
+   "speckle_pct": 0.0,
+   "edge_step": 13.5,
+   "edge_share_pct": 0.41,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.966,
+   "triangles": 1362,
+   "colours": 13,
+   "bytes": 42920
+  }
+ }
+}

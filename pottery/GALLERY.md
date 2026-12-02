@@ -75,7 +75,7 @@ The middle row. The same lidded ginger jar in pale celadon each time, 0.6 m tall
 | 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes. |
 | 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar. |
 | 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay. |
-| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22 chunks"), so this is a delivery glitch, not a verdict. A retry is one job. |
+| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | The retry came back, and the hypothesis holds: TRELLIS kept a faint all-over pattern, and both bakes are a plain grey-green jar. Only the average of the two colours survives. (Round one's failure was a delivery glitch, as thought.) |
 
 ### Thin, hollow, clear and written
 
@@ -86,7 +86,7 @@ The front row, lower, so the camera sees over it. The bowl stands on a low, wide
 | 14 | Thick handle | a handle a fifth of the jug's height | A real loop with a hole through it | TRELLIS kept the loop and its hole; the default clean-up (the even grid of quads) closed it into a lump. With the "lumps" clean-up the loop and its hole stay at both sizes: a dark pixel or two of hole at 32 px/m, a one-pixel bump at 8. |
 | 15 | Thin handle | a handle a twentieth of the height | Fails: the skin closes the hole into a fin, or loses the handle | Better than expected. TRELLIS kept the thin loop too, and the quad grid erased it, but with the "lumps" clean-up it survives close up. At 32 px/m it is a one-pixel line; at 8 px/m one pixel. Thin parts are lost in the clean-up, not in TRELLIS. |
 | 16 | Open bowl, painted inside | an inside, seen only from above | The inside is the bowl's face from this camera. TRELLIS keeps the hollow; a coarse skin may fill it | The hollow survives, and from this camera the inside is the face of the bowl: the blue reads as a band at 32 px/m and is still a blue stripe at 8. But TRELLIS broke the fish into scraps, so it is "blue inside", not "a fish". |
-| 17 | Glass | see-through | Fails: made solid with what was seen through it painted on, or full of holes. Checks the rule that paints glass opaque | Not made: the TRELLIS job itself ended FAILED on the GPU (no error given), the only one of 26 that did. One try cannot tell a glass problem from a flaky worker; a retry is one job. Either way the rule stands: paint glass opaque. |
+| 17 | Glass | see-through | Fails: made solid with what was seen through it painted on, or full of holes. Checks the rule that paints glass opaque | Not made, twice: both TRELLIS jobs ended FAILED on the GPU, the only piece of 41 to fail twice. On a white ground, a clear bottle is nearly nothing to the worker's background cut-out, so this is now a firm result: don't ask TRELLIS for glass. A third try on a grey ground (drawn, free) would tell whether the ground or the glass is to blame. |
 | 18 | Lettering | a word (TEA) in big letters | Fails at Plan (two or three pixels a letter); wobbly marks at Visit. Big letters are the kindest case | Fails, as expected, and already in TRELLIS: the big crisp TEA came out of it as scrambled blue glyphs. The bakes keep blue marks close up, dark dashes at 32 px/m, one blue pixel at 8. Even the kindest lettering does not survive. |
 
 ### The fused still life
@@ -271,6 +271,33 @@ From the 24 sheets. Each rule names the exhibits that show it.
 11. **When the quad grid fails, the coarser skin is the first fix.** 5 of 26 needed it, the same lesson as the
     campground's. (1, 22, 23, the wheel)
 
+### What round two did to the rules
+
+Tested in the second wing (25–38) and on the retries.
+
+| Rule | Verdict | The evidence |
+|---|---|---|
+| 1. Paint, don't carve | **Confirmed** on a new shape | The gourd's spiral reads close, at 32 px/m and as stripes at 8 (31). The plate's painted bird is the one thing TRELLIS kept (38) |
+| 2. Two or three strongly different blocks | **Confirmed, and sharpened** | Red, cream and black are three rows of pixels at 8 px/m (28); three browns are one brown (29). New: **from 30° above, the top colour takes most of the picture**; the two-block urn reads almost all black at 8 (27). Put the colour you want seen on top. Big palm-sized scales read as pattern at 32 (30) |
+| 3. Contrast beats seams | **Confirmed** | The camp Roosevelt redrawn pale-over-dark reads at 8 px/m where the khaki one is mush (25 against 20) |
+| 4. The face the lightest thing | **Untested**: the job failed | The near-white-faced Toby jug failed on the GPU (26), probably at the white-ground cut-out (rule 12). A grey-ground retry is drawn |
+| 5. Fine marks go | **Confirmed** | The sgraffito jar came back on the retry: TRELLIS kept a faint pattern, and both bakes are plain (13) |
+| 6. Thin parts are lost in the clean-up | **Confirmed directly** | One mug mesh cleaned two ways: lumps keeps the handle, quads erases it (32 against 33). The teapot keeps its handle and a spout nub with lumps (34) |
+| 7. Tops and insides are the face | **Confirmed** | The open jar's blue inside is the one blue pixel at 8 px/m (37). The teapot reads at 8 only by its pale lid (34) |
+| 9. About 300 triangles a thing | **Revised** | Three chunky things read at 900 (35). Six thin-walled things shredded at 1,800 and at 3,600 with lumps, and came through at 1,800 with the coarse skin (36). Budget and skin go together: **hollow, thin-walled things need the coarse skin, whatever the budget** |
+| 11. The coarse skin first | **Confirmed, and wider** | It also rescued the six-piece still life (36) |
+
+**New rules from round two:**
+
+12. **Don't draw pale parts on white.** The TRELLIS worker cuts the picture out of its background first. A clear
+    bottle (failed twice), a near-white face (failed) and a cream plate (cut away; only the bird stayed) were all pale
+    on a pure-white ground. Draw anything pale or clear on a plain grey ground; the clean-up now reads either. (17, 26,
+    38; the grey retry will confirm or break it)
+13. **Glass: don't ask.** Twice failed outright. Paint glass opaque, as the cottage's rules always said. (17)
+14. **Open mouths get nicked.** The clean-up chews the rim of most open vessels (the urns, the medium vase, the quads mug,
+    the jugs): a notch or a ragged lip. It reads as handmade close up and is invisible at play sizes. A fat rolled lip
+    suffers least. (2, 27–29, 33)
+
 ## Before and after, in one line each
 
 Hypotheses that held: Plan keeps only outline and 2–3 blocks; speckle turns to mush; lettering fails; glass broke the
@@ -327,40 +354,40 @@ The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two wer
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 25 | Roosevelt in camp clothes, in contrast | 3: each costume part its own value (the same seams) | Reads at 8 px/m where #20 was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks | to come |
-| 26 | The captain's Toby jug, with a light face | 4: the face the palest thing on the piece | The face reads at 32 px/m and is a pale patch at 8, where #23's was lost in the navy | to come |
+| 25 | Roosevelt in camp clothes, in contrast | 3: each costume part its own value (the same seams) | Reads at 8 px/m where #20 was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks | Rule 3 confirmed: with a pale shirt, dark navy braces and trousers and black boots, he reads at 8 px/m as a light top over a dark bottom, where the khaki-and-brown original (#20) is mush. The seams read at 32 px/m as before. The spectacles are lost again, as rule 4 predicts for small dark features. |
+| 26 | The captain's Toby jug, with a light face | 4: the face the palest thing on the piece | The face reads at 32 px/m and is a pale patch at 8, where #23's was lost in the navy | Not made: the TRELLIS job failed on the GPU ("ended FAILED"). The first Toby jug, with a normal face, came through; this one's near-white face is the change. With the glass and the plate, it points at the picture's pale parts being cut away with the white background. A retry on a grey ground would tell. |
 
 #### Colour blocks at the whole-place size, and paint on new shapes
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 27 | Two blocks | 2: two colours, strongly apart | Black over white reads at 8 px/m: the best a pot can do there | to come |
-| 28 | Three blocks | 2: three colours, strongly apart | Three bands at 8 px/m, a row or two of pixels each: three is the most that size holds | to come |
-| 29 | Three close colours | 2's other half: three bands close in value | The control: one brown at 8 px/m, as #20 was | to come |
-| 30 | The lizardkin's scales | 2 as a pattern: palm-sized scales in two greens | A pattern at 32 px/m, a green blur at 8; smaller scales would be speckle | to come |
-| 31 | A painted gourd | 1 on a new shape: a narrow, double-curved form | The spiral survives as the vase's paint did; the waist survives as outline | to come |
+| 27 | Two blocks | 2: two colours, strongly apart | Black over white reads at 8 px/m: the best a pot can do there | Survives, with a twist: from 30 degrees up the top is most of what you see, and the black top and dark open mouth take nearly the whole picture at 8 px/m, the white foot only a row of grey pixels. The bake also greyed the white. The clean-up nicked the rim. |
+| 28 | Three blocks | 2: three colours, strongly apart | Three bands at 8 px/m, a row or two of pixels each: three is the most that size holds | The best of the row: red, cream and black read as three clean bands at 32 px/m and are still three rows of pixels at 8. Rule 2 confirmed: three strongly different colours is what the whole-place size holds. |
+| 29 | Three close colours | 2's other half: three bands close in value | The control: one brown at 8 px/m, as #20 was | As expected: the three browns are one brown at 8 px/m, and barely two at 32. Contrast, not the number of colours, is what reads. |
+| 30 | The lizardkin's scales | 2 as a pattern: palm-sized scales in two greens | A pattern at 32 px/m, a green blur at 8; smaller scales would be speckle | Reads as a pattern at 32 px/m (dark scales on light), and as a green jar with a dark band at 8. The light green came out yellower. (The even grid of quads failed; the fallback is fine at 1,198 triangles.) |
+| 31 | A painted gourd | 1 on a new shape: a narrow, double-curved form | The spiral survives as the vase's paint did; the waist survives as outline | Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline. |
 
 #### Lumps against quads, and a teapot
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 32 | Thin handle, cleaned as lumps | 6: one mesh cleaned two ways (this one: lumps) | The handle survives close up, a one-pixel line at 32 px/m | to come |
-| 33 | The same mug, cleaned as quads | 6: the same raw mesh, cleaned the default way | The handle is gone. No job of its own | to come |
-| 34 | A teapot with a real spout | 6 on spout and handle together | Cleaned as lumps, both survive close up; the spout a two-pixel nub at 32 px/m | to come |
+| 32 | Thin handle, cleaned as lumps | 6: one mesh cleaned two ways (this one: lumps) | The handle survives close up, a one-pixel line at 32 px/m | Rule 6 confirmed: from the same raw mesh as #33, the lumps clean-up keeps the thin handle as a small loop close up, and a column of dark pixels at 32 px/m. At 8 px/m both mugs are the same blue block. |
+| 33 | The same mug, cleaned as quads | 6: the same raw mesh, cleaned the default way | The handle is gone. No job of its own | Rule 6 confirmed: the same raw mesh cleaned the default way has no handle at all, and the rim is nicked. Side by side with #32, the clean-up is the only difference. |
+| 34 | A teapot with a real spout | 6 on spout and handle together | Cleaned as lumps, both survive close up; the spout a two-pixel nub at 32 px/m | Cleaned as lumps, the handle keeps its loop and the spout is a short nub close up; at 32 px/m the handle reads and the spout is a pixel or two. At 8 px/m only the pale lid on the blue reads, which is rule 7 again: the top carries it. |
 
 #### Still lifes at 300 triangles a thing
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 35 | Three things, 900 triangles | 9 at its budget: 3 things | Reads as a jug, a bowl and a cup, close and at 32 px/m | to come |
-| 36 | Six things, 1,800 triangles | 9 at its budget: 6 things | Reads as the tea set did at 2,000: each pot its own lump, the thin board lost | to come |
+| 35 | Three things, 900 triangles | 9 at its budget: 3 things | Reads as a jug, a bowl and a cup, close and at 32 px/m | Rule 9 confirmed: at 900 triangles the jug, the bowl, the cup and the board all read, close and at 32 px/m, in one mesh. At 8 px/m a mustard top over pale and green. |
+| 36 | Six things, 1,800 triangles | 9 at its budget: 6 things | Reads as the tea set did at 2,000: each pot its own lump, the thin board lost | Rule 9 revised. At its 1,800 budget the tea set's recipe (lumps) shredded it, and so did 3,600. The cups and bowl are hollow and thin-walled, and the coarse skin (voxels 48) that closes them keeps all six at 1,800, as a row of lumps in the right colours; at 8 px/m a striped bar. TRELLIS left out the board. The budget is not the whole rule: thin walls need the coarse skin. |
 
 #### Insides and tops
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 37 | The jar, lid off | 7: an open mouth seen from above, the lid beside it | The blue inside reads as a hole at 32 px/m; the lid as a second lump | to come |
-| 38 | A painted plate, lying flat | 7 on the flattest shape: all top | The bird reads from above at 32 px/m, as the bowl's blue did; the thin rim comes out as a slab | to come |
+| 37 | The jar, lid off | 7: an open mouth seen from above, the lid beside it | The blue inside reads as a hole at 32 px/m; the lid as a second lump | Rule 7 confirmed: the open mouth's blue inside reads close, as a dark blue patch at 32 px/m, and is still the one blue pixel at 8 px/m. The lid beside it reads as a second lump. |
+| 38 | A painted plate, lying flat | 7 on the flattest shape: all top | The bird reads from above at 32 px/m, as the bowl's blue did; the thin rim comes out as a slab | The surprise of round two: TRELLIS kept the painted bird as a flat cut-out and left out the whole cream plate. The plate is pale and thin on a white ground, and the worker cuts each picture out of its background before TRELLIS sees it. The bird itself reads at every size (rule 7 holds for what is left). Pale parts on a white ground are at risk: draw them on grey. |
 
 **The retries:** #13, the sgraffito jar (lost in delivery), and #17, the glass bottle (the job failed on the GPU),
 with their round-one labels.
@@ -374,36 +401,59 @@ with their round-one labels.
 
 Everything else uses the defaults first, as round one did.
 
-### The paid step (not run)
+### The paid step, done (2026-12-01)
 
-- **15 jobs:** 13 first tries (the 14 exhibits less #33, which has no job of its own) and the 2 retries.
-- **Price:** `meshes.py plan` says about 27 minutes of an RTX 4090, **about $0.51**. Round one actually averaged
-  95 seconds a job, which would make it about $0.44.
-- **The cap:** `scripts/cottage/meshes.py` goes from 149 to **162** (147 used, plus these 15).
+**What ran.** The director ran the 15 jobs: the 13 first tries and the 2 retries (jobs 148 to 162 of the cap of 162).
+They took 1,863 seconds end to end, so at most about $0.58. **13 came back. 2 did not**, and both were GPU failures
+("ended FAILED: no error given"), not delivery glitches:
+
+- **#26, the Toby jug with a light face.** The first Toby jug, with an ordinary face, came through.
+- **#17, the glass bottle, for the second time.** It is the only piece of 41 that has failed twice.
+
+**Why, probably: the white ground.** The TRELLIS worker cuts each picture out of its background with BiRefNet before
+it makes a mesh (`worker/handler.py`). A clear bottle on white is almost nothing to cut out. A near-white face on white
+is a hole in the cut-out. The cream plate (#38) came back with the plate gone and only its painted bird left. All
+three are pale on a pure-white ground. Other white parts (Santa's beard, the white half of the two-block urn) came through
+because they are shaded and surrounded by colour.
+
+**A test of that, 3 jobs (not run).** The three were drawn again on a plain mid-grey ground (free;
+`pottery/exhibits.py`, `GREY`). The white-ground pictures and the bird-only plate's raw mesh are kept in
+`cottage/raw/.compare/white-ground/`. `scripts/cottage/clean.py` and `lab_render.py` now read the ground as the
+picture's corner colour, so a grey ground isn't taken for part of the pot; pictures on white behave exactly as before.
+
+- **Price:** about $0.15 (`meshes.py plan`).
+- **The cap:** 162 to **165**.
 
 The command, from this worktree:
 
 ```
 cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a7c7cd425924c8b12
-python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env fig-roosevelt-camp-v2 fig-toby-pirate-v2 pot-urn-two pot-urn-three pot-urn-low pot-jar-scales pot-gourd-painted pot-mug-thin pot-teapot pot-still-three pot-still-six pot-jar-open pot-plate-painted pot-jar-sgraffito pot-bottle-glass
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env fig-toby-pirate-v2 pot-bottle-glass pot-plate-painted
 ```
 
-### The budget
+**The clean-up.** Round one's rules were applied from the start: lumps for the mugs and the teapot, the still lifes at
+their budgets, and the defaults for everything else. One recipe had to change: the six-piece still life shredded with
+lumps at 1,800 triangles, and again at 3,600. The coarse skin (`voxels: 48`) keeps it at 1,800 (see rule 9 below).
+#33 is #32's raw mesh copied to `cottage/raw/pot-mug-thin-quads` and cleaned the default way.
 
-The page's own reading at phone size, with round one's meshes and round two's greyboxes:
+**The sheets:** `pottery/compare/<name>.jpg` for each piece, and round two on one page:
+**`pottery/compare/overview-2.jpg`**.
 
-| | Now | Phone limit |
-|---|---|---|
-| Memory | 11.2 MB | 70 MB |
-| Draws | 7 | 40 |
-| Triangles | 75,575 | 200,000 |
+### The budget, with round two's meshes
 
-The page says "Fits a mid- to low-range phone, without much to spare": the tightest margin is triangles, at 2.6 times.
-(About 7,000 of the new triangles are the wing's terracotta tile floor, which is what makes it read as an addition.)
+The page's own reading at phone size:
 
-With round two's meshes, a fair guess is about +21,000 triangles (13 meshes, the still lifes at their budgets, and
-five shelf copies), so about 96,000. That is half the limit. Dropping the two scale shelves' ten small copies would
-bring it back to about 85,000.
+| | Round one's meshes | With round two's | Phone limit |
+|---|---|---|---|
+| Memory | 11.2 MB | 13.5 MB (3.9 shapes, 4.3 pictures, 1.1 Roosevelt, 4.1 screen) | 70 MB |
+| Draws | 7 | 7 | 40 |
+| Triangles | 75,575 | 98,142 | 200,000 |
+| Pieces | | 80 meshes, 3 greyboxes (the Toby jug, the glass, the figure under Roosevelt) | |
+
+The page says "Fits a mid- to low-range phone, without much to spare". The tightest margin is triangles, at 2.0 times
+(the guess was 96,000). The ten small copies on the two scale shelves are about 11,000 of it. Dropping them would
+bring it to about 87,000: 2.3 times, still short of the 3 times the page calls comfortable. The director's call on the
+shelves is still open, so they stay.
 
 ## Canon
 
@@ -438,8 +488,8 @@ fine afternoon.
 
 ## Still open
 
-1. **Round two's spend:** 15 jobs, about $0.44 to $0.51, the cap to 162 (it includes the two retries and the
-   redrawn Roosevelt and Toby jug).
+1. **The grey-ground retry:** 3 jobs, about $0.15, the cap to 165 (the command is under the second wing's "The paid
+   step, done"). It tests rule 12, and gives rule 4 its test.
 2. **Where it stands in the one world:** a short walk from the settlement (canon), but it is not in the world view yet,
    and the level has no hazed neighbours until it is placed.
 3. **The scale shelves' ten small copies:** keep them (the triangle margin falls to about 2 times with round two's

@@ -1,0 +1,40 @@
+{
+ "piece": "pot-teapot",
+ "size_m": 0.7,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 19.82,
+   "speckle_pct": 3.69,
+   "edge_step": 10.0,
+   "edge_share_pct": 1.33,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.614,
+   "triangles": 297262
+  },
+  "visit": {
+   "from_raw": 1.83,
+   "from_picture": 19.63,
+   "speckle_pct": 2.28,
+   "edge_step": 12.1,
+   "edge_share_pct": 1.27,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.615,
+   "triangles": 1200,
+   "colours": 14,
+   "bytes": 58284
+  },
+  "plan": {
+   "from_raw": 1.9,
+   "from_picture": 19.58,
+   "speckle_pct": 2.74,
+   "edge_step": 11.5,
+   "edge_share_pct": 1.27,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.615,
+   "triangles": 1200,
+   "colours": 13,
+   "bytes": 45740
+  }
+ }
+}

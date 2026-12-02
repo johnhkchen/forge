@@ -2847,5 +2847,279 @@
       "decimation_target": 300000,
       "texture_size": 2048
     }
+  },
+  {
+    "name": "fig-roosevelt-camp-v2",
+    "queued": "2026-12-01T22:12:12",
+    "ok": true,
+    "wall_seconds": 220,
+    "job_id": "6e008d7d-4a9f-4340-9746-a96634f2bc8c-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10038740,
+    "seconds": {
+      "export": 14.3,
+      "generate": 40.2,
+      "load_at_boot": 141.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "fig-toby-pirate-v2",
+    "queued": "2026-12-01T22:15:52",
+    "ok": false,
+    "wall_seconds": 88,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job 97d93c7f-8d8a-4acd-9dec-146b0bb0b216-u1 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "pot-urn-two",
+    "queued": "2026-12-01T22:17:21",
+    "ok": true,
+    "wall_seconds": 384,
+    "job_id": "8be75430-ff18-4a77-b1fd-0600bcfc5b1a-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9574168,
+    "seconds": {
+      "export": 33.8,
+      "generate": 120.2,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-urn-three",
+    "queued": "2026-12-01T22:23:45",
+    "ok": true,
+    "wall_seconds": 168,
+    "job_id": "6044d1f3-dee2-4ac1-b6b4-b7a64e611321-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 8980500,
+    "seconds": {
+      "export": 66.2,
+      "generate": 90.4,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-urn-low",
+    "queued": "2026-12-01T22:26:32",
+    "ok": true,
+    "wall_seconds": 144,
+    "job_id": "8e0718f9-ec50-4349-ab73-6e6ff08f38f3-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9337476,
+    "seconds": {
+      "export": 29.2,
+      "generate": 103.4,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-jar-scales",
+    "queued": "2026-12-01T22:28:56",
+    "ok": true,
+    "wall_seconds": 72,
+    "job_id": "45ba157c-4406-43c2-adaf-7365f4575163-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10668168,
+    "seconds": {
+      "export": 22.9,
+      "generate": 37.2,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-gourd-painted",
+    "queued": "2026-12-01T22:30:08",
+    "ok": true,
+    "wall_seconds": 76,
+    "job_id": "6c38afa9-8b80-4509-8551-632bdf5453fa-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 8863640,
+    "seconds": {
+      "export": 20.1,
+      "generate": 44.0,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-mug-thin",
+    "queued": "2026-12-01T22:31:24",
+    "ok": true,
+    "wall_seconds": 104,
+    "job_id": "b2e99b40-3c4c-46f6-bf87-5049e24804eb-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 8950820,
+    "seconds": {
+      "export": 25.6,
+      "generate": 67.2,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-teapot",
+    "queued": "2026-12-01T22:33:08",
+    "ok": true,
+    "wall_seconds": 78,
+    "job_id": "6ba4774f-7ca3-4085-84f3-afd763341778-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10753060,
+    "seconds": {
+      "export": 41.0,
+      "generate": 26.0,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-still-three",
+    "queued": "2026-12-01T22:34:27",
+    "ok": true,
+    "wall_seconds": 93,
+    "job_id": "6efab3e7-a13b-470e-865c-7cb73c492150-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9397600,
+    "seconds": {
+      "export": 21.5,
+      "generate": 59.9,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-still-six",
+    "queued": "2026-12-01T22:35:59",
+    "ok": true,
+    "wall_seconds": 49,
+    "job_id": "4bbed23c-8b88-45f6-ae26-db1ed875090c-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9493796,
+    "seconds": {
+      "export": 16.1,
+      "generate": 18.8,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-jar-open",
+    "queued": "2026-12-01T22:36:48",
+    "ok": true,
+    "wall_seconds": 98,
+    "job_id": "3aeae60d-30ac-4a26-8378-459a0f2804f5-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10118004,
+    "seconds": {
+      "export": 25.5,
+      "generate": 61.0,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-plate-painted",
+    "queued": "2026-12-01T22:38:26",
+    "ok": true,
+    "wall_seconds": 95,
+    "job_id": "dce07c5a-3fed-4415-8bee-65a8f8aff3d5-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10826984,
+    "seconds": {
+      "export": 63.9,
+      "generate": 17.4,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-jar-sgraffito",
+    "queued": "2026-12-01T22:40:01",
+    "ok": true,
+    "wall_seconds": 73,
+    "job_id": "965da336-de74-4267-81f7-a9f9a3e3968b-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 11081212,
+    "seconds": {
+      "export": 24.9,
+      "generate": 32.9,
+      "load_at_boot": 203.9
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pot-bottle-glass",
+    "queued": "2026-12-01T22:41:14",
+    "ok": false,
+    "wall_seconds": 121,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job de43e008-c652-4914-9a31-3003d8444df6-u1 ended FAILED: no error given\"}\n"
   }
 ]
