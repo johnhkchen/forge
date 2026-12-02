@@ -738,12 +738,30 @@ cottage-check port="8065":
     node scripts/cottage/test_level.mjs showroom
     node scripts/cottage/test_level.mjs campground
     node scripts/cottage/test_level.mjs landscape-kit
+    node scripts/cottage/test_level.mjs pottery
     node scripts/catalogue/test_catalogue.mjs
     python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
     python3 scripts/cottage/sweep.py --port {{port}} --check
     python3 scripts/cottage/sweep.py --port {{port}} --level showroom --check
     python3 scripts/cottage/sweep.py --port {{port}} --level campground --check
     python3 scripts/cottage/sweep.py --port {{port}} --level landscape-kit --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level pottery --check
+
+# Free: the pottery gallery (pottery/GALLERY.md): the exhibits' prompts and list, the level made again, checked, and pictured from the gallery on that port (pottery/shots/)
+pottery port="8071":
+    python3 pottery/exhibits.py
+    python3 pottery/make_level.py
+    node scripts/cottage/test_level.mjs pottery
+    python3 pottery/shots.py --port {{port}}
+
+# Free: the pottery's Codex pictures (every exhibit, or the ones named) and its labelled contact sheet, pottery/sheet.jpg
+pottery-draw *names:
+    python3 pottery/exhibits.py --draw {{names}}
+    python3 pottery/exhibits.py --sheet
+
+# Free: each exhibit's comparison sheet (the picture, the raw TRELLIS mesh, the Visit bake, the Plan bake), into pottery/compare/; needs the raw meshes
+pottery-compare *names:
+    python3 pottery/compare.py {{names}}
 
 # Free: the campground level (Theodore's grass, the starting zone) made again from campground/make_level.py, checked, and pictured from the gallery on that port (campground/shots/)
 campground port="8070":

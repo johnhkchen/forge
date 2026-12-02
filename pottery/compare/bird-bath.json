@@ -1,0 +1,28 @@
+{
+ "piece": "bird-bath",
+ "size_m": 0.875,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 23.31,
+   "speckle_pct": 4.85,
+   "edge_step": 9.4,
+   "edge_share_pct": 1.28,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.807,
+   "triangles": 279118
+  },
+  "plan": {
+   "from_raw": 16.7,
+   "from_picture": 7.73,
+   "speckle_pct": 2.14,
+   "edge_step": 8.3,
+   "edge_share_pct": 1.21,
+   "picture_mb": 0.016,
+   "outline_shared_with_picture": 0.764,
+   "triangles": 422,
+   "colours": 11,
+   "bytes": 18028
+  }
+ }
+}

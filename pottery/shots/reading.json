@@ -1,0 +1,242 @@
+{
+ "reading": {
+  "ready": true,
+  "error": null,
+  "figure": "lit",
+  "line": "all",
+  "pixel_size": "medium",
+  "level": "pottery",
+  "view": 0,
+  "peel": "ground",
+  "focus": "roosevelt",
+  "dusk": 0.00252525252525292,
+  "live": true,
+  "pixels": [
+   382,
+   540
+  ],
+  "zoom": 2,
+  "ppm": 32,
+  "calls": 7,
+  "triangles": 27361,
+  "draw_ms": 0.8639999914169312,
+  "measured": {
+   "median": 1.100000023841858,
+   "slow": 2.799999952316284,
+   "count": 40
+  },
+  "drawn_last_second": 50,
+  "frames": 50,
+  "memory": {
+   "geometry": 1.117068,
+   "sheet": 1.343488,
+   "sprites": 1.12896,
+   "picture": 4.1256,
+   "total": 7.715116
+  },
+  "lights": 9,
+  "lamps_lit": 0,
+  "pieces": {
+   "meshes": 24,
+   "greybox": 33,
+   "authored": 27,
+   "kinds": {
+    "plinth": 17,
+    "pot-vase-deep": 2,
+    "pot-vase-medium": 1,
+    "pot-vase-shallow": 1,
+    "pot-vase-painted": 2,
+    "pot-vase-carved-painted": 1,
+    "pot-jar-plain": 2,
+    "pot-jar-wonky": 1,
+    "pot-jar-glossy": 1,
+    "pot-jar-drips": 1,
+    "pot-jar-crackle": 1,
+    "pot-jar-speckle": 1,
+    "pot-jar-blocks": 2,
+    "pot-jar-sgraffito": 2,
+    "pot-jug-thick": 2,
+    "pot-jug-thin": 2,
+    "pot-bottle-glass": 1,
+    "pot-crock-lettered": 1,
+    "plinth-low": 2,
+    "pot-bowl-open": 1,
+    "pot-tea-tray": 1,
+    "shelf-board": 3,
+    "daybed": 1,
+    "lamp-floor": 1,
+    "plant": 1,
+    "potters-wheel": 1,
+    "workbench": 1,
+    "kettle": 1,
+    "washstand": 1,
+    "camp-trunk": 1,
+    "chair-desk": 1,
+    "plinth-garden": 5,
+    "fig-roosevelt-camp": 1,
+    "fig-roosevelt-singlet": 1,
+    "fig-santa": 1,
+    "fig-toby-pirate": 1,
+    "fig-haniwa-ninja": 1,
+    "bottle-kiln": 1,
+    "woodpile-summer": 1,
+    "tree-stump": 1,
+    "lantern-post": 3,
+    "log-bench": 1,
+    "flower-bed": 2,
+    "shrub-flowering": 1,
+    "shrub-round": 1,
+    "tree-apple": 1,
+    "tree-birch": 2,
+    "tree-fir": 1,
+    "boulder": 1,
+    "way-post": 1
+   }
+  },
+  "sheet": {
+   "w": 1024,
+   "h": 328,
+   "tiles": 20
+  },
+  "ways": {
+   "kinds": 20,
+   "pieces": 24,
+   "ppm": 32,
+   "mesh": {
+    "mb": 1.554156,
+    "geometry_mb": 0.603564,
+    "pictures_mb": 0.950592,
+    "triangles": 16786,
+    "draws": 2
+   },
+   "cards_fixed_light": {
+    "mb": 1.123008,
+    "triangles": 48,
+    "draws": 1
+   },
+   "cards_relit": {
+    "mb": 2.242272,
+    "triangles": 48,
+    "draws": 1
+   }
+  },
+  "sim": true,
+  "says": [
+   {
+    "who": "roosevelt",
+    "name": "Roosevelt",
+    "shown": true,
+    "x": 191.00000000000017,
+    "y": 244.06080710584834,
+    "going": false,
+    "title": "A pottery!",
+    "why": "a brick walk to a door, figures along the way, smoke from a kiln",
+    "need": "character",
+    "score": 0.9,
+    "hour": 15.13888888888891,
+    "floor": 0,
+    "walking": false,
+    "anim": "idle"
+   }
+  ],
+  "sprites": [
+   {
+    "who": "roosevelt",
+    "sheet": "stand-in",
+    "size": [
+     720,
+     392
+    ],
+    "frames": 30,
+    "colours": 17,
+    "sizes": [
+     8,
+     12,
+     16,
+     24,
+     32
+    ],
+    "by_size_mb": null,
+    "memory_mb": 1.12896,
+    "fetch_kb": 54.68
+   }
+  ],
+  "batches": {
+   "world": 7634,
+   "still": 19300,
+   "moving": 0
+  },
+  "verdict": {
+   "ok": true,
+   "tight": 5.714285714285714,
+   "rows": [
+    {
+     "what": "Memory on the graphics card",
+     "value": "7.7 MB",
+     "limit": "70 MB",
+     "ok": true,
+     "room": 9.073097539946255
+    },
+    {
+     "what": "Draws a picture",
+     "value": "7",
+     "limit": "40",
+     "ok": true,
+     "room": 5.714285714285714
+    },
+    {
+     "what": "Triangles a picture",
+     "value": "27,361",
+     "limit": "200,000",
+     "ok": true,
+     "room": 7.309674354007529
+    },
+    {
+     "what": "Time to draw a picture, here",
+     "value": "2.8 ms",
+     "limit": "33 ms",
+     "ok": true,
+     "room": 11.892857345391295
+    }
+   ],
+   "guessed": false,
+   "line": "Comfortable on a mid- to low-range phone"
+  }
+ },
+ "verdict": {
+  "ok": true,
+  "tight": 5.714285714285714,
+  "rows": [
+   {
+    "what": "Memory on the graphics card",
+    "value": "7.7 MB",
+    "limit": "70 MB",
+    "ok": true,
+    "room": 9.073097539946255
+   },
+   {
+    "what": "Draws a picture",
+    "value": "7",
+    "limit": "40",
+    "ok": true,
+    "room": 5.714285714285714
+   },
+   {
+    "what": "Triangles a picture",
+    "value": "27,361",
+    "limit": "200,000",
+    "ok": true,
+    "room": 7.309674354007529
+   },
+   {
+    "what": "Time to draw a picture, here",
+    "value": "2.8 ms",
+    "limit": "33 ms",
+    "ok": true,
+    "room": 11.892857345391295
+   }
+  ],
+  "guessed": false,
+  "line": "Comfortable on a mid- to low-range phone"
+ }
+}

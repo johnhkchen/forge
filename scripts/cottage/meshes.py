@@ -31,7 +31,7 @@ LEDGER = os.path.join(RAW, "jobs.json")
 PIPELINE = os.path.join(COTTAGE, "pipeline.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 MAIN = os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude")
-CAP = 123  # jobs, counting every send: the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), and the Landscape kit's 17 (14 kinds with retries), and the detail retry's 8 (6 kinds, 2 spare; a job is about 3 cents)
+CAP = 149  # jobs, counting every send: the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), the Landscape kit's 17 (14 kinds with retries), the detail retry's 8 (6 kinds, 2 spare), and the pottery's 26 (24 exhibits and the wheel and kiln, first tries only: in a lab a failure is a result; a job is about 3 cents)
 USD_PER_S = 0.00031      # an RTX 4090 on RunPod serverless, a second: the same assumption as scripts/casting/casting.py
 WARM_S, COLD_S = 95, 300  # what a job took on 2026-11-29 (evidence/course-trellis/jobs.json): warm, and from a cold start
 
