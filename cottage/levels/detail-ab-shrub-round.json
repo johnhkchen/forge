@@ -1,0 +1,173 @@
+{
+ "format": "forge-level/1",
+ "id": "detail-ab-shrub-round",
+ "name": "The detail retry: round shrub, v1, v2 and v2 baked richer",
+ "grid": 0.125,
+ "catalogue": "../catalogue.json",
+ "lede": "Left to right (going up the slope): as first made (v1), drawn again with carved detail and baked the same way (v2), and v2 baked with three times the triangles and a 256-pixel picture.",
+ "site": {
+  "w": 14.0,
+  "d": 6,
+  "season": "summer",
+  "top": 4
+ },
+ "seasons": [
+  "spring",
+  "summer",
+  "autumn",
+  "winter"
+ ],
+ "time": {
+  "hour": 18,
+  "dusk": 0.55
+ },
+ "kinds": {
+  "shrub-round-v1": {
+   "name": "Round shrub (v1)",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.875,
+   "mesh": "shrub-round-v1",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "shrub-round-v2rich": {
+   "name": "Round shrub (v2rich)",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.875,
+   "mesh": "shrub-round-v2rich",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  }
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "buildings": [],
+ "rooms": [],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": []
+ },
+ "landscape": {
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "paths": [],
+  "patios": [],
+  "fences": [],
+  "items": [
+   {
+    "kind": "shrub-round-v1",
+    "x": 2.5,
+    "y": 2.5,
+    "rot": 0
+   },
+   {
+    "kind": "shrub-round",
+    "x": 6.5,
+    "y": 2.5,
+    "rot": 0
+   },
+   {
+    "kind": "shrub-round-v2rich",
+    "x": 10.5,
+    "y": 2.5,
+    "rot": 0
+   }
+  ],
+  "backdrop": {
+   "resort": []
+  }
+ },
+ "lights": {
+  "fittings": []
+ },
+ "occupants": []
+}

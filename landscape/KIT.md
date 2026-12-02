@@ -161,3 +161,69 @@ The garden is made by `landscape/make_level.py` and is 20 × 16 metres. It has:
 Pictures of it in each season are in `landscape/shots/`.
 
 **Budget:** 6.3 MB, 6 draws and 30,180 triangles with the meshes (5.2 MB and 14,252 with greyboxes).
+
+## The detail retry (2026-12-01)
+
+The director saw the raw meshes and found some "a bit too low detail". Six pieces that read as blobby or plain were
+drawn again with carved detail and sent to TRELLIS again (jobs 116 to 121): the boulder, three rocks, the round shrub,
+the broadleaf tree, the oak and the ferns.
+
+The first pictures were plain on purpose: the toy style asked for "details suggested by a few painted marks rather than
+modelled". The new style (`landscape/detail.py`) asks for the detail to be carved, with darker paint in the grooves and
+lighter paint on the raised parts.
+
+**The A/B sheets** are `landscape/detail/ab-<name>.jpg`, one for each piece. Each sheet has these rows:
+1. the Codex pictures;
+2. the raw TRELLIS meshes;
+3. the game bakes at Plan zoom (8 pixels a metre, blown up 6 times);
+4. the game bakes at Visit zoom (32 pixels a metre) in the afternoon;
+5. the same at dusk;
+6. the same in winter.
+
+The bake rows show three versions side by side:
+- **v1:** the old mesh, as it was baked before.
+- **v2:** the new mesh, baked by the same recipe: 300 to 700 triangles and a 64-pixel picture.
+- **v2-rich:** the new mesh with three times the triangles and a 256-pixel picture.
+
+The levels are `#/cottage/detail-ab-<name>`. v1 is kept as `cottage/meshes/<name>-v1` and v2-rich as
+`<name>-v2rich`, so they can be compared again.
+
+**The verdict, piece by piece.** v2 is better for all six, so v2 is in the levels now under the pieces' own names.
+
+| Piece | v2 against v1 | What survived the bake |
+|---|---|---|
+| Oak | Much better | A round crown, not a flat cut-out. A brown, rooted trunk instead of a red block. Shading between the clumps |
+| Broadleaf tree | Much better | The bark trunk, the roots and the grassy foot. The crown reads as clumps |
+| Ferns | Much better | Upright fronds on an earth mound. The flat v1 star nearly vanished at Plan zoom |
+| Three rocks | Better | Faceted grey rocks with green moss in the hollows, instead of plain grey lumps |
+| Boulder | Better | Grey with moss, instead of a pale pebble. It is small, so at Plan zoom either is a few pixels |
+| Round shrub | A little better | It reads as leafy where v1 was a smooth sculpture, but it is busier, not clearly finer |
+
+**Is the bake the limit?** Mostly not, at the game's own zoom:
+- **At Plan zoom (8 pixels a metre),** v2 and v2-rich can't be told apart.
+- **At Visit zoom (32 pixels a metre),** v2-rich is a touch crisper on the oak and the broadleaf, and the same on the
+  rest. Three times the triangles and four times the picture buy very little.
+- **What does carry through** is what the new picture changed in the shape and the paint: the silhouette, the part
+  structure (trunk, roots, base, separate clumps), and the shading painted into the picture.
+- **What doesn't carry through** is the fine carving: leaf scallops, the cracks in the stone, lichen dots.
+
+So the gain comes from the input, not the bake.
+
+**How the six were cleaned.**
+- All six were baked with their own colours (`match_picture: false` in `cottage/pipeline.json`). Matching to the
+  picture turned the boulder's moss khaki.
+- The oak and the boulder needed the coarser skin (`voxels: 48`), and the shrub the open-shell clean (`voxels: 0`); the
+  usual skin turned them to dust.
+
+**The seasons still work.** The winter rows show every v2 frosted, with the trunks and earth kept brown.
+
+**A normal map, tried in Blender only** (`landscape/normal_test.py`, `landscape/detail/normal-test.png`).
+- **What was done:** the raw mesh's carved surface was baked as a normal map onto the game mesh of the v2 oak and
+  boulder, at 64 and 128 pixels. The game mesh was then lit through a four-band light at its game size.
+- **The bake itself:** the maps do hold the carving (leaf clumps, cracks).
+- **What it changed:** under the banded light, 10% of the oak's pixels and 4% of the boulder's. That is visible only
+  side by side, because the picture already has the grooves painted dark.
+- **The cost:** 16 KB a piece at 64 pixels, or 64 KB at 128 pixels (4 or 16 KB compressed). There is also a renderer to
+  extend: the dollhouse page has no normal maps yet.
+- **The verdict:** not worth adding now. Painted depth already does most of what a normal map would. One caveat: the raw
+  and game meshes lined up only to within about 10% of their size, so a cleaner alignment might show a little more.
