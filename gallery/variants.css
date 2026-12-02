@@ -1,0 +1,83 @@
+/* The variants sidebar (gallery/variants.js): the other entries of a same-page-for-different-entries page, on the right. */
+:root { --variants-w: 268px; --variants-tab-w: 26px; }
+
+/* On a wide screen the page makes room for the bar (open) or its tab (shut), so neither ever covers the page. */
+@media (min-width: 700px) {
+  body.has-variants { padding-right: calc(var(--variants-tab-w) + 16px); }
+  body.has-variants.variants-open { padding-right: calc(var(--variants-w) + 20px); }
+}
+/* On a phone the bar is a drawer over the page, and its tab lives in the page's own 16 px right margin: the page keeps
+   its full width (a narrower cottage picture would be drawn at a finer, dearer zoom), and the tab covers nothing. */
+@media (max-width: 699px) {
+  :root { --variants-w: min(300px, 86vw); --variants-tab-w: 16px; }
+  body.variants-drawer { overflow: hidden; }
+  .variants-tab { height: 128px; font-size: 0.68rem; letter-spacing: 0.02em; }
+  .variants-tab-arrow { display: none; }
+}
+
+.variants {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+  width: var(--variants-w);
+  display: flex; flex-direction: column;
+  background: var(--clay-surface);
+  border-left: 1px solid var(--clay-border);
+  box-shadow: -10px 0 26px -18px color-mix(in srgb, var(--clay-ink) 35%, transparent), inset 2px 0 4px color-mix(in srgb, #ffffff 60%, transparent);
+  padding: calc(14px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)) 14px;
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform 180ms var(--clay-ease), visibility 0s linear 180ms;
+  outline: none;
+}
+.variants.is-open { transform: none; visibility: visible; transition: transform 180ms var(--clay-ease), visibility 0s; }
+.variants[hidden] { display: none; }
+
+.variants-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.variants-title { flex: 1; min-width: 0; margin: 0; font: 600 1.05rem/1.25 var(--clay-font-display); color: var(--clay-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.variants-close { flex: none; border: none; width: 32px; height: 32px; padding: 0; font: 700 1.2rem/1 var(--clay-font-body); color: var(--clay-ink); cursor: pointer; transition: var(--clay-press); }
+.variants-close:active { box-shadow: var(--clay-shadow-pressed); }
+
+.variants-groups { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 2px 6px 8px; scrollbar-width: thin; }
+.variants-group + .variants-group { margin-top: 14px; }
+.variants-label { margin: 0 0 6px; font: 600 0.74rem/1.2 var(--clay-font-body); text-transform: uppercase; letter-spacing: 0.05em; color: var(--clay-ink-soft); }
+.variants-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+.variants-entry {
+  display: flex; align-items: center; gap: 9px;
+  min-height: 36px; padding: 6px 10px;
+  color: var(--clay-ink); text-decoration: none;
+  font: 600 0.88rem/1.25 var(--clay-font-body);
+  transition: var(--clay-press);
+}
+.variants-entry.has-thumb { padding: 4px 10px 4px 4px; }
+.variants-entry:hover { background: color-mix(in srgb, var(--clay-surface-raised) 70%, #fff); }
+.variants-entry:active { box-shadow: var(--clay-shadow-pressed); }
+.variants-entry:focus-visible, .variants-close:focus-visible, .variants-tab:focus-visible { outline: 3px solid color-mix(in srgb, var(--clay-primary) 45%, transparent); outline-offset: 2px; }
+.variants-entry[aria-current="page"] { background: var(--clay-primary); color: var(--clay-on-primary); box-shadow: var(--clay-shadow-pressed); }
+.variants-entry[aria-current="page"] small { color: color-mix(in srgb, var(--clay-on-primary) 80%, transparent); }
+.variants-words { min-width: 0; display: grid; }
+.variants-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.variants-words small { font-weight: 400; font-size: 0.76rem; color: var(--clay-ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.variants-thumb { flex: none; width: 34px; height: 34px; border-radius: calc(var(--clay-radius-sm) - 2px); object-fit: cover; background: var(--clay-well); }
+.variants-swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--clay-ink) 18%, transparent); }
+
+.variants-keys { margin: 8px 0 0; font-size: 0.74rem; color: var(--clay-ink-soft); }
+.variants-keys kbd { font: 600 0.72rem/1 var(--clay-font-body); padding: 2px 5px; border-radius: 5px; background: var(--clay-well); box-shadow: var(--clay-shadow-pressed); }
+@media (pointer: coarse) { .variants-keys { display: none; } }
+
+/* the slim tab the bar folds into */
+.variants-tab {
+  position: fixed; right: 0; top: 50%; z-index: 59;
+  width: var(--variants-tab-w); height: 112px; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: none; padding: 0; cursor: pointer;
+  border-radius: var(--clay-radius-sm) 0 0 var(--clay-radius-sm);
+  color: var(--clay-ink); font: 600 0.74rem/1 var(--clay-font-body); letter-spacing: 0.04em;
+}
+.variants-tab.is-hidden, .variants-tab[hidden] { display: none; }
+.variants-tab-word { writing-mode: vertical-rl; transform: rotate(180deg); }
+.variants-tab-arrow { font-size: 1rem; }
+
+.variants-scrim { position: fixed; inset: 0; z-index: 58; background: color-mix(in srgb, var(--clay-ink) 28%, transparent); }
+.variants-scrim[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .variants, .variants.is-open { transition: none; } }

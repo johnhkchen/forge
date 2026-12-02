@@ -751,6 +751,10 @@ campground port="8070":
     node scripts/cottage/test_level.mjs campground
     python3 campground/shots.py --port {{port}}
 
+# Free: the variants sidebar (gallery/variants.js) in a headless Chrome at desktop and phone width: the cottage's levels, seasons and compares, a run, a set, the world, the look lab, rooms, catalogue, casting and tag; open, fold, pick, step with [ and ] (the gallery must be running on that port). Pictures into evidence/variants/.
+variants-check port="8072":
+    python3 scripts/variants/test_variants.py --port {{port}} --gpu --shots evidence/variants
+
 # Free: the layering sweep on its own (every view, cutaway and hour, and Santa at every stop), keeping the pictures.
 cottage-sweep out="evidence/cottage/sweep" port="8065":
     python3 scripts/cottage/sweep.py --port {{port}} --out {{out}} --check
