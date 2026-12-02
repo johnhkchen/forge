@@ -139,6 +139,8 @@ for n, (label, path) in enumerate(entries):
     close, _ = shoot(obj, label + "-close", game_dir, 512)
     game_px = max(16, int(round(size_m * 1.12 * 32 * 1.3)))
     game, _ = shoot(obj, label + "-game", game_dir, game_px)
+    if os.environ.get("LAB_PLAN_PPM"):   # and at the whole-place view's own size too (pottery/compare.py asks for 8 pixels a metre)
+        shoot(obj, label + "-plan", game_dir, max(8, int(round(size_m * 1.12 * float(os.environ["LAB_PLAN_PPM"]) * 1.3))))
     flat, _ = shoot(obj, label + "-flat", picture_dir, 256, flat=True, frame="tight")
     c, g, f = read(close), read(game), read(flat)
     if n == 0:

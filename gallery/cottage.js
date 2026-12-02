@@ -527,6 +527,9 @@ class Cottage {
     if (focus === "all") return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: level.site.top ?? 5 };
     const followed = this.walkers?.find((x) => x.who.id === focus);
     if (followed) { const at = followed.sim.state().pos; return { x0: at[0] - 3, z0: at[2] - 3, x1: at[0] + 3, z1: at[2] + 3, top: 2.2, y: at[1] }; }
+    // a spot the level names (a row of plinths, a corner of the yard): its own box, close enough to read the pieces
+    const spot = (level.spots || []).find((x) => x.id === focus);
+    if (spot) return { x0: spot.box[0], z0: spot.box[1], x1: spot.box[2], z1: spot.box[3], top: spot.top ?? 2 };
     const b = level.buildings.find((x) => x.id === focus) || level.buildings[0];
     if (!b) return { x0: 0, z0: 0, x1: level.site.w, z1: level.site.d, top: 3 };
     const boxes = b.rooms.map((id) => roomBox(level.rooms.find((r) => r.id === id)));
@@ -931,13 +934,19 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       cottage = new Cottage(pane, level, catalogue, manifest);
       page.cottage = cottage;
       dusk.value = String(cottage.state.dusk);
-      const targets = [...level.buildings.map((b) => [b.id, b.name.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase())]), ["all", "The whole place"]];
+      const targets = [...level.buildings.map((b) => [b.id, b.name.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase())]), ...(level.spots || []).map((s) => [s.id, s.name]), ["all", "The whole place"]];
       targets.forEach(([focus, label], i) => { const c = chip(label, i === 0, () => { press(focusChips, i); cottage.set({ focus }); }); focusChips.push(c); focusRow.append(c); });
       about.replaceChildren(
         level.occupants.length ? h("h2", {}, "Who is staying") : null,
         ...level.occupants.map((who) => h("div", { class: "cottage-who clay-surface" }, h("h3", {}, who.name), h("p", {}, who.who), h("ul", {}, ...who.brief.map((line) => h("li", {}, line))), h("p", { class: "cottage-like" }, who.like),
           who.roles ? h("div", { class: "cottage-roles" }, h("p", {}, "What she does, three ways (the first is the one laid out here):"),
             h("ul", {}, ...who.roles.options.map((role) => h("li", {}, h("strong", {}, role.name), `: ${role.about} Her room: ${role.room}.`)))) : null)),
+        // a gallery's museum labels: each piece's number, what it tests, what we expect, and (once it is made) what happened
+        ...(level.labels ? [h("h2", {}, level.labels.title || "The labels"), level.labels.about ? h("p", {}, level.labels.about) : null,
+          ...level.labels.rows.map((row) => h("div", { class: "cottage-labels" }, h("h3", {}, row.title),
+            ...row.cards.map((card) => h("div", { class: "cottage-label clay-surface" }, h("strong", {}, `${card.n}. ${card.title}`),
+              h("p", {}, h("em", {}, "Tests: "), card.variable), h("p", {}, h("em", {}, "We expect: "), card.hypothesis),
+              h("p", { class: card.result ? "" : "cottage-note" }, h("em", {}, "Result: "), card.result || "not made yet (a greybox stands in)")))))] : []),
         h("h2", {}, "What the level file holds"),
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
       );

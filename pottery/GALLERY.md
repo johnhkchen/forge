@@ -1,0 +1,285 @@
+# The pottery: a gallery of tries
+
+A potter's gallery and studio in the toons' world, which is also our lab for finding out which shapes and surfaces
+come through the pipeline well. Pottery suits this. Wobble, glaze accidents and "trying stuff out" are what the craft
+is about, so every experiment, even a failed one, is a fair exhibit.
+
+You can walk round it at `http://macbook-pro-m5.emerald-wage.ts.net:8071/#/cottage/pottery` (the gallery served from
+this worktree). The labels are on the page under the picture.
+
+## The question it answers
+
+The pipeline: a Codex picture, then TRELLIS (a raw mesh of about 290,000 painted triangles), then the clean-up and
+bake (600 to 1,200 triangles, a 128-pixel picture for Plan or 256 for Visit), then the dollhouse renderer (a fixed
+camera 30 degrees down, four views, banded light, a dusk slider, one shared outline, palette-swap colourways, and
+about 8 pixels a metre for the whole place or 32 when it follows a toon).
+
+We want to know three things:
+
+1. **What survives each stage.** The director's hunches, to test rather than assume:
+   - at Plan size only the outline and two or three blocks of colour survive;
+   - at Visit, carving about a tenth of the piece's size survives, and so does paint that follows the shape;
+   - fine flecks and speckle turn to mush;
+   - the camera looks down, so the tops carry the story;
+   - thin parts (handles, spouts, fine rims) fail in TRELLIS or in the clean-up;
+   - glass fails, and so does lettering.
+2. **What is cheap here but dear by hand:** sculpted form with paint that matches it, a whole still life fused into
+   one mesh (one draw), lots of variety, a consistent style from one material word, happy accidents, and relighting,
+   four views and seasons for free.
+3. **Do the toon-design rules read?** Figurines are rigid, so before anything is rigged they test whether the costume
+   rules read at all: a rigid decorated core, plain bending parts between costume seams, chunky ends (mittens, not
+   fingers), legs hidden by a coat or skirt, one swinging accessory, and a big rigid head with a stamped face.
+
+## How a piece is designed
+
+- **One piece, one question.** Each piece changes ONE thing from its neighbour, and its label says which.
+- **A series shares its words.** The vase, the jar and the jug each have one shape sentence, used word for word in
+  every prompt of the series (`pottery/exhibits.py`). Only the variable's sentence changes.
+- **A control in every row.** The plain jar is the control for the glaze row, the medium-relief vase for paint against
+  carving, the thick handle for the thin one, and the camp-clothes Roosevelt for the singlet.
+- **The usual rules, except the one under test.** Every picture is matte, solid and wordless, as the cottage's rules
+  ask, except where the piece tests exactly that rule. The glossy jar may shine, the thin jug may have a thin handle,
+  the glass bottle may be clear, and the crock may say TEA.
+- **No tuning before the first look.** Every piece is cleaned with the pipeline's defaults (1,200 triangles, 128 and
+  256 pixels), so a result is the pipeline's, not ours. Fixes (a coarser skin, the open-shell or "lumps" clean-up) come
+  after, and each fix is noted as its own result.
+
+## The exhibits
+
+Five plinth rows, numbered as on the labels. The sizes are as they stand in the world. In the hypotheses, "Plan" means
+the whole-place view and "Visit" means close.
+
+### The relief ladder: one vase, carved four ways and painted
+
+The back row of the gallery. The same baluster vase with the same five leaves, all glazed one sage-green, so for the
+first three only the shape carries the pattern. Each is 0.9 m tall, on a 0.45 m plinth.
+
+| # | Piece | The variable | We expect | Result |
+|---|---|---|---|---|
+| 1 | Deep relief | relief depth: deep (a tenth of the width) | Survives at Visit and keeps its bumps in the outline at Plan; the leaves read even in one colour | to come |
+| 2 | Medium relief | relief depth: medium (a twentieth) | Survives at Visit as soft lumps that the outline and the banded light pick out; gone at Plan | to come |
+| 3 | Shallow incising | relief depth: scratched outlines only | Lost in the clean-up, unless TRELLIS paints the line's shadow into the colour | to come |
+| 4 | Painted, not carved | the same leaves as flat paint | Paint beats carving at Plan; at Visit the painted leaves look flat beside the deep ones | to come |
+| 5 | Carved and painted | paint that follows the carving | The best of both: TRELLIS sculpts and paints together, so the paint lands on the leaf. The thing that is cheap here and dear by hand | to come |
+
+### One jar, eight ways: glaze, accident and pattern scale
+
+The middle row. The same lidded ginger jar in pale celadon each time, 0.6 m tall.
+
+| # | Piece | The variable | We expect | Result |
+|---|---|---|---|---|
+| 6 | The plain jar | none: the control | Comes through whole; the knob may melt into the lid | to come |
+| 7 | Wonky on purpose | symmetry: leaning, thumb dents, a crooked lid | The wobble survives (it is outline) and reads as charm; the clean-up's even grid does not straighten it | to come |
+| 8 | Glossy glaze | glossy against matte | The shine is painted into the colour as white blobs that stay put while the light moves: wrong in three views and at dusk | to come |
+| 9 | Drips | thick dark glaze run down over the pale | Fat drips survive at Visit as tongues of colour; at Plan a dark top on a pale foot | to come |
+| 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | to come |
+| 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | to come |
+| 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | to come |
+| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | to come |
+
+### Thin, hollow, clear and written
+
+The front row, lower, so the camera sees over it. The bowl stands on a low, wide plinth so you look down into it.
+
+| # | Piece | The variable | We expect | Result |
+|---|---|---|---|---|
+| 14 | Thick handle | a handle a fifth of the jug's height | A real loop with a hole through it | to come |
+| 15 | Thin handle | a handle a twentieth of the height | Fails: the skin closes the hole into a fin, or loses the handle | to come |
+| 16 | Open bowl, painted inside | an inside, seen only from above | The inside is the bowl's face from this camera. TRELLIS keeps the hollow; a coarse skin may fill it | to come |
+| 17 | Glass | see-through | Fails: made solid with what was seen through it painted on, or full of holes. Checks the rule that paints glass opaque | to come |
+| 18 | Lettering | a word (TEA) in big letters | Fails at Plan (two or three pixels a letter); wobbly marks at Visit. Big letters are the kindest case | to come |
+
+### The fused still life
+
+| # | Piece | The variable | We expect | Result |
+|---|---|---|---|---|
+| 19 | Tea for two, in one piece | a teapot, two cups and saucers and a sugar bowl fused onto one tray | Cheap here: one mesh and one draw, and the tray holds it together. The spout and the cup handles are at risk | to come |
+
+### The figure garden: toon rules, tested in clay
+
+Outside, along the walk, at toon size (about 1.6 m on a low plinth), because that is the size a toon is drawn. They
+are folk figurines in the spirit of Staffordshire figures, a Toby jug and haniwa. Roosevelt's, the captain's and the
+ninja's were drawn with each toon's own portrait shown to Codex. Santa's was drawn with the director's chosen style
+sheet.
+
+| # | Piece | The variable | We expect | Result |
+|---|---|---|---|---|
+| 20 | Roosevelt in camp clothes | costume seams: collar, cuffs, braces, belt, boot tops | Reads as him at Plan from colour blocks alone. At Visit the seams make each limb a separate piece: the joints a rig would need | to come |
+| 21 | Roosevelt in his singlet | no seams: bare arms and legs | Reads as well at Plan, but bare limbs are one smooth tube, with nowhere to bend that hides the join | to come |
+| 22 | Santa | all six rules at once | The reference: the clearest figure at every size | to come |
+| 23 | The captain, as a Toby jug | a big rigid head with a stamped face | The face is most of the piece, so it survives where a figure's face would not: eye patch and beard read at Plan | to come |
+| 24 | The ninja, as haniwa | a face cut as holes, not painted | The eye slot is a real hole, so it is a shadow in every light and view; but the clean-up may close it where paint would have stayed | to come |
+
+### The scale shelf (no extra jobs)
+
+High on the gallery's north wall are two shelves with small copies of five pieces (deep relief, painted, big blocks,
+sgraffito, thick handle) at the size a real pot is, 0.2 to 0.3 m. The studio's drying shelf has two more. They use the
+same meshes, scaled down, so they show for free what a real pot's size does to each finding. At 8 pixels a metre, a
+real pot is two pixels.
+
+### The studio's own two pieces (not tests)
+
+A potter's kick wheel and a bottle kiln, in the cottage's own toy style. They need meshes for the place to feel real,
+not to answer a question.
+
+## The pictures
+
+All 26 are drawn (free) and are on one labelled contact sheet: **`pottery/sheet.jpg`**. The prompts are in
+`pottery/prompts/<name>.txt`. The 512-pixel copies are in `cottage/pictures/small/`, as the cottage's are; the full-size
+PNGs stay on this Mac.
+
+What Codex did with them, before TRELLIS has seen any:
+
+- **The input already decides some results.** The shallow-incised vase is nearly blank in its picture, so TRELLIS
+  cannot be blamed if it is blank in the mesh. The deep and medium vases differ less than their words do: the deep
+  one's leaves are bigger and stand up more, but the depth of the cut is close.
+- **The vases came out squatter than asked** (about as tall as they are wide, not twice), but all five alike, so the
+  series still holds.
+- **The glossy jar has its highlights painted in,** as expected: white streaks on the shoulder and the lid.
+- **The glass bottle is properly see-through,** with the water line and the far side showing.
+- **TEA is crisp and big**: the kindest case for lettering.
+- **The sgraffito jar was drawn twice.** The first came out nearly all brown and a different shape, so it no longer
+  paired with "big blocks". The second is the same jar, half pale and half dark, in fine lines. (Free; the first is
+  not kept.)
+- **A happy accident already:** the camp-clothes Roosevelt came with a painted band of flowers round his base,
+  unasked.
+- **The singlet Roosevelt's arms are thinner** than the camp one's, as bare arms are. That is part of what the pair
+  tests.
+
+## The place
+
+`cottage/levels/pottery.json`, made by `pottery/make_level.py` from `pottery/exhibits.json`. 24 by 19 metres:
+
+- **The gallery** (12 by 7.5 m): limewashed walls, pale boards and high north windows for an even light. Three rows of
+  plinths run tall at the back and low at the front, for the camera. The scale shelf is on the north wall. A **window
+  seat** (the resort's daybed, in harbour blue) sits in the low south-west window, with a lamp, looking at the figure
+  garden.
+- **The studio** (6 by 7.5 m), through a door in the east wall: the **wheel** in the middle of a concrete floor, the
+  wedging bench with the kettle always on, a drying shelf, a sink (the washstand) and a clay bin (the explorer's
+  trunk).
+- **Outside:** a brick walk from the gate to the front door; **the figure garden** on two mown lawns either side of
+  it, with lanterns and a bench; and **the kiln yard** to the east, a flagstone yard with the **bottle kiln** (its door
+  glows at dusk), the woodpile, a stump to sit on while it fires, and a lantern. A picket fence runs along the front,
+  a hedge down the west side, and there are an apple tree, two birches and a fir.
+- **Roosevelt visits.** He comes in at the gate, finds himself twice in the figure garden ("Bully! That's me,
+  twice": he likes the singlet one better), walks the back rows, has tea, sits in the window, has a go at the wheel,
+  and watches the kiln fire at dusk. His sprite is the stand-in sheet, his own walk.
+- **"Look at" spots:** Vases and jars, The front row, The figure garden, The kiln yard.
+- **Every piece is a catalogue kind or a greybox in its own shape.** Until a mesh exists, each exhibit is drawn as
+  tapered tiers in its profile and colour, so a vase reads as a vase and a figure as a figure. Plinths are drawn by the
+  page. Everything else is the shared catalogue.
+- **The pieces set out to judge:** `#/cottage/pottery-pieces` has every piece once, front to the south, at its own
+  size (`pottery/shots/pieces.png`).
+
+**The budget** (the page's own reading at phone size, all greyboxes): 7.7 MB on the graphics card, 7 draws and 27,361
+triangles a picture. The page says "Comfortable on a mid- to low-range phone". With the meshes, a fair guess is 26
+pieces at about 1,000 triangles each plus the five shelf copies: about +25,000 triangles and +1.5 MB of pictures,
+which is still well inside the limits (70 MB, 40 draws, 200,000 triangles).
+
+**Pictures:** `pottery/shots/`: the whole place by day, in cutaway and at dusk, from the south-west, each spot close, the
+kiln at dusk, and the labels on a phone.
+
+### Small engine changes (additive; the other levels draw as before)
+
+- `gallery/cottage-build.js`: plinths drawn by the page (`authored: "plinth"`); a greybox in a piece's own profile
+  (`vessel`: tiers of half-width and height); limewash and clay-brick walls; terracotta tile and concrete floors.
+- `gallery/cottage.js`: a level's own **spots** to look at, offered beside the buildings; a level's **labels**, drawn
+  as museum cards under the picture (number, what it tests, what we expect, the result or "not made yet").
+- `gallery/cottage.css`: the label cards, two or three across, one across on a phone.
+- `scripts/cottage/lab_render.py`: with `LAB_PLAN_PPM` set, it also pictures each mesh at the whole-place size.
+
+### The checks
+
+`just cottage-check 8071` passes with the pottery included: every level check, the catalogue, the cottage page on a
+phone, and the layering sweep for all five levels. The pottery's sweep took 60 pictures of the place, with 0.01%
+shimmer at worst. Roosevelt shows at every stop from both south corners. (The first run found him hidden behind the
+studio's gable at the kiln from the south-west, so the kiln yard was turned round and he now stands south of the kiln.)
+
+## The paid step (not run)
+
+**26 TRELLIS jobs:** the 24 exhibits and the wheel and kiln, first tries only. In a lab, a failure is a result, so no
+retries are budgeted.
+
+**Price:** `meshes.py plan` says about 45 minutes of an RTX 4090, **about $0.83** (one cold start, the rest warm). The
+last two batches actually ran faster (about 75 seconds a job), which would make it about $0.60.
+
+**The cap:** `scripts/cottage/meshes.py` goes from 118 to **144** (115 used, plus these 26).
+
+The command, from this worktree:
+
+```
+cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a7c7cd425924c8b12
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env pot-vase-deep pot-vase-medium pot-vase-shallow pot-vase-painted pot-vase-carved-painted pot-jar-plain pot-jar-wonky pot-jar-glossy pot-jar-drips pot-jar-crackle pot-jar-speckle pot-jar-blocks pot-jar-sgraffito pot-jug-thick pot-jug-thin pot-bowl-open pot-bottle-glass pot-crock-lettered pot-tea-tray fig-roosevelt-camp fig-roosevelt-singlet fig-santa fig-toby-pirate fig-haniwa-ninja studio-wheel studio-kiln
+```
+
+## After the paid step (all free)
+
+1. **Clean and bake** each piece twice: `python3 scripts/cottage/meshes.py clean <names>` (Plan, 128 px) and
+   `... clean <names> --profile visit` (Visit, 256 px). Use the defaults first, then make each fix as its own row
+   (a coarser skin, an open shell, "lumps").
+2. **Comparison sheets:** `just pottery-compare` makes `pottery/compare/<name>.jpg`, with the picture, raw TRELLIS, the
+   Visit bake and the Plan bake, each close up, at 32 pixels a metre and at 8, plus the numbers (colour difference
+   from the picture, speckle, triangles). It was tried on the Landscape kit's bird bath
+   (`pottery/compare/bird-bath.jpg`), and that already answers one hunch. At 8 pixels a metre the bird bath is seven
+   pixels across: grey, a band of blue, and the sparrow as two brown pixels. So at Plan only the outline and two or
+   three colours are left, and the happy accident survives as a speck.
+3. **On the plinths:** once a mesh is in `cottage/meshes/manifest.json` it replaces its greybox on its own (the kinds
+   already name their meshes).
+4. **The results:** write each into `pottery/results.json` (name: result), and the labels on the page pick them up
+   (`python3 pottery/make_level.py`), and into the tables above.
+5. **What translates:** a short list of rules, below.
+
+## What translates (to be written from the results)
+
+_Empty until the meshes are in. The bird bath's sheet gives one rule already: at the whole-place size, design for two
+or three colours and an outline; anything smaller than a hand is one pixel._
+
+## Proposed canon (for the director's OK; nothing written into canon/CANON.md)
+
+**Who runs it.** Three ways, the first recommended:
+
+1. **The troll's pottery, "Seconds".** The troll throws the stall's teacups. He wants every pot done properly, round
+   and even like the kettle, and his kiln keeps giving him something else: a lean, a drip, a sparrow nobody asked
+   for. He stopped throwing them out. Every try goes on a plinth with a card saying what he meant to do and what the
+   kiln did instead. (A "second" is a potter's word for a piece with a flaw.) **The lizardkin keeps the kiln fire**,
+   because he likes the heat. It is a short walk from the settlement. It fits the troll as the canon has him (fussy,
+   kind, likes things done properly) and turns "every failure is an exhibit" into his story.
+2. **A new pop** from the gachapon who believes they are a famous potter, and whose pots disagree.
+3. **The maker's hand's test shelf:** the developer's own tries, set out where toons can see them. This is the most
+   honest frame for a lab, but it is less of a toon's place.
+
+**The figurines** (if 1): gifts for the neighbours.
+- He made Roosevelt twice, because he couldn't decide which was the real one. Roosevelt likes the singlet one better
+  (this matches the director's call to keep his look).
+- The captain's Toby jug is the one the pirate keeps asking to borrow for the boxing-house bar.
+- The ninja's haniwa: he hasn't said whether he likes it, but he has photographed it three times.
+- Santa is "the world's great toymaker" from the stories (Santa himself is still under "Not yet seen").
+
+All of them are warm. Roosevelt is shown with the same respect as everywhere else.
+
+**What toons come for** ("What toons make places for"): to see themselves in clay, and to have a go at the wheel. It
+would make no sense for a person to visit a gallery whose every piece is a deliberate experiment. For toons it is a
+fine afternoon.
+
+## Still open
+
+1. **The spend:** 26 jobs, about $0.60 to $0.83, the cap to 144. Approve, trim (the wheel and kiln could stay
+   greyboxes, which saves 2 jobs), or add retries?
+2. **Who runs it,** and where it stands in the one world: options above. The level has no hazed neighbours until it is
+   placed.
+3. **The figurines' clean-up budget.** For a fair test they get the pots' defaults (1,200 triangles). Characters
+   elsewhere get 2,000 and a 256-pixel Plan picture (Mrs. Claus). Bake both? It is free, and it would show whether the
+   rules or the budget decide.
+4. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and
+   a tea set for any level's shelves and tables?
+
+## Files
+
+- `pottery/GALLERY.md`: this.
+- `pottery/exhibits.py` → `pottery/exhibits.json`, `pottery/prompts/*.txt`, `cottage/pictures/small/<name>.jpg`,
+  `pottery/sheet.jpg`: the exhibits, their prompts, pictures and contact sheet.
+- `pottery/make_level.py` → `cottage/levels/pottery.json` and `cottage/levels/pottery-pieces.json`.
+- `pottery/shots.py` → `pottery/shots/`: pictures of the level and its budget reading.
+- `pottery/compare.py` → `pottery/compare/`: the comparison sheets (uses `scripts/cottage/render_raw.py` and
+  `scripts/cottage/lab_render.py`).
+- `just pottery`, `just pottery-draw`, `just pottery-compare`; `just cottage-check` includes the pottery.

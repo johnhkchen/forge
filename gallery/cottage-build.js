@@ -38,12 +38,16 @@ const FLOORS = {
   "tile-slate": ["#7d8794", "#6f7986"], "earth-straw": ["#a8854f", "#9d7a47", "#b39058"],
   // the campground's: a tent's canvas groundsheet, and a cabin's rough-sawn camp boards
   "groundsheet": ["#c9b98f", "#c2b287", "#cfc097"], "boards-camp": ["#a9764a", "#9d6c42", "#b47f51"],
+  // the pottery's: a gallery's terracotta tiles (laid as the slate is), a studio's swept concrete
+  "tile-terracotta": ["#c98a64", "#bd7d58"], "concrete": ["#bfb8ac", "#b8b1a5", "#c5beb2"],
 };
 const WALLS = {
   "plaster-cream": "#f1e6c8", "plaster-sage": "#cfdcc0", "plaster-teal": "#a9c9c4", "plank-brown": "#b07a4a",
   "clapboard-sage": "#9db58c", "clapboard-cream": "#efe3c0", "plank-red": "#a8473c",
   // canvas for a tent (its lines every 0.45 m read as seams), logs for a cabin (the same lines read as courses)
   "canvas-cream": "#eadfc2", "canvas-sage": "#b9c79e", "log-honey": "#b7834f", "log-brown": "#8f6240",
+  // the pottery's: a gallery's limewashed walls (pale, so the pots are the colour), and warm clay brick outside
+  "limewash": "#f5f0e4", "brick-clay": "#b86d4f",
 };
 // What a patio is laid with: felt tiles on the baseboard, in the toy-scale ground's own colours.
 const PATIOS = {
@@ -281,7 +285,7 @@ export function buildWorld(level, kinds, lighting) {
         spans = spans.flatMap(([a, c]) => [[a, Math.min(c, room.at[1] + v.y0)], [Math.max(a, room.at[1] + v.y1), c]].filter(([p, q]) => q - p > 0.01));
       }
       for (const [z0, z1] of spans) {
-        if (finish.floor === "tile-slate") {
+        if (finish.floor?.startsWith("tile-")) {
           const rows = Math.round((z1 - z0) / 0.375);
           for (let j = 0; j < rows; j++) g.box(x0, y0 - 0.12, z0 + (j * (z1 - z0)) / rows, x1, y0 + lift, z0 + ((j + 1) * (z1 - z0)) / rows, { all: boards[(k + j) % 2], bottom: null }, [base]);
         } else g.box(x0, y0 - 0.12, z0, x1, y0 + lift, z1, { all: mul(boards[Math.floor(rnd(k * 3.3 + r) * boards.length)], 0.97 + 0.06 * rnd(k)), bottom: null }, [base]);
@@ -715,8 +719,25 @@ export function authoredPiece(g, kind, id, item, data, to) {
     for (const s of [-1, 1]) box(s * (w / 2 - 0.2) - 0.06, 0, -d / 2, s * (w / 2 - 0.2) + 0.06, h - 0.1, d / 2, PAINT.copperDark);
     return;
   }
+  if (kind.authored === "plinth") {   // a gallery plinth: a pale block on a darker foot, with a lighter top for a piece to stand on
+    const stone = hex(kind.proxy || "#efe9dd");
+    box(-w / 2, 0, -d / 2, w / 2, 0.06, d / 2, { all: mul(stone, 0.72), bottom: null });
+    box(-w / 2 + 0.02, 0.06, -d / 2 + 0.02, w / 2 - 0.02, h, d / 2 - 0.02, { all: stone, top: mul(stone, 1.06), bottom: null });
+    return;
+  }
   const paint = hex(kind.proxy || "#b9b2a6");
   if (kind.figure) { figure(box, id.includes("dozing"), paint); return; }
+  if (kind.vessel) {
+    // a pot or a figurine until its mesh exists: its profile as tapered tiers (each point a half-width as a share of
+    // the footprint and a height as a share of the whole), so a vase reads as a vase and a jug as a jug
+    let [r0, y0] = [kind.vessel[0][0], 0];
+    kind.vessel.forEach(([r, top], k) => {
+      const y1 = top * h, a = k === 0 ? r : r0, ring = (q, y) => [[-q * w / 2, y, -q * d / 2], [q * w / 2, y, -q * d / 2], [q * w / 2, y, q * d / 2], [-q * w / 2, y, q * d / 2]].map(to);
+      g.hexa(ring(a, y0), ring(r, y1), { all: mul(paint, 0.9 + 0.1 * top), top: mul(paint, 1.15), bottom: k === 0 ? null : mul(paint, 0.8) }, data);
+      [r0, y0] = [r, y1];
+    });
+    return;
+  }
   if (kind.crown) {
     // a kit tree or shrub until its mesh exists: a trunk and a crown of the right shape, in the season's leaf (or the
     // colourway's, where the item carries one)

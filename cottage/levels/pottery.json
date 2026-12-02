@@ -1,0 +1,2828 @@
+{
+ "format": "forge-level/1",
+ "id": "pottery",
+ "name": "The pottery: a gallery of tries",
+ "lede": "A potter's gallery and studio, and our lab for what comes through the pipeline. Every piece tests one thing; every failure is an exhibit. Turn it, look along the rows, read the labels, and let the kiln fire at dusk.",
+ "about": "Made by pottery/make_level.py from pottery/exhibits.json; see pottery/GALLERY.md. The 24 exhibits and the wheel and kiln are greyboxes in their own shapes until their TRELLIS meshes are made.",
+ "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
+ "grid": 0.125,
+ "catalogue": "../catalogue.json",
+ "site": {
+  "w": 24,
+  "d": 19,
+  "season": "summer",
+  "fireflies": true,
+  "top": 3.2
+ },
+ "time": {
+  "hour": 16.5,
+  "dusk": 0.3
+ },
+ "motif": {
+  "name": "celadon and clay",
+  "about": "pale celadon, sage and brick: the potter's own colours"
+ },
+ "kinds": {
+  "plinth": {
+   "name": "Gallery plinth",
+   "group": "Pottery",
+   "w": 0.625,
+   "d": 0.625,
+   "h": 0.45,
+   "price": 20,
+   "vis": 0.4,
+   "authored": "plinth",
+   "proxy": "#efe9dd"
+  },
+  "plinth-low": {
+   "name": "Low plinth, for looking down into",
+   "group": "Pottery",
+   "w": 1.125,
+   "d": 1.125,
+   "h": 0.3,
+   "price": 25,
+   "vis": 0.4,
+   "authored": "plinth",
+   "proxy": "#efe9dd"
+  },
+  "plinth-garden": {
+   "name": "Garden plinth",
+   "group": "Pottery",
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.25,
+   "price": 25,
+   "vis": 0.4,
+   "outdoor": "both",
+   "authored": "plinth",
+   "proxy": "#d6cebf"
+  },
+  "potters-wheel": {
+   "name": "Potter's wheel",
+   "group": "Pottery",
+   "w": 1.0,
+   "d": 0.75,
+   "h": 0.75,
+   "price": 120,
+   "vis": 0.7,
+   "touch": "craft",
+   "mesh": "studio-wheel",
+   "vessel": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.55,
+     0.62
+    ],
+    [
+     0.5,
+     0.75
+    ]
+   ],
+   "proxy": "#a9764a",
+   "new": true
+  },
+  "bottle-kiln": {
+   "name": "Bottle kiln",
+   "group": "Pottery",
+   "w": 1.75,
+   "d": 1.75,
+   "h": 2.5,
+   "price": 400,
+   "vis": 1.2,
+   "outdoor": "only",
+   "fire": {
+    "warmth": 5,
+    "range": 4.0,
+    "colour": "#ff8a3c",
+    "at": [
+     0.5,
+     0.95,
+     0.25
+    ]
+   },
+   "glow": {
+    "kind": "fire",
+    "box": [
+     0.3,
+     0.75,
+     0.0,
+     0.7,
+     1.0,
+     0.4
+    ]
+   },
+   "smoke": true,
+   "mesh": "studio-kiln",
+   "vessel": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.7,
+     0.75
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.32,
+     1.0
+    ]
+   ],
+   "proxy": "#b5674a",
+   "new": true
+  },
+  "roosevelt-standing": {
+   "name": "Roosevelt, standing",
+   "group": "Figures",
+   "w": 0.6,
+   "d": 0.5,
+   "h": 1.78,
+   "figure": true,
+   "proxy": "#2f3a6b"
+  },
+  "pot-vase-deep": {
+   "name": "1. Deep relief",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-vase-deep",
+   "vessel": [
+    [
+     0.55,
+     0.08
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.42,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#9fb99a",
+   "exhibit": 1,
+   "new": true
+  },
+  "pot-vase-medium": {
+   "name": "2. Medium relief",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-vase-medium",
+   "vessel": [
+    [
+     0.55,
+     0.08
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.42,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#9fb99a",
+   "exhibit": 2,
+   "new": true
+  },
+  "pot-vase-shallow": {
+   "name": "3. Shallow incising",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-vase-shallow",
+   "vessel": [
+    [
+     0.55,
+     0.08
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.42,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#9fb99a",
+   "exhibit": 3,
+   "new": true
+  },
+  "pot-vase-painted": {
+   "name": "4. Painted, not carved",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-vase-painted",
+   "vessel": [
+    [
+     0.55,
+     0.08
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.42,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#9fb99a",
+   "exhibit": 4,
+   "new": true
+  },
+  "pot-vase-carved-painted": {
+   "name": "5. Carved and painted",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-vase-carved-painted",
+   "vessel": [
+    [
+     0.55,
+     0.08
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.75
+    ],
+    [
+     0.42,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#9fb99a",
+   "exhibit": 5,
+   "new": true
+  },
+  "pot-jar-plain": {
+   "name": "6. The plain jar (the control)",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-plain",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 6,
+   "new": true
+  },
+  "pot-jar-wonky": {
+   "name": "7. Wonky on purpose",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-wonky",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 7,
+   "new": true
+  },
+  "pot-jar-glossy": {
+   "name": "8. Glossy glaze",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-glossy",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 8,
+   "new": true
+  },
+  "pot-jar-drips": {
+   "name": "9. Drips",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-drips",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 9,
+   "new": true
+  },
+  "pot-jar-crackle": {
+   "name": "10. Crackle",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-crackle",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 10,
+   "new": true
+  },
+  "pot-jar-speckle": {
+   "name": "11. Speckle",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-speckle",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 11,
+   "new": true
+  },
+  "pot-jar-blocks": {
+   "name": "12. Big blocks",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-blocks",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 12,
+   "new": true
+  },
+  "pot-jar-sgraffito": {
+   "name": "13. Fine sgraffito",
+   "group": "Pottery",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jar-sgraffito",
+   "vessel": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "exhibit": 13,
+   "new": true
+  },
+  "pot-jug-thick": {
+   "name": "14. Thick handle",
+   "group": "Pottery",
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.55,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jug-thick",
+   "vessel": [
+    [
+     0.62,
+     0.1
+    ],
+    [
+     0.92,
+     0.6
+    ],
+    [
+     0.66,
+     0.85
+    ],
+    [
+     0.8,
+     1.0
+    ]
+   ],
+   "proxy": "#d9a441",
+   "exhibit": 14,
+   "new": true
+  },
+  "pot-jug-thin": {
+   "name": "15. Thin handle",
+   "group": "Pottery",
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.55,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-jug-thin",
+   "vessel": [
+    [
+     0.62,
+     0.1
+    ],
+    [
+     0.92,
+     0.6
+    ],
+    [
+     0.66,
+     0.85
+    ],
+    [
+     0.8,
+     1.0
+    ]
+   ],
+   "proxy": "#d9a441",
+   "exhibit": 15,
+   "new": true
+  },
+  "pot-bowl-open": {
+   "name": "16. Open bowl, painted inside",
+   "group": "Pottery",
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.3,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-bowl-open",
+   "vessel": [
+    [
+     0.45,
+     0.2
+    ],
+    [
+     0.85,
+     0.6
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#efe6cf",
+   "exhibit": 16,
+   "new": true
+  },
+  "pot-bottle-glass": {
+   "name": "17. Glass",
+   "group": "Pottery",
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-bottle-glass",
+   "vessel": [
+    [
+     0.8,
+     0.1
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.45,
+     0.8
+    ],
+    [
+     0.3,
+     1.0
+    ]
+   ],
+   "proxy": "#cfe3d2",
+   "exhibit": 17,
+   "new": true
+  },
+  "pot-crock-lettered": {
+   "name": "18. Lettering",
+   "group": "Pottery",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-crock-lettered",
+   "vessel": [
+    [
+     0.9,
+     0.85
+    ],
+    [
+     0.7,
+     0.93
+    ],
+    [
+     0.28,
+     1.0
+    ]
+   ],
+   "proxy": "#ece2c6",
+   "exhibit": 18,
+   "new": true
+  },
+  "pot-tea-tray": {
+   "name": "19. Tea for two, in one piece",
+   "group": "Pottery",
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.45,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "pot-tea-tray",
+   "vessel": [
+    [
+     1.0,
+     0.1
+    ],
+    [
+     0.38,
+     0.62
+    ],
+    [
+     0.24,
+     0.8
+    ],
+    [
+     0.12,
+     0.9
+    ]
+   ],
+   "proxy": "#a9c39a",
+   "exhibit": 19,
+   "new": true
+  },
+  "fig-roosevelt-camp": {
+   "name": "20. Roosevelt in camp clothes",
+   "group": "Pottery",
+   "w": 0.7,
+   "d": 0.55,
+   "h": 1.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "fig-roosevelt-camp",
+   "vessel": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.72,
+     0.72
+    ],
+    [
+     0.4,
+     0.76
+    ],
+    [
+     0.58,
+     1.0
+    ]
+   ],
+   "proxy": "#c8b48a",
+   "exhibit": 20,
+   "new": true
+  },
+  "fig-roosevelt-singlet": {
+   "name": "21. Roosevelt in his singlet",
+   "group": "Pottery",
+   "w": 0.7,
+   "d": 0.55,
+   "h": 1.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "fig-roosevelt-singlet",
+   "vessel": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.72,
+     0.72
+    ],
+    [
+     0.4,
+     0.76
+    ],
+    [
+     0.58,
+     1.0
+    ]
+   ],
+   "proxy": "#2f3a6b",
+   "exhibit": 21,
+   "new": true
+  },
+  "fig-santa": {
+   "name": "22. Santa (every rule at once)",
+   "group": "Pottery",
+   "w": 0.75,
+   "d": 0.6,
+   "h": 1.6,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "fig-santa",
+   "vessel": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.72,
+     0.72
+    ],
+    [
+     0.4,
+     0.76
+    ],
+    [
+     0.58,
+     1.0
+    ]
+   ],
+   "proxy": "#b5483f",
+   "exhibit": 22,
+   "new": true
+  },
+  "fig-toby-pirate": {
+   "name": "23. The captain, as a Toby jug",
+   "group": "Pottery",
+   "w": 0.8,
+   "d": 0.7,
+   "h": 1.0,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "fig-toby-pirate",
+   "vessel": [
+    [
+     0.85,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.8,
+     0.82
+    ],
+    [
+     1.0,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#334a6b",
+   "exhibit": 23,
+   "new": true
+  },
+  "fig-haniwa-ninja": {
+   "name": "24. The ninja, as haniwa",
+   "group": "Pottery",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 1.4,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "both",
+   "mesh": "fig-haniwa-ninja",
+   "vessel": [
+    [
+     1.0,
+     0.14
+    ],
+    [
+     0.62,
+     0.68
+    ],
+    [
+     0.45,
+     0.75
+    ],
+    [
+     0.58,
+     1.0
+    ]
+   ],
+   "proxy": "#c27a52",
+   "exhibit": 24,
+   "new": true
+  }
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "pottery",
+   "name": "The pottery",
+   "rooms": [
+    "gallery",
+    "studio"
+   ],
+   "focus": [
+    11,
+    6.25
+   ],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "EW",
+     "over": [
+      2,
+      2.5,
+      20.125,
+      10.0
+     ],
+     "eaves": 3.0,
+     "rise": 1.6,
+     "overhang": 0.35
+    }
+   ],
+   "chimneys": [
+    {
+     "x": 18.725,
+     "y": 2.8,
+     "w": 0.4,
+     "d": 0.4,
+     "from": 3.0,
+     "top": 5.0,
+     "smoke": false
+    }
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "gallery",
+   "name": "The gallery",
+   "kind": "gallery",
+   "floor": 0,
+   "at": [
+    2,
+    2.5
+   ],
+   "w": 12,
+   "d": 7.5,
+   "ceiling": 3.0,
+   "finish": {
+    "floor": "boards-pale",
+    "wall": "limewash",
+    "outside": "brick-clay"
+   },
+   "door": {
+    "wall": "S",
+    "at": 9.6,
+    "width": 1.2,
+    "height": 2.1,
+    "front": true
+   },
+   "doors": [
+    {
+     "wall": "E",
+     "at": 3.0,
+     "width": 1.0,
+     "height": 2.05,
+     "to": "studio"
+    }
+   ],
+   "windows": [
+    {
+     "wall": "S",
+     "at": 0.9,
+     "width": 2.25,
+     "sill": 0.55,
+     "head": 2.2,
+     "looksAt": "the figure garden",
+     "view": 0.9,
+     "glow": 0.35
+    },
+    {
+     "wall": "S",
+     "at": 6.25,
+     "width": 1.5,
+     "sill": 0.9,
+     "head": 2.2,
+     "looksAt": "the figure walk",
+     "view": 0.8,
+     "glow": 0.3
+    },
+    {
+     "wall": "W",
+     "at": 2.75,
+     "width": 1.5,
+     "sill": 0.9,
+     "head": 2.2,
+     "looksAt": "the hedge",
+     "view": 0.5,
+     "glow": 0.2
+    },
+    {
+     "wall": "N",
+     "at": 1.5,
+     "width": 1.25,
+     "sill": 2.15,
+     "head": 2.75,
+     "looksAt": "the north sky",
+     "view": 0.6,
+     "glow": 0.05
+    },
+    {
+     "wall": "N",
+     "at": 5.4,
+     "width": 1.25,
+     "sill": 2.15,
+     "head": 2.75,
+     "looksAt": "the north sky",
+     "view": 0.6,
+     "glow": 0.05
+    },
+    {
+     "wall": "N",
+     "at": 9.3,
+     "width": 1.25,
+     "sill": 2.15,
+     "head": 2.75,
+     "looksAt": "the north sky",
+     "view": 0.6,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 6,
+    "links": [],
+    "seclusion": 0.4,
+    "about": "three rows of plinths, a shelf of small copies, a window seat"
+   },
+   "traits": [
+    "High north windows: an even light for pots",
+    "A window seat in the south-west window",
+    "The back row is tall, the front row low, for the camera"
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "The studio",
+   "kind": "gallery",
+   "floor": 0,
+   "at": [
+    14.125,
+    2.5
+   ],
+   "w": 6,
+   "d": 7.5,
+   "ceiling": 3.0,
+   "shared": [
+    "W"
+   ],
+   "finish": {
+    "floor": "concrete",
+    "wall": "limewash",
+    "outside": "brick-clay"
+   },
+   "door": {
+    "wall": "S",
+    "at": 1.0,
+    "width": 1.1,
+    "height": 2.1
+   },
+   "windows": [
+    {
+     "wall": "E",
+     "at": 2.0,
+     "width": 1.5,
+     "sill": 0.9,
+     "head": 2.2,
+     "looksAt": "the kiln",
+     "view": 0.8,
+     "glow": 0.3,
+     "glowFrom": "the kiln"
+    },
+    {
+     "wall": "N",
+     "at": 2.5,
+     "width": 1.5,
+     "sill": 1.0,
+     "head": 2.2,
+     "looksAt": "the north sky",
+     "view": 0.6,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 4,
+    "links": [],
+    "seclusion": 0.6,
+    "about": "the wheel, the wedging bench, the drying shelf, the sink"
+   },
+   "traits": [
+    "The wheel in the middle of the floor",
+    "A kettle always on the bench",
+    "The kiln through the east window"
+   ]
+  }
+ ],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": [
+   {
+    "kind": "plinth",
+    "x": 2.4,
+    "y": 1.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-deep",
+    "x": 2.4,
+    "y": 1.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 4.2,
+    "y": 1.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-medium",
+    "x": 4.2,
+    "y": 1.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 6.0,
+    "y": 1.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-shallow",
+    "x": 6.0,
+    "y": 1.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 7.800000000000001,
+    "y": 1.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-painted",
+    "x": 7.800000000000001,
+    "y": 1.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 9.6,
+    "y": 1.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-carved-painted",
+    "x": 9.6,
+    "y": 1.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 1.0,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-plain",
+    "x": 1.0,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 2.35,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-wonky",
+    "x": 2.35,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 3.7,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-glossy",
+    "x": 3.7,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 5.050000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-drips",
+    "x": 5.050000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 6.4,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-crackle",
+    "x": 6.4,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 7.75,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-speckle",
+    "x": 7.75,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 9.100000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-blocks",
+    "x": 9.100000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 10.450000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-sgraffito",
+    "x": 10.450000000000001,
+    "y": 3.45,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 1.0,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jug-thick",
+    "x": 1.0,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 2.3,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jug-thin",
+    "x": 2.3,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 3.6,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-bottle-glass",
+    "x": 3.6,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth",
+    "x": 4.9,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-crock-lettered",
+    "x": 4.9,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth",
+    "h": 0.46,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth-low",
+    "x": 6.5,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-bowl-open",
+    "x": 6.5,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth-low",
+    "h": 0.31,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plinth-low",
+    "x": 8.3,
+    "y": 5.3,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-tea-tray",
+    "x": 8.3,
+    "y": 5.3,
+    "rot": 0,
+    "on": "plinth-low",
+    "h": 0.31,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "shelf-board",
+    "x": 3.3,
+    "y": 0.12,
+    "rot": 0,
+    "h": 1.75,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "shelf-board",
+    "x": 8.7,
+    "y": 0.12,
+    "rot": 0,
+    "h": 1.75,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-deep",
+    "x": 2.95,
+    "y": 0.14,
+    "rot": 0,
+    "on": "shelf-board",
+    "h": 1.8800000000000001,
+    "scale": 0.33,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-vase-painted",
+    "x": 3.65,
+    "y": 0.14,
+    "rot": 0,
+    "on": "shelf-board",
+    "h": 1.8800000000000001,
+    "scale": 0.33,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-blocks",
+    "x": 8.35,
+    "y": 0.14,
+    "rot": 0,
+    "on": "shelf-board",
+    "h": 1.8800000000000001,
+    "scale": 0.37,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-sgraffito",
+    "x": 8.72,
+    "y": 0.14,
+    "rot": 0,
+    "on": "shelf-board",
+    "h": 1.8800000000000001,
+    "scale": 0.37,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jug-thick",
+    "x": 9.08,
+    "y": 0.14,
+    "rot": 0,
+    "on": "shelf-board",
+    "h": 1.8800000000000001,
+    "scale": 0.36,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "daybed",
+    "x": 2.0,
+    "y": 7.0,
+    "rot": 0,
+    "way": "harbour",
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "lamp-floor",
+    "x": 3.45,
+    "y": 7.2,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "plant",
+    "x": 11.55,
+    "y": 7.1,
+    "rot": 0,
+    "room": "gallery",
+    "floor": 0
+   },
+   {
+    "kind": "potters-wheel",
+    "x": 2.6,
+    "y": 3.6,
+    "rot": 0,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "workbench",
+    "x": 3.2,
+    "y": 0.35,
+    "rot": 0,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "kettle",
+    "x": 3.9,
+    "y": 0.3,
+    "rot": 0,
+    "on": "workbench",
+    "h": 1.05,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "washstand",
+    "x": 5.74,
+    "y": 6.2,
+    "rot": 270,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "camp-trunk",
+    "x": 0.3,
+    "y": 6.6,
+    "rot": 90,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "shelf-board",
+    "x": 5.87,
+    "y": 4.4,
+    "rot": 270,
+    "h": 1.3,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jar-plain",
+    "x": 5.87,
+    "y": 4.1,
+    "rot": 270,
+    "on": "shelf-board",
+    "h": 1.43,
+    "scale": 0.4,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "pot-jug-thin",
+    "x": 5.87,
+    "y": 4.65,
+    "rot": 270,
+    "on": "shelf-board",
+    "h": 1.43,
+    "scale": 0.4,
+    "room": "studio",
+    "floor": 0
+   },
+   {
+    "kind": "chair-desk",
+    "x": 1.4,
+    "y": 3.6,
+    "rot": 90,
+    "room": "studio",
+    "floor": 0
+   }
+  ]
+ },
+ "landscape": {
+  "about": "The figure walk along the front, the kiln yard to the east, a picket fence and a hedge; the Landscape kit's trees and shrubs.",
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "paths": [
+   {
+    "id": "front-walk",
+    "surface": "brick",
+    "width": 1.25,
+    "pts": [
+     [
+      12.2,
+      18.6
+     ],
+     [
+      12.2,
+      10.175
+     ]
+    ]
+   },
+   {
+    "id": "figure-walk",
+    "surface": "gravel",
+    "width": 1.0,
+    "pts": [
+     [
+      3.0,
+      12.4
+     ],
+     [
+      11.5,
+      12.4
+     ]
+    ]
+   },
+   {
+    "id": "figure-walk-east",
+    "surface": "gravel",
+    "width": 1.0,
+    "pts": [
+     [
+      12.899999999999999,
+      12.4
+     ],
+     [
+      19.5,
+      12.4
+     ]
+    ]
+   },
+   {
+    "id": "to-the-kiln",
+    "surface": "gravel",
+    "width": 1.0,
+    "pts": [
+     [
+      15.675,
+      10.175
+     ],
+     [
+      15.675,
+      11.2
+     ],
+     [
+      22.2,
+      11.2
+     ],
+     [
+      22.2,
+      10.0
+     ]
+    ]
+   }
+  ],
+  "patios": [
+   {
+    "id": "kiln-yard",
+    "surface": "flag",
+    "up": 0.04,
+    "x0": 20.5,
+    "y0": 3.5,
+    "x1": 23.75,
+    "y1": 10.0
+   },
+   {
+    "id": "figure-lawn-west",
+    "surface": "mown",
+    "up": 0.03,
+    "x0": 2.5,
+    "y0": 13.0,
+    "x1": 11.45,
+    "y1": 15.75
+   },
+   {
+    "id": "figure-lawn-east",
+    "surface": "mown",
+    "up": 0.03,
+    "x0": 12.95,
+    "y0": 13.0,
+    "x1": 20.0,
+    "y1": 15.75
+   }
+  ],
+  "fences": [
+   {
+    "id": "front-picket",
+    "kind": "picket",
+    "h": 0.9,
+    "pts": [
+     [
+      0.5,
+      18.6
+     ],
+     [
+      23.5,
+      18.6
+     ]
+    ],
+    "gates": [
+     {
+      "segment": 0,
+      "at": 11.049999999999999,
+      "width": 1.3
+     }
+    ]
+   },
+   {
+    "id": "west-hedge",
+    "kind": "hedge",
+    "h": 1.0,
+    "thick": 0.7,
+    "pts": [
+     [
+      0.5,
+      18.2
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "zones": [
+   {
+    "id": "figure-garden",
+    "kind": "outdoor-room",
+    "x0": 2.5,
+    "y0": 13.0,
+    "x1": 20.0,
+    "y1": 15.75,
+    "about": "five figurines at toon size, on low plinths: the toon rules tested in clay"
+   },
+   {
+    "id": "kiln-yard",
+    "kind": "outdoor-room",
+    "x0": 20.5,
+    "y0": 3.5,
+    "x1": 23.75,
+    "y1": 10.0,
+    "about": "the kiln, its woodpile and a stump to sit on while it fires"
+   }
+  ],
+  "items": [
+   {
+    "kind": "plinth-garden",
+    "x": 4.0,
+    "y": 14.3,
+    "rot": 0
+   },
+   {
+    "kind": "fig-roosevelt-camp",
+    "x": 4.0,
+    "y": 14.3,
+    "rot": 0,
+    "on": "plinth-garden",
+    "h": 0.26
+   },
+   {
+    "kind": "plinth-garden",
+    "x": 6.25,
+    "y": 14.3,
+    "rot": 0
+   },
+   {
+    "kind": "fig-roosevelt-singlet",
+    "x": 6.25,
+    "y": 14.3,
+    "rot": 0,
+    "on": "plinth-garden",
+    "h": 0.26
+   },
+   {
+    "kind": "plinth-garden",
+    "x": 9.0,
+    "y": 14.3,
+    "rot": 0
+   },
+   {
+    "kind": "fig-santa",
+    "x": 9.0,
+    "y": 14.3,
+    "rot": 0,
+    "on": "plinth-garden",
+    "h": 0.26
+   },
+   {
+    "kind": "plinth-garden",
+    "x": 15.75,
+    "y": 14.3,
+    "rot": 0
+   },
+   {
+    "kind": "fig-toby-pirate",
+    "x": 15.75,
+    "y": 14.3,
+    "rot": 0,
+    "on": "plinth-garden",
+    "h": 0.26
+   },
+   {
+    "kind": "plinth-garden",
+    "x": 18.5,
+    "y": 14.3,
+    "rot": 0
+   },
+   {
+    "kind": "fig-haniwa-ninja",
+    "x": 18.5,
+    "y": 14.3,
+    "rot": 0,
+    "on": "plinth-garden",
+    "h": 0.26
+   },
+   {
+    "kind": "bottle-kiln",
+    "x": 22.2,
+    "y": 6.4,
+    "rot": 0
+   },
+   {
+    "kind": "woodpile-summer",
+    "x": 23.45,
+    "y": 6.4,
+    "rot": 90
+   },
+   {
+    "kind": "tree-stump",
+    "x": 20.95,
+    "y": 8.3,
+    "rot": 0
+   },
+   {
+    "kind": "lantern-post",
+    "x": 23.4,
+    "y": 9.3,
+    "rot": 0
+   },
+   {
+    "kind": "lantern-post",
+    "x": 11.1,
+    "y": 13.4,
+    "rot": 0
+   },
+   {
+    "kind": "lantern-post",
+    "x": 13.299999999999999,
+    "y": 13.4,
+    "rot": 0
+   },
+   {
+    "kind": "log-bench",
+    "x": 7.6,
+    "y": 16.4,
+    "rot": 180
+   },
+   {
+    "kind": "flower-bed",
+    "x": 3.6,
+    "y": 11.2,
+    "rot": 0
+   },
+   {
+    "kind": "flower-bed",
+    "x": 8.4,
+    "y": 11.2,
+    "rot": 0
+   },
+   {
+    "kind": "shrub-flowering",
+    "x": 13.9,
+    "y": 11.0,
+    "rot": 0
+   },
+   {
+    "kind": "shrub-round",
+    "x": 10.4,
+    "y": 11.0,
+    "rot": 0
+   },
+   {
+    "kind": "tree-apple",
+    "x": 2.2,
+    "y": 16.8,
+    "rot": 0
+   },
+   {
+    "kind": "tree-birch",
+    "x": 22.6,
+    "y": 12.6,
+    "rot": 0
+   },
+   {
+    "kind": "tree-birch",
+    "x": 23.0,
+    "y": 15.4,
+    "rot": 90
+   },
+   {
+    "kind": "tree-fir",
+    "x": 22.9,
+    "y": 1.4,
+    "rot": 0
+   },
+   {
+    "kind": "boulder",
+    "x": 18.6,
+    "y": 16.9,
+    "rot": 0,
+    "scale": 0.8
+   },
+   {
+    "kind": "way-post",
+    "x": 13.5,
+    "y": 17.8,
+    "rot": 0
+   }
+  ],
+  "backdrop": {
+   "about": "None yet: where the pottery stands is proposed canon (pottery/GALLERY.md).",
+   "resort": []
+  }
+ },
+ "lights": {
+  "about": "Lamps and the kiln's fire come from the catalogue. These are the fittings that are part of the building.",
+  "fittings": [
+   {
+    "id": "gallery-0",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "gallery",
+    "x": 2.5,
+    "y": 3.4,
+    "h": 2.6,
+    "colour": "#ffe2b0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "gallery-1",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "gallery",
+    "x": 6.0,
+    "y": 3.4,
+    "h": 2.6,
+    "colour": "#ffe2b0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "gallery-2",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "gallery",
+    "x": 9.5,
+    "y": 3.4,
+    "h": 2.6,
+    "colour": "#ffe2b0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "studio",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "studio",
+    "x": 2.8,
+    "y": 3.0,
+    "h": 2.6,
+    "colour": "#ffd08a",
+    "range": 3.4,
+    "on": "dusk"
+   }
+  ]
+ },
+ "spots": [
+  {
+   "id": "back-rows",
+   "name": "Vases and jars",
+   "box": [
+    2,
+    2.5,
+    14,
+    6.8
+   ],
+   "top": 2.2
+  },
+  {
+   "id": "front-row",
+   "name": "The front row",
+   "box": [
+    2,
+    6.7,
+    14,
+    10.0
+   ],
+   "top": 1.2
+  },
+  {
+   "id": "figure-garden",
+   "name": "The figure garden",
+   "box": [
+    2.5,
+    12.5,
+    20,
+    15.5
+   ],
+   "top": 1.9
+  },
+  {
+   "id": "kiln-yard",
+   "name": "The kiln yard",
+   "box": [
+    19.75,
+    4.5,
+    24,
+    10.5
+   ],
+   "top": 2.6
+  }
+ ],
+ "labels": {
+  "title": "The labels",
+  "about": "Every piece tests one thing about the pipeline (a Codex picture, TRELLIS, the clean-up to some 600 to 1,200 triangles, this renderer). The label says what, and what we expect; the result comes once the piece is made. The shelf on the north wall holds small copies of five of them, at the size a real pot would be.",
+  "rows": [
+   {
+    "title": "The relief ladder: one vase, carved four ways and painted",
+    "cards": [
+     {
+      "n": 1,
+      "title": "Deep relief",
+      "variable": "relief depth: deep (a tenth of the vase's width)",
+      "hypothesis": "Survives at Visit and keeps its silhouette bumps at Plan: the leaves read even in one colour.",
+      "result": null
+     },
+     {
+      "n": 2,
+      "title": "Medium relief",
+      "variable": "relief depth: medium (a twentieth of the width)",
+      "hypothesis": "Survives at Visit as soft lumps the outline and the banded light pick out; gone at Plan.",
+      "result": null
+     },
+     {
+      "n": 3,
+      "title": "Shallow incising",
+      "variable": "relief depth: shallow (scratched outlines only)",
+      "hypothesis": "Lost in the clean-up (the skin smooths it away) unless TRELLIS paints the shadow of the line into the colour.",
+      "result": null
+     },
+     {
+      "n": 4,
+      "title": "Painted, not carved",
+      "variable": "painted against carved: the same leaves as flat paint",
+      "hypothesis": "Paint beats carving at Plan (colour survives where small shape does not); at Visit the painted leaves look flat beside the deep ones.",
+      "result": null
+     },
+     {
+      "n": 5,
+      "title": "Carved and painted",
+      "variable": "paint that follows the carving",
+      "hypothesis": "The best of both: at Visit the paint lands on the carved leaf because TRELLIS paints and sculpts together; at Plan it reads as the painted one does. The thing that is cheap here and dear by hand.",
+      "result": null
+     }
+    ]
+   },
+   {
+    "title": "One jar, eight ways: glaze, accident and pattern scale",
+    "cards": [
+     {
+      "n": 6,
+      "title": "The plain jar (the control)",
+      "variable": "none: the jar every other jar is compared with",
+      "hypothesis": "Comes through whole: a round lidded jar is the easiest thing there is. Its knob may melt into the lid.",
+      "result": null
+     },
+     {
+      "n": 7,
+      "title": "Wonky on purpose",
+      "variable": "symmetry: deliberately idiosyncratic",
+      "hypothesis": "The wobble survives (it is silhouette) and reads as charm, not error; the clean-up's even grid of squares does not straighten it.",
+      "result": null
+     },
+     {
+      "n": 8,
+      "title": "Glossy glaze",
+      "variable": "glossy against matte",
+      "hypothesis": "The shine is painted into the colour as white blobs that stay put while the renderer's light moves: wrong in three of the four views and at dusk. Matte is right.",
+      "result": null
+     },
+     {
+      "n": 9,
+      "title": "Drips",
+      "variable": "a glaze drip: thick dark glaze run down over the pale",
+      "hypothesis": "Fat drips survive at Visit as colour tongues (and a little relief); at Plan the dark top against the pale foot is what is left.",
+      "result": null
+     },
+     {
+      "n": 10,
+      "title": "Crackle",
+      "variable": "a fine dark crackle network",
+      "hypothesis": "Turns to grey mush at 256 pixels and to a flat darker celadon at 128: fine lines are below what a small texture can hold.",
+      "result": null
+     },
+     {
+      "n": 11,
+      "title": "Speckle",
+      "variable": "fine flecks: iron speckle",
+      "hypothesis": "Speckle turns to mush: the average colour survives, the flecks do not, and the clean-up's palette may drop them on purpose.",
+      "result": null
+     },
+     {
+      "n": 12,
+      "title": "Big blocks",
+      "variable": "pattern scale: big blocks of colour",
+      "hypothesis": "Survives everywhere: the dark lower half, the pale lid and the three dots are the two or three blocks Plan keeps.",
+      "result": null
+     },
+     {
+      "n": 13,
+      "title": "Fine sgraffito",
+      "variable": "pattern scale: the same two colours as fine scratched lines",
+      "hypothesis": "Goes to an even brown-green blur at both sizes. The same two colours as the big blocks, so only the scale changed.",
+      "result": null
+     }
+    ]
+   },
+   {
+    "title": "Thin, hollow, clear and written",
+    "cards": [
+     {
+      "n": 14,
+      "title": "Thick handle",
+      "variable": "handle thickness: fat (a fifth of the jug's height)",
+      "hypothesis": "Survives TRELLIS and the clean-up as a real loop with a hole through it.",
+      "result": null
+     },
+     {
+      "n": 15,
+      "title": "Thin handle",
+      "variable": "handle thickness: thin (a twentieth of the height)",
+      "hypothesis": "Fails: TRELLIS gives it but the clean-up's skin either closes the hole into a fin or loses the handle.",
+      "result": null
+     },
+     {
+      "n": 16,
+      "title": "Open bowl, painted inside",
+      "variable": "an interior: the picture only seen from above",
+      "hypothesis": "The camera looks down at 30 degrees, so the inside of the bowl is its face. TRELLIS keeps the hollow; the coarse skin may fill it.",
+      "result": null
+     },
+     {
+      "n": 17,
+      "title": "Glass",
+      "variable": "transparency",
+      "hypothesis": "Fails: TRELLIS makes the glass solid and paints in what it saw through it, or leaves holes. The rules paint glass opaque; this checks that rule.",
+      "result": null
+     },
+     {
+      "n": 18,
+      "title": "Lettering",
+      "variable": "letters: a word on the front",
+      "hypothesis": "Fails at Plan (2 or 3 pixels a letter) and comes out as wobbly marks at Visit. Big letters are the kindest case.",
+      "result": null
+     }
+    ]
+   },
+   {
+    "title": "The fused still life",
+    "cards": [
+     {
+      "n": 19,
+      "title": "Tea for two, in one piece",
+      "variable": "several things fused into one mesh",
+      "hypothesis": "Cheap here: one mesh, one draw, the tray holds them together. The spout and cup handles are the parts at risk.",
+      "result": null
+     }
+    ]
+   },
+   {
+    "title": "The figure garden: toon rules, tested in clay",
+    "cards": [
+     {
+      "n": 20,
+      "title": "Roosevelt in camp clothes",
+      "variable": "costume seams: collar, cuffs, braces, belt and boot tops",
+      "hypothesis": "Reads as him at Plan from colour blocks alone; at Visit the seams make each limb a separate piece, the joints a rig would need.",
+      "result": null
+     },
+     {
+      "n": 21,
+      "title": "Roosevelt in his singlet",
+      "variable": "no seams: bare arms and legs",
+      "hypothesis": "Bare limbs are one smooth tube from shoulder to wrist: they read at Plan as well as the camp clothes, but give a rig nowhere to bend that hides the join.",
+      "result": null
+     },
+     {
+      "n": 22,
+      "title": "Santa (every rule at once)",
+      "variable": "all six toon rules together",
+      "hypothesis": "The reference: a rigid decorated coat, belt and cuffs as seams, mittens, legs hidden by the long coat, a bobble that could swing, a big head. Should be the clearest figure at every size.",
+      "result": null
+     },
+     {
+      "n": 23,
+      "title": "The captain, as a Toby jug",
+      "variable": "a big rigid head with a stamped face",
+      "hypothesis": "The face is most of the piece, so it survives where a figure's face would not: eye patch and beard read at Plan.",
+      "result": null
+     },
+     {
+      "n": 24,
+      "title": "The ninja, as haniwa",
+      "variable": "a face cut as holes, not painted",
+      "hypothesis": "The eye slot is a real hole, so it is a shadow in every light and every view; but the clean-up may close it, where paint would have stayed.",
+      "result": null
+     }
+    ]
+   }
+  ]
+ },
+ "occupants": [
+  {
+   "id": "roosevelt",
+   "name": "Roosevelt",
+   "short": "Roosevelt",
+   "colour": "#2f3a6b",
+   "figure": "roosevelt-standing",
+   "who": "A visitor, not a client: he walked over from his grass to see the two figurines of himself. Everything here is a try, and he likes a try.",
+   "brief": [
+    "See the two figurines of himself, and say which he likes",
+    "Look at every row, the odd ones longest",
+    "A cup of tea from the tray",
+    "A sit in the window seat",
+    "Have a go at the wheel",
+    "Watch the kiln fire at dusk"
+   ],
+   "like": "Calls every lopsided pot \"bully!\". Asks the potter how each one was made, and listens to the whole answer.",
+   "budget": 0,
+   "radius": 0.36,
+   "height": 1.78,
+   "party": {
+    "adults": 1,
+    "child": 0
+   },
+   "sturdy": true,
+   "luggage": [],
+   "storage": {
+    "hang": 0,
+    "fold": 0,
+    "what": "nothing: a visit"
+   },
+   "comfortTemp": [
+    12,
+    24
+   ],
+   "noise": 0.6,
+   "sleepsLight": 0.3,
+   "walk": {
+    "enjoys": 1.0,
+    "burden": 0.0,
+    "stairs": 0.0
+   },
+   "wantsSeclusion": 0.2,
+   "weights": {
+    "sleep": 0,
+    "light": 1,
+    "quiet": 0.5,
+    "privacy": 0.5,
+    "luggage": 0,
+    "arrival": 1,
+    "ease": 1,
+    "calm": 1,
+    "comfort": 1,
+    "purpose": 2,
+    "character": 3
+   },
+   "delights": [
+    {
+     "id": "himself-twice",
+     "say": "two figurines of himself, side by side",
+     "test": "fig-roosevelt-camp and fig-roosevelt-singlet within 3 m of each other"
+    },
+    {
+     "id": "wonky",
+     "say": "a pot that is wonky on purpose",
+     "test": "pot-jar-wonky in the gallery"
+    },
+    {
+     "id": "kiln-at-dusk",
+     "say": "the kiln's door glowing at dusk",
+     "test": "a bottle-kiln within sight of the studio window"
+    }
+   ],
+   "schedule": [
+    {
+     "do": "arrive",
+     "label": "Comes in at the gate",
+     "t0": 15,
+     "t1": 15.5
+    },
+    {
+     "do": "figures",
+     "label": "Finds himself in the figure garden, twice",
+     "t0": 15.5,
+     "t1": 16.3
+    },
+    {
+     "do": "ladder",
+     "label": "Walks the back rows",
+     "t0": 16.3,
+     "t1": 17.0
+    },
+    {
+     "do": "tea",
+     "label": "Tea from the tray",
+     "t0": 17.0,
+     "t1": 17.6
+    },
+    {
+     "do": "seat",
+     "label": "Sits a while in the window",
+     "t0": 17.6,
+     "t1": 18.4
+    },
+    {
+     "do": "wheel",
+     "label": "Has a go at the wheel",
+     "t0": 18.4,
+     "t1": 19.2
+    },
+    {
+     "do": "kiln",
+     "label": "Watches the kiln fire",
+     "t0": 19.2,
+     "t1": 20.5
+    }
+   ],
+   "sprite": "roosevelt",
+   "day": {
+    "about": "His visit, afternoon into night, as for Santa: each stop is where he stands (site metres, or from a room's corner), which way he faces, how he is drawn, and what he makes of it. The sprite is the stand-in sheet, Roosevelt's own walk.",
+    "from": 15,
+    "to": 20.5,
+    "stops": [
+     {
+      "do": "arrive",
+      "label": "Comes in at the gate",
+      "t0": 15,
+      "t1": 15.5,
+      "at": {
+       "x": 12.2,
+       "y": 16.8
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "character",
+       "score": 0.9,
+       "title": "A pottery!",
+       "why": "a brick walk to a door, figures along the way, smoke from a kiln"
+      }
+     },
+     {
+      "do": "figures",
+      "label": "Finds himself in the figure garden, twice",
+      "t0": 15.5,
+      "t1": 16.3,
+      "at": {
+       "x": 5.1,
+       "y": 12.4
+      },
+      "face": "S",
+      "pose": "idle",
+      "moodlet": {
+       "need": "character",
+       "score": 1.0,
+       "title": "Bully! That's me, twice",
+       "why": "one in his camp shirt, one in his singlet; he likes the singlet better, and says so"
+      }
+     },
+     {
+      "do": "ladder",
+      "label": "Walks the back rows",
+      "t0": 16.3,
+      "t1": 17.0,
+      "at": {
+       "room": "gallery",
+       "x": 6.9,
+       "y": 2.45
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.85,
+       "title": "Deep cuts, bold leaves",
+       "why": "the deep-carved vase reads from across the room; the scratched one he has to lean in for"
+      }
+     },
+     {
+      "do": "tea",
+      "label": "Tea from the tray",
+      "t0": 17.0,
+      "t1": 17.6,
+      "at": {
+       "room": "gallery",
+       "x": 8.3,
+       "y": 6.35
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "comfort",
+       "score": 0.85,
+       "title": "Tea for two",
+       "why": "a whole tea set on one tray, and the kettle always on in the studio"
+      }
+     },
+     {
+      "do": "seat",
+      "label": "Sits a while in the window",
+      "t0": 17.6,
+      "t1": 18.4,
+      "at": {
+       "room": "gallery",
+       "x": 2.0,
+       "y": 6.1
+      },
+      "face": "S",
+      "pose": "idle",
+      "moodlet": {
+       "need": "comfort",
+       "score": 0.9,
+       "title": "A seat in the window",
+       "why": "a deep window seat on a low sill, the figure garden outside"
+      }
+     },
+     {
+      "do": "wheel",
+      "label": "Has a go at the wheel",
+      "t0": 18.4,
+      "t1": 19.2,
+      "at": {
+       "room": "studio",
+       "x": 2.6,
+       "y": 4.6
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.8,
+       "title": "The clay wins",
+       "why": "the wheel in the middle of the floor; his pot is wonky, and goes on the shelf anyway"
+      }
+     },
+     {
+      "do": "kiln",
+      "label": "Watches the kiln fire",
+      "t0": 19.2,
+      "t1": 20.5,
+      "at": {
+       "x": 22.2,
+       "y": 9.3
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "character",
+       "score": 1.0,
+       "title": "Bully! A firing",
+       "why": "the kiln's door glows at dusk; tomorrow's exhibits are inside"
+      }
+     }
+    ]
+   },
+   "now": {
+    "do": "kiln",
+    "x": 22.2,
+    "y": 9.3,
+    "rot": 0,
+    "pose": "standing"
+   }
+  }
+ ]
+}

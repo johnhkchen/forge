@@ -27,6 +27,13 @@
 .cottage-who p { margin: 0 0 6px; }
 .cottage-who ul { margin: 0 0 6px; padding-left: 1.2em; }
 .cottage-like { color: var(--clay-ink-soft); }
+/* a gallery's museum labels (a level's `labels`): small cards in rows, two or three across, one on a phone */
+.cottage-labels { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 10px; margin: 0 0 14px; }
+.cottage-labels h3 { grid-column: 1 / -1; margin: 6px 0 0; }
+.cottage-label { padding: 10px 14px; min-width: 0; }
+.cottage-label p { margin: 4px 0 0; font-size: 0.92rem; }
+.cottage-label em { font-style: normal; font-weight: 600; }
+.cottage-label p.cottage-note { margin-top: 4px; }
 @media (max-width: 720px) {
   .cottage-stage .cottage-pane { height: 58vh; }
   .cottage-view { min-width: 9.5em; font-size: 0.92rem; }
