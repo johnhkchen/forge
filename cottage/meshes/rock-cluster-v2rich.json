@@ -1,0 +1,28 @@
+{
+  "raw_triangles": 287975,
+  "triangles": 1048,
+  "vertices": 526,
+  "picture": [
+    256,
+    256
+  ],
+  "colours": 16,
+  "shape": "quad",
+  "paint": "texture",
+  "patches": null,
+  "bake": 1024,
+  "unwrap_deg": 80.0,
+  "islands": 15,
+  "mode": 2,
+  "palette": "bake",
+  "regions_repainted": 0,
+  "projected": null,
+  "yaw": 0.0,
+  "squared_deg": 0.0,
+  "size": [
+    0.9459,
+    0.9923,
+    0.7228
+  ],
+  "bytes": 56540
+}

@@ -270,7 +270,9 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "voxels": 48,
+   "match_picture": false
   },
   "boulder": {
    "tris": 300,
@@ -279,7 +281,9 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "voxels": 48,
+   "match_picture": false
   },
   "way-post": {
    "tris": 500,
@@ -304,7 +308,8 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "match_picture": false
   },
   "tree-fir": {
    "tris": 700,
@@ -351,7 +356,9 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "voxels": 0,
+   "match_picture": false
   },
   "shrub-flowering": {
    "tris": 700,
@@ -382,7 +389,8 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "match_picture": false
   },
   "rock-cluster": {
    "tris": 400,
@@ -391,7 +399,8 @@
      "tex": 64,
      "bake": 512
     }
-   }
+   },
+   "match_picture": false
   },
   "bird-bath": {
    "tris": 500,

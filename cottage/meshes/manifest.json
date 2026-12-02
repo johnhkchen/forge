@@ -145,8 +145,8 @@
       "bytes": 55200,
       "raw_triangles": 295087
     },
-    "boulder": {
-      "file": "boulder.glb",
+    "boulder-v1": {
+      "file": "boulder-v1.glb",
       "triangles": 372,
       "vertices": 188,
       "picture": [
@@ -156,6 +156,30 @@
       "colours": 16,
       "bytes": 14684,
       "raw_triangles": 296386
+    },
+    "boulder-v2rich": {
+      "file": "boulder-v2rich.glb",
+      "triangles": 890,
+      "vertices": 447,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 43008,
+      "raw_triangles": 291749
+    },
+    "boulder": {
+      "file": "boulder.glb",
+      "triangles": 432,
+      "vertices": 218,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 16212,
+      "raw_triangles": 291749
     },
     "bunk-bed": {
       "file": "bunk-bed.glb",
@@ -325,8 +349,8 @@
       "bytes": 41612,
       "raw_triangles": 288951
     },
-    "fern-clump": {
-      "file": "fern-clump.glb",
+    "fern-clump-v1": {
+      "file": "fern-clump-v1.glb",
       "triangles": 590,
       "vertices": 297,
       "picture": [
@@ -336,6 +360,30 @@
       "colours": 16,
       "bytes": 24588,
       "raw_triangles": 298179
+    },
+    "fern-clump-v2rich": {
+      "file": "fern-clump-v2rich.glb",
+      "triangles": 1796,
+      "vertices": 910,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 132288,
+      "raw_triangles": 284423
+    },
+    "fern-clump": {
+      "file": "fern-clump.glb",
+      "triangles": 596,
+      "vertices": 310,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 37212,
+      "raw_triangles": 284423
     },
     "field-desk": {
       "file": "field-desk.glb",
@@ -661,8 +709,8 @@
       "bytes": 22012,
       "raw_triangles": 291447
     },
-    "oak": {
-      "file": "oak.glb",
+    "oak-v1": {
+      "file": "oak-v1.glb",
       "triangles": 542,
       "vertices": 273,
       "picture": [
@@ -672,6 +720,30 @@
       "colours": 16,
       "bytes": 20752,
       "raw_triangles": 298262
+    },
+    "oak-v2rich": {
+      "file": "oak-v2rich.glb",
+      "triangles": 1410,
+      "vertices": 708,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 84852,
+      "raw_triangles": 286364
+    },
+    "oak": {
+      "file": "oak.glb",
+      "triangles": 556,
+      "vertices": 281,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 25624,
+      "raw_triangles": 286364
     },
     "parcel-cupboard": {
       "file": "parcel-cupboard.glb",
@@ -877,8 +949,8 @@
       "bytes": 13896,
       "raw_triangles": 293107
     },
-    "rock-cluster": {
-      "file": "rock-cluster.glb",
+    "rock-cluster-v1": {
+      "file": "rock-cluster-v1.glb",
       "triangles": 378,
       "vertices": 191,
       "picture": [
@@ -888,6 +960,30 @@
       "colours": 15,
       "bytes": 14220,
       "raw_triangles": 297245
+    },
+    "rock-cluster-v2rich": {
+      "file": "rock-cluster-v2rich.glb",
+      "triangles": 1048,
+      "vertices": 526,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 56540,
+      "raw_triangles": 287975
+    },
+    "rock-cluster": {
+      "file": "rock-cluster.glb",
+      "triangles": 374,
+      "vertices": 189,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 17240,
+      "raw_triangles": 287975
     },
     "rose-arch": {
       "file": "rose-arch.glb",
@@ -937,8 +1033,8 @@
       "bytes": 21692,
       "raw_triangles": 287453
     },
-    "shrub-round": {
-      "file": "shrub-round.glb",
+    "shrub-round-v1": {
+      "file": "shrub-round-v1.glb",
       "triangles": 460,
       "vertices": 232,
       "picture": [
@@ -948,6 +1044,30 @@
       "colours": 6,
       "bytes": 15928,
       "raw_triangles": 287658
+    },
+    "shrub-round-v2rich": {
+      "file": "shrub-round-v2rich.glb",
+      "triangles": 1499,
+      "vertices": 720,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 142092,
+      "raw_triangles": 284735
+    },
+    "shrub-round": {
+      "file": "shrub-round.glb",
+      "triangles": 499,
+      "vertices": 220,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 32988,
+      "raw_triangles": 284735
     },
     "sleigh": {
       "file": "sleigh.glb",
@@ -1117,8 +1237,8 @@
       "bytes": 19960,
       "raw_triangles": 286088
     },
-    "tree-broadleaf": {
-      "file": "tree-broadleaf.glb",
+    "tree-broadleaf-v1": {
+      "file": "tree-broadleaf-v1.glb",
       "triangles": 638,
       "vertices": 321,
       "picture": [
@@ -1128,6 +1248,30 @@
       "colours": 14,
       "bytes": 23924,
       "raw_triangles": 292540
+    },
+    "tree-broadleaf-v2rich": {
+      "file": "tree-broadleaf-v2rich.glb",
+      "triangles": 1830,
+      "vertices": 917,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 103796,
+      "raw_triangles": 278936
+    },
+    "tree-broadleaf": {
+      "file": "tree-broadleaf.glb",
+      "triangles": 638,
+      "vertices": 321,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 27176,
+      "raw_triangles": 278936
     },
     "tree-fir": {
       "file": "tree-fir.glb",

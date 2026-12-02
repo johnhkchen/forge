@@ -5,6 +5,8 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
+import { variants, onAddressChange } from "./variants.js";
+import { variantsFor, forgetVariants } from "./variant-families.js";
 
 const app = document.getElementById("app");
 const VERSION_NAMES = { raw: "Raw TRELLIS.2", hero: "Hero", quads: "Quads", web: "Web", game: "Game", mobile: "Mobile", midpoly: "Mid poly", lowpoly: "Low poly" };
@@ -1892,6 +1894,21 @@ function lookLabSlot() {
 // ---------- routing ----------
 
 async function route() {
+  forgetVariants();
+  try { await showPage(); } finally { showVariants(); }
+}
+
+// The variants sidebar (gallery/variants.js): the other entries this page could show, worked out from the address and
+// what is loaded (gallery/variant-families.js). Asked again when a page moves within itself (history.replaceState).
+let variantsAsked = 0;
+async function showVariants() {
+  const asked = ++variantsAsked, hash = location.hash;
+  const spec = await variantsFor(hash, { runs, sets, takes, comics, dioramas, videos, world, versionsOf, withPlanned, words, VERSION_NAMES }).catch(() => null);
+  if (asked === variantsAsked && hash === location.hash) variants.set(spec);
+}
+onAddressChange(showVariants);
+
+async function showPage() {
   if (!runs.length) {
     [runs, sets, takes] = await Promise.all(["api/runs", "api/sets", "api/takes"].map((url) => fetch(url).then((r) => r.json()).catch(() => [])));
   }
