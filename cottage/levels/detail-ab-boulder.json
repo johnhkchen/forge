@@ -1,0 +1,161 @@
+{
+ "format": "forge-level/1",
+ "id": "detail-ab-boulder",
+ "name": "The detail retry: grey boulder, v1, v2 and v2 baked richer",
+ "grid": 0.125,
+ "catalogue": "../catalogue.json",
+ "lede": "Left to right (going up the slope): as first made (v1), drawn again with carved detail and baked the same way (v2), and v2 baked with three times the triangles and a 256-pixel picture.",
+ "site": {
+  "w": 14.0,
+  "d": 6,
+  "season": "summer",
+  "top": 4
+ },
+ "seasons": [
+  "spring",
+  "summer",
+  "autumn",
+  "winter"
+ ],
+ "time": {
+  "hour": 18,
+  "dusk": 0.55
+ },
+ "kinds": {
+  "boulder-v1": {
+   "name": "Grey boulder (v1)",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.75,
+   "price": 5,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.45,
+   "mesh": "boulder-v1",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "boulder-v2rich": {
+   "name": "Grey boulder (v2rich)",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.75,
+   "price": 5,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.45,
+   "mesh": "boulder-v2rich",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  }
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "buildings": [],
+ "rooms": [],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": []
+ },
+ "landscape": {
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "paths": [],
+  "patios": [],
+  "fences": [],
+  "items": [
+   {
+    "kind": "boulder-v1",
+    "x": 2.5,
+    "y": 2.5,
+    "rot": 0
+   },
+   {
+    "kind": "boulder",
+    "x": 6.5,
+    "y": 2.5,
+    "rot": 0
+   },
+   {
+    "kind": "boulder-v2rich",
+    "x": 10.5,
+    "y": 2.5,
+    "rot": 0
+   }
+  ],
+  "backdrop": {
+   "resort": []
+  }
+ },
+ "lights": {
+  "fittings": []
+ },
+ "occupants": []
+}

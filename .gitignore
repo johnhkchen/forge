@@ -53,3 +53,6 @@ looks/*/full/
 # Concept art: git keeps a 1600-pixel JPEG beside each prompt; the full-size Codex PNGs stay on this Mac
 evidence/concepts/**/*.png
 !evidence/concepts/santa/santa-64px.png
+
+# The detail retry's intermediate pictures (landscape/detail_ab.py, normal_test.py): the sheets are kept, these are not
+landscape/detail/.work/
