@@ -1,0 +1,40 @@
+{
+ "piece": "pot-vase-carved-painted",
+ "size_m": 0.9,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 17.63,
+   "speckle_pct": 5.59,
+   "edge_step": 8.8,
+   "edge_share_pct": 3.99,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.961,
+   "triangles": 294382
+  },
+  "visit": {
+   "from_raw": 8.57,
+   "from_picture": 11.2,
+   "speckle_pct": 5.49,
+   "edge_step": 9.6,
+   "edge_share_pct": 3.42,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.957,
+   "triangles": 1310,
+   "colours": 16,
+   "bytes": 63728
+  },
+  "plan": {
+   "from_raw": 8.59,
+   "from_picture": 11.15,
+   "speckle_pct": 5.01,
+   "edge_step": 9.5,
+   "edge_share_pct": 3.46,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.957,
+   "triangles": 1310,
+   "colours": 16,
+   "bytes": 48968
+  }
+ }
+}

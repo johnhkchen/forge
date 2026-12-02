@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-blocks",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 17.95,
+   "speckle_pct": 2.75,
+   "edge_step": 8.9,
+   "edge_share_pct": 1.42,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.936,
+   "triangles": 280780
+  },
+  "visit": {
+   "from_raw": 7.46,
+   "from_picture": 12.64,
+   "speckle_pct": 2.25,
+   "edge_step": 10.5,
+   "edge_share_pct": 1.54,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.939,
+   "triangles": 1134,
+   "colours": 16,
+   "bytes": 53000
+  },
+  "plan": {
+   "from_raw": 7.55,
+   "from_picture": 12.47,
+   "speckle_pct": 3.37,
+   "edge_step": 11.3,
+   "edge_share_pct": 1.74,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.939,
+   "triangles": 1134,
+   "colours": 16,
+   "bytes": 39376
+  }
+ }
+}

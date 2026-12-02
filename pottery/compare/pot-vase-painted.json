@@ -1,0 +1,40 @@
+{
+ "piece": "pot-vase-painted",
+ "size_m": 0.9,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 16.98,
+   "speckle_pct": 2.66,
+   "edge_step": 8.4,
+   "edge_share_pct": 1.78,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.979,
+   "triangles": 283650
+  },
+  "visit": {
+   "from_raw": 7.83,
+   "from_picture": 10.89,
+   "speckle_pct": 2.22,
+   "edge_step": 10.6,
+   "edge_share_pct": 1.99,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 842,
+   "colours": 16,
+   "bytes": 41172
+  },
+  "plan": {
+   "from_raw": 8.01,
+   "from_picture": 10.91,
+   "speckle_pct": 1.97,
+   "edge_step": 11.4,
+   "edge_share_pct": 1.98,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 842,
+   "colours": 15,
+   "bytes": 31628
+  }
+ }
+}
