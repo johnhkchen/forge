@@ -913,7 +913,19 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
     clock.textContent = `${said}${cottage?.lit ? `, ${cottage.lit} lamps lit` : ""}`;
     if (timeWord.textContent !== said) { timeWord.textContent = said; const night = Number(dusk.value) > 0.66, icon = sel.time.querySelector("svg"); if (sel.time.dataset.night !== String(night)) { sel.time.dataset.night = String(night); icon.outerHTML = night ? ICONS.moon : ICONS.sun; } }
   };
-  const bubble = h("div", { class: "cottage-bubble", hidden: true });
+  // the toon's thought: a small pip over their head, opened into the full bubble for a few seconds when their mood
+  // changes, when they are tapped (or followed), or when the pip is tapped; tapping the open bubble closes it
+  const bubble = h("div", { class: "cottage-bubble", hidden: true, role: "button", tabindex: "0" });
+  let thoughtUntil = 0, thoughtTimer = null;
+  const think = (ms) => {
+    thoughtUntil = ms ? performance.now() + ms : 0; bubble.dataset.text = "";
+    clearTimeout(thoughtTimer); if (ms) thoughtTimer = setTimeout(() => cottage?.invalidate(), ms + 50);
+    cottage?.invalidate();
+  };
+  const toggleThought = () => think(performance.now() < thoughtUntil ? 0 : 6000);
+  bubble.addEventListener("click", (e) => { e.stopPropagation(); toggleThought(); });
+  bubble.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleThought(); } });
+  for (const kind of ["pointerdown", "touchstart"]) bubble.addEventListener(kind, (e) => e.stopPropagation(), { passive: true });
   // three things to try on the phone itself: how Santa is drawn, who has a line round them, how big a picture pixel is
   const pick = (choices, chosen, apply) => { const chips = choices.map(([value, label]) => chip(label, value === chosen, () => { press(chips, choices.findIndex((c) => c[0] === value)); apply(value); })); return chips; };
   const figureChips = pick([["lit", "Lit by the room"], ["flat", "As he was"]], "lit", (v) => cottage.useFigure(v));
@@ -1060,6 +1072,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
       if (!rig.restore() && toon) cottage.state.zoom = rig.openPpm();
       rig.onChange();
       syncCamera = wireCamera(ui, rig, { followName: toon?.short });
+      { const follow = rig.follow.bind(rig); rig.follow = (...a) => { think(6000); return follow(...a); }; }   // tapping the toon opens their thought too
       cottage.onResize = () => { rig.cached = null; };
       cottage.onDraw = () => {
         // the clock, the cutaway, the camera's buttons and the bubble follow what was just drawn
@@ -1073,13 +1086,19 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         if (!say || !say.shown) { bubble.hidden = true; return; }
         const k = cottage.zoom / (window.devicePixelRatio || 1);
         const text = say.going ? `→ ${say.title}` : say.title;
-        if (bubble.dataset.text !== text) {
-          bubble.dataset.text = text;
-          bubble.replaceChildren(h("strong", {}, say.going ? text : `${say.score >= 0.6 ? "＋" : "－"} ${say.title}`), say.going || !say.why ? null : h("small", {}, say.why));
-          bubble.className = `cottage-bubble ${say.going ? "going" : say.score >= 0.6 ? "glad" : "sorry"}`;
+        if (!say.going && bubble.dataset.mood !== say.title) { bubble.dataset.mood = say.title; think(4500); }   // a new mood: say it, briefly
+        const open = performance.now() < thoughtUntil, sign = say.going ? "→" : say.score >= 0.6 ? "＋" : "－";
+        if (bubble.dataset.text !== `${open}|${text}`) {
+          bubble.dataset.text = `${open}|${text}`;
+          if (open) bubble.replaceChildren(h("strong", {}, say.going ? text : `${sign} ${say.title}`), say.going || !say.why ? null : h("small", {}, say.why));
+          else bubble.replaceChildren(h("strong", {}, sign));
+          bubble.className = `cottage-bubble ${say.going ? "going" : say.score >= 0.6 ? "glad" : "sorry"}${open ? " open" : " pip"}`;
+          bubble.setAttribute("aria-label", open ? `${say.title}: tap to close` : `${toon?.short || "They"}: ${say.title}. Tap to read`);
+          bubble.title = open ? "" : text;
         }
         bubble.hidden = false;
-        const x = Math.max(70, Math.min(pane.clientWidth - 70, cottage.canvas.offsetLeft + say.x * k)), y = Math.max(38, cottage.canvas.offsetTop + say.y * k);
+        const edge = open ? 70 : 16;
+        const x = Math.max(edge, Math.min(pane.clientWidth - edge, cottage.canvas.offsetLeft + say.x * k)), y = Math.max(open ? 38 : 26, cottage.canvas.offsetTop + say.y * k);
         bubble.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
       };
       cottage.invalidate();
