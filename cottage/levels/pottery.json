@@ -2414,56 +2414,56 @@
       "title": "The plain jar (the control)",
       "variable": "none: the jar every other jar is compared with",
       "hypothesis": "Comes through whole: a round lidded jar is the easiest thing there is. Its knob may melt into the lid.",
-      "result": null
+      "result": "Comes through whole: the round body, the lid line and the knob (now a small bump) read at 32 px/m. At 8 px/m a celadon blob, as any jar would be."
      },
      {
       "n": 7,
       "title": "Wonky on purpose",
       "variable": "symmetry: deliberately idiosyncratic",
       "hypothesis": "The wobble survives (it is silhouette) and reads as charm, not error; the clean-up's even grid of squares does not straighten it.",
-      "result": null
+      "result": "The wobble survives close: the thumb dents, the lean and the crooked lid are all in both bakes, and read as handmade. At 32 px/m only the lid's tilt shows; at 8 px/m it is the plain jar."
      },
      {
       "n": 8,
       "title": "Glossy glaze",
       "variable": "glossy against matte",
       "hypothesis": "The shine is painted into the colour as white blobs that stay put while the renderer's light moves: wrong in three of the four views and at dusk. Matte is right.",
-      "result": null
+      "result": "The shine does no harm, and does not show either. TRELLIS kept only faint highlights and the clean-up's palette dropped them, so the glossy jar comes out matte, like the plain one."
      },
      {
       "n": 9,
       "title": "Drips",
       "variable": "a glaze drip: thick dark glaze run down over the pale",
       "hypothesis": "Fat drips survive at Visit as colour tongues (and a little relief); at Plan the dark top against the pale foot is what is left.",
-      "result": null
+      "result": "As expected: the six dark tongues survive close and at 32 px/m, the cleanest pattern in the row; at 8 px/m a dark top over a pale foot."
      },
      {
       "n": 10,
       "title": "Crackle",
       "variable": "a fine dark crackle network",
       "hypothesis": "Turns to grey mush at 256 pixels and to a flat darker celadon at 128: fine lines are below what a small texture can hold.",
-      "result": null
+      "result": "Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes."
      },
      {
       "n": 11,
       "title": "Speckle",
       "variable": "fine flecks: iron speckle",
       "hypothesis": "Speckle turns to mush: the average colour survives, the flecks do not, and the clean-up's palette may drop them on purpose.",
-      "result": null
+      "result": "Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar."
      },
      {
       "n": 12,
       "title": "Big blocks",
       "variable": "pattern scale: big blocks of colour",
       "hypothesis": "Survives everywhere: the dark lower half, the pale lid and the three dots are the two or three blocks Plan keeps.",
-      "result": null
+      "result": "Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay."
      },
      {
       "n": 13,
       "title": "Fine sgraffito",
       "variable": "pattern scale: the same two colours as fine scratched lines",
       "hypothesis": "Goes to an even brown-green blur at both sizes. The same two colours as the big blocks, so only the scale changed.",
-      "result": null
+      "result": "Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back (\"got 21 of 22 chunks\"), so this is a delivery glitch, not a verdict. A retry is one job."
      }
     ]
    },

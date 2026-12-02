@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-wonky",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 13.58,
+   "speckle_pct": 5.62,
+   "edge_step": 8.4,
+   "edge_share_pct": 0.42,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.91,
+   "triangles": 280532
+  },
+  "visit": {
+   "from_raw": 8.63,
+   "from_picture": 4.7,
+   "speckle_pct": 1.11,
+   "edge_step": 9.0,
+   "edge_share_pct": 0.45,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.905,
+   "triangles": 1060,
+   "colours": 16,
+   "bytes": 50948
+  },
+  "plan": {
+   "from_raw": 8.7,
+   "from_picture": 4.84,
+   "speckle_pct": 3.33,
+   "edge_step": 9.2,
+   "edge_share_pct": 0.48,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.905,
+   "triangles": 1060,
+   "colours": 16,
+   "bytes": 39216
+  }
+ }
+}

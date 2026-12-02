@@ -68,14 +68,14 @@ The middle row. The same lidded ginger jar in pale celadon each time, 0.6 m tall
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 6 | The plain jar | none: the control | Comes through whole; the knob may melt into the lid | to come |
-| 7 | Wonky on purpose | symmetry: leaning, thumb dents, a crooked lid | The wobble survives (it is outline) and reads as charm; the clean-up's even grid does not straighten it | to come |
-| 8 | Glossy glaze | glossy against matte | The shine is painted into the colour as white blobs that stay put while the light moves: wrong in three views and at dusk | to come |
-| 9 | Drips | thick dark glaze run down over the pale | Fat drips survive at Visit as tongues of colour; at Plan a dark top on a pale foot | to come |
-| 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | to come |
-| 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | to come |
-| 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | to come |
-| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | to come |
+| 6 | The plain jar | none: the control | Comes through whole; the knob may melt into the lid | Comes through whole: the round body, the lid line and the knob (now a small bump) read at 32 px/m. At 8 px/m a celadon blob, as any jar would be. |
+| 7 | Wonky on purpose | symmetry: leaning, thumb dents, a crooked lid | The wobble survives (it is outline) and reads as charm; the clean-up's even grid does not straighten it | The wobble survives close: the thumb dents, the lean and the crooked lid are all in both bakes, and read as handmade. At 32 px/m only the lid's tilt shows; at 8 px/m it is the plain jar. |
+| 8 | Glossy glaze | glossy against matte | The shine is painted into the colour as white blobs that stay put while the light moves: wrong in three views and at dusk | The shine does no harm, and does not show either. TRELLIS kept only faint highlights and the clean-up's palette dropped them, so the glossy jar comes out matte, like the plain one. |
+| 9 | Drips | thick dark glaze run down over the pale | Fat drips survive at Visit as tongues of colour; at Plan a dark top on a pale foot | As expected: the six dark tongues survive close and at 32 px/m, the cleanest pattern in the row; at 8 px/m a dark top over a pale foot. |
+| 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes. |
+| 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar. |
+| 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay. |
+| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22 chunks"), so this is a delivery glitch, not a verdict. A retry is one job. |
 
 ### Thin, hollow, clear and written
 

@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-glossy",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 18.83,
+   "speckle_pct": 1.65,
+   "edge_step": 8.6,
+   "edge_share_pct": 0.44,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.944,
+   "triangles": 285345
+  },
+  "visit": {
+   "from_raw": 11.8,
+   "from_picture": 4.98,
+   "speckle_pct": 1.11,
+   "edge_step": 7.2,
+   "edge_share_pct": 0.06,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.947,
+   "triangles": 1162,
+   "colours": 15,
+   "bytes": 53124
+  },
+  "plan": {
+   "from_raw": 11.65,
+   "from_picture": 5.09,
+   "speckle_pct": 0.56,
+   "edge_step": 7.2,
+   "edge_share_pct": 0.06,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.947,
+   "triangles": 1162,
+   "colours": 13,
+   "bytes": 41088
+  }
+ }
+}

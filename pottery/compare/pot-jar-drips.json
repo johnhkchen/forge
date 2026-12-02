@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-drips",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 21.73,
+   "speckle_pct": 1.58,
+   "edge_step": 12.3,
+   "edge_share_pct": 1.6,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.948,
+   "triangles": 283561
+  },
+  "visit": {
+   "from_raw": 7.97,
+   "from_picture": 14.24,
+   "speckle_pct": 0.54,
+   "edge_step": 11.6,
+   "edge_share_pct": 1.32,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.945,
+   "triangles": 1068,
+   "colours": 12,
+   "bytes": 51504
+  },
+  "plan": {
+   "from_raw": 8.09,
+   "from_picture": 14.2,
+   "speckle_pct": 0.54,
+   "edge_step": 12.7,
+   "edge_share_pct": 1.46,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.945,
+   "triangles": 1068,
+   "colours": 8,
+   "bytes": 37328
+  }
+ }
+}

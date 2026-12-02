@@ -3,5 +3,13 @@
  "pot-vase-medium": "Lost. Faint in the raw, gone in both bakes at every size; the clean-up also nicked the lip.",
  "pot-vase-shallow": "Lost, as expected: faint scratches in the raw, nothing in either bake. The picture itself barely had them.",
  "pot-vase-painted": "Survives everywhere: the brown leaves are blotchy but clear close up, a dark band at 32 px/m, and still two brown pixels at 8 px/m. Paint beats carving at every size.",
- "pot-vase-carved-painted": "The best of the row, but the paint does the work: the carving is smoothed away as on the plain vases, and the dark green leaves with pale veins read close and at 32 px/m. At 8 px/m a dark green band."
+ "pot-vase-carved-painted": "The best of the row, but the paint does the work: the carving is smoothed away as on the plain vases, and the dark green leaves with pale veins read close and at 32 px/m. At 8 px/m a dark green band.",
+ "pot-jar-plain": "Comes through whole: the round body, the lid line and the knob (now a small bump) read at 32 px/m. At 8 px/m a celadon blob, as any jar would be.",
+ "pot-jar-wonky": "The wobble survives close: the thumb dents, the lean and the crooked lid are all in both bakes, and read as handmade. At 32 px/m only the lid's tilt shows; at 8 px/m it is the plain jar.",
+ "pot-jar-glossy": "The shine does no harm, and does not show either. TRELLIS kept only faint highlights and the clean-up's palette dropped them, so the glossy jar comes out matte, like the plain one.",
+ "pot-jar-drips": "As expected: the six dark tongues survive close and at 32 px/m, the cleanest pattern in the row; at 8 px/m a dark top over a pale foot.",
+ "pot-jar-crackle": "Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes.",
+ "pot-jar-speckle": "Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar.",
+ "pot-jar-blocks": "Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay.",
+ "pot-jar-sgraffito": "Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back (\"got 21 of 22 chunks\"), so this is a delivery glitch, not a verdict. A retry is one job."
 }
