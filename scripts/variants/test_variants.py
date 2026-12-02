@@ -127,8 +127,11 @@ def desktop(page, shots, levels):
     said = wait_bar(page, after)
     check("] goes to the next level (%s)" % after, current(said, "Level") == after, current(said, "Level"))
     press(page, "[")
-    said = wait_bar(page, "#/cottage/landscape-kit@winter")
-    check("[ comes back", current(said, "Level") == "#/cottage/landscape-kit@winter")
+    # back to the landscape kit; in winter still only if the level between kept the season (the pottery, next in
+    # the list since it came, has no seasons, so the address it gives has none to carry back)
+    back = "#/cottage/landscape-kit@winter" if after.endswith("@winter") else "#/cottage/landscape-kit"
+    said = wait_bar(page, back)
+    check("[ comes back (%s)" % back, current(said, "Level") == back, current(said, "Level"))
     cottage_ready(page)
 
     # an A/B compare: ] steps through the compares, in the same season
