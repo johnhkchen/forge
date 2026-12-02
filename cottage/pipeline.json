@@ -29,6 +29,11 @@
   }
  },
  "pieces": {
+  "pot-mug-thin": {"shape": "lumps", "why": "the pottery, round two: rule 6, the lumps half of the pair"},
+  "pot-mug-thin-quads": {"shape": "quad", "why": "the pottery, round two: rule 6, the quads half of the pair (cottage/raw/pot-mug-thin-quads is a copy of pot-mug-thin's raw mesh: no job of its own)"},
+  "pot-teapot": {"shape": "lumps", "why": "the pottery, round two: rule 6 on a spout and a handle"},
+  "pot-still-three": {"voxels": 120, "shape": "lumps", "tris": 900, "why": "the pottery, round two: rule 9 at its budget, 3 things at 300 triangles"},
+  "pot-still-six": {"voxels": 120, "shape": "lumps", "tris": 1800, "why": "the pottery, round two: rule 9 at its budget, 6 things at 300 triangles"},
   "pot-jug-thick": {"shape": "lumps", "why": "the pottery: the even grid of quads closed the handle's hole into a lump; collapsed as it comes, the loop and its hole stay"},
   "pot-jug-thin": {"shape": "lumps", "why": "the pottery: tried as the thick jug, to see whether the thin handle is lost in TRELLIS or in the clean-up"},
   "pot-vase-deep": {"voxels": 48, "why": "the pottery: with the usual skin the even grid of quads failed on the deep cuts and it fell back to 9,037 triangles in 15,695 scraps"},

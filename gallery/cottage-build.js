@@ -178,6 +178,8 @@ export function placeOf(level, item, kind, index) {
     const side = SIDES.reduce((best, s) => (gaps[s] < gaps[best] ? s : best), "N");
     group = GROUP.upper(roomIndex, side);
   }
+  // a piece standing on a wall shelf (`hangsOn`: that wall's side) goes when the wall is cut away, as the shelf does
+  if (room && item.hangsOn && floor.index === 0) group = GROUP.upper(roomIndex, item.hangsOn);
   return { x, y, z, turn: -(item.rot || 0) * Math.PI / 180, scale: item.scale || 1, group, room, roomIndex, floor: floor.index, index };
 }
 

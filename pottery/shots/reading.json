@@ -2,6 +2,10 @@
  "reading": {
   "ready": true,
   "error": null,
+  "display": {
+   "mode": "off",
+   "strength": 0.5
+  },
   "figure": "lit",
   "line": "all",
   "pixel_size": "medium",
@@ -12,36 +16,36 @@
   "dusk": 0.002020202020202336,
   "live": true,
   "pixels": [
-   382,
-   540
+   430,
+   481
   ],
   "zoom": 2,
   "ppm": 32,
   "calls": 7,
-  "triangles": 60836,
-  "draw_ms": 0.640816330909729,
+  "triangles": 75575,
+  "draw_ms": 0.9734693789968685,
   "measured": {
-   "median": 1.7000000476837158,
-   "slow": 3.399999976158142,
+   "median": 2,
+   "slow": 3.3000000715255737,
    "count": 40
   },
   "drawn_last_second": 49,
   "frames": 49,
   "memory": {
-   "geometry": 2.109689,
+   "geometry": 2.78605,
    "sheet": 3.19488,
    "sprites": 1.12896,
-   "picture": 4.1256,
-   "total": 10.559129
+   "picture": 4.1366,
+   "total": 11.24649
   },
-  "lights": 9,
+  "lights": 12,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 54,
-   "greybox": 3,
-   "authored": 27,
+   "meshes": 61,
+   "greybox": 22,
+   "authored": 43,
    "kinds": {
-    "plinth": 17,
+    "plinth": 25,
     "pot-vase-deep": 2,
     "pot-vase-medium": 1,
     "pot-vase-shallow": 1,
@@ -50,19 +54,17 @@
     "pot-jar-plain": 2,
     "pot-jar-wonky": 1,
     "pot-jar-glossy": 1,
-    "pot-jar-drips": 1,
+    "pot-jar-drips": 2,
     "pot-jar-crackle": 1,
     "pot-jar-speckle": 1,
     "pot-jar-blocks": 2,
-    "pot-jar-sgraffito": 2,
     "pot-jug-thick": 2,
     "pot-jug-thin": 2,
-    "pot-bottle-glass": 1,
     "pot-crock-lettered": 1,
-    "plinth-low": 2,
+    "plinth-low": 5,
     "pot-bowl-open": 1,
     "pot-tea-tray": 1,
-    "shelf-board": 3,
+    "shelf-board": 5,
     "daybed": 1,
     "lamp-floor": 1,
     "plant": 1,
@@ -71,8 +73,27 @@
     "kettle": 1,
     "washstand": 1,
     "camp-trunk": 1,
-    "chair-desk": 1,
-    "plinth-garden": 5,
+    "chair-desk": 2,
+    "pot-urn-two": 2,
+    "pot-urn-three": 2,
+    "pot-urn-low": 1,
+    "pot-jar-scales": 2,
+    "pot-gourd-painted": 1,
+    "plinth-garden": 7,
+    "fig-roosevelt-camp-v2": 1,
+    "fig-toby-pirate-v2": 1,
+    "pot-mug-thin": 2,
+    "pot-mug-thin-quads": 1,
+    "pot-teapot": 2,
+    "pot-jar-open": 1,
+    "pot-plate-painted": 1,
+    "pot-jar-sgraffito": 1,
+    "pot-bottle-glass": 1,
+    "pot-still-three": 1,
+    "plinth-wide": 1,
+    "pot-still-six": 1,
+    "desk": 1,
+    "lizardkin-standing": 1,
     "fig-roosevelt-camp": 1,
     "fig-roosevelt-singlet": 1,
     "fig-santa": 1,
@@ -85,38 +106,39 @@
     "log-bench": 1,
     "flower-bed": 2,
     "shrub-flowering": 1,
-    "shrub-round": 1,
+    "shrub-round": 2,
     "tree-apple": 1,
-    "tree-birch": 2,
+    "tree-birch": 3,
     "tree-fir": 1,
-    "boulder": 1,
-    "way-post": 1
+    "boulder": 2,
+    "way-post": 1,
+    "fern-clump": 1
    }
   },
   "sheet": {
    "w": 1024,
    "h": 780,
-   "tiles": 44
+   "tiles": 46
   },
   "ways": {
-   "kinds": 44,
-   "pieces": 54,
+   "kinds": 46,
+   "pieces": 61,
    "ppm": 32,
    "mesh": {
-    "mb": 4.43541,
-    "geometry_mb": 1.862418,
-    "pictures_mb": 2.572992,
-    "triangles": 52037,
+    "mb": 4.728424,
+    "geometry_mb": 2.070408,
+    "pictures_mb": 2.658016,
+    "triangles": 57632,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 1.700408,
-    "triangles": 108,
+    "mb": 1.762172,
+    "triangles": 122,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 3.392392,
-    "triangles": 108,
+    "mb": 3.514828,
+    "triangles": 122,
     "draws": 1
    }
   },
@@ -126,8 +148,8 @@
     "who": "roosevelt",
     "name": "Roosevelt",
     "shown": true,
-    "x": 191.00000000000017,
-    "y": 244.06080710584834,
+    "x": 214.6935356988077,
+    "y": 214.78443241846068,
     "going": false,
     "title": "A pottery!",
     "why": "a brick walk to a door, figures along the way, smoke from a kiln",
@@ -139,6 +161,18 @@
     "anim": "idle"
    }
   ],
+  "camera": {
+   "view": 0,
+   "zoom": 32,
+   "ppm": 32,
+   "pan": [
+    0,
+    0
+   ],
+   "focus": "roosevelt",
+   "angle": 0,
+   "moving": false
+  },
   "sprites": [
    {
     "who": "roosevelt",
@@ -162,20 +196,20 @@
    }
   ],
   "batches": {
-   "world": 7634,
-   "still": 52775,
+   "world": 15630,
+   "still": 59476,
    "moving": 0
   },
   "verdict": {
    "ok": true,
-   "tight": 3.287527122098757,
+   "tight": 2.6463777704267284,
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "10.6 MB",
+     "value": "11.2 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 6.629334673342848
+     "room": 6.224164161440592
     },
     {
      "what": "Draws a picture",
@@ -186,33 +220,65 @@
     },
     {
      "what": "Triangles a picture",
-     "value": "60,836",
+     "value": "75,575",
      "limit": "200,000",
      "ok": true,
-     "room": 3.287527122098757
+     "room": 2.6463777704267284
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "3.4 ms",
+     "value": "3.3 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 9.794117715738224
+     "room": 10.09090887219453
     }
    ],
    "guessed": false,
-   "line": "Comfortable on a mid- to low-range phone"
-  }
+   "line": "Fits a mid- to low-range phone, without much to spare"
+  },
+  "presets": [
+   {
+    "id": "board",
+    "label": "Board",
+    "ppm": 12
+   },
+   {
+    "id": "plan",
+    "label": "Plan",
+    "ppm": 16
+   },
+   {
+    "id": "room",
+    "label": "Room",
+    "ppm": 24
+   },
+   {
+    "id": "close",
+    "label": "Close",
+    "ppm": 32
+   },
+   {
+    "id": "detail",
+    "label": "Detail",
+    "ppm": 64
+   },
+   {
+    "id": "macro",
+    "label": "Macro",
+    "ppm": 96
+   }
+  ]
  },
  "verdict": {
   "ok": true,
-  "tight": 3.287527122098757,
+  "tight": 2.6463777704267284,
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "10.6 MB",
+    "value": "11.2 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 6.629334673342848
+    "room": 6.224164161440592
    },
    {
     "what": "Draws a picture",
@@ -223,20 +289,20 @@
    },
    {
     "what": "Triangles a picture",
-    "value": "60,836",
+    "value": "75,575",
     "limit": "200,000",
     "ok": true,
-    "room": 3.287527122098757
+    "room": 2.6463777704267284
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "3.4 ms",
+    "value": "3.3 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 9.794117715738224
+    "room": 10.09090887219453
    }
   ],
   "guessed": false,
-  "line": "Comfortable on a mid- to low-range phone"
+  "line": "Fits a mid- to low-range phone, without much to spare"
  }
 }
