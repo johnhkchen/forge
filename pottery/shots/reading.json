@@ -18,27 +18,27 @@
   "zoom": 2,
   "ppm": 32,
   "calls": 7,
-  "triangles": 27361,
-  "draw_ms": 0.8639999914169312,
+  "triangles": 59975,
+  "draw_ms": 0.7280000066757202,
   "measured": {
-   "median": 1.100000023841858,
-   "slow": 2.799999952316284,
+   "median": 2,
+   "slow": 4.899999976158142,
    "count": 40
   },
   "drawn_last_second": 50,
   "frames": 50,
   "memory": {
-   "geometry": 1.117068,
-   "sheet": 1.343488,
+   "geometry": 2.024419,
+   "sheet": 3.19488,
    "sprites": 1.12896,
    "picture": 4.1256,
-   "total": 7.715116
+   "total": 10.473859
   },
   "lights": 9,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 24,
-   "greybox": 33,
+   "meshes": 54,
+   "greybox": 3,
    "authored": 27,
    "kinds": {
     "plinth": 17,
@@ -95,28 +95,28 @@
   },
   "sheet": {
    "w": 1024,
-   "h": 328,
-   "tiles": 20
+   "h": 780,
+   "tiles": 44
   },
   "ways": {
-   "kinds": 20,
-   "pieces": 24,
+   "kinds": 44,
+   "pieces": 54,
    "ppm": 32,
    "mesh": {
-    "mb": 1.554156,
-    "geometry_mb": 0.603564,
-    "pictures_mb": 0.950592,
-    "triangles": 16786,
+    "mb": 4.33722,
+    "geometry_mb": 1.764228,
+    "pictures_mb": 2.572992,
+    "triangles": 51176,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 1.123008,
-    "triangles": 48,
+    "mb": 1.703208,
+    "triangles": 108,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 2.242272,
-    "triangles": 48,
+    "mb": 3.397992,
+    "triangles": 108,
     "draws": 1
    }
   },
@@ -163,19 +163,19 @@
   ],
   "batches": {
    "world": 7634,
-   "still": 19300,
+   "still": 51914,
    "moving": 0
   },
   "verdict": {
    "ok": true,
-   "tight": 5.714285714285714,
+   "tight": 3.334722801167153,
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "7.7 MB",
+     "value": "10.5 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 9.073097539946255
+     "room": 6.683305551468662
     },
     {
      "what": "Draws a picture",
@@ -186,17 +186,17 @@
     },
     {
      "what": "Triangles a picture",
-     "value": "27,361",
+     "value": "59,975",
      "limit": "200,000",
      "ok": true,
-     "room": 7.309674354007529
+     "room": 3.334722801167153
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "2.8 ms",
+     "value": "4.9 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 11.892857345391295
+     "room": 6.795918400413738
     }
    ],
    "guessed": false,
@@ -205,14 +205,14 @@
  },
  "verdict": {
   "ok": true,
-  "tight": 5.714285714285714,
+  "tight": 3.334722801167153,
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "7.7 MB",
+    "value": "10.5 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 9.073097539946255
+    "room": 6.683305551468662
    },
    {
     "what": "Draws a picture",
@@ -223,17 +223,17 @@
    },
    {
     "what": "Triangles a picture",
-    "value": "27,361",
+    "value": "59,975",
     "limit": "200,000",
     "ok": true,
-    "room": 7.309674354007529
+    "room": 3.334722801167153
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "2.8 ms",
+    "value": "4.9 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 11.892857345391295
+    "room": 6.795918400413738
    }
   ],
   "guessed": false,

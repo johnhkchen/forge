@@ -20,9 +20,20 @@
   "visit": {
    "tex": 256,
    "bake": 1024
+  },
+  "character": {
+   "about": "a character's budget, as Mrs. Claus has it: 2,000 triangles and 256 pixels at the dollhouse view. The pottery's figurines are baked this way as well as the pots' default, to see whether the costume rules or the budget decide (pottery/GALLERY.md).",
+   "tris": 2000,
+   "tex": 256,
+   "bake": 1024
   }
  },
  "pieces": {
+  "pot-vase-deep": {"voxels": 48, "why": "the pottery: with the usual skin the even grid of quads failed on the deep cuts and it fell back to 9,037 triangles in 15,695 scraps"},
+  "fig-santa": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (120 scraps)"},
+  "fig-toby-pirate": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (146 scraps)"},
+  "pot-tea-tray": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (2,139 scraps)"},
+  "studio-wheel": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (2,363 triangles, 2,945 scraps)"},
   "santa-in-armchair": {
    "tris": 3000,
    "profiles": {

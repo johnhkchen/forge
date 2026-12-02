@@ -56,11 +56,11 @@ first three only the shape carries the pattern. Each is 0.9 m tall, on a 0.45 m 
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 1 | Deep relief | relief depth: deep (a tenth of the width) | Survives at Visit and keeps its bumps in the outline at Plan; the leaves read even in one colour | to come |
-| 2 | Medium relief | relief depth: medium (a twentieth) | Survives at Visit as soft lumps that the outline and the banded light pick out; gone at Plan | to come |
-| 3 | Shallow incising | relief depth: scratched outlines only | Lost in the clean-up, unless TRELLIS paints the line's shadow into the colour | to come |
-| 4 | Painted, not carved | the same leaves as flat paint | Paint beats carving at Plan; at Visit the painted leaves look flat beside the deep ones | to come |
-| 5 | Carved and painted | paint that follows the carving | The best of both: TRELLIS sculpts and paints together, so the paint lands on the leaf. The thing that is cheap here and dear by hand | to come |
+| 1 | Deep relief | relief depth: deep (a tenth of the width) | Survives at Visit and keeps its bumps in the outline at Plan; the leaves read even in one colour | Lost in the clean-up. TRELLIS kept the five leaves well in the raw mesh, but at 1,450 triangles they are soft bumps the bake barely shades, and at 32 and 8 px/m the vase is a plain green pot. (With the usual skin the even grid of quads failed on the deep cuts: 9,037 triangles in 15,695 texture scraps; the coarser skin fixed that.) |
+| 2 | Medium relief | relief depth: medium (a twentieth) | Survives at Visit as soft lumps that the outline and the banded light pick out; gone at Plan | Lost. Faint in the raw, gone in both bakes at every size; the clean-up also nicked the lip. |
+| 3 | Shallow incising | relief depth: scratched outlines only | Lost in the clean-up, unless TRELLIS paints the line's shadow into the colour | Lost, as expected: faint scratches in the raw, nothing in either bake. The picture itself barely had them. |
+| 4 | Painted, not carved | the same leaves as flat paint | Paint beats carving at Plan; at Visit the painted leaves look flat beside the deep ones | Survives everywhere: the brown leaves are blotchy but clear close up, a dark band at 32 px/m, and still two brown pixels at 8 px/m. Paint beats carving at every size. |
+| 5 | Carved and painted | paint that follows the carving | The best of both: TRELLIS sculpts and paints together, so the paint lands on the leaf. The thing that is cheap here and dear by hand | The best of the row, but the paint does the work: the carving is smoothed away as on the plain vases, and the dark green leaves with pale veins read close and at 32 px/m. At 8 px/m a dark green band. |
 
 ### One jar, eight ways: glaze, accident and pattern scale
 

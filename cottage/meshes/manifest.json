@@ -397,6 +397,66 @@
       "bytes": 39324,
       "raw_triangles": 297254
     },
+    "fig-haniwa-ninja": {
+      "file": "fig-haniwa-ninja.glb",
+      "triangles": 1284,
+      "vertices": 644,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 49032,
+      "raw_triangles": 286414
+    },
+    "fig-roosevelt-camp": {
+      "file": "fig-roosevelt-camp.glb",
+      "triangles": 1164,
+      "vertices": 582,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43528,
+      "raw_triangles": 289304
+    },
+    "fig-roosevelt-singlet": {
+      "file": "fig-roosevelt-singlet.glb",
+      "triangles": 1258,
+      "vertices": 629,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45484,
+      "raw_triangles": 299657
+    },
+    "fig-santa": {
+      "file": "fig-santa.glb",
+      "triangles": 1144,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 41404,
+      "raw_triangles": 283987
+    },
+    "fig-toby-pirate": {
+      "file": "fig-toby-pirate.glb",
+      "triangles": 1152,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 45472,
+      "raw_triangles": 296498
+    },
     "figurine-shelf": {
       "file": "figurine-shelf.glb",
       "triangles": 686,
@@ -853,6 +913,210 @@
       "bytes": 32008,
       "raw_triangles": 283829
     },
+    "pot-bowl-open": {
+      "file": "pot-bowl-open.glb",
+      "triangles": 1166,
+      "vertices": 585,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41080,
+      "raw_triangles": 286688
+    },
+    "pot-crock-lettered": {
+      "file": "pot-crock-lettered.glb",
+      "triangles": 1098,
+      "vertices": 551,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 38292,
+      "raw_triangles": 290946
+    },
+    "pot-jar-blocks": {
+      "file": "pot-jar-blocks.glb",
+      "triangles": 1134,
+      "vertices": 569,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39376,
+      "raw_triangles": 280780
+    },
+    "pot-jar-crackle": {
+      "file": "pot-jar-crackle.glb",
+      "triangles": 1062,
+      "vertices": 533,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39552,
+      "raw_triangles": 275376
+    },
+    "pot-jar-drips": {
+      "file": "pot-jar-drips.glb",
+      "triangles": 1068,
+      "vertices": 536,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 8,
+      "bytes": 37328,
+      "raw_triangles": 283561
+    },
+    "pot-jar-glossy": {
+      "file": "pot-jar-glossy.glb",
+      "triangles": 1162,
+      "vertices": 583,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 41088,
+      "raw_triangles": 285345
+    },
+    "pot-jar-plain": {
+      "file": "pot-jar-plain.glb",
+      "triangles": 1032,
+      "vertices": 518,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 36788,
+      "raw_triangles": 281662
+    },
+    "pot-jar-speckle": {
+      "file": "pot-jar-speckle.glb",
+      "triangles": 1156,
+      "vertices": 580,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41260,
+      "raw_triangles": 289496
+    },
+    "pot-jar-wonky": {
+      "file": "pot-jar-wonky.glb",
+      "triangles": 1060,
+      "vertices": 532,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39216,
+      "raw_triangles": 280532
+    },
+    "pot-jug-thick": {
+      "file": "pot-jug-thick.glb",
+      "triangles": 1204,
+      "vertices": 602,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43232,
+      "raw_triangles": 286928
+    },
+    "pot-jug-thin": {
+      "file": "pot-jug-thin.glb",
+      "triangles": 1214,
+      "vertices": 609,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 40420,
+      "raw_triangles": 276979
+    },
+    "pot-tea-tray": {
+      "file": "pot-tea-tray.glb",
+      "triangles": 1118,
+      "vertices": 610,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 85532,
+      "raw_triangles": 298302
+    },
+    "pot-vase-carved-painted": {
+      "file": "pot-vase-carved-painted.glb",
+      "triangles": 1310,
+      "vertices": 657,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 48968,
+      "raw_triangles": 294382
+    },
+    "pot-vase-deep": {
+      "file": "pot-vase-deep.glb",
+      "triangles": 1452,
+      "vertices": 728,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 52384,
+      "raw_triangles": 287933
+    },
+    "pot-vase-medium": {
+      "file": "pot-vase-medium.glb",
+      "triangles": 1046,
+      "vertices": 525,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39564,
+      "raw_triangles": 292705
+    },
+    "pot-vase-painted": {
+      "file": "pot-vase-painted.glb",
+      "triangles": 842,
+      "vertices": 423,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 31628,
+      "raw_triangles": 283650
+    },
+    "pot-vase-shallow": {
+      "file": "pot-vase-shallow.glb",
+      "triangles": 960,
+      "vertices": 482,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 36388,
+      "raw_triangles": 285405
+    },
     "pup-tent": {
       "file": "pup-tent.glb",
       "triangles": 4735,
@@ -1152,6 +1416,30 @@
       "colours": 10,
       "bytes": 20112,
       "raw_triangles": 294603
+    },
+    "studio-kiln": {
+      "file": "studio-kiln.glb",
+      "triangles": 1128,
+      "vertices": 566,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 37472,
+      "raw_triangles": 276003
+    },
+    "studio-wheel": {
+      "file": "studio-wheel.glb",
+      "triangles": 1199,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 52324,
+      "raw_triangles": 292804
     },
     "suit-peg": {
       "file": "suit-peg.glb",
