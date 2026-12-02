@@ -46,6 +46,7 @@ def main():
         page.size(*PHONE)
         page.open("#/cottage/santa")
         said = json.loads(page.until(SET, 90))
+        cottage(page, "c.setDisplay('off');")   # the scene as drawn, not through a display's filter
         if "--only-hero" in args:
             raise StopIteration
         check("the level sets out and draws", said["ready"] and not said.get("error"), said.get("error"))
@@ -53,7 +54,9 @@ def main():
         check("nothing scrolls sideways at phone width", wide <= PHONE[0] + 1, wide)
         box = page.box(".cottage-canvas")
         check("the picture fits the phone", box[2] <= PHONE[0] and box[3] <= PHONE[1] and box[2] > 250, box)
-        check("drawn small: under 400 pixels across, two screen pixels or more to each", said["pixels"][0] <= 400 and said["zoom"] >= 2, said["pixels"])
+        # the screen goes edge to edge now (gallery/cottage-controls.js): small means a whole number of device pixels to
+        # each picture pixel, two or more, so the picture is a quarter of the screen's pixels or fewer, and under 440 across
+        check("drawn small: under 440 pixels across, a whole number of device pixels (two or more) to each", said["pixels"][0] <= 440 and said["zoom"] >= 2 and said["zoom"] == int(said["zoom"]), (said["pixels"], said["zoom"]))
         for label in ["Turn left", "Turn right", "Time of day"]:
             check("there is a control: %s" % label, page.value("!!document.querySelector('[aria-label=%s]')" % json.dumps(label)))
 

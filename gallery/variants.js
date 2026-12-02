@@ -15,7 +15,7 @@
 // bar has the focus; \ shows or hides the bar; Escape shuts the drawer on a phone.
 
 const KEY = "forge.variants.open";
-const PHONE = "(max-width: 699px)";
+const PHONE = "(max-width: 699px), (orientation: landscape) and (max-height: 500px)";   // a phone on its side is a phone too
 
 const remembered = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const remember = (open) => { try { localStorage.setItem(KEY, open ? "1" : "0"); } catch { /* no storage: it is only forgotten */ } };

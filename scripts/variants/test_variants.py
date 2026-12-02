@@ -11,7 +11,8 @@ Uses the gallery on --port. What it shows:
             the room, and it stays folded on the next visit (\\ opens it again)
   families  a run, a set, the world, the look lab, the rooms, the catalogue, casting and tag each list their entries
             with the current one marked; the front page has no bar
-  phone     at 390 px the bar is a drawer, shut to begin with; the tab opens it over the page, a pick goes there and
+  phone     at 390 px the bar is a drawer, shut to begin with (its tab over none of the cottage's picture or buttons);
+            the tab opens it over the page, a pick goes there and
             shuts it, and nothing scrolls sideways at any point
 """
 import json
@@ -233,9 +234,14 @@ def phone(page, shots):
     check("on a phone the drawer is shut to begin with", not said["open"], said)
     no_sideways(page, PHONE[0])
     tab = page.box(".variants-tab")
-    for what in (".cottage-canvas", ".cottage-controls"):
-        box = page.box(what)
-        check("phone: the tab is beside %s, not over it" % what, box[0] + box[2] <= tab[0] + 0.5, (box, tab))
+    # the cottage is a handheld on a phone: its screen goes edge to edge, and the tab sits in the strip under it as a
+    # chip. So the tab must overlap none of the picture and none of the controls' buttons (it may share their strip)
+    overlaps = lambda a, b: not (a[0] + a[2] <= b[0] + 0.5 or b[0] + b[2] <= a[0] + 0.5 or a[1] + a[3] <= b[1] + 0.5 or b[1] + b[3] <= a[1] + 0.5)
+    box = page.box(".cottage-canvas")
+    check("phone: the tab is not over the picture", not overlaps(box, tab), (box, tab))
+    buttons = json.loads(page.value("JSON.stringify([...document.querySelectorAll('.cottage-controls button, .cottage-controls a')].filter((b) => b.offsetParent).map((b) => { const q = b.getBoundingClientRect(); return [q.left, q.top, q.width, q.height]; }))"))
+    over = [b for b in buttons if overlaps(b, tab)]
+    check("phone: the tab is over none of the cottage's %d buttons" % len(buttons), buttons and not over, over)
     shot(page, shots, "phone-cottage-shut")
     tap(page, ".variants-tab")
     time.sleep(0.5)
