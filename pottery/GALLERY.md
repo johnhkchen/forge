@@ -112,8 +112,8 @@ sheet.
 
 ### The scale shelf (no extra jobs)
 
-High on the gallery's north wall are two shelves with small copies of five pieces (deep relief, painted, big blocks,
-sgraffito, thick handle) at the size a real pot is, 0.2 to 0.3 m. The studio's drying shelf has two more. They use the
+High on the gallery's west wall (the north wall until the second wing came) are two shelves with small copies of five pieces (deep relief, painted, big blocks,
+drips, thick handle) at the size a real pot is, 0.2 to 0.3 m. The studio's drying shelf has two more. They use the
 same meshes, scaled down, so they show for free what a real pot's size does to each finding. At 8 pixels a metre, a
 real pot is two pixels.
 
@@ -151,7 +151,7 @@ What Codex did with them, before TRELLIS has seen any:
 `cottage/levels/pottery.json`, made by `pottery/make_level.py` from `pottery/exhibits.json`. 24 by 19 metres:
 
 - **The gallery** (12 by 7.5 m): limewashed walls, pale boards and high north windows for an even light. Three rows of
-  plinths run tall at the back and low at the front, for the camera. The scale shelf is on the north wall. A **window
+  plinths run tall at the back and low at the front, for the camera. The scale shelf is on the west wall. A **window
   seat** (the resort's daybed, in harbour blue) sits in the low south-west window, with a lamp, looking at the figure
   garden.
 - **The studio** (6 by 7.5 m), through a door in the east wall: the **wheel** in the middle of a concrete floor, the
@@ -278,6 +278,133 @@ job (once). Hypotheses that didn't: deep relief does **not** survive at Visit (p
 lost in TRELLIS (the clean-up lost them, and lumps keeps them); a big stamped face does **not** survive on its own
 (contrast does); seams do **not** make a figure read (contrast does).
 
+## The second wing (round two)
+
+The director asked for another wing for more pottery. It is round two of the lab: each piece tests a rule from round
+one ("What translates"), or something round one left open. Nothing has been sent to TRELLIS yet. The pictures are
+drawn, and the pieces stand on their plinths as greyboxes in their own shapes.
+
+### The place
+
+- **Where:** north of the gallery, the whole gallery's width (12 by 7 m), through **two doorways** in what was the
+  gallery's north wall. The site grows 7 m to the north, and everything that was there moves south with it.
+- **It reads as an addition:** terracotta tiles where the gallery has pale boards, its own lower roof (eaves 2.8 m
+  against the hall's 3.0), high north windows and windows east and west, and three pendants.
+- **The dividing wall belongs to the wing.** From the south, the camera's side, it is a near wall, so the cutaway drops
+  it and you look from the gallery straight into the wing. With roofs on, both are covered.
+- **Inside:**
+  - the back row (north) holds the tall pieces;
+  - the two redrawn figurines stand in the back corners;
+  - the middle row holds the mugs and the teapot, then the open jar and the plate on low plinths to be looked into;
+  - the front row, by the doorways, holds the two retries and the still lifes (the six-piece one on a long plinth);
+  - a second scale shelf on the north wall holds small copies of five of the new pieces.
+- **The lizardkin's desk** stands against the east wall, where he writes the cards. He stands at it as a green stand-in
+  until his figure is made.
+- **Outside the wing:** the lizardkin's sunning rock on the warm grass to the east (he likes the heat), a birch, a fern
+  and a shrub, and the hedge carried on north.
+- **Roosevelt's day** has a new stop, 4:48 to 5:18. He "meets the lizardkin in the second wing": "Every card written by
+  hand." The rest of his day is as before, a little shorter.
+- **"Look at":** a "The second wing" chip, and the wing's own building chip.
+- **Round one's changes:**
+  - The sgraffito jar and the glass bottle (the two that didn't come back) move to the wing's front row, as the
+    retries. Their rows in the gallery close up.
+  - The gallery's scale shelf moves from the north wall (now the wing's) to the west wall.
+
+### One small engine change
+
+`gallery/cottage-build.js`: a piece standing on a wall shelf can say `hangsOn: "N"` (or another side), and then it
+goes when that wall is cut away, as the shelf does. Without it, small pots stood in mid-air in the views that cut
+their wall. That also happened to round one's shelves in the two north views.
+
+### The exhibits (round two)
+
+The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two were drawn twice:
+
+- The Toby jug: the first came out with a white collar lighter than the face, which is not the test.
+- (In round one, the sgraffito jar was drawn twice.)
+
+#### The fixes, proven
+
+| # | Piece | The rule it tests | We expect | Result |
+|---|---|---|---|---|
+| 25 | Roosevelt in camp clothes, in contrast | 3: each costume part its own value (the same seams) | Reads at 8 px/m where #20 was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks | to come |
+| 26 | The captain's Toby jug, with a light face | 4: the face the palest thing on the piece | The face reads at 32 px/m and is a pale patch at 8, where #23's was lost in the navy | to come |
+
+#### Colour blocks at the whole-place size, and paint on new shapes
+
+| # | Piece | The rule it tests | We expect | Result |
+|---|---|---|---|---|
+| 27 | Two blocks | 2: two colours, strongly apart | Black over white reads at 8 px/m: the best a pot can do there | to come |
+| 28 | Three blocks | 2: three colours, strongly apart | Three bands at 8 px/m, a row or two of pixels each: three is the most that size holds | to come |
+| 29 | Three close colours | 2's other half: three bands close in value | The control: one brown at 8 px/m, as #20 was | to come |
+| 30 | The lizardkin's scales | 2 as a pattern: palm-sized scales in two greens | A pattern at 32 px/m, a green blur at 8; smaller scales would be speckle | to come |
+| 31 | A painted gourd | 1 on a new shape: a narrow, double-curved form | The spiral survives as the vase's paint did; the waist survives as outline | to come |
+
+#### Lumps against quads, and a teapot
+
+| # | Piece | The rule it tests | We expect | Result |
+|---|---|---|---|---|
+| 32 | Thin handle, cleaned as lumps | 6: one mesh cleaned two ways (this one: lumps) | The handle survives close up, a one-pixel line at 32 px/m | to come |
+| 33 | The same mug, cleaned as quads | 6: the same raw mesh, cleaned the default way | The handle is gone. No job of its own | to come |
+| 34 | A teapot with a real spout | 6 on spout and handle together | Cleaned as lumps, both survive close up; the spout a two-pixel nub at 32 px/m | to come |
+
+#### Still lifes at 300 triangles a thing
+
+| # | Piece | The rule it tests | We expect | Result |
+|---|---|---|---|---|
+| 35 | Three things, 900 triangles | 9 at its budget: 3 things | Reads as a jug, a bowl and a cup, close and at 32 px/m | to come |
+| 36 | Six things, 1,800 triangles | 9 at its budget: 6 things | Reads as the tea set did at 2,000: each pot its own lump, the thin board lost | to come |
+
+#### Insides and tops
+
+| # | Piece | The rule it tests | We expect | Result |
+|---|---|---|---|---|
+| 37 | The jar, lid off | 7: an open mouth seen from above, the lid beside it | The blue inside reads as a hole at 32 px/m; the lid as a second lump | to come |
+| 38 | A painted plate, lying flat | 7 on the flattest shape: all top | The bird reads from above at 32 px/m, as the bowl's blue did; the thin rim comes out as a slab | to come |
+
+**The retries:** #13, the sgraffito jar (lost in delivery), and #17, the glass bottle (the job failed on the GPU),
+with their round-one labels.
+
+**The clean-up for round two** applies round one's rules from the start, in `cottage/pipeline.json`:
+
+- the mugs: lumps for #32 and quads for #33, from one raw mesh (copy `cottage/raw/pot-mug-thin` to
+  `cottage/raw/pot-mug-thin-quads` after the run);
+- the teapot: lumps;
+- the still lifes: lumps on the usual skin at 900 and 1,800 triangles.
+
+Everything else uses the defaults first, as round one did.
+
+### The paid step (not run)
+
+- **15 jobs:** 13 first tries (the 14 exhibits less #33, which has no job of its own) and the 2 retries.
+- **Price:** `meshes.py plan` says about 27 minutes of an RTX 4090, **about $0.51**. Round one actually averaged
+  95 seconds a job, which would make it about $0.44.
+- **The cap:** `scripts/cottage/meshes.py` goes from 149 to **162** (147 used, plus these 15).
+
+The command, from this worktree:
+
+```
+cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a7c7cd425924c8b12
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env fig-roosevelt-camp-v2 fig-toby-pirate-v2 pot-urn-two pot-urn-three pot-urn-low pot-jar-scales pot-gourd-painted pot-mug-thin pot-teapot pot-still-three pot-still-six pot-jar-open pot-plate-painted pot-jar-sgraffito pot-bottle-glass
+```
+
+### The budget
+
+The page's own reading at phone size, with round one's meshes and round two's greyboxes:
+
+| | Now | Phone limit |
+|---|---|---|
+| Memory | 11.2 MB | 70 MB |
+| Draws | 7 | 40 |
+| Triangles | 75,575 | 200,000 |
+
+The page says "Fits a mid- to low-range phone, without much to spare": the tightest margin is triangles, at 2.6 times.
+(About 7,000 of the new triangles are the wing's terracotta tile floor, which is what makes it read as an addition.)
+
+With round two's meshes, a fair guess is about +21,000 triangles (13 meshes, the still lifes at their budgets, and
+five shelf copies), so about 96,000. That is half the limit. Dropping the two scale shelves' ten small copies would
+bring it back to about 85,000.
+
 ## Canon
 
 **Decided 2026-12-01: the lizardkin is the potter.** Written into `canon/CANON.md` as "The lizardkin's pottery", with the gallery called Seconds. It stands a short walk from the settlement (decided the same day); it isn't in the world view yet, which needs a world set for it. The options below were the proposal before that decision.
@@ -311,12 +438,12 @@ fine afternoon.
 
 ## Still open
 
-1. **The two retries** (sgraffito and glass, 2 jobs, about $0.06; the command is under "The paid step, done").
-   Worth it: neither failure is a verdict yet.
-2. **Who runs it,** and where it stands in the one world: options above. The level has no hazed neighbours until it is
-   placed.
-3. **A follow-up round, if wanted:** the camp-clothes Roosevelt and the Toby jug redrawn by rules 3 and 4 (each costume
-   part its own value, the face the lightest thing), to check that the rules fix them. 2 jobs.
+1. **Round two's spend:** 15 jobs, about $0.44 to $0.51, the cap to 162 (it includes the two retries and the
+   redrawn Roosevelt and Toby jug).
+2. **Where it stands in the one world:** a short walk from the settlement (canon), but it is not in the world view yet,
+   and the level has no hazed neighbours until it is placed.
+3. **The scale shelves' ten small copies:** keep them (the triangle margin falls to about 2 times with round two's
+   meshes), or drop them for headroom?
 4. **The haniwa in the garden at 2,000 triangles?** It is the one figure where the budget shows. The level uses the
    1,200 bakes so all five are judged alike.
 5. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and

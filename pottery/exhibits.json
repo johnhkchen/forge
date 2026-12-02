@@ -5,7 +5,12 @@
   "jar": "One jar, eight ways: glaze, accident and pattern scale",
   "form": "Thin, hollow, clear and written",
   "still": "The fused still life",
-  "figures": "The figure garden: toon rules, tested in clay"
+  "figures": "The figure garden: toon rules, tested in clay",
+  "fixes": "Second wing: the fixes, proven",
+  "blocks": "Second wing: colour blocks at the whole-place size, and paint on new shapes",
+  "thin": "Second wing: lumps against quads, and a teapot",
+  "still2": "Second wing: still lifes at 300 triangles a thing",
+  "inside": "Second wing: insides and tops"
  },
  "exhibits": {
   "pot-vase-deep": {
@@ -887,6 +892,435 @@
    "control": null,
    "tries": 1,
    "ref": "2026-11-20T13-52-48-shadow-ninja/card.jpg"
+  },
+  "fig-roosevelt-camp-v2": {
+   "n": 25,
+   "row": "fixes",
+   "title": "Roosevelt in camp clothes, in contrast",
+   "variable": "rule 3: each costume part its own value (the same seams)",
+   "hypothesis": "Reads at 8 px/m where the first one was brown mush: a pale shirt, dark trousers and braces, black boots make three clean blocks. The seams still split him into pieces at 32 px/m.",
+   "w": 0.7,
+   "d": 0.55,
+   "h": 1.6,
+   "shape": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.72,
+     0.72
+    ],
+    [
+     0.4,
+     0.76
+    ],
+    [
+     0.58,
+     1.0
+    ]
+   ],
+   "proxy": "#e8dcc0",
+   "control": "fig-roosevelt-camp",
+   "tries": 1,
+   "ref": "2026-11-20T14-02-45-roosevelt-wrestler-1890s/card.jpg"
+  },
+  "fig-toby-pirate-v2": {
+   "n": 26,
+   "row": "fixes",
+   "title": "The captain's Toby jug, with a light face",
+   "variable": "rule 4: the face the palest thing on the piece",
+   "hypothesis": "The face reads at 32 px/m and is a pale patch at 8, where the first jug's face was lost in the navy.",
+   "w": 0.8,
+   "d": 0.7,
+   "h": 1.0,
+   "shape": [
+    [
+     0.85,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.8,
+     0.82
+    ],
+    [
+     1.0,
+     0.9
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#e9d2b8",
+   "control": "fig-toby-pirate",
+   "tries": 1,
+   "ref": "2026-11-20T13-52-46-stocky-pirate-deckhand/card.jpg"
+  },
+  "pot-urn-two": {
+   "n": 27,
+   "row": "blocks",
+   "title": "Two blocks",
+   "variable": "rule 2: two colours, strongly apart",
+   "hypothesis": "Reads at 8 px/m as two blocks, black over white: the best a pot can do at the whole-place size.",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.75,
+   "shape": [
+    [
+     0.6,
+     0.1
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.85
+    ],
+    [
+     0.7,
+     1.0
+    ]
+   ],
+   "proxy": "#d9d4c8",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-urn-three": {
+   "n": 28,
+   "row": "blocks",
+   "title": "Three blocks",
+   "variable": "rule 2: three colours, strongly apart",
+   "hypothesis": "Reads at 8 px/m as three bands, one pixel row or two each: three is the most the whole-place size holds.",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.75,
+   "shape": [
+    [
+     0.6,
+     0.1
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.85
+    ],
+    [
+     0.7,
+     1.0
+    ]
+   ],
+   "proxy": "#c45a3c",
+   "control": "pot-urn-two",
+   "tries": 1,
+   "ref": null
+  },
+  "pot-urn-low": {
+   "n": 29,
+   "row": "blocks",
+   "title": "Three close colours",
+   "variable": "rule 2's other half: three bands close in value",
+   "hypothesis": "The control: the same three bands in three browns go to one brown at 8 px/m, as the first camp Roosevelt did.",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.75,
+   "shape": [
+    [
+     0.6,
+     0.1
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.75,
+     0.85
+    ],
+    [
+     0.7,
+     1.0
+    ]
+   ],
+   "proxy": "#8a6a4a",
+   "control": "pot-urn-three",
+   "tries": 1,
+   "ref": null
+  },
+  "pot-jar-scales": {
+   "n": 30,
+   "row": "blocks",
+   "title": "The lizardkin's scales",
+   "variable": "rule 2 as a pattern: big repeated scales in two greens",
+   "hypothesis": "Scales the size of a palm (about eight round the jar) read at 32 px/m as a pattern and at 8 px/m as a dark-and-light green blur; smaller scales would be speckle.",
+   "w": 0.55,
+   "d": 0.55,
+   "h": 0.8,
+   "shape": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.5,
+     0.8
+    ],
+    [
+     0.78,
+     0.92
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#4f8a4a",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-gourd-painted": {
+   "n": 31,
+   "row": "blocks",
+   "title": "A painted gourd",
+   "variable": "rule 1 on a new shape: paint on a narrow, double-curved form",
+   "hypothesis": "The painted spiral survives as it did on the vase, at every size; the gourd's waist survives as outline.",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.75,
+   "shape": [
+    [
+     0.7,
+     0.1
+    ],
+    [
+     1.0,
+     0.4
+    ],
+    [
+     0.5,
+     0.6
+    ],
+    [
+     0.72,
+     0.8
+    ],
+    [
+     0.3,
+     1.0
+    ]
+   ],
+   "proxy": "#e9e4d8",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-mug-thin": {
+   "n": 32,
+   "row": "thin",
+   "title": "Thin handle, cleaned as lumps",
+   "variable": "rule 6: the clean-up, one mesh cleaned two ways (this one: lumps)",
+   "hypothesis": "The handle survives close up, a one-pixel line at 32 px/m, as the thin jug's did.",
+   "w": 0.45,
+   "d": 0.35,
+   "h": 0.45,
+   "shape": [
+    [
+     0.9,
+     1.0
+    ]
+   ],
+   "proxy": "#2f5fa8",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-mug-thin-quads": {
+   "n": 33,
+   "row": "thin",
+   "title": "The same mug, cleaned as quads",
+   "variable": "rule 6: the same mesh as the one beside it, cleaned the default way",
+   "hypothesis": "The handle is gone: the even grid of quads erases it. No new job: it is the lumps mug's raw mesh, cleaned again.",
+   "w": 0.45,
+   "d": 0.35,
+   "h": 0.45,
+   "shape": [
+    [
+     0.9,
+     1.0
+    ]
+   ],
+   "proxy": "#2f5fa8",
+   "control": "pot-mug-thin",
+   "tries": 0,
+   "raw": "pot-mug-thin",
+   "ref": null
+  },
+  "pot-teapot": {
+   "n": 34,
+   "row": "thin",
+   "title": "A teapot with a real spout",
+   "variable": "rule 6 on spout and handle together",
+   "hypothesis": "Cleaned as lumps, the curved spout and the handle both survive close up; at 32 px/m the spout is a two-pixel nub.",
+   "w": 0.7,
+   "d": 0.5,
+   "h": 0.5,
+   "shape": [
+    [
+     0.7,
+     0.1
+    ],
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     0.8
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "proxy": "#2f5fa8",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-still-three": {
+   "n": 35,
+   "row": "still2",
+   "title": "Three things, 900 triangles",
+   "variable": "rule 9 at its budget: 3 things at 300 triangles each",
+   "hypothesis": "Reads as a jug, a bowl and a cup, close and at 32 px/m.",
+   "w": 0.9,
+   "d": 0.7,
+   "h": 0.55,
+   "shape": [
+    [
+     1.0,
+     0.12
+    ],
+    [
+     0.6,
+     0.7
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "proxy": "#c9a46a",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-still-six": {
+   "n": 36,
+   "row": "still2",
+   "title": "Six things, 1,800 triangles",
+   "variable": "rule 9 at its budget: 6 things at 300 triangles each",
+   "hypothesis": "Reads like the tea set did at 2,000: each of the six pots its own lump, the thin board lost.",
+   "w": 1.5,
+   "d": 0.8,
+   "h": 0.6,
+   "shape": [
+    [
+     1.0,
+     0.12
+    ],
+    [
+     0.6,
+     0.7
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "proxy": "#a9c39a",
+   "control": null,
+   "tries": 1,
+   "ref": null
+  },
+  "pot-jar-open": {
+   "n": 37,
+   "row": "inside",
+   "title": "The jar, lid off",
+   "variable": "rule 7: an open mouth seen from above (the lid beside it)",
+   "hypothesis": "The dark inside reads from above as a hole at 32 px/m, which the closed jar never shows; the lid beside it reads as a second lump.",
+   "w": 0.7,
+   "d": 0.55,
+   "h": 0.6,
+   "shape": [
+    [
+     0.7,
+     0.08
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.85,
+     0.72
+    ],
+    [
+     0.55,
+     0.85
+    ]
+   ],
+   "proxy": "#b9d3c6",
+   "control": "pot-jar-plain",
+   "tries": 1,
+   "ref": null
+  },
+  "pot-plate-painted": {
+   "n": 38,
+   "row": "inside",
+   "title": "A painted plate, lying flat",
+   "variable": "rule 7 on the flattest shape there is: all top",
+   "hypothesis": "The painted bird reads from above at 32 px/m as well as the bowl's blue did; the thin rim comes out as a slab.",
+   "w": 0.9,
+   "d": 0.9,
+   "h": 0.12,
+   "shape": [
+    [
+     0.55,
+     0.35
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#efe6cf",
+   "control": null,
+   "tries": 1,
+   "ref": null
   }
  },
  "studio": {
@@ -905,6 +1339,17 @@
    "proxy": "#b5674a"
   }
  },
- "jobs": 26,
- "usd_guess": 0.84
+ "jobs": 39,
+ "usd_guess": 1.23,
+ "round2_rows": [
+  "fixes",
+  "blocks",
+  "thin",
+  "still2",
+  "inside"
+ ],
+ "retries": [
+  "pot-jar-sgraffito",
+  "pot-bottle-glass"
+ ]
 }

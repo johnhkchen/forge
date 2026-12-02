@@ -1,0 +1,5 @@
+Use your built-in image_gen tool to generate exactly one square image, then reply with the single word: done. Do not run shell commands and do not edit files.
+
+Image: A photo of ONE handmade studio-pottery piece for a cozy toy world: chunky, sturdy and thick-walled, with a clear, simple silhouette. Three pots standing together on a small round wooden board, all touching, fused into one piece: a tall jug with a fat handle, a round bowl, and a cup with a fat handle. Glazed mustard, cream and sage. Every surface is matte: no shine, no highlights, no reflections. Nothing thin anywhere: handles, knobs, rims and feet are fat and rounded. Nothing transparent. No text, letters, numbers or logos.
+
+Rules for the whole picture: ONE object, alone, whole and centred, with an empty margin on every side, filling about 75% of the square image, seen from a three-quarter view from above (about 30 degrees down), so its top and its depth read. Plain, pure white background. Soft, even, shadowless studio light: no cast shadows, no dark side, no ground plane. No stray small items beside it. Sharp focus.
