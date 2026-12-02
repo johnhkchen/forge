@@ -278,7 +278,11 @@ job (once). Hypotheses that didn't: deep relief does **not** survive at Visit (p
 lost in TRELLIS (the clean-up lost them, and lumps keeps them); a big stamped face does **not** survive on its own
 (contrast does); seams do **not** make a figure read (contrast does).
 
-## Proposed canon (for the director's OK; nothing written into canon/CANON.md)
+## Canon
+
+**Decided 2026-12-01: the lizardkin is the potter.** Written into `canon/CANON.md` as "The lizardkin's pottery", with the gallery called Seconds. Where it stands in the world is still open. The options below were the proposal before that decision.
+
+### Proposed canon (before the decision)
 
 **Who runs it.** Three ways, the first recommended:
 
