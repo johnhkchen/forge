@@ -1081,6 +1081,54 @@
       "bytes": 43780,
       "raw_triangles": 276979
     },
+    "pot-mug-thin-quads": {
+      "file": "pot-mug-thin-quads.glb",
+      "triangles": 1028,
+      "vertices": 516,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 34840,
+      "raw_triangles": 286092
+    },
+    "pot-mug-thin": {
+      "file": "pot-mug-thin.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43320,
+      "raw_triangles": 286092
+    },
+    "pot-still-six": {
+      "file": "pot-still-six.glb",
+      "triangles": 1799,
+      "vertices": 876,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 73820,
+      "raw_triangles": 279340
+    },
+    "pot-still-three": {
+      "file": "pot-still-three.glb",
+      "triangles": 900,
+      "vertices": 448,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 42300,
+      "raw_triangles": 290888
+    },
     "pot-tea-tray": {
       "file": "pot-tea-tray.glb",
       "triangles": 2015,
@@ -1092,6 +1140,18 @@
       "colours": 16,
       "bytes": 163936,
       "raw_triangles": 298302
+    },
+    "pot-teapot": {
+      "file": "pot-teapot.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 45740,
+      "raw_triangles": 297262
     },
     "pot-urn-low": {
       "file": "pot-urn-low.glb",

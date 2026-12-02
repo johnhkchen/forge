@@ -27,5 +27,10 @@
  "pot-urn-three": "The best of the row: red, cream and black read as three clean bands at 32 px/m and are still three rows of pixels at 8. Rule 2 confirmed: three strongly different colours is what the whole-place size holds.",
  "pot-urn-low": "As expected: the three browns are one brown at 8 px/m, and barely two at 32. Contrast, not the number of colours, is what reads.",
  "pot-jar-scales": "Reads as a pattern at 32 px/m (dark scales on light), and as a green jar with a dark band at 8. The light green came out yellower. (The even grid of quads failed; the fallback is fine at 1,198 triangles.)",
- "pot-gourd-painted": "Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline."
+ "pot-gourd-painted": "Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline.",
+ "pot-mug-thin": "Rule 6 confirmed: from the same raw mesh as #33, the lumps clean-up keeps the thin handle as a small loop close up, and a column of dark pixels at 32 px/m. At 8 px/m both mugs are the same blue block.",
+ "pot-mug-thin-quads": "Rule 6 confirmed: the same raw mesh cleaned the default way has no handle at all, and the rim is nicked. Side by side with #32, the clean-up is the only difference.",
+ "pot-teapot": "Cleaned as lumps, the handle keeps its loop and the spout is a short nub close up; at 32 px/m the handle reads and the spout is a pixel or two. At 8 px/m only the pale lid on the blue reads, which is rule 7 again: the top carries it.",
+ "pot-still-three": "Rule 9 confirmed: at 900 triangles the jug, the bowl, the cup and the board all read, close and at 32 px/m, in one mesh. At 8 px/m a mustard top over pale and green.",
+ "pot-still-six": "Rule 9 revised. At its 1,800 budget the tea set's recipe (lumps) shredded it, and so did 3,600. The cups and bowl are hollow and thin-walled, and the coarse skin (voxels 48) that closes them keeps all six at 1,800, as a row of lumps in the right colours; at 8 px/m a striped bar. TRELLIS left out the board. The budget is not the whole rule: thin walls need the coarse skin."
 }

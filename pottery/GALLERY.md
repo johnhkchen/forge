@@ -344,16 +344,16 @@ The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two wer
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 32 | Thin handle, cleaned as lumps | 6: one mesh cleaned two ways (this one: lumps) | The handle survives close up, a one-pixel line at 32 px/m | to come |
-| 33 | The same mug, cleaned as quads | 6: the same raw mesh, cleaned the default way | The handle is gone. No job of its own | to come |
-| 34 | A teapot with a real spout | 6 on spout and handle together | Cleaned as lumps, both survive close up; the spout a two-pixel nub at 32 px/m | to come |
+| 32 | Thin handle, cleaned as lumps | 6: one mesh cleaned two ways (this one: lumps) | The handle survives close up, a one-pixel line at 32 px/m | Rule 6 confirmed: from the same raw mesh as #33, the lumps clean-up keeps the thin handle as a small loop close up, and a column of dark pixels at 32 px/m. At 8 px/m both mugs are the same blue block. |
+| 33 | The same mug, cleaned as quads | 6: the same raw mesh, cleaned the default way | The handle is gone. No job of its own | Rule 6 confirmed: the same raw mesh cleaned the default way has no handle at all, and the rim is nicked. Side by side with #32, the clean-up is the only difference. |
+| 34 | A teapot with a real spout | 6 on spout and handle together | Cleaned as lumps, both survive close up; the spout a two-pixel nub at 32 px/m | Cleaned as lumps, the handle keeps its loop and the spout is a short nub close up; at 32 px/m the handle reads and the spout is a pixel or two. At 8 px/m only the pale lid on the blue reads, which is rule 7 again: the top carries it. |
 
 #### Still lifes at 300 triangles a thing
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 35 | Three things, 900 triangles | 9 at its budget: 3 things | Reads as a jug, a bowl and a cup, close and at 32 px/m | to come |
-| 36 | Six things, 1,800 triangles | 9 at its budget: 6 things | Reads as the tea set did at 2,000: each pot its own lump, the thin board lost | to come |
+| 35 | Three things, 900 triangles | 9 at its budget: 3 things | Reads as a jug, a bowl and a cup, close and at 32 px/m | Rule 9 confirmed: at 900 triangles the jug, the bowl, the cup and the board all read, close and at 32 px/m, in one mesh. At 8 px/m a mustard top over pale and green. |
+| 36 | Six things, 1,800 triangles | 9 at its budget: 6 things | Reads as the tea set did at 2,000: each pot its own lump, the thin board lost | Rule 9 revised. At its 1,800 budget the tea set's recipe (lumps) shredded it, and so did 3,600. The cups and bowl are hollow and thin-walled, and the coarse skin (voxels 48) that closes them keeps all six at 1,800, as a row of lumps in the right colours; at 8 px/m a striped bar. TRELLIS left out the board. The budget is not the whole rule: thin walls need the coarse skin. |
 
 #### Insides and tops
 
