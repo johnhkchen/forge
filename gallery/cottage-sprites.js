@@ -382,16 +382,16 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
 }
 
 const SPRITE_VERT = /* glsl */ `
-  uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx, uAhead; uniform vec4 uUv; uniform float uFlip;
+  uniform vec3 uPos; uniform vec2 uCell, uFeet, uRes; uniform float uUpPerPx, uAhead, uScale; uniform vec4 uUv; uniform float uFlip;
   varying vec2 vUv; varying vec3 vAt;
   void main() {
     vec4 at = projectionMatrix * viewMatrix * vec4(uPos, 1.0);
-    vec2 px = floor((at.xy * 0.5 + 0.5) * uRes) + vec2(position.x * uCell.x - uFeet.x, position.y * uCell.y - uFeet.y);   // whole pixels: one sprite pixel to one picture pixel
+    vec2 px = floor((at.xy * 0.5 + 0.5) * uRes) + vec2(position.x * uCell.x - uFeet.x, position.y * uCell.y - uFeet.y) * uScale;   // whole pixels: one sprite pixel to uScale × uScale picture pixels (1 unless zoomed past the largest size he was pictured at)
     // how far away each row is: as if he were a card standing upright on his feet, so things in front of him cover him
-    vec4 up = projectionMatrix * viewMatrix * vec4(uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0), 1.0);
+    vec4 up = projectionMatrix * viewMatrix * vec4(uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uScale * uUpPerPx, 0.0), 1.0);
     gl_Position = vec4(px / uRes * 2.0 - 1.0, up.z - uAhead, 1.0);
     vUv = vec2(uUv.x + (uFlip > 0.5 ? 1.0 - position.x : position.x) * uUv.z, uUv.y + (1.0 - position.y) * uUv.w);
-    vAt = uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uUpPerPx, 0.0);
+    vAt = uPos + vec3(0.0, max(0.0, position.y * uCell.y - uFeet.y) * uScale * uUpPerPx, 0.0);
   }`;
 // `light` is the page's own lighting, the very code a chair is lit by (cottage.js LIGHT_GLSL): given which way a pixel
 // faces and where it is, the light on it. A sheet with no normals (the first kind) is tinted as a whole, as before.
@@ -433,7 +433,7 @@ export class Walker {
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uPalette: { value: paints }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
-      uUpPerPx: { value: 0.03 }, uAhead: { value: 0 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
+      uUpPerPx: { value: 0.03 }, uAhead: { value: 0 }, uScale: { value: 1 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
       uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
     const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
@@ -443,14 +443,15 @@ export class Walker {
     this.sizes = Object.keys(meta.sizes).map(Number).sort((p, q) => q - p);
   }
 
-  /** `ppm` must be one of the sheet's sizes. `front`: is he coming towards the camera; `flip`: mirrored. */
+  /** `ppm` must be one of the sheet's sizes. `scale`: a whole number to draw each sprite pixel as scale × scale picture pixels
+   *  (zoomed past his largest size). `front`: is he coming towards the camera; `flip`: mirrored. */
   // `ahead`: how far towards the camera his card is drawn, as a share of the camera's depth (cottage.js works it out in metres)
-  show({ pos, anim, frame, front, flip, tint, ppm, res, view = null, line = true, ahead = 0 }) {
+  show({ pos, anim, frame, front, flip, tint, ppm, scale = 1, res, view = null, line = true, ahead = 0 }) {
     const m = this.meta, size = m.sizes[ppm], a = m.anims[anim] || m.anims.idle, u = this.uniforms;
     const [w, h] = size.cell, col = a.column + (frame % a.frames);
     u.uPos.value.set(pos[0], pos[1], pos[2]);
     u.uCell.value.set(w, h); u.uFeet.value.set(size.feet[0], size.feet[1]); u.uRes.value.set(res[0], res[1]);
-    u.uUpPerPx.value = 1 / (ppm * Math.cos(ELEVATION));
+    u.uUpPerPx.value = 1 / (ppm * scale * Math.cos(ELEVATION)); u.uScale.value = scale;
     u.uUv.value.set((col * w) / m.sheet[0], (size.y + (front ? 0 : h)) / m.sheet[1], w / m.sheet[0], h / m.sheet[1]);
     u.uFlip.value = flip ? 1 : 0;
     u.uTint.value.set(tint[0], tint[1], tint[2]);

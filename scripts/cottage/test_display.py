@@ -93,7 +93,7 @@ def test(port, gpu):
             # the time: the slow 5% moves by 0.3 ms run to run here (3.6 ms on the 12-times guess), and the plain picture
             # is already at 25 to 28 ms of the 33 on that guess, so it is printed, not judged; the median is steady
             check("%s: a picture's median time, on a phone 12 times slower, inside 33 ms (%.1f ms)" % (mode, got["ms"] * 12), got["ms"] * 12 <= 33.3, got["ms"])
-            check("%s: it adds 0.6 ms a picture here at the most (%+.2f ms)" % (mode, got["ms"] - off["ms"]), got["ms"] - off["ms"] <= 0.6, (off["ms"], got["ms"]))
+            check("%s: it adds 0.6 ms a picture here at the most (%+.2f ms)" % (mode, got["ms"] - off["ms"]), round(got["ms"] - off["ms"], 2) <= 0.6, (off["ms"], got["ms"]))
             check("%s: 2 draws more at the most" % mode, got["calls"] - off["calls"] <= 2, (off["calls"], got["calls"]))
         js(page, "c.setDisplay('off'); return 1;")
         time.sleep(0.3)

@@ -558,7 +558,9 @@ class Cottage {
     const { from, right, up } = this.view;
     this.ppm = cam.ppm ?? this.restingPpm();
     // with a sprite in the picture, it is drawn at the size it was pictured at nearest this (the same, at rest)
-    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; this.spritePpm = sizes.reduce((best, size) => (Math.abs(Math.log(size / this.ppm)) < Math.abs(Math.log(best / this.ppm)) ? size : best), sizes[0]); }
+    // past his largest size, a size that goes into it a whole number of times, each sprite pixel drawn as a block
+    if (this.walkers?.length) { const sizes = this.walkers[0].walker.sizes; this.spritePpm = sizes.reduce((best, size) => (Math.abs(Math.log(size / this.ppm)) < Math.abs(Math.log(best / this.ppm)) ? size : best), sizes[0]); this.spriteScale = 1;
+      if (this.ppm > sizes[0] * 1.02) { const whole = Math.round(this.ppm), fit = sizes.find((s) => whole % s === 0 && whole / s <= 4); if (fit) { this.spritePpm = fit; this.spriteScale = whole / fit; } else { this.spritePpm = sizes[0]; this.spriteScale = Math.max(1, Math.round(this.ppm / sizes[0])); } } }
     const ppm = this.ppm;
     const target = this.targetNow();
     if (cam.glide) target.lerpVectors(cam.glide.from, target, cam.glide.k);
@@ -714,7 +716,7 @@ class Cottage {
       // Sitting, he is part of his chair: seen from its front he is drawn in front of it, seat and arms and all; seen
       // from behind, at its middle, so its back covers him to the shoulders.
       const metres = st.seated ? (front ? 0.75 : 0) : 0.3;
-      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.spritePpm ?? this.ppm, res: this.size, view: this.view, line: this.state.line === "santa",
+      walker.show({ pos: st.pos, anim: st.anim, frame: st.frame, front, flip, tint: walker.lit ? [1, 1, 1] : this.lightAt(st.pos), ppm: this.spritePpm ?? this.ppm, scale: this.spriteScale ?? 1, res: this.size, view: this.view, line: this.state.line === "santa",
         ahead: (2 * metres) / (this.camera.far - this.camera.near) });
       walker.mesh.visible = !(st.floor > 0 && this.state.peel === "ground");
       // where his bubble goes on the picture, in picture pixels from its top left

@@ -45,8 +45,10 @@ export const viewerConfig = {
     { id: "plan", label: "Plan", frames: "the toon's outdoor room: about 24 m across a phone", ppm: [16] },
     { id: "room", label: "Room", frames: "a single room and the yard at its door: about 16 m across", ppm: [24] },
     { id: "close", label: "Close", frames: "the toon up close: 8 to 12 m across, their face reads", ppm: [48, 32] },
+    { id: "detail", label: "Detail", frames: "the toon and what is in their hands: about 6 m across", ppm: [64] },
+    { id: "macro", label: "Macro", frames: "a face, a teacup, a pot on its plinth: about 4 m across", ppm: [96] },
   ],
-  ladder: [3, 4, 6, 8, 12, 16, 24, 32, 48],   // whole pixels to the metre a level without a toon may use for a preset
+  ladder: [3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96],   // whole pixels to the metre a level without a toon may use for a preset
   open: "close",                              // a level with a toon opens following them, at this preset
   layout: {
     wide: 700,                                // CSS px: from this width on, the larger layout (unless it is a phone on its side)
@@ -117,7 +119,9 @@ export class CameraRig {
     Object.assign(c.state, keep); c.cam = cam;
     const list = [];
     for (const p of viewerConfig.presets) {
-      const ppm = p.ppm === "fit" ? board : (sizes ? p.ppm.find((s) => sizes.includes(s)) : p.ppm.find((s) => viewerConfig.ladder.includes(s)));
+      // past a toon's largest sprite size, a size the sheet goes into a whole number of times (each sprite pixel drawn as a block)
+      const fits = (s) => sizes.includes(s) || (s > Math.max(...sizes) && sizes.some((z) => s % z === 0 && s / z <= 4));
+      const ppm = p.ppm === "fit" ? board : (sizes ? (p.ppm.find((s) => sizes.includes(s)) ?? p.ppm.find(fits)) : p.ppm.find((s) => viewerConfig.ladder.includes(s)));   // a size he was pictured at first
       if (!ppm || (list.length && ppm <= list[list.length - 1].ppm)) continue;
       list.push({ id: p.id, label: p.label, ppm });
     }

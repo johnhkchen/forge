@@ -8,7 +8,7 @@ Uses the gallery on --port. What it shows, at 390x844 (DPR 3), 360x800 (DPR 3), 
   layout    upright, the screen across the top and the controls below fill the phone exactly; on its side the screen
             is in the middle; nothing scrolls either way; every button is 44 px or more; the variants' tab covers nothing
   crisp     each picture pixel is a whole number of device pixels, and the picture starts on a device pixel
-  presets   the level opens following the toon at Close; the zoom presets (Board, Plan, Room, Close) are whole
+  presets   the level opens following the toon at Close; the zoom presets (Board, Plan, Room, Close, Detail, Macro) are whole
             numbers of picture pixels to the metre, sizes the toon's sprite sheet was pictured at
   touch     pinch in and out (gliding, then resting on a preset), a two-finger twist and a two-finger swipe turn a
             quarter (resting on a corner), one finger drags it about (and stops following), a tap on the toon follows
@@ -154,13 +154,17 @@ def layout_checks(page, name, size):
     return got
 
 
+def close_ppm(presets):
+    return next(p["ppm"] for p in presets if p["id"] == "close")
+
+
 def presets_checks(page, name):
     cam = camera(page)
     ids = [p["id"] for p in cam["presets"]]
-    check("%s: the presets are Board, Plan, Room and Close, closer each time" % name, ids == ["board", "plan", "room", "close"] and all(a["ppm"] < b["ppm"] for a, b in zip(cam["presets"], cam["presets"][1:])), cam["presets"])
+    check("%s: the presets are Board, Plan, Room, Close, Detail and Macro, closer each time" % name, ids == ["board", "plan", "room", "close", "detail", "macro"] and all(a["ppm"] < b["ppm"] for a, b in zip(cam["presets"], cam["presets"][1:])), cam["presets"])
     sizes = js(page, "return c.walkers[0].walker.sizes;")
-    check("%s: each preset is a whole number of pixels to the metre the toon's sheet was pictured at" % name, all(p["ppm"] == int(p["ppm"]) and p["ppm"] in sizes for p in cam["presets"]), (cam["presets"], sizes))
-    check("%s: it opens following the toon, at Close" % name, cam["focus"] == "roosevelt" and cam["zoom"] == cam["presets"][-1]["ppm"] and cam["ppm"] == cam["zoom"], cam)
+    check("%s: each preset is a whole number of pixels to the metre the toon's sheet was pictured at, or past the largest a whole multiple of one (each sprite pixel a block)" % name, all(p["ppm"] == int(p["ppm"]) and (p["ppm"] in sizes or (p["ppm"] > max(sizes) and any(p["ppm"] % z == 0 and p["ppm"] // z <= 4 for z in sizes))) for p in cam["presets"]), (cam["presets"], sizes))
+    check("%s: it opens following the toon, at Close" % name, cam["focus"] == "roosevelt" and cam["zoom"] == close_ppm(cam["presets"]) and cam["ppm"] == cam["zoom"], cam)
     dpr = page.value("window.devicePixelRatio")
     zoom = js(page, "return c.zoom;")
     print("    %s: presets %s picture px a metre; on this screen %s device px a metre" % (name, ", ".join("%s %d" % (p["label"], p["ppm"]) for p in cam["presets"]), ", ".join("%s %d" % (p["label"], p["ppm"] * zoom) for p in cam["presets"])))
@@ -236,7 +240,7 @@ def touch_checks(page, name, shots, presets):
     tap(page, cx + 50, cy + 60)
     settle(page)
     d = camera(page)
-    check("%s: a double tap zooms in a step (Room to Close)" % name, d["ppm"] == ppms[-1] and at_rest(d, presets), d)
+    check("%s: a double tap zooms in a step (Room to Close)" % name, d["ppm"] == close_ppm(presets) and at_rest(d, presets), d)
     check("%s: still no page scroll, no browser zoom" % name, d["scrollY"] == 0 and abs(d["scale"] - 1) < 1e-6, (d["scrollY"], d["scale"]))
 
 
@@ -261,7 +265,7 @@ def button_checks(page, name, presets):
     press_button(page, '[aria-label="Put the view back"]')
     settle(page, 0.9)
     r = camera(page)
-    check("%s: the compass puts the view back: from the south-east, on the toon, at Close" % name, r["view"] == 0 and r["focus"] == "roosevelt" and r["ppm"] == ppms[-1] and r["pan"] == [0, 0], r)
+    check("%s: the compass puts the view back: from the south-east, on the toon, at Close" % name, r["view"] == 0 and r["focus"] == "roosevelt" and r["ppm"] == close_ppm(presets) and r["pan"] == [0, 0], r)
     press_button(page, ".cottage-cut")
     time.sleep(0.2)
     check("%s: the cutaway button lifts the next layer (to roofs on)" % name, js(page, "return c.state.peel;") == "roof")
