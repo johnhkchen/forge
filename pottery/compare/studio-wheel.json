@@ -1,0 +1,40 @@
+{
+ "piece": "studio-wheel",
+ "size_m": 1.0,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 40.65,
+   "speckle_pct": 4.79,
+   "edge_step": 10.9,
+   "edge_share_pct": 2.57,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.606,
+   "triangles": 292804
+  },
+  "visit": {
+   "from_raw": 4.44,
+   "from_picture": 41.09,
+   "speckle_pct": 6.09,
+   "edge_step": 11.3,
+   "edge_share_pct": 2.99,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.606,
+   "triangles": 1199,
+   "colours": 14,
+   "bytes": 58988
+  },
+  "plan": {
+   "from_raw": 5.1,
+   "from_picture": 41.37,
+   "speckle_pct": 4.85,
+   "edge_step": 11.5,
+   "edge_share_pct": 2.23,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.606,
+   "triangles": 1199,
+   "colours": 12,
+   "bytes": 52324
+  }
+ }
+}

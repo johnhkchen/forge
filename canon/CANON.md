@@ -185,12 +185,30 @@ Toons spend their credits on places, and the best places are experiences that
 would make no sense for a person to visit in real life. A place earns its
 credits back when other toons want to go there.
 
+## The lizardkin's pottery
+
+The lizardkin is the world's potter. He likes the heat of the kiln, and he
+works the clay as earnestly as he does everything else. Not every pot comes out
+the way he meant: a lean, a drip, a sparrow nobody asked for. He keeps every
+one. Each goes on a plinth in his gallery, **Seconds**, with a card saying what
+he meant to make and what the kiln made instead. (A "second" is a potter's word
+for a piece with a flaw.)
+
+He has made figurines of the neighbours, too: Roosevelt twice (in his singlet
+and in camp clothes), the pirate as a Toby jug, the ninja as a clay haniwa, and
+Santa from the stories. Toons come to see themselves in clay and to have a go
+at the wheel.
+
+Seconds is a short walk from the settlement, so the troll can bring his
+teacups back to be fired, and the lizardkin is home in time for supper.
+
 ## Places
 
 | Place | What happens there | Set |
 |---|---|---|
 | Theodore's grass | Walks, races, outdoor boxing | built (Epoch 0) |
 | Roosevelt's camp | His tent, the fire ring, the bunkhouse; stories at night | the campground level (Epoch 0) |
+| Seconds, the lizardkin's pottery | Pots, figurines of the neighbours, a go at the wheel, the kiln at dusk | the pottery level; a short walk from the settlement (not yet in the world view) |
 | The boxing house | Bouts, a crowd, the bar | the 1890s wrestling ring, inside the painted hall |
 | The boxing house roof | The ninja's lookout before dawn | the rooftop set, on top of the hall |
 | The ninja's stage | Portraits; Meet the cast | the studio set |

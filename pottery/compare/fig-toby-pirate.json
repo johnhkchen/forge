@@ -1,0 +1,52 @@
+{
+ "piece": "fig-toby-pirate",
+ "size_m": 1.0,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 28.61,
+   "speckle_pct": 8.97,
+   "edge_step": 9.2,
+   "edge_share_pct": 4.26,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.861,
+   "triangles": 296498
+  },
+  "visit": {
+   "from_raw": 9.0,
+   "from_picture": 30.1,
+   "speckle_pct": 9.29,
+   "edge_step": 12.5,
+   "edge_share_pct": 5.43,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.874,
+   "triangles": 1152,
+   "colours": 16,
+   "bytes": 56012
+  },
+  "plan": {
+   "from_raw": 8.79,
+   "from_picture": 30.09,
+   "speckle_pct": 7.63,
+   "edge_step": 13.0,
+   "edge_share_pct": 4.88,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.874,
+   "triangles": 1152,
+   "colours": 16,
+   "bytes": 45472
+  },
+  "character": {
+   "from_raw": 9.78,
+   "from_picture": 29.93,
+   "speckle_pct": 10.41,
+   "edge_step": 12.1,
+   "edge_share_pct": 5.44,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.853,
+   "triangles": 1796,
+   "colours": 16,
+   "bytes": 74648
+  }
+ }
+}

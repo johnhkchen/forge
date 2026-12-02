@@ -36,9 +36,28 @@ KINDS = {
                     "smoke": True, "mesh": "studio-kiln", "vessel": [[1.0, 0.45], [0.7, 0.75], [0.32, 0.88], [0.32, 1.0]], "proxy": STUDIO_PIECES["studio-kiln"]["proxy"], "new": True},
     "roosevelt-standing": {"name": "Roosevelt, standing", "group": "Figures", "w": 0.6, "d": 0.5, "h": 1.78, "figure": True, "proxy": "#2f3a6b"},
 }
+# Once a piece has its mesh, it is drawn in the mesh's own proportions: as tall as planned, unless that would make it wider
+# than its plinth (cottage/meshes/<name>.json says its size). Until then the planned box, for the greybox.
+ROOM_ON = {"ladder": 0.6, "jar": 0.6, "form": 0.6, "still": 1.1, "figures": 0.95}
+WIDE = {"pot-bowl-open": 1.1}
+
+
+def drawn_size(name, e, room):
+    record = os.path.join(REPO, "cottage", "meshes", name + ".json")
+    if not os.path.exists(record):
+        return e["w"], e["d"], e["h"]
+    sx, sy, sz = json.load(open(record))["size"]   # (Blender's x across, y deep, z up)
+    k = min(e["h"] / sz, room / sx, room / sy)
+    return round(sx * k, 3), round(sy * k, 3), round(sz * k, 3)
+
+
 for name, e in EXHIBITS.items():
-    KINDS[name] = {"name": f"{e['n']}. {e['title']}", "group": "Pottery", "w": e["w"], "d": e["d"], "h": e["h"], "price": 30, "vis": 0.5, "outdoor": "both",
+    w, d, h = drawn_size(name, e, WIDE.get(name, ROOM_ON[e["row"]]))
+    KINDS[name] = {"name": f"{e['n']}. {e['title']}", "group": "Pottery", "w": w, "d": d, "h": h, "price": 30, "vis": 0.5, "outdoor": "both",
                    "mesh": name, "vessel": e["shape"], "proxy": e["proxy"], "exhibit": e["n"], "new": True}
+for kind, name, room in (("potters-wheel", "studio-wheel", 1.0), ("bottle-kiln", "studio-kiln", 1.75)):
+    k = KINDS[kind]
+    k["w"], k["d"], k["h"] = drawn_size(name, k, room)
 
 
 def on(plinth, piece, x, y, rot=0):
@@ -90,7 +109,7 @@ SHELF_H = 1.75
 LAYOUT += [{"kind": "shelf-board", "x": 3.3, "y": 0.12, "rot": 0, "h": SHELF_H}, {"kind": "shelf-board", "x": 8.7, "y": 0.12, "rot": 0, "h": SHELF_H}]
 SMALL = [("pot-vase-deep", 2.95, 0.3), ("pot-vase-painted", 3.65, 0.3), ("pot-jar-blocks", 8.35, 0.22), ("pot-jar-sgraffito", 8.72, 0.22), ("pot-jug-thick", 9.08, 0.2)]
 for name, x, tall in SMALL:
-    LAYOUT.append({"kind": name, "x": x, "y": 0.14, "rot": 0, "on": "shelf-board", "h": SHELF_H + 0.12 + UP, "scale": round(tall / EXHIBITS[name]["h"], 2)})
+    LAYOUT.append({"kind": name, "x": x, "y": 0.14, "rot": 0, "on": "shelf-board", "h": SHELF_H + 0.12 + UP, "scale": round(tall / KINDS[name]["h"], 2)})
 # the window seat in the south-west window, a lamp beside it, a fern by the door
 LAYOUT += [{"kind": "daybed", "x": 2.0, "y": 7.0, "rot": 0, "way": "harbour"},
            {"kind": "lamp-floor", "x": 3.45, "y": 7.2, "rot": 0},
@@ -286,3 +305,14 @@ with open(os.path.join(os.path.dirname(OUT), "pottery-pieces.json"), "w") as f:
     json.dump(pieces, f, indent=1)
     f.write("\n")
 print("LEVEL written cottage/levels/pottery-pieces.json", len(PIECES), "pieces")
+
+# ---------- the results into GALLERY.md's tables too (the last cell of each exhibit's row) ----------
+import re  # noqa: E402
+
+doc_path = os.path.join(HERE, "GALLERY.md")
+doc = open(doc_path).read()
+for name, e in EXHIBITS.items():
+    if results.get(name):
+        doc = re.sub(r"^(\| %d \| [^\n]*\| )[^|\n]*( \|)$" % e["n"], lambda m: m.group(1) + results[name].replace("|", "/") + m.group(2), doc, count=1, flags=re.M)
+open(doc_path, "w").write(doc)
+print("GALLERY.md tables:", sum(1 for n in EXHIBITS if results.get(n)), "results")

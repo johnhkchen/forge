@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-plain",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 17.92,
+   "speckle_pct": 4.35,
+   "edge_step": 9.1,
+   "edge_share_pct": 0.54,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.951,
+   "triangles": 281662
+  },
+  "visit": {
+   "from_raw": 12.13,
+   "from_picture": 4.12,
+   "speckle_pct": 1.11,
+   "edge_step": 7.3,
+   "edge_share_pct": 0.08,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.944,
+   "triangles": 1032,
+   "colours": 16,
+   "bytes": 57488
+  },
+  "plan": {
+   "from_raw": 12.1,
+   "from_picture": 4.14,
+   "speckle_pct": 1.11,
+   "edge_step": 6.9,
+   "edge_share_pct": 0.08,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.944,
+   "triangles": 1032,
+   "colours": 14,
+   "bytes": 36788
+  }
+ }
+}

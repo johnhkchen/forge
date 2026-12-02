@@ -56,11 +56,11 @@ first three only the shape carries the pattern. Each is 0.9 m tall, on a 0.45 m 
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 1 | Deep relief | relief depth: deep (a tenth of the width) | Survives at Visit and keeps its bumps in the outline at Plan; the leaves read even in one colour | to come |
-| 2 | Medium relief | relief depth: medium (a twentieth) | Survives at Visit as soft lumps that the outline and the banded light pick out; gone at Plan | to come |
-| 3 | Shallow incising | relief depth: scratched outlines only | Lost in the clean-up, unless TRELLIS paints the line's shadow into the colour | to come |
-| 4 | Painted, not carved | the same leaves as flat paint | Paint beats carving at Plan; at Visit the painted leaves look flat beside the deep ones | to come |
-| 5 | Carved and painted | paint that follows the carving | The best of both: TRELLIS sculpts and paints together, so the paint lands on the leaf. The thing that is cheap here and dear by hand | to come |
+| 1 | Deep relief | relief depth: deep (a tenth of the width) | Survives at Visit and keeps its bumps in the outline at Plan; the leaves read even in one colour | Lost in the clean-up. TRELLIS kept the five leaves well in the raw mesh, but at 1,450 triangles they are soft bumps the bake barely shades, and at 32 and 8 px/m the vase is a plain green pot. (With the usual skin the even grid of quads failed on the deep cuts: 9,037 triangles in 15,695 texture scraps; the coarser skin fixed that.) |
+| 2 | Medium relief | relief depth: medium (a twentieth) | Survives at Visit as soft lumps that the outline and the banded light pick out; gone at Plan | Lost. Faint in the raw, gone in both bakes at every size; the clean-up also nicked the lip. |
+| 3 | Shallow incising | relief depth: scratched outlines only | Lost in the clean-up, unless TRELLIS paints the line's shadow into the colour | Lost, as expected: faint scratches in the raw, nothing in either bake. The picture itself barely had them. |
+| 4 | Painted, not carved | the same leaves as flat paint | Paint beats carving at Plan; at Visit the painted leaves look flat beside the deep ones | Survives everywhere: the brown leaves are blotchy but clear close up, a dark band at 32 px/m, and still two brown pixels at 8 px/m. Paint beats carving at every size. |
+| 5 | Carved and painted | paint that follows the carving | The best of both: TRELLIS sculpts and paints together, so the paint lands on the leaf. The thing that is cheap here and dear by hand | The best of the row, but the paint does the work: the carving is smoothed away as on the plain vases, and the dark green leaves with pale veins read close and at 32 px/m. At 8 px/m a dark green band. |
 
 ### One jar, eight ways: glaze, accident and pattern scale
 
@@ -68,14 +68,14 @@ The middle row. The same lidded ginger jar in pale celadon each time, 0.6 m tall
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 6 | The plain jar | none: the control | Comes through whole; the knob may melt into the lid | to come |
-| 7 | Wonky on purpose | symmetry: leaning, thumb dents, a crooked lid | The wobble survives (it is outline) and reads as charm; the clean-up's even grid does not straighten it | to come |
-| 8 | Glossy glaze | glossy against matte | The shine is painted into the colour as white blobs that stay put while the light moves: wrong in three views and at dusk | to come |
-| 9 | Drips | thick dark glaze run down over the pale | Fat drips survive at Visit as tongues of colour; at Plan a dark top on a pale foot | to come |
-| 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | to come |
-| 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | to come |
-| 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | to come |
-| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | to come |
+| 6 | The plain jar | none: the control | Comes through whole; the knob may melt into the lid | Comes through whole: the round body, the lid line and the knob (now a small bump) read at 32 px/m. At 8 px/m a celadon blob, as any jar would be. |
+| 7 | Wonky on purpose | symmetry: leaning, thumb dents, a crooked lid | The wobble survives (it is outline) and reads as charm; the clean-up's even grid does not straighten it | The wobble survives close: the thumb dents, the lean and the crooked lid are all in both bakes, and read as handmade. At 32 px/m only the lid's tilt shows; at 8 px/m it is the plain jar. |
+| 8 | Glossy glaze | glossy against matte | The shine is painted into the colour as white blobs that stay put while the light moves: wrong in three views and at dusk | The shine does no harm, and does not show either. TRELLIS kept only faint highlights and the clean-up's palette dropped them, so the glossy jar comes out matte, like the plain one. |
+| 9 | Drips | thick dark glaze run down over the pale | Fat drips survive at Visit as tongues of colour; at Plan a dark top on a pale foot | As expected: the six dark tongues survive close and at 32 px/m, the cleanest pattern in the row; at 8 px/m a dark top over a pale foot. |
+| 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes. |
+| 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar. |
+| 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay. |
+| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22 chunks"), so this is a delivery glitch, not a verdict. A retry is one job. |
 
 ### Thin, hollow, clear and written
 
@@ -83,17 +83,17 @@ The front row, lower, so the camera sees over it. The bowl stands on a low, wide
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 14 | Thick handle | a handle a fifth of the jug's height | A real loop with a hole through it | to come |
-| 15 | Thin handle | a handle a twentieth of the height | Fails: the skin closes the hole into a fin, or loses the handle | to come |
-| 16 | Open bowl, painted inside | an inside, seen only from above | The inside is the bowl's face from this camera. TRELLIS keeps the hollow; a coarse skin may fill it | to come |
-| 17 | Glass | see-through | Fails: made solid with what was seen through it painted on, or full of holes. Checks the rule that paints glass opaque | to come |
-| 18 | Lettering | a word (TEA) in big letters | Fails at Plan (two or three pixels a letter); wobbly marks at Visit. Big letters are the kindest case | to come |
+| 14 | Thick handle | a handle a fifth of the jug's height | A real loop with a hole through it | TRELLIS kept the loop and its hole; the default clean-up (the even grid of quads) closed it into a lump. With the "lumps" clean-up the loop and its hole stay at both sizes: a dark pixel or two of hole at 32 px/m, a one-pixel bump at 8. |
+| 15 | Thin handle | a handle a twentieth of the height | Fails: the skin closes the hole into a fin, or loses the handle | Better than expected. TRELLIS kept the thin loop too, and the quad grid erased it, but with the "lumps" clean-up it survives close up. At 32 px/m it is a one-pixel line; at 8 px/m one pixel. Thin parts are lost in the clean-up, not in TRELLIS. |
+| 16 | Open bowl, painted inside | an inside, seen only from above | The inside is the bowl's face from this camera. TRELLIS keeps the hollow; a coarse skin may fill it | The hollow survives, and from this camera the inside is the face of the bowl: the blue reads as a band at 32 px/m and is still a blue stripe at 8. But TRELLIS broke the fish into scraps, so it is "blue inside", not "a fish". |
+| 17 | Glass | see-through | Fails: made solid with what was seen through it painted on, or full of holes. Checks the rule that paints glass opaque | Not made: the TRELLIS job itself ended FAILED on the GPU (no error given), the only one of 26 that did. One try cannot tell a glass problem from a flaky worker; a retry is one job. Either way the rule stands: paint glass opaque. |
+| 18 | Lettering | a word (TEA) in big letters | Fails at Plan (two or three pixels a letter); wobbly marks at Visit. Big letters are the kindest case | Fails, as expected, and already in TRELLIS: the big crisp TEA came out of it as scrambled blue glyphs. The bakes keep blue marks close up, dark dashes at 32 px/m, one blue pixel at 8. Even the kindest lettering does not survive. |
 
 ### The fused still life
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 19 | Tea for two, in one piece | a teapot, two cups and saucers and a sugar bowl fused onto one tray | Cheap here: one mesh and one draw, and the tray holds it together. The spout and the cup handles are at risk | to come |
+| 19 | Tea for two, in one piece | a teapot, two cups and saucers and a sugar bowl fused onto one tray | Cheap here: one mesh and one draw, and the tray holds it together. The spout and the cup handles are at risk | The hardest piece to clean, and worth it. TRELLIS made the set well (the tray's rim came out thin and broken). At 1,200 triangles every clean-up crushed it into a cage. With "lumps" at about 2,000 it reads as teapot, two cups and sugar bowl, close and at 32 px/m, in one mesh and one draw. The tray itself is lost and the paint is patchy. A still life needs a still life's budget, about 300 triangles a thing. |
 
 ### The figure garden: toon rules, tested in clay
 
@@ -104,11 +104,11 @@ sheet.
 
 | # | Piece | The variable | We expect | Result |
 |---|---|---|---|---|
-| 20 | Roosevelt in camp clothes | costume seams: collar, cuffs, braces, belt, boot tops | Reads as him at Plan from colour blocks alone. At Visit the seams make each limb a separate piece: the joints a rig would need | to come |
-| 21 | Roosevelt in his singlet | no seams: bare arms and legs | Reads as well at Plan, but bare limbs are one smooth tube, with nowhere to bend that hides the join | to come |
-| 22 | Santa | all six rules at once | The reference: the clearest figure at every size | to come |
-| 23 | The captain, as a Toby jug | a big rigid head with a stamped face | The face is most of the piece, so it survives where a figure's face would not: eye patch and beard read at Plan | to come |
-| 24 | The ninja, as haniwa | a face cut as holes, not painted | The eye slot is a real hole, so it is a shadow in every light and view; but the clean-up may close it where paint would have stayed | to come |
+| 20 | Roosevelt in camp clothes | costume seams: collar, cuffs, braces, belt, boot tops | Reads as him at Plan from colour blocks alone. At Visit the seams make each limb a separate piece: the joints a rig would need | The seams survive where we expected: the braces, belt, cuffs and boot tops read close and at 32 px/m as lines that split him into pieces. But at 8 px/m he is brown mush, because khaki, brown and brown are too close. His spectacles are gone from both bakes (the raw still had them at 32 px/m). 2,000 triangles changes nothing that shows. |
+| 21 | Roosevelt in his singlet | no seams: bare arms and legs | Reads as well at Plan, but bare limbs are one smooth tube, with nowhere to bend that hides the join | The surprise of the garden: he reads better than the camp-clothes one at every size, and best at 8 px/m (skin, a navy singlet and a green base as three clean blocks). Seams help a rig, but colour contrast decides whether a figure reads. The bare arms came through whole. 2,000 triangles changes nothing that shows. |
+| 22 | Santa | all six rules at once | The reference: the clearest figure at every size | The clearest figure, as expected: the red coat, white trim, black belt and bobble read close, at 32 px/m and even at 8 px/m (the belt is still a dark row of pixels). Every rule at once, in strong contrasting colours. 2,000 triangles makes the bobble a little crisper. |
+| 23 | The captain, as a Toby jug | a big rigid head with a stamped face | The face is most of the piece, so it survives where a figure's face would not: eye patch and beard read at Plan | The jug reads (tricorn rim, a fat handle that kept its hole), but the face does not: the eye patch shows close up, and at 32 px/m the face is lost among the dark navy and black, and at 8 px/m it is gone. A big head is not enough. The face needs to be the lightest thing on the piece. |
+| 24 | The ninja, as haniwa | a face cut as holes, not painted | The eye slot is a real hole, so it is a shadow in every light and view; but the clean-up may close it where paint would have stayed | TRELLIS made the eye slot a shallow recess, not a hole. At 1,200 triangles it is a ragged dent; at a character's 2,000 it is a dark gash at 32 px/m and the one black pixel of a face at 8. The only figure where the budget decides: a face made of shape needs triangles, a face made of paint does not. |
 
 ### The scale shelf (no extra jobs)
 
@@ -171,10 +171,16 @@ What Codex did with them, before TRELLIS has seen any:
 - **The pieces set out to judge:** `#/cottage/pottery-pieces` has every piece once, front to the south, at its own
   size (`pottery/shots/pieces.png`).
 
-**The budget** (the page's own reading at phone size, all greyboxes): 7.7 MB on the graphics card, 7 draws and 27,361
-triangles a picture. The page says "Comfortable on a mid- to low-range phone". With the meshes, a fair guess is 26
-pieces at about 1,000 triangles each plus the five shelf copies: about +25,000 triangles and +1.5 MB of pictures,
-which is still well inside the limits (70 MB, 40 draws, 200,000 triangles).
+**The budget** (the page's own reading at phone size):
+
+| | With greyboxes | With the 24 meshes | Phone limit |
+|---|---|---|---|
+| Memory | 7.7 MB | 10.6 MB (2.1 shapes, 3.2 pictures, 1.1 Roosevelt, 4.1 screen) | 70 MB |
+| Draws | 7 | 7 | 40 |
+| Triangles | 27,361 | 60,836 | 200,000 |
+| Pieces | 0 meshes | 54 meshes (with the shelf copies), 3 greyboxes (sgraffito, glass, the figure under Roosevelt) | |
+
+The page still says "Comfortable on a mid- to low-range phone".
 
 **Pictures:** `pottery/shots/`: the whole place by day, in cutaway and at dusk, from the south-west, each spot close, the
 kiln at dusk, and the labels on a phone.
@@ -190,51 +196,93 @@ kiln at dusk, and the labels on a phone.
 
 ### The checks
 
-`just cottage-check 8071` passes with the pottery included: every level check, the catalogue, the cottage page on a
-phone, and the layering sweep for all five levels. The pottery's sweep took 60 pictures of the place, with 0.01%
-shimmer at worst. Roosevelt shows at every stop from both south corners. (The first run found him hidden behind the
+`just cottage-check 8071` passes with the pottery included, before the meshes and again with all 24 in: every level
+check, the catalogue, the cottage page on a phone, and the layering sweep for all five levels. The pottery's sweep
+took 60 pictures of the place, with 0.01% shimmer at worst. Roosevelt shows at every stop from both south corners. (The first run found him hidden behind the
 studio's gable at the kiln from the south-west, so the kiln yard was turned round and he now stands south of the kiln.)
 
-## The paid step (not run)
+## The paid step, done (2026-12-01)
 
-**26 TRELLIS jobs:** the 24 exhibits and the wheel and kiln, first tries only. In a lab, a failure is a result, so no
-retries are budgeted.
+**What ran.** The director ran the 26 first tries (jobs 122 to 147 of the merged ledger; 147 of the cap of 149 are now
+used). Each job took 49 to 338 seconds end to end, 2,479 seconds in all, so at most about $0.77.
+**24 came back. 2 did not:**
 
-**Price:** `meshes.py plan` says about 45 minutes of an RTX 4090, **about $0.83** (one cold start, the rest warm). The
-last two batches actually ran faster (about 75 seconds a job), which would make it about $0.60.
+- **The sgraffito jar:** TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22
+  chunks"). That is a delivery glitch, not a verdict on fine lines.
+- **The glass bottle:** the TRELLIS job itself ended FAILED on the GPU, with no error given. It is the only one of 26
+  that failed, so one try cannot tell a glass problem from a flaky worker.
 
-**The cap:** `scripts/cottage/meshes.py` goes from 118 to **144** (115 used, plus these 26).
-
-The command, from this worktree:
+A retry of both is 2 jobs, about $0.06, which fits the cap exactly (147 + 2 = 149). From this worktree:
 
 ```
-cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a7c7cd425924c8b12
-python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env pot-vase-deep pot-vase-medium pot-vase-shallow pot-vase-painted pot-vase-carved-painted pot-jar-plain pot-jar-wonky pot-jar-glossy pot-jar-drips pot-jar-crackle pot-jar-speckle pot-jar-blocks pot-jar-sgraffito pot-jug-thick pot-jug-thin pot-bowl-open pot-bottle-glass pot-crock-lettered pot-tea-tray fig-roosevelt-camp fig-roosevelt-singlet fig-santa fig-toby-pirate fig-haniwa-ninja studio-wheel studio-kiln
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env pot-jar-sgraffito pot-bottle-glass
 ```
 
-## After the paid step (all free)
+**The clean-up.** Every piece was cleaned with the defaults first. Each fix is its own row in `cottage/pipeline.json`,
+with its reason:
 
-1. **Clean and bake** each piece twice: `python3 scripts/cottage/meshes.py clean <names>` (Plan, 128 px) and
-   `... clean <names> --profile visit` (Visit, 256 px). Use the defaults first, then make each fix as its own row
-   (a coarser skin, an open shell, "lumps").
-2. **Comparison sheets:** `just pottery-compare` makes `pottery/compare/<name>.jpg`, with the picture, raw TRELLIS, the
-   Visit bake and the Plan bake, each close up, at 32 pixels a metre and at 8, plus the numbers (colour difference
-   from the picture, speckle, triangles). It was tried on the Landscape kit's bird bath
-   (`pottery/compare/bird-bath.jpg`), and that already answers one hunch. At 8 pixels a metre the bird bath is seven
-   pixels across: grey, a band of blue, and the sparrow as two brown pixels. So at Plan only the outline and two or
-   three colours are left, and the happy accident survives as a speck.
-3. **On the plinths:** once a mesh is in `cottage/meshes/manifest.json` it replaces its greybox on its own (the kinds
-   already name their meshes).
-4. **The results:** write each into `pottery/results.json` (name: result), and the labels on the page pick them up
-   (`python3 pottery/make_level.py`), and into the tables above.
-5. **What translates:** a short list of rules, below.
+| Piece | The defaults gave | The fix | Now |
+|---|---|---|---|
+| Deep-relief vase, Santa, Toby jug, wheel | The even grid of quads failed; the fallback left 120 to 15,695 texture scraps (the vase 9,037 triangles) | The coarser skin (`voxels: 48`) | 1,150 to 1,450 triangles, a proper grid (the wheel still on the fallback, 119 scraps, but fine) |
+| Both jugs | The quad grid closed the thick handle's hole and erased the thin handle | `shape: "lumps"` | Both loops kept, holes and all |
+| Tea set | A cage at 1,200 triangles in every clean-up tried (coarse skin, open shell, lumps, quads) | Lumps on the usual skin, a 3,000 goal | About 2,000 triangles; reads as a tea set; the thin tray is lost |
+| Santa at a character's budget | The colour bake came back empty with the coarse skin | The usual skin for that bake | 1,999 triangles |
 
-## What translates (to be written from the results)
+**What was made:** a Plan bake (128 px) and a Visit bake (256 px) of all 24, and the five figurines also at a
+character's budget (2,000 triangles, 256 px: the `character` profile in `cottage/pipeline.json`, in
+`cottage/meshes/character/`). The level uses the Plan bakes; the figure garden keeps the pots' budget so all five are
+judged alike.
 
-_Empty until the meshes are in. The bird bath's sheet gives one rule already: at the whole-place size, design for two
-or three colours and an outline; anything smaller than a hand is one pixel._
+**The sheets:** `pottery/compare/<name>.jpg` for each piece (`just pottery-compare`), and all 24 on one page:
+**`pottery/compare/overview.jpg`**.
 
-## Proposed canon (for the director's OK; nothing written into canon/CANON.md)
+## What translates
+
+From the 24 sheets. Each rule names the exhibits that show it.
+
+1. **Paint, don't carve.** Relief in one colour is lost in the clean-up at every depth: even carving a tenth of the
+   piece deep, which TRELLIS kept, is gone at 1,200 triangles. Painted pattern survives at every size, down to two
+   pixels at 8 px/m. Carving with paint on it reads because of the paint. (1–5)
+2. **At the whole-place size, design two or three colour blocks with strong contrast.** At 8 px/m a piece is 4 to 12
+   pixels wide. Big blocks, a dark top over a pale foot, a red coat with a black belt: these survive. Three browns
+   don't. (6, 9, 12, 20–22)
+3. **Contrast beats seams for figures.** Costume seams survive at 32 px/m and split a figure into the pieces a rig
+   wants, but whether the figure *reads* is down to colour. The singlet Roosevelt (skin, navy, green) reads better than
+   the seamed camp one (khaki, brown, brown). Give each costume part its own value, not just its own ridge. (20–22)
+4. **A face must be the lightest thing on the piece.** The Toby jug's big head didn't save its face from the dark
+   navy around it. Santa's pale face and beard read at every size. Spectacles, an eye patch and painted features are
+   gone below 32 px/m. (20, 22, 23)
+5. **Fine marks go: speckle, crackle, sgraffito-scale lines, highlights and lettering.** TRELLIS drops some of them
+   (crackle, the letters, which it scrambles itself), and the clean-up's palette drops the rest (speckle, gloss). Put
+   what matters in shapes and blocks. Treat gloss as harmless but invisible. (8, 10, 11, 18)
+6. **Thin parts are lost in the clean-up, not in TRELLIS.** TRELLIS kept both jug handles. The even grid of quads
+   closed one and erased the other, and the "lumps" clean-up keeps both. For any piece with a hole or a loop, try
+   lumps before redrawing it fatter. (14, 15, the Toby jug's handle)
+7. **Tops and insides carry the story; they are the face from this camera.** The bowl's painted inside is the one
+   thing on it that reads at 8 px/m. Draw the picture at the game's angle and paint the top. (16, 9)
+8. **Wobble reads close, not far.** A deliberately wonky pot survives the clean-up with its dents and lean, and looks
+   handmade at Visit. At play sizes it is the plain jar. Charm is a close-up reward. (7)
+9. **A still life needs a still life's budget: about 300 triangles a thing.** Six things in one mesh crumple into a
+   cage at 1,200 triangles. At about 2,000 they read, still in one draw. Thin bases (the tray) are lost either way.
+   (19)
+10. **A face made of shape needs triangles; a face made of paint doesn't.** 1,200 against 2,000 triangles made no
+    visible difference to four figurines. For the haniwa, whose eyes are a cut slot, it is the difference between a
+    dent and a face. (20–24, character budget)
+11. **When the quad grid fails, the coarser skin is the first fix.** 5 of 26 needed it, the same lesson as the
+    campground's. (1, 22, 23, the wheel)
+
+## Before and after, in one line each
+
+Hypotheses that held: Plan keeps only outline and 2–3 blocks; speckle turns to mush; lettering fails; glass broke the
+job (once). Hypotheses that didn't: deep relief does **not** survive at Visit (paint does); thin handles are **not**
+lost in TRELLIS (the clean-up lost them, and lumps keeps them); a big stamped face does **not** survive on its own
+(contrast does); seams do **not** make a figure read (contrast does).
+
+## Canon
+
+**Decided 2026-12-01: the lizardkin is the potter.** Written into `canon/CANON.md` as "The lizardkin's pottery", with the gallery called Seconds. It stands a short walk from the settlement (decided the same day); it isn't in the world view yet, which needs a world set for it. The options below were the proposal before that decision.
+
+### Proposed canon (before the decision)
 
 **Who runs it.** Three ways, the first recommended:
 
@@ -263,15 +311,17 @@ fine afternoon.
 
 ## Still open
 
-1. **The spend:** 26 jobs, about $0.60 to $0.83, the cap to 144. Approve, trim (the wheel and kiln could stay
-   greyboxes, which saves 2 jobs), or add retries?
+1. **The two retries** (sgraffito and glass, 2 jobs, about $0.06; the command is under "The paid step, done").
+   Worth it: neither failure is a verdict yet.
 2. **Who runs it,** and where it stands in the one world: options above. The level has no hazed neighbours until it is
    placed.
-3. **The figurines' clean-up budget.** For a fair test they get the pots' defaults (1,200 triangles). Characters
-   elsewhere get 2,000 and a 256-pixel Plan picture (Mrs. Claus). Bake both? It is free, and it would show whether the
-   rules or the budget decide.
-4. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and
-   a tea set for any level's shelves and tables?
+3. **A follow-up round, if wanted:** the camp-clothes Roosevelt and the Toby jug redrawn by rules 3 and 4 (each costume
+   part its own value, the face the lightest thing), to check that the rules fix them. 2 jobs.
+4. **The haniwa in the garden at 2,000 triangles?** It is the one figure where the budget shows. The level uses the
+   1,200 bakes so all five are judged alike.
+5. **After the lab:** should the good pieces join the shared resort catalogue, as a "Pottery" group of jars, vases and
+   a tea set for any level's shelves and tables? The painted vase, the drips, the big-blocks jar, the bowl, the jugs and
+   the tea set would be the ones.
 
 ## Files
 

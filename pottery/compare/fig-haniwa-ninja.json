@@ -1,0 +1,52 @@
+{
+ "piece": "fig-haniwa-ninja",
+ "size_m": 1.4,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 22.66,
+   "speckle_pct": 2.01,
+   "edge_step": 8.2,
+   "edge_share_pct": 0.67,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.918,
+   "triangles": 286414
+  },
+  "visit": {
+   "from_raw": 13.68,
+   "from_picture": 10.77,
+   "speckle_pct": 0.4,
+   "edge_step": 8.0,
+   "edge_share_pct": 0.6,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.92,
+   "triangles": 1284,
+   "colours": 16,
+   "bytes": 65512
+  },
+  "plan": {
+   "from_raw": 13.79,
+   "from_picture": 10.64,
+   "speckle_pct": 0.71,
+   "edge_step": 8.1,
+   "edge_share_pct": 0.58,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.92,
+   "triangles": 1284,
+   "colours": 16,
+   "bytes": 49032
+  },
+  "character": {
+   "from_raw": 13.62,
+   "from_picture": 11.66,
+   "speckle_pct": 1.32,
+   "edge_step": 11.2,
+   "edge_share_pct": 0.57,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.919,
+   "triangles": 2210,
+   "colours": 16,
+   "bytes": 85276
+  }
+ }
+}

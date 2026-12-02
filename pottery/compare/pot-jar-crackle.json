@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-crackle",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 8.0,
+   "speckle_pct": 1.67,
+   "edge_step": 8.5,
+   "edge_share_pct": 0.69,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.947,
+   "triangles": 275376
+  },
+  "visit": {
+   "from_raw": 4.94,
+   "from_picture": 5.68,
+   "speckle_pct": 1.13,
+   "edge_step": 7.4,
+   "edge_share_pct": 0.11,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.929,
+   "triangles": 1062,
+   "colours": 16,
+   "bytes": 54184
+  },
+  "plan": {
+   "from_raw": 4.97,
+   "from_picture": 5.67,
+   "speckle_pct": 1.13,
+   "edge_step": 7.5,
+   "edge_share_pct": 0.1,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.929,
+   "triangles": 1062,
+   "colours": 16,
+   "bytes": 39552
+  }
+ }
+}

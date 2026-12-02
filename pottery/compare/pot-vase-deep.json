@@ -1,0 +1,40 @@
+{
+ "piece": "pot-vase-deep",
+ "size_m": 0.9,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 16.93,
+   "speckle_pct": 2.02,
+   "edge_step": 8.4,
+   "edge_share_pct": 2.67,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.967,
+   "triangles": 287933
+  },
+  "visit": {
+   "from_raw": 10.36,
+   "from_picture": 6.05,
+   "speckle_pct": 0.46,
+   "edge_step": 8.1,
+   "edge_share_pct": 0.1,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 1452,
+   "colours": 16,
+   "bytes": 71576
+  },
+  "plan": {
+   "from_raw": 10.34,
+   "from_picture": 6.07,
+   "speckle_pct": 0.46,
+   "edge_step": 8.2,
+   "edge_share_pct": 0.1,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 1452,
+   "colours": 15,
+   "bytes": 52384
+  }
+ }
+}

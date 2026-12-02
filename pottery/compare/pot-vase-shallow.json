@@ -1,0 +1,40 @@
+{
+ "piece": "pot-vase-shallow",
+ "size_m": 0.9,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 16.57,
+   "speckle_pct": 0.67,
+   "edge_step": 7.8,
+   "edge_share_pct": 0.72,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.972,
+   "triangles": 285405
+  },
+  "visit": {
+   "from_raw": 9.64,
+   "from_picture": 6.76,
+   "speckle_pct": 0.23,
+   "edge_step": 8.2,
+   "edge_share_pct": 0.07,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 960,
+   "colours": 16,
+   "bytes": 48280
+  },
+  "plan": {
+   "from_raw": 9.75,
+   "from_picture": 6.78,
+   "speckle_pct": 0.23,
+   "edge_step": 8.1,
+   "edge_share_pct": 0.07,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.962,
+   "triangles": 960,
+   "colours": 15,
+   "bytes": 36388
+  }
+ }
+}

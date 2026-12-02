@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jug-thin",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 16.0,
+   "speckle_pct": 4.72,
+   "edge_step": 8.7,
+   "edge_share_pct": 1.43,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.864,
+   "triangles": 276979
+  },
+  "visit": {
+   "from_raw": 8.68,
+   "from_picture": 9.12,
+   "speckle_pct": 2.58,
+   "edge_step": 8.2,
+   "edge_share_pct": 0.99,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.866,
+   "triangles": 1200,
+   "colours": 16,
+   "bytes": 53184
+  },
+  "plan": {
+   "from_raw": 8.86,
+   "from_picture": 9.16,
+   "speckle_pct": 2.58,
+   "edge_step": 8.5,
+   "edge_share_pct": 1.25,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.866,
+   "triangles": 1200,
+   "colours": 16,
+   "bytes": 43780
+  }
+ }
+}

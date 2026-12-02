@@ -1,0 +1,40 @@
+{
+ "piece": "pot-tea-tray",
+ "size_m": 1.0,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 23.91,
+   "speckle_pct": 9.58,
+   "edge_step": 9.9,
+   "edge_share_pct": 3.52,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.685,
+   "triangles": 298302
+  },
+  "visit": {
+   "from_raw": 6.45,
+   "from_picture": 24.11,
+   "speckle_pct": 8.91,
+   "edge_step": 10.2,
+   "edge_share_pct": 5.38,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.628,
+   "triangles": 2015,
+   "colours": 16,
+   "bytes": 182728
+  },
+  "plan": {
+   "from_raw": 7.28,
+   "from_picture": 24.44,
+   "speckle_pct": 8.91,
+   "edge_step": 10.4,
+   "edge_share_pct": 5.44,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.628,
+   "triangles": 2015,
+   "colours": 16,
+   "bytes": 163936
+  }
+ }
+}
