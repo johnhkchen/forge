@@ -199,13 +199,16 @@ and in camp clothes), the pirate as a Toby jug, the ninja as a clay haniwa, and
 Santa from the stories. Toons come to see themselves in clay and to have a go
 at the wheel.
 
+Seconds is a short walk from the settlement, so the troll can bring his
+teacups back to be fired, and the lizardkin is home in time for supper.
+
 ## Places
 
 | Place | What happens there | Set |
 |---|---|---|
 | Theodore's grass | Walks, races, outdoor boxing | built (Epoch 0) |
 | Roosevelt's camp | His tent, the fire ring, the bunkhouse; stories at night | the campground level (Epoch 0) |
-| Seconds, the lizardkin's pottery | Pots, figurines of the neighbours, a go at the wheel, the kiln at dusk | the pottery level; not yet placed in the world |
+| Seconds, the lizardkin's pottery | Pots, figurines of the neighbours, a go at the wheel, the kiln at dusk | the pottery level; a short walk from the settlement (not yet in the world view) |
 | The boxing house | Bouts, a crowd, the bar | the 1890s wrestling ring, inside the painted hall |
 | The boxing house roof | The ninja's lookout before dawn | the rooftop set, on top of the hall |
 | The ninja's stage | Portraits; Meet the cast | the studio set |

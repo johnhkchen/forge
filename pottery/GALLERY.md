@@ -280,7 +280,7 @@ lost in TRELLIS (the clean-up lost them, and lumps keeps them); a big stamped fa
 
 ## Canon
 
-**Decided 2026-12-01: the lizardkin is the potter.** Written into `canon/CANON.md` as "The lizardkin's pottery", with the gallery called Seconds. Where it stands in the world is still open. The options below were the proposal before that decision.
+**Decided 2026-12-01: the lizardkin is the potter.** Written into `canon/CANON.md` as "The lizardkin's pottery", with the gallery called Seconds. It stands a short walk from the settlement (decided the same day); it isn't in the world view yet, which needs a world set for it. The options below were the proposal before that decision.
 
 ### Proposed canon (before the decision)
 
