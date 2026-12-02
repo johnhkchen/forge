@@ -7,7 +7,8 @@ Serves gallery/ (the page), runs/ and comics/ (the files), sets/
 dioramas/ (story moments on a base),
 shots/ (what was filmed on the sets), exports/ (segments packed for an AI restyle, and what came back) and videos/ (clips you brought for
 `just video`), plus /api/runs, /api/comics, /api/sets,
-/api/takes, /api/dioramas (newest first), /api/videos, /api/restyles and /api/world (world.json and every saved epoch), built from the folders on each
+/api/takes, /api/dioramas (newest first), /api/videos, /api/restyles, /api/cottage-levels (the cottage's level files, for the
+variants sidebar) and /api/world (world.json and every saved epoch), built from the folders on each
 request, so a new run, comic or take shows up on reload. Binds to all
 interfaces so a phone on the same Wi-Fi (or on your tailnet)
 can open it; nothing here is meant for the internet.
@@ -493,6 +494,23 @@ def rooms_disagree(body):
     return len(said)
 
 
+def cottage_levels():
+    """Every level file in cottage/levels/, so the variants sidebar (gallery/variant-families.js) lists a new one by
+    itself: its id (the file's name, as #/cottage/<id> opens it), its name, and its seasons. Read-only."""
+    folder = os.path.join(ROOT, "cottage", "levels")
+    found = []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        level = read_json(os.path.join(folder, name)) if name.endswith(".json") and not name.startswith((".", "_")) else None
+        if not isinstance(level, dict) or not str(level.get("format", "")).startswith("forge-level/"):
+            continue
+        site = level.get("site") if isinstance(level.get("site"), dict) else {}
+        seasons = level.get("seasons")
+        found.append({"id": name[:-len(".json")], "name": level.get("name") or name[:-len(".json")],
+                      "seasons": seasons if isinstance(seasons, list) else None,
+                      "home_season": level.get("home_season"), "season": site.get("season")})
+    return found
+
+
 def all_comics():
     """Every lettered comic in comics/: what its reader.json holds (scripts/comic/layout.py writes it)."""
     if not os.path.isdir(COMICS):
@@ -607,6 +625,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(the_world())
         if path.startswith("/evidence/"):  # pictures taken as proof, and the cut-away splats a diorama picture is drawn from
             return self.send_file(os.path.join(ROOT, "evidence"), path[len("/evidence/"):])
+        if path == "/api/cottage-levels":
+            return self.send_json(cottage_levels())
         if path.startswith("/cottage/"):  # the dollhouse game's levels, catalogue and small meshes (gallery/cottage.js)
             return self.send_file(os.path.join(ROOT, "cottage"), path[len("/cottage/"):])
         if path.startswith("/catalogue/"):  # the resort's shared furnishings (catalogue/resort.json; gallery/catalogue.js)

@@ -53,7 +53,11 @@ export function cataloguePage({ h, wanted }) {
 
       const groups = [["all", "Everything"], ...doc.groups.map((g) => [g, g])];
       const start = Math.max(0, groups.findIndex(([g]) => g.toLowerCase().replaceAll(" ", "-") === wanted));
-      const groupChips = groups.map(([g, label], i) => chip(label, i === start, () => { groupChips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i))); show(g); }));
+      const groupChips = groups.map(([g, label], i) => chip(label, i === start, () => {
+        groupChips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
+        history.replaceState(null, "", g === "all" ? "#/catalogue" : `#/catalogue/${g.toLowerCase().replaceAll(" ", "-")}`);   // (a link to it, and the variants bar follows)
+        show(g);
+      }));
       rows.replaceChildren(h("div", { class: "versions cottage-row", role: "group", "aria-label": "Which pieces" }, h("span", { class: "row-label" }, "Pieces"), ...groupChips));
 
       const show = (group) => {
