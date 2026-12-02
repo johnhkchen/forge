@@ -129,38 +129,39 @@ def sheet(name, picture, work, made, numbers):
     print(f"COMPARE {name}: {os.path.relpath(out, REPO)}", flush=True)
 
 
-def overview():
+def overview(round2=False):
     """Every exhibit on one page: the picture, the raw, the Visit bake close, and the Plan bake at 8 and 32 pixels a metre."""
     ex = json.load(open(os.path.join(HERE, "exhibits.json")))
     results = json.load(open(os.path.join(HERE, "results.json"))) if os.path.exists(os.path.join(HERE, "results.json")) else {}
     pic = lambda path, px=False: f'<img src="file://{path}"{" class=px" if px else ""}>' if os.path.exists(path) else "<div class=none>none</div>"
     cards = []
-    for name, e in ex["exhibits"].items():
+    picked = {n: e for n, e in ex["exhibits"].items() if (e["row"] in ex["round2_rows"] or n in ex["retries"]) == round2}   # round one, or round two and the retries
+    for name, e in picked.items():
         work = os.path.join(WORK, name)
-        tiles = [pic(os.path.join(REPO, "cottage", "pictures", "small", name + ".jpg")), pic(os.path.join(work, name + ".png")), pic(os.path.join(work, "visit-close.png")),
+        tiles = [pic(os.path.join(REPO, "cottage", "pictures", "small", e.get("raw", name) + ".jpg")), pic(os.path.join(work, name + ".png")), pic(os.path.join(work, "visit-close.png")),
                  pic(os.path.join(work, "plan-game.png"), True), pic(os.path.join(work, "plan-plan.png"), True)]
         head = (results.get(name) or "").split(".")[0]
         cards.append(f"<div class=card><b>{e['n']}. {e['title']}</b><div class=tiles>{''.join(tiles)}</div><small>{head}</small></div>")
     page = ("<!doctype html><meta charset=utf-8><style>body{margin:14px;font:12px/1.25 -apple-system,Helvetica,sans-serif;background:#f6f2ea;color:#3a332c;width:1880px}"
             "h1{font-size:20px;margin:0 0 4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.card{background:#fff;border-radius:8px;padding:6px}"
             ".tiles{display:flex;gap:3px;margin:4px 0}img,.none{width:116px;height:116px;object-fit:contain;display:block;background:#fafafa}img.px{image-rendering:pixelated}"
-            ".none{color:#bbb;text-align:center;line-height:116px}small{color:#6a5f53}</style>"
-            "<h1>The pottery: every exhibit through the pipeline</h1><p>Each card: the Codex picture · raw TRELLIS · the Visit bake (256 px) close · the Plan bake (128 px) at 32 px/m · and at 8 px/m (the whole place).</p>"
+            ".none{color:#bbb;text-align:center;line-height:116px}small{color:#6a5f53}</style>" +
+            ("<h1>Seconds, the second wing: round two through the pipeline</h1>" if round2 else "<h1>The pottery: every exhibit through the pipeline</h1>") + "<p>Each card: the Codex picture · raw TRELLIS · the Visit bake (256 px) close · the Plan bake (128 px) at 32 px/m · and at 8 px/m (the whole place).</p>"
             f"<div class=grid>{''.join(cards)}</div>")
     tmp = tempfile.mkdtemp(prefix="pottery-overview-")
     html, png = os.path.join(tmp, "o.html"), os.path.join(tmp, "o.png")
     open(html, "w").write(page)
-    subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--allow-file-access-from-files", f"--screenshot={png}", "--window-size=1910,1560", "file://" + html], capture_output=True, timeout=120)
+    subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--allow-file-access-from-files", f"--screenshot={png}", "--window-size=1910,%d" % (1250 if round2 else 1560), "file://" + html], capture_output=True, timeout=120)
     os.makedirs(OUT, exist_ok=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(OUT, "overview.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "3", os.path.join(OUT, "overview-2.jpg" if round2 else "overview.jpg")], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    print("COMPARE overview: pottery/compare/overview.jpg")
+    print("COMPARE overview:", "pottery/compare/overview-2.jpg" if round2 else "pottery/compare/overview.jpg")
 
 
 def main():
     args = sys.argv[1:]
     if "--overview" in args:
-        overview()
+        overview(round2="--round2" in args)
         return
     root = os.path.abspath(args[args.index("--from") + 1]) if "--from" in args else REPO
     names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--from")]

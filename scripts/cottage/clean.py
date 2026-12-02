@@ -280,6 +280,9 @@ def picture_pixels(path, side=384):
     ys, xs = (np.arange(side) * h // side), (np.arange(side) * w // side)
     small = full[ys][:, xs, :3]
     white = small.min(-1) > 0.93
+    corner = np.median(np.stack([small[0, 0], small[0, -1], small[-1, 0], small[-1, -1]]), 0)
+    if corner.min() <= 0.93:   # a picture drawn on a plain grey or coloured ground (pale pieces are): the ground is that colour
+        white = np.abs(small - corner).max(-1) < 0.06
     ground = np.zeros_like(white)
     ground[0, :], ground[-1, :], ground[:, 0], ground[:, -1] = white[0, :], white[-1, :], white[:, 0], white[:, -1]
     for _ in range(side * 2):

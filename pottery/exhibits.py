@@ -254,8 +254,15 @@ STUDIO = {
 }
 
 
+# Pale or clear pieces drawn on a plain grey ground. The TRELLIS worker cuts each picture out of its background before
+# it makes the mesh; on white it cut away the cream plate, and the clear bottle and the near-white-faced Toby jug failed
+# outright (round two). The clean-up reads the ground as the picture's corner colour, so grey is fine for it too.
+GREY = {"fig-toby-pirate-v2", "pot-bottle-glass", "pot-plate-painted"}
+
+
 def prompt_for(name):
-    return HEAD + (E[name]["prompt"] + FRAME if name in E else STUDIO[name]["prompt"])
+    frame = FRAME.replace("Plain, pure white background.", "Plain, flat, even mid-grey background, the same neutral grey everywhere, clearly darker than the object's palest parts.") if name in GREY else FRAME
+    return HEAD + (E[name]["prompt"] + frame if name in E else STUDIO[name]["prompt"])
 
 
 def numbered():

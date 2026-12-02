@@ -3544,7 +3544,7 @@
       "title": "Glass",
       "variable": "transparency",
       "hypothesis": "Fails: TRELLIS makes the glass solid and paints in what it saw through it, or leaves holes. The rules paint glass opaque; this checks that rule.",
-      "result": "Not made: the TRELLIS job itself ended FAILED on the GPU (no error given), the only one of 26 that did. One try cannot tell a glass problem from a flaky worker; a retry is one job. Either way the rule stands: paint glass opaque."
+      "result": "Not made, twice: both TRELLIS jobs ended FAILED on the GPU, the only piece of 41 to fail twice. On a white ground, a clear bottle is nearly nothing to the worker's background cut-out, so this is now a firm result: don't ask TRELLIS for glass. A third try on a grey ground (drawn, free) would tell whether the ground or the glass is to blame."
      },
      {
       "n": 18,
