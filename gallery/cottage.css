@@ -50,6 +50,14 @@
 .cottage-bubble.going { background: #eef1f8; padding: 3px 8px 4px; }
 .cottage-bubble.glad strong { color: #2f6f4a; }
 .cottage-bubble.sorry strong { color: #a8473c; }
+/* closed, the thought is a small pip over the toon's head; tap it (or the toon) to read it */
+.cottage-bubble.open, .cottage-bubble.pip { pointer-events: auto; cursor: pointer; }
+.cottage-bubble.pip { width: 22px; height: 22px; padding: 0; border-radius: 50%; place-items: center; font-size: 0.8rem; line-height: 1; opacity: 0.92; }
+.cottage-bubble.pip::after { width: 6px; height: 6px; bottom: -3px; }
+.cottage-bubble.pip::before { content: ""; position: absolute; inset: -11px; }   /* a 44 px target round a 22 px pip */
+.cottage-bubble.open { animation: cottage-think 0.16s ease-out; }
+@keyframes cottage-think { from { opacity: 0; transform-origin: 50% 100%; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cottage-bubble.open { animation: none; } }
 
 /* ================= the viewer: a handheld (gallery/cottage-controls.js lays it out) =================
    portrait   a Game Boy Color: the screen across the top, a whole number of picture pixels each way, as big as leaves
