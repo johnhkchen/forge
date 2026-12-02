@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-scales",
+ "size_m": 0.8,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 20.99,
+   "speckle_pct": 9.87,
+   "edge_step": 10.4,
+   "edge_share_pct": 3.6,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.938,
+   "triangles": 290379
+  },
+  "visit": {
+   "from_raw": 12.53,
+   "from_picture": 31.09,
+   "speckle_pct": 5.75,
+   "edge_step": 14.4,
+   "edge_share_pct": 2.79,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.94,
+   "triangles": 1198,
+   "colours": 14,
+   "bytes": 56924
+  },
+  "plan": {
+   "from_raw": 13.51,
+   "from_picture": 33.08,
+   "speckle_pct": 6.07,
+   "edge_step": 15.7,
+   "edge_share_pct": 2.86,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.94,
+   "triangles": 1198,
+   "colours": 15,
+   "bytes": 48792
+  }
+ }
+}

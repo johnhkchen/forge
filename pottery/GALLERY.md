@@ -75,7 +75,7 @@ The middle row. The same lidded ginger jar in pale celadon each time, 0.6 m tall
 | 10 | Crackle | a fine dark crackle network | Grey mush at 256 pixels, a flat darker celadon at 128 | Gone, and already in TRELLIS: the raw mesh is nearly plain; the bakes keep a faint grey smudge close up and nothing at play sizes. |
 | 11 | Speckle | fine iron flecks | The average colour survives, the flecks do not; the clean-up's palette may drop them on purpose | Gone: the raw keeps faint specks, the clean-up's palette drops them entirely. Both bakes are the plain jar. |
 | 12 | Big blocks | pattern scale: big blocks | Survives everywhere: the dark lower half, pale lid and three dots are the blocks Plan keeps | Survives, as expected: the dark lower half and the dots read close and at 32 px/m (the dots as one or two pixels each); at 8 px/m the dots go and the two halves stay. |
-| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back ("got 21 of 22 chunks"), so this is a delivery glitch, not a verdict. A retry is one job. |
+| 13 | Fine sgraffito | the same two colours as fine lines | An even brown-green blur at both sizes; only the scale changed from 12 | The retry came back, and the hypothesis holds: TRELLIS kept a faint all-over pattern, and both bakes are a plain grey-green jar. Only the average of the two colours survives. (Round one's failure was a delivery glitch, as thought.) |
 
 ### Thin, hollow, clear and written
 
@@ -334,11 +334,11 @@ The pictures: **`pottery/sheet-2.jpg`** (prompts in `pottery/prompts/`). Two wer
 
 | # | Piece | The rule it tests | We expect | Result |
 |---|---|---|---|---|
-| 27 | Two blocks | 2: two colours, strongly apart | Black over white reads at 8 px/m: the best a pot can do there | to come |
-| 28 | Three blocks | 2: three colours, strongly apart | Three bands at 8 px/m, a row or two of pixels each: three is the most that size holds | to come |
-| 29 | Three close colours | 2's other half: three bands close in value | The control: one brown at 8 px/m, as #20 was | to come |
-| 30 | The lizardkin's scales | 2 as a pattern: palm-sized scales in two greens | A pattern at 32 px/m, a green blur at 8; smaller scales would be speckle | to come |
-| 31 | A painted gourd | 1 on a new shape: a narrow, double-curved form | The spiral survives as the vase's paint did; the waist survives as outline | to come |
+| 27 | Two blocks | 2: two colours, strongly apart | Black over white reads at 8 px/m: the best a pot can do there | Survives, with a twist: from 30 degrees up the top is most of what you see, and the black top and dark open mouth take nearly the whole picture at 8 px/m, the white foot only a row of grey pixels. The bake also greyed the white. The clean-up nicked the rim. |
+| 28 | Three blocks | 2: three colours, strongly apart | Three bands at 8 px/m, a row or two of pixels each: three is the most that size holds | The best of the row: red, cream and black read as three clean bands at 32 px/m and are still three rows of pixels at 8. Rule 2 confirmed: three strongly different colours is what the whole-place size holds. |
+| 29 | Three close colours | 2's other half: three bands close in value | The control: one brown at 8 px/m, as #20 was | As expected: the three browns are one brown at 8 px/m, and barely two at 32. Contrast, not the number of colours, is what reads. |
+| 30 | The lizardkin's scales | 2 as a pattern: palm-sized scales in two greens | A pattern at 32 px/m, a green blur at 8; smaller scales would be speckle | Reads as a pattern at 32 px/m (dark scales on light), and as a green jar with a dark band at 8. The light green came out yellower. (The even grid of quads failed; the fallback is fine at 1,198 triangles.) |
+| 31 | A painted gourd | 1 on a new shape: a narrow, double-curved form | The spiral survives as the vase's paint did; the waist survives as outline | Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline. |
 
 #### Lumps against quads, and a teapot
 

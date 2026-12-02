@@ -666,8 +666,8 @@
   "pot-jar-sgraffito": {
    "name": "13. Fine sgraffito",
    "group": "Pottery",
-   "w": 0.55,
-   "d": 0.55,
+   "w": 0.478,
+   "d": 0.479,
    "h": 0.6,
    "price": 30,
    "vis": 0.5,
@@ -1138,9 +1138,9 @@
   "pot-urn-two": {
    "name": "27. Two blocks",
    "group": "Pottery",
-   "w": 0.6,
+   "w": 0.598,
    "d": 0.6,
-   "h": 0.75,
+   "h": 0.545,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1170,9 +1170,9 @@
   "pot-urn-three": {
    "name": "28. Three blocks",
    "group": "Pottery",
-   "w": 0.6,
+   "w": 0.599,
    "d": 0.6,
-   "h": 0.75,
+   "h": 0.596,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1203,8 +1203,8 @@
    "name": "29. Three close colours",
    "group": "Pottery",
    "w": 0.6,
-   "d": 0.6,
-   "h": 0.75,
+   "d": 0.598,
+   "h": 0.564,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1234,9 +1234,9 @@
   "pot-jar-scales": {
    "name": "30. The lizardkin's scales",
    "group": "Pottery",
-   "w": 0.55,
-   "d": 0.55,
-   "h": 0.8,
+   "w": 0.598,
+   "d": 0.6,
+   "h": 0.797,
    "price": 30,
    "vis": 0.5,
    "outdoor": "both",
@@ -1274,8 +1274,8 @@
   "pot-gourd-painted": {
    "name": "31. A painted gourd",
    "group": "Pottery",
-   "w": 0.5,
-   "d": 0.5,
+   "w": 0.481,
+   "d": 0.481,
    "h": 0.75,
    "price": 30,
    "vis": 0.5,
@@ -2647,7 +2647,7 @@
     "on": "shelf-board",
     "hangsOn": "N",
     "h": 1.4800000000000002,
-    "scale": 0.32,
+    "scale": 0.44,
     "room": "wing",
     "floor": 0
    },
@@ -2659,7 +2659,7 @@
     "on": "shelf-board",
     "hangsOn": "N",
     "h": 1.4800000000000002,
-    "scale": 0.32,
+    "scale": 0.4,
     "room": "wing",
     "floor": 0
    },
@@ -3511,7 +3511,7 @@
       "title": "Fine sgraffito",
       "variable": "pattern scale: the same two colours as fine scratched lines",
       "hypothesis": "Goes to an even brown-green blur at both sizes. The same two colours as the big blocks, so only the scale changed.",
-      "result": "Not made. TRELLIS made the mesh, but one of its 22 pieces was lost on the way back (\"got 21 of 22 chunks\"), so this is a delivery glitch, not a verdict. A retry is one job."
+      "result": "The retry came back, and the hypothesis holds: TRELLIS kept a faint all-over pattern, and both bakes are a plain grey-green jar. Only the average of the two colours survives. (Round one's failure was a delivery glitch, as thought.)"
      }
     ]
    },
@@ -3634,35 +3634,35 @@
       "title": "Two blocks",
       "variable": "rule 2: two colours, strongly apart",
       "hypothesis": "Reads at 8 px/m as two blocks, black over white: the best a pot can do at the whole-place size.",
-      "result": null
+      "result": "Survives, with a twist: from 30 degrees up the top is most of what you see, and the black top and dark open mouth take nearly the whole picture at 8 px/m, the white foot only a row of grey pixels. The bake also greyed the white. The clean-up nicked the rim."
      },
      {
       "n": 28,
       "title": "Three blocks",
       "variable": "rule 2: three colours, strongly apart",
       "hypothesis": "Reads at 8 px/m as three bands, one pixel row or two each: three is the most the whole-place size holds.",
-      "result": null
+      "result": "The best of the row: red, cream and black read as three clean bands at 32 px/m and are still three rows of pixels at 8. Rule 2 confirmed: three strongly different colours is what the whole-place size holds."
      },
      {
       "n": 29,
       "title": "Three close colours",
       "variable": "rule 2's other half: three bands close in value",
       "hypothesis": "The control: the same three bands in three browns go to one brown at 8 px/m, as the first camp Roosevelt did.",
-      "result": null
+      "result": "As expected: the three browns are one brown at 8 px/m, and barely two at 32. Contrast, not the number of colours, is what reads."
      },
      {
       "n": 30,
       "title": "The lizardkin's scales",
       "variable": "rule 2 as a pattern: big repeated scales in two greens",
       "hypothesis": "Scales the size of a palm (about eight round the jar) read at 32 px/m as a pattern and at 8 px/m as a dark-and-light green blur; smaller scales would be speckle.",
-      "result": null
+      "result": "Reads as a pattern at 32 px/m (dark scales on light), and as a green jar with a dark band at 8. The light green came out yellower. (The even grid of quads failed; the fallback is fine at 1,198 triangles.)"
      },
      {
       "n": 31,
       "title": "A painted gourd",
       "variable": "rule 1 on a new shape: paint on a narrow, double-curved form",
       "hypothesis": "The painted spiral survives as it did on the vase, at every size; the gourd's waist survives as outline.",
-      "result": null
+      "result": "Survives: the blue spiral reads close and as broken bands at 32 px/m; at 8 px/m a blue-and-white striped column. Rule 1 holds on a new shape. The waist survives as outline."
      }
     ]
    },

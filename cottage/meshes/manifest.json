@@ -937,6 +937,18 @@
       "bytes": 38292,
       "raw_triangles": 290946
     },
+    "pot-gourd-painted": {
+      "file": "pot-gourd-painted.glb",
+      "triangles": 1330,
+      "vertices": 667,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46616,
+      "raw_triangles": 278742
+    },
     "pot-jar-blocks": {
       "file": "pot-jar-blocks.glb",
       "triangles": 1134,
@@ -997,6 +1009,30 @@
       "bytes": 36788,
       "raw_triangles": 281662
     },
+    "pot-jar-scales": {
+      "file": "pot-jar-scales.glb",
+      "triangles": 1198,
+      "vertices": 606,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 48792,
+      "raw_triangles": 290379
+    },
+    "pot-jar-sgraffito": {
+      "file": "pot-jar-sgraffito.glb",
+      "triangles": 1198,
+      "vertices": 601,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 49332,
+      "raw_triangles": 298929
+    },
     "pot-jar-speckle": {
       "file": "pot-jar-speckle.glb",
       "triangles": 1156,
@@ -1056,6 +1092,42 @@
       "colours": 16,
       "bytes": 163936,
       "raw_triangles": 298302
+    },
+    "pot-urn-low": {
+      "file": "pot-urn-low.glb",
+      "triangles": 1174,
+      "vertices": 589,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41344,
+      "raw_triangles": 289415
+    },
+    "pot-urn-three": {
+      "file": "pot-urn-three.glb",
+      "triangles": 1248,
+      "vertices": 626,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 41396,
+      "raw_triangles": 282095
+    },
+    "pot-urn-two": {
+      "file": "pot-urn-two.glb",
+      "triangles": 1362,
+      "vertices": 683,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 42920,
+      "raw_triangles": 293592
     },
     "pot-vase-carved-painted": {
       "file": "pot-vase-carved-painted.glb",
