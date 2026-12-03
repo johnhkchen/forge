@@ -39,6 +39,8 @@ SHOTS = [
 ]
 # the looks: the workshop at Close, and the workbench row (TRELLIS, re-mapped, then flat, grain and textured pinned) at each zoom
 LOOKS = ["textured", "flat", "grain"]
+# round two: the four halls, each at a phone's size (the page, as it is held) and close (the canvas at Close, 48 px a metre)
+HALLS = ["joinery-hall", "paint-shop", "mould-loft", "carving-shed"]
 ZOOMS = [("plan", 16), ("room", 24), ("close", 48), ("macro", 96)]
 
 
@@ -67,6 +69,12 @@ def main():
             json.dump(reading, f, indent=1, default=str)
         r = reading["reading"]
         print("READING %s; %.1f MB, %d draws, %s triangles; %s" % (said.get("error") or "set out", r["memory"]["total"], r["calls"], r["triangles"], reading["verdict"]["line"]))
+        for hall in HALLS:
+            cottage(page, "c.set({ focus: '%s', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;" % hall + STILL)
+            time.sleep(0.3)
+            page.picture(os.path.join(out, "halls-%s-phone.png" % hall))
+            print("SHOT carpentry/shots/halls-%s-phone.png" % hall)
+        cottage(page, "c.set({ focus: 'all', zoom: null });")
         page.value("document.querySelector('.cottage-labels').scrollIntoView(), 1")
         time.sleep(0.3)
         page.picture(os.path.join(out, "labels-phone.png"))
@@ -78,6 +86,14 @@ def main():
             cottage(page, js + STILL)
             time.sleep(0.2)
             grab(page, out, name)
+        cottage(page, "c.set({ focus: 'all', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;" + STILL)
+        grab(page, out, "halls-whole")
+        for hall in HALLS:
+            cottage(page, "c.set({ focus: '%s', peel: 'ground', view: 0, zoom: 48, sim: false, keepClock: true }); c.state.dusk = 0.2;" % hall + STILL)
+            grab(page, out, "halls-%s" % hall)
+            # and at Plan (16 px a metre), where the swap and the cards matter, blown up four times
+            cottage(page, "c.set({ focus: '%s', peel: 'ground', view: 0, zoom: 16, sim: false, keepClock: true }); c.state.dusk = 0.2;" % hall + STILL)
+            grab(page, out, "halls-%s-plan" % hall, 4)
         for look in LOOKS:
             cottage(page, "c.wood.userData.setLook('%s');" % look)
             cottage(page, "c.set({ focus: 'boat', peel: 'ground', view: 0, zoom: 48, sim: false, keepClock: true }); c.state.dusk = 0.2;" + STILL)

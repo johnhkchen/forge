@@ -11,7 +11,8 @@
 export const SIDES = ["N", "E", "S", "W"];
 // Which sides are towards the camera from each of the four fixed views (the camera stands to the SE, SW, NW, NE).
 export const NEAR = [["S", "E"], ["S", "W"], ["N", "W"], ["N", "E"]];
-export const GROUP = { always: 0, upper: (room, side) => 1 + room * 4 + SIDES.indexOf(side), roof: (b) => 40 + b, loft: 50, count: 64 };
+// near and far: a piece swapped by zoom (an item's `lod`): the full version from the level's `site.lod_from` pixels a metre in (Room), the light one under it
+export const GROUP = { always: 0, upper: (room, side) => 1 + room * 4 + SIDES.indexOf(side), roof: (b) => 40 + b, loft: 50, near: 60, far: 61, count: 64 };
 
 const hex = (s) => [parseInt(s.slice(1, 3), 16) / 255, parseInt(s.slice(3, 5), 16) / 255, parseInt(s.slice(5, 7), 16) / 255];
 const mul = (c, k) => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];

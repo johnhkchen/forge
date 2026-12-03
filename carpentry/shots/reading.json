@@ -13,7 +13,7 @@
   "view": 0,
   "peel": "ground",
   "focus": "pirate",
-  "dusk": 0.00252525252525292,
+  "dusk": 0.002020202020202336,
   "live": true,
   "pixels": [
    430,
@@ -21,64 +21,85 @@
   ],
   "zoom": 2,
   "ppm": 48,
-  "calls": 8,
-  "triangles": 26567,
-  "draw_ms": 0.7960000014305115,
+  "calls": 11,
+  "triangles": 44615,
+  "draw_ms": 0.9102040723878511,
   "measured": {
    "median": 0.7000000476837158,
-   "slow": 3,
+   "slow": 3.1999999284744263,
    "count": 40
   },
-  "drawn_last_second": 50,
-  "frames": 50,
+  "drawn_last_second": 49,
+  "frames": 49,
   "memory": {
-   "geometry": 1.525398,
+   "geometry": 2.471232,
    "sheet": 1.523712,
-   "sprites": 3.250368,
+   "sprites": 3.696032,
    "picture": 4.1366,
-   "total": 10.436078
+   "total": 11.827576
   },
-  "lights": 4,
+  "lights": 8,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 23,
+   "meshes": 39,
    "greybox": 0,
-   "authored": 48,
+   "authored": 64,
    "kinds": {
     "kit-lumber-rack": 1,
     "kit-tool-wall": 1,
     "kit-workbench": 1,
-    "kit-chair": 2,
+    "kit-chair": 3,
     "kit-lathe": 1,
     "kit-shelf": 1,
     "kit-ship-model": 1,
     "kit-boat-on-stocks": 1,
     "kit-sawhorse": 2,
     "kit-plank": 1,
-    "kit-barrel": 4,
+    "kit-barrel": 6,
     "kit-rope-coil-tall": 1,
     "kit-crate": 5,
     "kit-spindle": 1,
-    "carp-ships-wheel": 1,
-    "carp-figurehead": 2,
+    "carp-ships-wheel": 2,
+    "carp-figurehead": 3,
+    "kit-turned-table": 2,
+    "lod-turned-table": 1,
+    "lod-turned-table-far": 1,
+    "lod-barrel": 1,
+    "lod-barrel-far": 1,
+    "lod-figurehead": 1,
+    "lod-figurehead-far": 1,
+    "lod-ships-wheel": 1,
+    "lod-ships-wheel-far": 1,
+    "hall-ships-wheel": 1,
+    "card-ships-wheel": 1,
+    "hall-figurehead": 1,
+    "card-figurehead": 1,
+    "card-ships-wheel-2": 1,
+    "carp-barrel": 2,
+    "loft-barrel": 1,
+    "carp-capstan": 2,
+    "loft-capstan": 1,
+    "kit-capstan": 3,
+    "carp-cabriole-leg": 5,
+    "loft-cabriole-leg": 1,
+    "kit-turned-leg": 1,
+    "kit-arbor-card": 2,
+    "carp-arbor-scroll": 2,
+    "kit-arbor-posts": 1,
+    "carp-arbor-top": 2,
+    "carp-chair-carved": 2,
+    "kit-chair-seat": 1,
+    "carp-chair-back": 1,
     "trellis-rose-arch-weathered": 1,
     "kit-arbor-boxes": 1,
-    "kit-arbor-card": 1,
     "kit-arbor-decal": 1,
-    "carp-arbor-scroll": 1,
     "kit-trellis-card": 1,
     "workbench": 1,
     "trellis-workbench-oak": 1,
     "kit-workbench-flat": 1,
     "kit-workbench-grain": 1,
     "kit-workbench-textured": 1,
-    "carp-barrel": 1,
-    "kit-capstan": 2,
-    "carp-capstan": 1,
-    "kit-turned-table": 1,
     "kit-table-top": 1,
-    "carp-cabriole-leg": 4,
-    "carp-chair-carved": 1,
     "kit-plank-pine": 1,
     "kit-plank-oak": 1,
     "kit-plank-walnut": 1,
@@ -102,27 +123,27 @@
   "sheet": {
    "w": 1024,
    "h": 328,
-   "tiles": 18
+   "tiles": 22
   },
   "ways": {
-   "kinds": 18,
-   "pieces": 23,
+   "kinds": 26,
+   "pieces": 39,
    "ppm": 32,
    "mesh": {
-    "mb": 1.490856,
-    "geometry_mb": 0.575112,
-    "pictures_mb": 0.915744,
-    "triangles": 14552,
+    "mb": 2.308644,
+    "geometry_mb": 0.952452,
+    "pictures_mb": 1.356192,
+    "triangles": 23430,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 1.019652,
-    "triangles": 46,
+    "mb": 1.212276,
+    "triangles": 78,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 2.035716,
-    "triangles": 46,
+    "mb": 2.418468,
+    "triangles": 78,
     "draws": 1
    }
   },
@@ -132,14 +153,14 @@
     "who": "pirate",
     "name": "The pirate",
     "shown": true,
-    "x": 214.8176623509136,
-    "y": 202.0797462875574,
+    "x": 214.92826868206942,
+    "y": 202.0244431219796,
     "going": false,
     "title": "Doors wide enough for a ship",
     "why": "a red boathouse, the doors thrown open, the boat inside",
     "need": "character",
     "score": 0.9,
-    "hour": 15.13888888888891,
+    "hour": 15.136111111111132,
     "floor": 0,
     "walking": false,
     "anim": "idle"
@@ -188,43 +209,43 @@
    }
   ],
   "batches": {
-   "world": 4402,
-   "still": 14552,
+   "world": 11050,
+   "still": 23430,
    "moving": 0,
-   "wood": 7152
+   "wood": 9612
   },
   "wood_look": "grain",
   "verdict": {
    "ok": true,
-   "tight": 5,
+   "tight": 3.6363636363636362,
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "10.4 MB",
+     "value": "11.8 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 6.707500653023099
+     "room": 5.918372454338911
     },
     {
      "what": "Draws a picture",
-     "value": "8",
+     "value": "11",
      "limit": "40",
      "ok": true,
-     "room": 5
+     "room": 3.6363636363636362
     },
     {
      "what": "Triangles a picture",
-     "value": "26,567",
+     "value": "44,615",
      "limit": "200,000",
      "ok": true,
-     "room": 7.528136409831746
+     "room": 4.482797265493668
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "3.0 ms",
+     "value": "3.2 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 11.1
+     "room": 10.406250232597817
     }
    ],
    "guessed": false,
@@ -265,35 +286,35 @@
  },
  "verdict": {
   "ok": true,
-  "tight": 5,
+  "tight": 3.6363636363636362,
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "10.4 MB",
+    "value": "11.8 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 6.707500653023099
+    "room": 5.918372454338911
    },
    {
     "what": "Draws a picture",
-    "value": "8",
+    "value": "11",
     "limit": "40",
     "ok": true,
-    "room": 5
+    "room": 3.6363636363636362
    },
    {
     "what": "Triangles a picture",
-    "value": "26,567",
+    "value": "44,615",
     "limit": "200,000",
     "ok": true,
-    "room": 7.528136409831746
+    "room": 4.482797265493668
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "3.0 ms",
+    "value": "3.2 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 11.1
+    "room": 10.406250232597817
    }
   ],
   "guessed": false,

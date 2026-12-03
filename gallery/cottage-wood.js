@@ -272,28 +272,30 @@ function turned(wg, part, ctx, to) {
   to = turner(part, to);
   const sides = part.sides || 8, [cx, cy, cz] = part.c, len = part.length, prof = part.profile;
   const axis = part.axis || "y";
-  const at = (r, t, a) => {
-    const along = -len / 2 + t * len, x = Math.cos(a) * r, z = Math.sin(a) * r;
+  // a ring may stand off the axis ([radius, share, dx, dz]: a lofted cabriole leg's bends, carpentry/loft.py)
+  const at = (r, t, a, ox = 0, oz = 0) => {
+    const along = -len / 2 + t * len, x = Math.cos(a) * r + ox, z = Math.sin(a) * r + oz;
     if (axis === "y") return [cx + x, cy + along, cz + z];
     if (axis === "x") return [cx + along, cy + x, cz + z];
     return [cx + x, cy + z, cz + along];
   };
-  const centre = (t) => at(0, t, 0);
+  const centre = (t, ox = 0, oz = 0) => at(0, t, 0, ox, oz);
   for (let k = 0; k + 1 < prof.length; k++) {
-    const [r0, t0] = prof[k], [r1, t1] = prof[k + 1];
+    const [r0, t0, x0 = 0, z0 = 0] = prof[k], [r1, t1, x1 = 0, z1 = 0] = prof[k + 1];
     for (let s = 0; s < sides; s++) {
       const a0 = (s / sides) * Math.PI * 2, a1 = ((s + 1) / sides) * Math.PI * 2;
-      const q = [at(r0, t0, a0), at(r0, t0, a1), at(r1, t1, a1), at(r1, t1, a0)].map(to);
+      const q = [at(r0, t0, a0, x0, z0), at(r0, t0, a1, x0, z0), at(r1, t1, a1, x1, z1), at(r1, t1, a0, x1, z1)].map(to);
       const round = (r, a) => a * Math.max(r, 0.01);
       if (r0 < 1e-4 && r1 < 1e-4) continue;
-      wg.quad(q, [[t0 * len, round(r0, a0)], [t0 * len, round(r0, a1)], [t1 * len, round(r1, a1)], [t1 * len, round(r1, a0)]], false, ctx, to(centre((t0 + t1) / 2)));
+      wg.quad(q, [[t0 * len, round(r0, a0)], [t0 * len, round(r0, a1)], [t1 * len, round(r1, a1)], [t1 * len, round(r1, a0)]], false, ctx, to(centre((t0 + t1) / 2, (x0 + x1) / 2, (z0 + z1) / 2)));
     }
   }
   // the ends: flat caps of end grain
-  if (part.caps !== false) for (const [r, t, out] of [[prof[0][0], prof[0][1], -1], [prof[prof.length - 1][0], prof[prof.length - 1][1], 1]]) {
+  const ends = [[...prof[0], -1], [...prof[prof.length - 1], 1]].map(([r, t, ...rest]) => [r, t, rest.length > 1 ? rest[0] : 0, rest.length > 1 ? rest[1] : 0, rest[rest.length - 1]]);
+  if (part.caps !== false) for (const [r, t, ox, oz, out] of ends) {
     if (r < 1e-4) continue;
-    const ring = Array.from({ length: sides }, (_, s) => at(r, t, (s / sides) * Math.PI * 2));
-    const behind = to(centre(t - out * 0.1));
+    const ring = Array.from({ length: sides }, (_, s) => at(r, t, (s / sides) * Math.PI * 2, ox, oz));
+    const behind = to(centre(t - out * 0.1, ox, oz));
     for (let s = 1; s + 1 < sides; s += 2) {
       const q = [ring[0], ring[s], ring[s + 1], ring[Math.min(s + 2, sides - 1)]];
       wg.quad(q.map(to), q.map((p) => [p[0], p[2]]), true, ctx, behind);

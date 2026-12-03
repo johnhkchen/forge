@@ -1,0 +1,125 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-ships-wheel-2",
+ "source": "cottage/meshes/carp-ships-wheel.glb",
+ "card": true,
+ "lit": true,
+ "height_m": 0.992,
+ "fit": [
+  0.9,
+  0.334,
+  0.992
+ ],
+ "elevation": 30,
+ "sheet": [
+  92,
+  210
+ ],
+ "views": 2,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 2,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 195,
+   "cell": [
+    12,
+    15
+   ],
+   "feet": [
+    6,
+    4
+   ]
+  },
+  "12": {
+   "y": 175,
+   "cell": [
+    16,
+    20
+   ],
+   "feet": [
+    8,
+    5
+   ]
+  },
+  "16": {
+   "y": 149,
+   "cell": [
+    18,
+    26
+   ],
+   "feet": [
+    9,
+    6
+   ]
+  },
+  "24": {
+   "y": 113,
+   "cell": [
+    26,
+    36
+   ],
+   "feet": [
+    13,
+    8
+   ]
+  },
+  "32": {
+   "y": 67,
+   "cell": [
+    32,
+    46
+   ],
+   "feet": [
+    16,
+    9
+   ]
+  },
+  "48": {
+   "y": 0,
+   "cell": [
+    46,
+    67
+   ],
+   "feet": [
+    23,
+    13
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": "oak",
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 5,
+ "colours_before_merging": 5,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#d6b07f",
+  "#be925f",
+  "#9f7346",
+  "#7b5331",
+  "#55381f"
+ ],
+ "memory_mb": 0.077,
+ "by_size_mb": {
+  "8": 0.006,
+  "12": 0.007,
+  "16": 0.01,
+  "24": 0.013,
+  "32": 0.017,
+  "48": 0.025
+ },
+ "frames": 2,
+ "png_bytes": 15205
+}

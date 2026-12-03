@@ -76,6 +76,7 @@ function tagIds(mesh, spans, batch) {
 // ---------- a piece's box ----------
 function boxesOf(meshes, spans) {
   return spans.map((span) => {
+    if (span.box) return span.box;   // a card (gallery/cottage-cards.js) says where it stands
     const pos = meshes[span.batch].geometry.attributes.position.array, box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
     for (let v = span.v0; v < span.v1; v++) for (let k = 0; k < 3; k++) { box[k] = Math.min(box[k], pos[v * 3 + k]); box[k + 3] = Math.max(box[k + 3], pos[v * 3 + k]); }
     return box;
@@ -148,7 +149,8 @@ export async function measureLevel(c, options = {}) {
   const sheetZooms = options.sheet || ["plan", "close"];
   const spans = c.spans || [];
   const meshes = { still: c.still, moving: c.moving, ...(c.wood ? { wood: c.wood } : {}) };
-  const piecesShown = (on) => { for (const m of Object.values(meshes)) m.visible = on; };
+  const cards = c.cards?.list || [];
+  const piecesShown = (on) => { for (const m of Object.values(meshes)) m.visible = on; for (const card of cards) card.hidden = !on; };
   const keep = { state: { ...c.state }, cam: c.cam, walkers: c.walkers, size: c.size, light: c.light, dots: c.dots?.visible, shadows: c.shadows?.visible };
   const u = c.uniforms;
   c.state.live = false; c.state.sim = false; c.state.peel = "ground"; c.state.pan = [0, 0]; c.state.dusk = DAY; c.cam = {};
@@ -168,8 +170,19 @@ export async function measureLevel(c, options = {}) {
   const mats = { world: materialsFor(c.world, true) };
   for (const [name, mesh] of Object.entries(meshes)) mats[name] = materialsFor(mesh, false);
   // (the world is never a solo: it stays as the ground every piece is seen against)
-  const use = (which) => { for (const [name, m] of Object.entries(mats)) (name === "world" ? c.world : meshes[name]).material = m[name === "world" && which === "solo" ? "own" : which]; };
-  const solo = (id) => { for (const m of Object.values(mats)) m.all.uSolo.value = id; };
+  // a card draws its own id (its alpha cuts it), and stands for "a side" at its foot in the heights pass
+  const cardMats = cards.map((card) => {
+    const k = spans.indexOf(card.span) + 1, m = card.walker.mesh.material, uniforms = { ...m.uniforms, uIdCol: { value: new THREE.Vector3((k & 255) / 255, (k >> 8) / 255, 0) } };
+    const frag = (out) => `uniform sampler2D uSheet; uniform vec3 uIdCol; varying vec2 vUv; void main() { vec4 t = texture2D(uSheet, vUv); if (t.a < 0.5 || t.b * 255.0 > 127.5) discard; gl_FragColor = ${out}; }`;   // (its baked line is not drawn: the line pass draws it)
+    return { own: m, id: new THREE.ShaderMaterial({ vertexShader: m.vertexShader, fragmentShader: frag("vec4(uIdCol, 1.0)"), uniforms }),
+      geom: new THREE.ShaderMaterial({ vertexShader: m.vertexShader, fragmentShader: frag("vec4(0.0, 0.0, 0.5, 1.0)"), uniforms }), span: k };
+  });
+  let soloId = 0;
+  const use = (which) => {
+    for (const [name, m] of Object.entries(mats)) (name === "world" ? c.world : meshes[name]).material = m[name === "world" && which === "solo" ? "own" : which];
+    cards.forEach((card, i) => { card.walker.mesh.material = cardMats[i][which === "id" || which === "geom" ? which : "own"]; card.hidden = which === "solo" ? cardMats[i].span !== soloId : false; });
+  };
+  const solo = (id) => { soloId = id; for (const m of Object.values(mats)) m.all.uSolo.value = id; cards.forEach((card, i) => { if (id) card.hidden = cardMats[i].span !== id; }); };
   const albedoLight = function () {
     keep.light.call(this, 0);
     u.uSunCol.value.set(0, 0, 0); u.uSkyCol.value.set(1, 1, 1); u.uGroundCol.value.set(1, 1, 1); u.uCount.value = 0;
@@ -180,6 +193,7 @@ export async function measureLevel(c, options = {}) {
   const bytesPerVertex = (mesh) => Object.entries(mesh.geometry.attributes).filter(([k]) => k !== "aId").reduce((s, [, a]) => s + a.array.BYTES_PER_ELEMENT * a.itemSize, 0);
   const indexBytes = (mesh) => mesh.geometry.index.array.BYTES_PER_ELEMENT;
   const pieceCost = spans.map((s) => {
+    if (s.batch === "card") return { triangles: 2, vertices: 4, geometry_bytes: 4 * 12 + 12, texels: s.tile[0] * s.tile[1] };
     const mesh = meshes[s.batch];
     return { triangles: (s.i1 - s.i0) / 3, vertices: s.v1 - s.v0, geometry_bytes: (s.v1 - s.v0) * bytesPerVertex(mesh) + (s.i1 - s.i0) * indexBytes(mesh), texels: s.tile[0] * s.tile[1] };
   });
@@ -188,9 +202,9 @@ export async function measureLevel(c, options = {}) {
   const proxies = new Set();
   const dropProxy = (m) => { c.scene.remove(m); m.geometry.dispose(); m.material.dispose(); proxies.delete(m); };
 
-  const out = { look: options.look || lookWas || null, level: c.level.id, name: c.level.name, site: c.level.site, day: DAY, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })),
+  const out = { look: options.look || lookWas || null, level: c.level.id, name: c.level.name, site: c.level.site, day: DAY, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, group: s.group, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })), lod_from: c.level.site?.lod_from ?? 24, pairs: options.pairs || [],
     zooms: [], pictures: {}, sheet: null, budget: { triangles_drawn: c.last?.triangles, memory_mb: c.memory().total, calls: c.last?.calls, phone_picture: keep.size } };
-  const sheetCells = [];   // [kind, zoom, piece canvas, box canvas, earned]
+  const sheetCells = [], pairCells = [];   // [kind, zoom, piece canvas, box canvas, earned]
   const started = performance.now();
 
   try {
@@ -296,16 +310,56 @@ export async function measureLevel(c, options = {}) {
             await breathe();
           }
         }
+        // ---- pairs: two builds of one piece side by side (a swap's near and far, a mesh and its card, TRELLIS and a recipe) ----
+        v.pairs = {};
+        for (const [a, b] of options.pairs || []) {
+          const ka = spans.findIndex((s) => s.id === a), kb = spans.findIndex((s) => s.id === b);
+          if (ka < 0 || kb < 0) continue;
+          const ea = boxExtent(c, view, boxes[ka]), eb = boxExtent(c, view, boxes[kb]);
+          const w = 2 * Math.ceil(Math.max(ea.r, eb.r) * preset.ppm) + 10, h = 2 * Math.ceil(Math.max(ea.u, eb.u) * preset.ppm) + 10;
+          setSize(c, w, h);
+          c.lodForce = [1, 1];   // both versions of a swapped piece drawn, whatever the zoom: the solo picks one
+          const grab = (k, e) => {
+            Object.assign(c.state, { focus: "free", free: [e.mid.x, e.mid.y, e.mid.z], zoom: preset.ppm, view, pan: [0, 0] });
+            piecesShown(false); c.draw(); const back = readScreen(c);
+            piecesShown(true); use("solo"); solo(k + 1); c.draw(); const shot = readScreen(c);
+            use("own"); solo(0);
+            return { back, shot };
+          };
+          const A = grab(ka, ea), B = grab(kb, eb);
+          c.lodForce = null;
+          // the two are drawn each at its own place, so a pixel of rounding may sit between them: the best of nine offsets
+          let best = null;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            let union = 0, wrong = 0, inA = 0, inB = 0, edge = 0;
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+              const i = (y * w + x) * 4, j = ((y + dy) * w + (x + dx)) * 4;
+              const pa = differs(A.shot, A.back, i), pb = differs(B.shot, B.back, j);
+              if (pa) inA++; if (pb) inB++;
+              if (!pa && !pb) continue;
+              union++;
+              const ca = pa ? A.shot : A.back, cb = pb ? B.shot : B.back;
+              if (deltaE(ca, i, cb, j) > EARN_DE) { wrong++; if (pa !== pb) edge++; }
+            }
+            if (!best || (union && wrong / union < best.share)) best = { share: union ? wrong / union : 0, shape: union ? edge / union : 0, union, a_px: inA, b_px: inB, offset: [dx, dy] };
+          }
+          v.pairs[`${a}|${b}`] = best;
+          if (view === 0 && ["plan", "room", "close", "macro"].includes(preset.id)) pairCells.push([`${a}|${b}`, preset.id, toCanvas(A.shot, w, h), toCanvas(B.shot, w, h), best.share]);
+          await breathe();
+        }
         zoom.views.push(v);
         await breathe();
       }
       out.zooms.push(zoom);
     }
     out.sheet = sheetCells.length ? contactSheet(sheetCells, sheetZooms) : null;
+    out.pairs_sheet = pairCells.length ? pairSheet(pairCells) : null;
   } finally {
     for (const m of [...proxies]) dropProxy(m);
     use("own");
     for (const m of Object.values(mats)) { m.id.dispose(); m.geom.dispose(); m.solo.dispose(); }
+    cards.forEach((card, i) => { card.walker.mesh.material = cardMats[i].own; card.hidden = false; cardMats[i].id.dispose(); cardMats[i].geom.dispose(); });
+    c.lodForce = null;
     c.light = keep.light; c.walkers = keep.walkers; c.cam = keep.cam;
     for (const [mesh, on] of sprites) mesh.visible = on;
     c.setDisplay(display);
@@ -318,6 +372,30 @@ export async function measureLevel(c, options = {}) {
   }
   out.seconds = (performance.now() - started) / 1000;
   return out;
+}
+
+/** Each pair side by side at each zoom (view 0), blown up with square pixels, with the share of pixels that differ. */
+function pairSheet(cells) {
+  const pairs = [...new Set(cells.map((x) => x[0]))], zooms = ["plan", "room", "close", "macro"], CELL = 120, LABEL = 210;
+  const canvas = document.createElement("canvas"); canvas.width = LABEL + zooms.length * 2 * CELL; canvas.height = 28 + pairs.length * (CELL + 8);
+  const ctx = canvas.getContext("2d"); ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#f4f1ea"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#333"; ctx.font = "12px sans-serif";
+  zooms.forEach((z, j) => ctx.fillText(`${z}: first | second`, LABEL + j * 2 * CELL + 4, 18));
+  pairs.forEach((pair, n) => {
+    const y0 = 28 + n * (CELL + 8), [a, b] = pair.split("|");
+    ctx.fillStyle = "#333"; ctx.fillText(a.slice(0, 30), 4, y0 + 16); ctx.fillText("vs " + b.slice(0, 27), 4, y0 + 32);
+    zooms.forEach((z, j) => {
+      const cell = cells.find((x) => x[0] === pair && x[1] === z);
+      if (!cell) return;
+      ctx.fillText(`${z}: ${Math.round(cell[4] * 100)}% differ`, 4, y0 + 52 + j * 15);
+      [cell[2], cell[3]].forEach((im, q) => {
+        const k = Math.max(1, Math.floor(Math.min(CELL / im.width, CELL / im.height)));
+        const w = Math.min(CELL, im.width * k), h = Math.min(CELL, im.height * k);
+        ctx.drawImage(im, 0, 0, Math.min(im.width, CELL / k), Math.min(im.height, CELL / k), LABEL + (j * 2 + q) * CELL + (CELL - w) / 2, y0 + (CELL - h) / 2, w, h);
+      });
+    });
+  });
+  return canvas.toDataURL("image/png");
 }
 
 /** Each kind's piece beside its 12-triangle box, at the sheet's zooms, blown up with square pixels. */

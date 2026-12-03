@@ -30,6 +30,13 @@ Then each kind's most-seen piece is drawn on its own, against a box standing in 
 | contrast 2/3 | the WCAG luminance ratio (1 to 21) between the lightest and the darkest of the top 2 and the top 3 colours | |
 | **wood coherence** | for a set of wood kinds, at the closest zoom: each kind's median wood colour (albedo, wood-like hues only) against the set's median, as mean and worst dE2000; the standard deviation of every wood pixel in L\*, a\* and b\*; and the median dE2000 of a wood pixel from the nearest colour of each species ramp in `cottage/wood.json` | spread under about 5 |
 
+**Round two (the carpentry halls) added:**
+- **pairs:** two builds of one piece, named by the level's `efficiency.pairs`: a swap's near and far halves, a mesh and
+  its card, TRELLIS and a lofted recipe. Each is drawn on its own, and the result is the share of their pixels that
+  differ by more than dE 15, with the silhouette part apart. The pairs are pictured in `pairs.png`.
+- **cards:** measured like meshes, at 2 triangles and their sheet.
+- **drawn:** triangles per pixel counts only what a zoom draws. Of a piece swapped by zoom, one half is drawn.
+
 **Per level and zoom:** the pieces' triangles over their covered pixels and over their earned pixels, the bytes per
 pixel, and the authored world's triangles per pixel. The phone budget is the page's own: 200,000 triangles, 70 MB and
 40 draws.

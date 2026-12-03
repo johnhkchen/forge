@@ -775,6 +775,19 @@ carpentry port="8074":
     python3 carpentry/make_level.py
     python3 carpentry/shots.py --port {{port}}
 
+# Free: the carpentry halls' own makings (round two, carpentry/STUDIO.md): the lighter clean-ups and the ornaments cut from TRELLIS meshes (background Blender, one at a time), the recipes lofted from TRELLIS shapes, and the cards baked from meshes (the gallery on that port). Then `just carpentry`.
+carpentry-halls port="8074":
+    cd scripts/cottage && python3 -c "import os, meshes; [meshes.clean_one(n + '-far', os.path.join(meshes.RAW, n, 'mesh.glb')) for n in ['carp-figurehead', 'carp-ships-wheel', 'carp-chair-carved', 'carp-capstan', 'carp-arbor-scroll', 'carp-barrel', 'carp-cabriole-leg']]"
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/cut_ornament.py -- cottage/meshes/carp-chair-carved.glb cottage/meshes/carp-chair-back.glb --above 0.47 2>&1 | grep -E '^CUT|Error|Traceback'
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/cut_ornament.py -- cottage/meshes/carp-arbor-scroll.glb cottage/meshes/carp-arbor-top.glb --above 0.68 2>&1 | grep -E '^CUT|Error|Traceback'
+    python3 scripts/cottage/meshes.py list
+    python3 carpentry/loft.py --port {{port}}
+    python3 carpentry/joinery.py
+    python3 scripts/cottage/bake_card.py card-ships-wheel carp-ships-wheel --fit 0.9,0.334,0.992 --species oak --port {{port}}
+    python3 scripts/cottage/bake_card.py card-ships-wheel-2 carp-ships-wheel --fit 0.9,0.334,0.992 --species oak --views 2 --port {{port}}
+    python3 scripts/cottage/bake_card.py card-figurehead carp-figurehead --fit 0.691,0.7,1.312 --species painted:cream --port {{port}}
+    python3 carpentry/make_level.py
+
 # Free: the carpentry studio's Codex pictures for its TRELLIS pieces (every one, or the ones named) and their contact sheet, carpentry/sheet.jpg
 carpentry-draw *names:
     python3 carpentry/pieces.py --draw {{names}}
