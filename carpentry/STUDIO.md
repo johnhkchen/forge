@@ -181,7 +181,7 @@ The whole level in each look (`--look`), triangles per earned pixel:
 - a treadle lathe with a walnut spindle on it;
 - sawhorses with a plank across;
 - a ship model on a shelf, barrels, a rope coil, salvage crates;
-- the ship's wheel, waiting for the boat (a TRELLIS greybox);
+- the ship's wheel (TRELLIS) waiting for the boat, and her figurehead (TRELLIS) at the bow, to be fitted;
 - in the middle, **the half-built boat on stocks.** It has a keel, seven bent ribs, four strakes and a transom in his
   navy. He wants a ship.
 
@@ -198,8 +198,14 @@ The whole level in each look (`--look`), triangles per earned pixel:
 **The cards.** Every comparison piece has a card under the picture, with its number, what it tests, what we expect, and
 its measured result (`carpentry/results.json`, from `compare.py`).
 
-**The pirate.** There is no sprite sheet of him yet. The page falls back to the stand-in sheet (Roosevelt's walk). His
-figure kind, `pirate-standing`, is a navy box figure. His day runs from 3 pm to 8:30 pm:
+**The pirate** is the deckhand sprite (`cottage/sprites/pirate-deckhand`, baked from the deckhand redraw by
+`just cottage-figure pirate-deckhand`). If that sheet is missing, the page falls back to the stand-in.
+
+He walks at his own sheet's pace, 1.08 m/s. A level's occupant may now say `pace_m_s` (an additive hook in
+`cottage.js`); the Sim's 1.7 m/s, which the toons share, would have made his feet slide.
+
+His day runs from 3 pm to 8:30 pm, and every walk still arrives early: walking takes 7 to 45% of a stop. The longest
+walks are 8.4 s, to the yard (24 s stop), and 8.2 s, to the rack (18 s stop).
 
 1. opens the boat doors;
 2. picks a board by species;
@@ -209,12 +215,16 @@ figure kind, `pirate-standing`, is a navy box figure. His day runs from 3 pm to 
 6. judges the benches in the yard;
 7. looks over the arbors at dusk.
 
-**The budget**, the page's reading at phone size: 21,137 triangles of 200,000, 7.5 MB of 70, 8 draws of 40. "Comfortable
-on a mid- to low-range phone."
+**The budget**, the page's reading at phone size:
+- with the seven TRELLIS meshes and the deckhand: 26,567 triangles of 200,000, 10.4 MB of 70, 8 draws of 40;
+- with greyboxes and the stand-in, before: 21,137 triangles and 7.5 MB.
+
+Both read "Comfortable on a mid- to low-range phone."
 
 **The checks:** `just cottage-check 8074` passes with carpentry added to the level checks and the layering sweep (60
-pictures of the place, 0.00% shimmer; the pirate seen at every stop from both south corners). `just viewer-check 8074`
-and `just variants-check 8074` pass.
+pictures of the place, 0.00% shimmer; the pirate seen at every stop from both south corners), and again with the
+meshes and the deckhand: 79 to 100% of him seen from the south corners. `just viewer-check 8074` and
+`just variants-check 8074` pass.
 
 ### Engine changes (additive)
 
@@ -229,9 +239,9 @@ and `just variants-check 8074` pass.
 
   Levels without wood draw exactly as before.
 
-## The paid step: not run
+## The paid step: run (7 of 7 came back)
 
-Seven non-boxy pieces need TRELLIS, for form only. Each is re-mapped to a shared species once made (`carpentry/pieces.py`):
+Seven non-boxy pieces needed TRELLIS, for form only. Each is re-mapped to a shared species once made (`carpentry/pieces.py`):
 
 | Piece | Why TRELLIS | Species | Clean-up (`cottage/pipeline.json`) |
 |---|---|---|---|
@@ -250,8 +260,8 @@ hollows, since the colour is re-mapped), chunky and matte. The contact sheet is 
 
 **The cap** in `scripts/cottage/meshes.py` was 165, with 162 used. It is now 169: raised by 4, so all 7 fit.
 
-`meshes.py plan`: **7 jobs, about 14 minutes of an RTX 4090, about $0.27.** The command for the director, from this
-worktree (the full-size pictures are only here):
+`meshes.py plan` said **7 jobs, about 14 minutes of an RTX 4090, about $0.27.** The director ran them, and all 7
+came back: the ledger is at 169. These were the commands:
 
 ```
 cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a10a82bbe600a78eb
@@ -259,6 +269,68 @@ python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experimen
 just cottage-clean carp-figurehead carp-cabriole-leg carp-chair-carved carp-capstan carp-ships-wheel carp-arbor-scroll carp-barrel
 just carpentry 8074
 ```
+
+### What each piece showed
+
+The figures below are from `evidence/efficiency/carpentry/comparisons.md`, averaged over the four views.
+- **Earned:** the share of the piece's pixels a 12-triangle box gets wrong.
+- **px/tri:** earned pixels per triangle at Room zoom.
+
+The greybox numbers are kept in `evidence/efficiency/carpentry-greybox/`.
+
+**The clean-up first.** Two pieces failed with the defaults and one was broken by them. The fixes are in `cottage/pipeline.json`, with their reasons:
+
+| Piece | The first clean-up gave | The fix | Now |
+|---|---|---|---|
+| Figurehead | The even grid of quads failed: 3,301 texture scraps, 2,146 triangles (900 asked) | The coarser skin, `voxels: 48` (rule 5) | 806 triangles, 16 scraps |
+| Capstan | The same failure: 4,475 scraps, 3,019 triangles (400 asked) | The coarser skin | 428 triangles, 22 scraps |
+| Cabriole leg | Quads at 200 triangles lost the slender S-curve: a knee block under the top and a ball foot on the floor, nothing between (`carpentry/shots/hybrid-table-legs-quads-failed.png`) | `shape: "lumps"`, 300 triangles (rule 4) | A whole leg, knee to ball foot (`hybrid-table-legs-lumps.png`) |
+
+**Sizes.** A mesh is drawn in its own proportions now, as the pottery's are. The ball foot, the barrel's bulge and the
+chair's seat would otherwise shrink the piece to fit a planned footprint: the leg had come out 0.45 m tall instead of
+0.68. The scrolled arbor came with its arch running front to back, so it is turned 90° in the yard.
+
+| Piece | Triangles | Plan: tri/px, earned | Room px/tri | Against | What it showed |
+|---|---|---|---|---|---|
+| **Barrel** (the control) | 310 | 1.82, 70% | 0.85 | Lathe barrel: 176 triangles; 1.47, 61%; 0.98 | Reads as the same barrel. The lathe does it for 57% of the triangles, with no picture, and earns a little more per triangle. **TRELLIS adds nothing here.** |
+| **Capstan** | 428 | 3.12, 79% | 0.55 | Lathe capstan: 200 triangles; 1.10, 96%; 1.90 | **Worse than the lathe.** From above, its fat stubby bars read as a stump with lumps, while the recipe's long thin bars make the star that says "capstan". The recipe earns 3.5× the pixels per triangle. |
+| **Chair with a carved back** | 576 | 4.03, 56% | 0.31 | Kit chair: 120 triangles; 2.01, 78%; 0.90 | Reads as a heavy carved walnut chair at Room and closer. The pierced holes (rule 1's test) are a pixel or two at Close and gone at Plan. **Rule 1 holds:** the carving costs 5× the triangles and shows as a darker splat. |
+| **Figurehead** | 806 | 5.92, 77% | 0.28 | A greybox | A pale cream figure with folded arms, and the lightest thing in the workshop. On her own she reads; at the bow, from the south-east, you see her side and back and not her face. She sits dE 2.1 from the cream ramp. |
+| **Ship's wheel** (thin spokes) | 898 | 8.45, 68% | 0.17 | A greybox | **The spokes survive** with lumps: one-pixel lines at Room, clear spokes and handles at Close and Macro (`carpentry/shots/ships-wheel-room-close-macro.png`). Rule 4 confirmed again. But it is the costliest piece per pixel in the level: a thin thing has few pixels. |
+| **Arbor with a scrolled top** | 900 | 1.47, 69% | 1.01 | Kit arbor, pixel card: 272 triangles; 0.60, 90%; 3.39 | Reads as an arbor with carved scrolls at Room. Its side panels are solid, as drawn. The kit card arbor earns 3.4× the pixels per triangle and lets you see through it. |
+| **Cabriole legs** (one mesh, four under the kit top) | 4 × 300 + 84 | 6.62 tri/px for the table | 2.91 tri/px at Room | Table on turned legs, kit: 252 triangles; 1.57 | **The hybrid works as an assembly**: one small job gives a curved-leg table, and the legs read at Room and closer. But it costs 5× the turned table's triangles. A leg is about 18 px at Plan. |
+
+**Coherence holds with the TRELLIS pieces in.** A wood pixel sits a median dE2000 of:
+- 2.3 from oak (17 kinds, including the TRELLIS barrel, capstan and wheel);
+- 3.1 from walnut (7, with the carved chair and the legs; it was 1.3 with kit walnut only);
+- 2.8 from weathered (10, with the scrolled arbor);
+- 2.1 from cream paint (the figurehead).
+
+The re-map keeps each piece in its family.
+
+**The level, old against new** (Plan 16 px/m):
+
+| | piece triangles | tri/px | tri per earned px | Room tri/px | bytes/px | page |
+|---|---|---|---|---|---|---|
+| Greyboxes and the stand-in | 16,276 | 1.13 | 1.75 | 0.51 | 111 | 21,137 triangles, 7.5 MB |
+| The seven meshes and the deckhand | 21,704 | 1.56 | 2.16 | 0.70 | 157 | 26,567 triangles, 10.4 MB |
+| (the pottery, for scale) | 82,043 | 4.49 | 7.71 | 1.99 | 367 | 98,142 triangles, 13.5 MB |
+
+**What it says:**
+- **TRELLIS is worth its triangles where a recipe can't make the form:** the figurehead, the cabriole curve, the scrolls,
+  and thin spokes that read.
+- **It is a loss where a lathe or a board can:** the barrel and the capstan. It is no better or worse than the board
+  chair at Plan, where the carving doesn't show.
+- **Every TRELLIS piece here costs 1.5 to 8.5 triangles a pixel at Plan;** the kit pieces cost 0.2 to 2.
+- **For the world:** use TRELLIS for ornaments and characters, under a budget set by the pixels they get (as these
+  were); use recipes for everything else; re-map every wooden mesh to a species.
+
+**Pictures:**
+- `carpentry/shots/before-after/{turned,arbors,boat,workbenches}.png`: greyboxes on the left, meshes on the right, the
+  deckhand in both;
+- `carpentry/shots/before/`: the full "before" set;
+- `carpentry/shots/hybrid-table-legs-quads-failed.png` and `hybrid-table-legs-lumps.png`;
+- `carpentry/shots/ships-wheel-room-close-macro.png`.
 
 ## Proposed canon (for the director's OK; `canon/CANON.md` is not edited)
 
@@ -285,7 +357,9 @@ just carpentry 8074
    shelves) across every level? It is one `species` field each, and it would fix Santa's wood coherence for free.
 4. **Sprites for props.** They are worth building for pieces seen at one zoom only (the yard's far set dressing). Not
    for anything the camera comes close to.
-5. **Should the pirate be baked** (`just cottage-figure`)? That needs his T-pose sheet and one TRELLIS job, and isn't
-   in this round's price.
-6. **The stand-ins.** The figurehead, cabriole legs, carved chair, TRELLIS capstan, ship's wheel, scrolled arbor and
-   TRELLIS barrel are greyboxes in their own profiles until the paid step runs.
+5. **A pace for every toon?** `pace_m_s` lets a toon walk at their own sheet's speed. Santa and the stand-in still use
+   the shared 1.7 m/s.
+6. **Should the capstan and barrel meshes be dropped from the world catalogue?** They lose to their recipes, and the
+   recipes should be the ones used. They stay in the yard as the control.
+7. **The figurehead faces sideways at the bow** from the south views. Should she be turned to face the camera, or is
+   the bow's direction right?

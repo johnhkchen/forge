@@ -261,6 +261,7 @@ def coherence(zooms, groups, ramps):
 
 def cohere(z, wood, species, ramps):
     greys = species in ("weathered", "all")
+    paint = species.startswith("painted")
     per = {}
     pooled = []
     kept_share = {}
@@ -272,7 +273,7 @@ def cohere(z, wood, species, ramps):
         for (rr, g, b), n in r["albedo"].items():
             total += n
             L = lab(rr, g, b)
-            if species == "painted" or wood_like(L, greys):   # paint is all the piece is
+            if paint or wood_like(L, greys):   # paint is all the piece is
                 samples.append((L, n))
         if not samples:
             continue
@@ -376,13 +377,14 @@ def main():
             if v.get("mesh") and not os.path.exists(os.path.join(REPO, "cottage", "meshes", v["mesh"] + ".glb")):
                 continue   # a greybox until its mesh is made: its colour is a stand-in, not wood
             sp = v.get("pin_species") or v.get("species") or (recipes.get(v["joinery"], {}).get("species") if isinstance(v.get("joinery"), str) else None) or "all"
-            groups.setdefault(sp.split(":")[0], []).append(k)
+            groups.setdefault(sp, []).append(k)   # (a paint is its own group: painted:cream is not the navy)
         if groups:
             groups["all"] = [k for ks in list(groups.values()) for k in ks]
         else:
             groups = {"all": WOOD.get(level, [])}
     wood_doc = json.load(open(os.path.join(REPO, "cottage", "wood.json"))) if os.path.exists(os.path.join(REPO, "cottage", "wood.json")) else {"species": {}}
     ramps = {k: v["ramp"] for k, v in wood_doc.get("species", {}).items() if not v.get("material")}
+    ramps.update({"%s:%s" % (k, paint): r for k, v in wood_doc.get("species", {}).items() for paint, r in (v.get("paints") or {}).items()})
 
     look = opt("--look", None)
     if look:
