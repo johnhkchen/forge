@@ -49,13 +49,15 @@ const ID_FRAG = "varying vec3 vId; void main() { gl_FragColor = vec4(vId, 1.0); 
 // how high each pixel is (metres: the whole part over 32, the fraction) and how much it faces up
 const GEOM_FRAG = "varying vec3 vN; varying vec3 vW; void main() { float y = clamp(vW.y, 0.0, 31.99); gl_FragColor = vec4(fract(y), floor(y) / 32.0, normalize(vN).y * 0.5 + 0.5, 1.0); }";
 
-function materialsFor(mesh, uniforms, isWorld) {
-  const m = mesh.material, all = { ...uniforms, uSolo: { value: 0 } };
+function materialsFor(mesh, isWorld) {
+  const m = mesh.material, all = { ...m.uniforms, uSolo: { value: 0 } };
   const vertex = patchVertex(m.vertexShader, isWorld ? "  vId = vec3(0.0, 0.0, 1.0);" : "");
+  // a material that cuts holes (a lattice card) draws its own ids and heights, so the holes stay holes
+  const own = m.userData?.passes;
   return {
     own: m,
-    id: new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: ID_FRAG, uniforms: all, defines: { ...m.defines }, side: m.side }),
-    geom: new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: GEOM_FRAG, uniforms: all, defines: { ...m.defines }, side: m.side }),
+    id: new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: own ? m.fragmentShader : ID_FRAG, uniforms: all, defines: { ...m.defines, ...(own ? { OUT_ID: "" } : {}) }, side: m.side }),
+    geom: new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: own ? m.fragmentShader : GEOM_FRAG, uniforms: all, defines: { ...m.defines, ...(own ? { OUT_GEOM: "" } : {}) }, side: m.side }),
     solo: new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: m.fragmentShader, uniforms: all, defines: { ...m.defines }, side: m.side }),
     all,
   };
@@ -145,7 +147,8 @@ export async function measureLevel(c, options = {}) {
   const pictures = new Set(options.pictures || ["board", "plan", "room"]);
   const sheetZooms = options.sheet || ["plan", "close"];
   const spans = c.spans || [];
-  const meshes = { still: c.still, moving: c.moving };
+  const meshes = { still: c.still, moving: c.moving, ...(c.wood ? { wood: c.wood } : {}) };
+  const piecesShown = (on) => { for (const m of Object.values(meshes)) m.visible = on; };
   const keep = { state: { ...c.state }, cam: c.cam, walkers: c.walkers, size: c.size, light: c.light, dots: c.dots?.visible, shadows: c.shadows?.visible };
   const u = c.uniforms;
   c.state.live = false; c.state.sim = false; c.state.peel = "ground"; c.state.pan = [0, 0]; c.state.dusk = DAY; c.cam = {};
@@ -156,11 +159,14 @@ export async function measureLevel(c, options = {}) {
   if (c.dots) c.dots.visible = false;
   c.setDisplay("off");
   c.measuring = true;           // the page's own loop draws nothing while this runs
+  const lookWas = c.wood?.userData.look();
+  if (options.look && c.wood) c.wood.userData.setLook(options.look);   // the wood's look for the whole level (pinned pieces keep theirs)
 
-  tagIds(c.still, spans, "still"); tagIds(c.moving, spans, "moving");
+  for (const [name, mesh] of Object.entries(meshes)) tagIds(mesh, spans, name);
   const worldIds = new Uint8Array(c.world.geometry.attributes.position.count * 3);
   c.world.geometry.setAttribute("aId", new THREE.BufferAttribute(worldIds, 3, true));
-  const mats = { world: materialsFor(c.world, u, true), still: materialsFor(c.still, u, false), moving: materialsFor(c.moving, u, false) };
+  const mats = { world: materialsFor(c.world, true) };
+  for (const [name, mesh] of Object.entries(meshes)) mats[name] = materialsFor(mesh, false);
   // (the world is never a solo: it stays as the ground every piece is seen against)
   const use = (which) => { for (const [name, m] of Object.entries(mats)) (name === "world" ? c.world : meshes[name]).material = m[name === "world" && which === "solo" ? "own" : which]; };
   const solo = (id) => { for (const m of Object.values(mats)) m.all.uSolo.value = id; };
@@ -182,7 +188,7 @@ export async function measureLevel(c, options = {}) {
   const proxies = new Set();
   const dropProxy = (m) => { c.scene.remove(m); m.geometry.dispose(); m.material.dispose(); proxies.delete(m); };
 
-  const out = { level: c.level.id, name: c.level.name, site: c.level.site, day: DAY, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })),
+  const out = { look: options.look || lookWas || null, level: c.level.id, name: c.level.name, site: c.level.site, day: DAY, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })),
     zooms: [], pictures: {}, sheet: null, budget: { triangles_drawn: c.last?.triangles, memory_mb: c.memory().total, calls: c.last?.calls, phone_picture: keep.size } };
   const sheetCells = [];   // [kind, zoom, piece canvas, box canvas, earned]
   const started = performance.now();
@@ -267,14 +273,14 @@ export async function measureLevel(c, options = {}) {
             const w = 2 * Math.ceil(e.r * preset.ppm) + 8, h = 2 * Math.ceil(e.u * preset.ppm) + 8;
             setSize(c, w, h);
             Object.assign(c.state, { focus: "free", free: [e.mid.x, e.mid.y, e.mid.z], zoom: preset.ppm, view, pan: [0, 0] });
-            c.still.visible = c.moving.visible = false;
+            piecesShown(false);
             c.draw(); const back = readScreen(c);
-            c.still.visible = c.moving.visible = true; use("solo"); solo(k + 1);
+            piecesShown(true); use("solo"); solo(k + 1);
             c.draw(); const piece = readScreen(c);
-            use("own"); solo(0); c.still.visible = c.moving.visible = false;
+            use("own"); solo(0); piecesShown(false);
             const box = proxyMesh(c, boxes[k], mine, spans[k].group, false); proxies.add(box); box.visible = true; c.draw(); const boxed = readScreen(c); dropProxy(box);
             const bands = proxyMesh(c, boxes[k], mine, spans[k].group, true); proxies.add(bands); bands.visible = true; c.draw(); const banded = readScreen(c); dropProxy(bands);
-            c.still.visible = c.moving.visible = true;
+            piecesShown(true);
             let seen = 0, union = 0, unionB = 0, wrong = 0, wrongB = 0, shape = 0;
             const diff = new Uint8Array(piece.length);
             for (let i = 0; i < piece.length; i += 4) {
@@ -285,7 +291,7 @@ export async function measureLevel(c, options = {}) {
               if (isPiece || isBox) { union++; diff[i] = 250; diff[i + 1] = diff[i + 2] = 235; if (deltaE(piece, i, boxed, i) > EARN_DE) { wrong++; if (isPiece !== isBox) shape++; diff[i] = 214; diff[i + 1] = 40; diff[i + 2] = 40; } }
               if (isPiece || differs(banded, back, i)) { unionB++; if (deltaE(piece, i, banded, i) > EARN_DE) wrongB++; }
             }
-            v.earned[kind] = { span: k, seen, union, earned: union ? wrong / union : 0, shape: union ? shape / union : 0, paint: union ? (wrong - shape) / union : 0, union_bands: unionB, earned_bands: unionB ? wrongB / unionB : 0 };
+            v.earned[kind] = { span: k, crop: [w, h], seen, union, earned: union ? wrong / union : 0, shape: union ? shape / union : 0, paint: union ? (wrong - shape) / union : 0, union_bands: unionB, earned_bands: unionB ? wrongB / unionB : 0 };
             if (view === 0 && sheetZooms.includes(preset.id)) sheetCells.push([kind, preset.id, toCanvas(piece, w, h), toCanvas(boxed, w, h), v.earned[kind].earned, toCanvas(diff, w, h)]);
             await breathe();
           }
@@ -303,6 +309,7 @@ export async function measureLevel(c, options = {}) {
     c.light = keep.light; c.walkers = keep.walkers; c.cam = keep.cam;
     for (const [mesh, on] of sprites) mesh.visible = on;
     c.setDisplay(display);
+    if (lookWas) c.wood.userData.setLook(lookWas);
     if (c.dots) c.dots.visible = keep.dots;
     Object.assign(c.state, keep.state);
     c.measuring = false;

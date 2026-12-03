@@ -1,4 +1,5 @@
 {
+ "look": null,
  "level": "pottery",
  "name": "Seconds: the lizardkin's pottery",
  "views": [
@@ -7,7 +8,7 @@
   2,
   3
  ],
- "seconds": 14.050200000047683,
+ "seconds": 15.053100000023841,
  "zooms": [
   {
    "id": "board",
@@ -34,6 +35,7 @@
       "#ffffff",
       "#60606f"
      ],
+     "sprite_bytes": 5760,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -60,6 +62,7 @@
       "#495249",
       "#a4a476"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -86,6 +89,7 @@
       "#1c1c1f",
       "#adad80"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -112,6 +116,7 @@
       "#202024",
       "#3b3433"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -138,6 +143,7 @@
       "#495240",
       "#404037"
      ],
+     "sprite_bytes": 6912,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -164,6 +170,7 @@
       "#1c1c1a",
       "#bfb676"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -190,6 +197,7 @@
       "#929b92",
       "#bfc8ad"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -216,6 +224,7 @@
       "#252433",
       "#b6bfa4"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -242,6 +251,7 @@
       "#645c66",
       "#292c3d"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -268,6 +278,7 @@
       "#3b1c1a",
       "#495252"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -294,6 +305,7 @@
       "#495252",
       "#525b64"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -320,6 +332,7 @@
       "#252433",
       "#899289"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -346,6 +359,7 @@
       "#49444d",
       "#6e606b"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -372,6 +386,7 @@
       "#804c0f",
       "#6d5212"
      ],
+     "sprite_bytes": 5184,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -398,6 +413,7 @@
       "#643c1a",
       "#37240f"
      ],
+     "sprite_bytes": 5184,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -424,6 +440,7 @@
       "#ffd1a4",
       "#805c5c"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -450,6 +467,7 @@
       "#60606f",
       "#767680"
      ],
+     "sprite_bytes": 9856,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -476,6 +494,7 @@
       "#372c38",
       "#694c57"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -502,6 +521,7 @@
       "#524937",
       "#171414"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -528,6 +548,7 @@
       "#9b522e",
       "#2e1814"
      ],
+     "sprite_bytes": 6400,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -554,6 +575,7 @@
       "#bf4912",
       "#491c0a"
      ],
+     "sprite_bytes": 12480,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -580,6 +602,7 @@
       "#ffe45b",
       "#402c1a"
      ],
+     "sprite_bytes": 7680,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -606,6 +629,7 @@
       "#324414",
       "#121c0a"
      ],
+     "sprite_bytes": 4096,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -632,6 +656,7 @@
       "#322005",
       "#171c33"
      ],
+     "sprite_bytes": 8448,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -658,6 +683,7 @@
       "#522409",
       "#9b3712"
      ],
+     "sprite_bytes": 8736,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -684,6 +710,7 @@
       "#521c0f",
       "#29100a"
      ],
+     "sprite_bytes": 3136,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -710,6 +737,7 @@
       "#6d2e12",
       "#923712"
      ],
+     "sprite_bytes": 7040,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -736,6 +764,7 @@
       "#371209",
       "#5b2412"
      ],
+     "sprite_bytes": 6400,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -762,6 +791,7 @@
       "#722c14",
       "#bfbf76"
      ],
+     "sprite_bytes": 5760,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -788,6 +818,7 @@
       "#372e2e",
       "#1b1b1b"
      ],
+     "sprite_bytes": 6400,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -814,6 +845,7 @@
       "#121212",
       "#601c1a"
      ],
+     "sprite_bytes": 6400,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -840,6 +872,7 @@
       "#2e1b12",
       "#1c100f"
      ],
+     "sprite_bytes": 6400,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -866,6 +899,7 @@
       "#b6b640",
       "#6d762e"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -892,6 +926,7 @@
       "#090c29",
       "#805c66"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -918,6 +953,7 @@
       "#595260",
       "#806c7b"
      ],
+     "sprite_bytes": 8320,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -944,6 +980,7 @@
       "#121224",
       "#6d5b52"
      ],
+     "sprite_bytes": 12288,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -970,6 +1007,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 9152,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -996,6 +1034,7 @@
       "#001038",
       "#0052ad"
      ],
+     "sprite_bytes": 4608,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -1022,6 +1061,7 @@
       "#001038",
       "#0052ad"
      ],
+     "sprite_bytes": 4096,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -1048,6 +1088,7 @@
       "#000c29",
       "#001b40"
      ],
+     "sprite_bytes": 5184,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -1074,6 +1115,7 @@
       "#292833",
       "#605857"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -1100,6 +1142,7 @@
       "#a4401b",
       "#09126d"
      ],
+     "sprite_bytes": 7488,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -1126,6 +1169,7 @@
       "#b6a489",
       "#5b484d"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -1152,6 +1196,7 @@
       "#f6eddb",
       "#322c42"
      ],
+     "sprite_bytes": 5120,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -1178,6 +1223,7 @@
       "#2e1c0a",
       "#ad805b"
      ],
+     "sprite_bytes": 6400,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -1204,6 +1250,7 @@
       "#767680",
       "#60606f"
      ],
+     "sprite_bytes": 12288,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -1230,6 +1277,7 @@
       "#242e24",
       "#5b5249"
      ],
+     "sprite_bytes": 9984,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -1256,6 +1304,7 @@
       "#5b2412",
       "#ad4924"
      ],
+     "sprite_bytes": 9984,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -1282,6 +1331,7 @@
       "#171c1a",
       "#6d9249"
      ],
+     "sprite_bytes": 7680,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -1308,6 +1358,7 @@
       "#371b12",
       "#ffd192"
      ],
+     "sprite_bytes": 12288,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -1334,6 +1385,7 @@
       "#245212",
       "#1b4009"
      ],
+     "sprite_bytes": 12288,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -1360,6 +1412,7 @@
       "#766464",
       "#ffdbad"
      ],
+     "sprite_bytes": 12288,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -1386,6 +1439,7 @@
       "#201824",
       "#b65b24"
      ],
+     "sprite_bytes": 9152,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -1412,6 +1466,7 @@
       "#f67640",
       "#7b3424"
      ],
+     "sprite_bytes": 12288,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -1426,7 +1481,7 @@
      "tri_px": 7.902,
      "texel_px": 114.77,
      "bytes_px": 727.3,
-     "earned": 0.76,
+     "earned": 0.758,
      "earned_bands": 0.758,
      "earned_shape": 0.539,
      "px_per_tri_earned": 0.096,
@@ -1438,6 +1493,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 12160,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -1452,18 +1508,19 @@
      "tri_px": 4.565,
      "texel_px": 125.07,
      "bytes_px": 664.5,
-     "earned": 0.785,
-     "earned_bands": 0.775,
+     "earned": 0.79,
+     "earned_bands": 0.778,
      "earned_shape": 0.233,
-     "px_per_tri_earned": 0.172,
-     "colours": 13,
-     "contrast_top2": 4.06,
+     "px_per_tri_earned": 0.173,
+     "colours": 12,
+     "contrast_top2": 2.38,
      "contrast_top3": 4.06,
      "top": [
       "#2e3712",
-      "#f6642e",
-      "#896449"
+      "#896449",
+      "#f6642e"
      ],
+     "sprite_bytes": 12544,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -1482,14 +1539,15 @@
      "earned_bands": 0.828,
      "earned_shape": 0.481,
      "px_per_tri_earned": 0.029,
-     "colours": 10,
-     "contrast_top2": 2.01,
-     "contrast_top3": 6.24,
+     "colours": 11,
+     "contrast_top2": 3.1,
+     "contrast_top3": 8.95,
      "top": [
       "#806c61",
-      "#6f2f20",
-      "#ffbf92"
+      "#ffbf92",
+      "#442019"
      ],
+     "sprite_bytes": 3168,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -1504,8 +1562,8 @@
      "tri_px": 3.584,
      "texel_px": 10.46,
      "bytes_px": 185.8,
-     "earned": 0.868,
-     "earned_bands": 0.871,
+     "earned": 0.869,
+     "earned_bands": 0.865,
      "earned_shape": 0.502,
      "px_per_tri_earned": 0.242,
      "colours": 9,
@@ -1516,6 +1574,7 @@
       "#c84912",
       "#69240f"
      ],
+     "sprite_bytes": 14144,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -1542,6 +1601,7 @@
       "#60241a",
       "#924024"
      ],
+     "sprite_bytes": 6400,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -1568,6 +1628,7 @@
       "#843620",
       "#89a42e"
      ],
+     "sprite_bytes": 7488,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -1594,6 +1655,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 7200,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -1620,6 +1682,7 @@
       "#244909",
       "#245209"
      ],
+     "sprite_bytes": 10816,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -1646,6 +1709,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 42688,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -1672,6 +1736,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 34816,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -1698,6 +1763,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 49152,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -1724,6 +1790,7 @@
       "#191927",
       "#5b6d12"
      ],
+     "sprite_bytes": 11648,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -1750,6 +1817,7 @@
       "#645249",
       "#401b09"
      ],
+     "sprite_bytes": 14144,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -1776,6 +1844,7 @@
       "#1c2005",
       "#40480a"
      ],
+     "sprite_bytes": 9216,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -1786,13 +1855,14 @@
    "level": {
     "piece_triangles": 82043,
     "piece_px": 10274,
-    "earned_px": 6144,
+    "earned_px": 6145,
     "tri_per_px": 7.986,
-    "tri_per_earned_px": 13.354,
+    "tri_per_earned_px": 13.352,
     "bytes_per_px": 652.5,
-    "bytes_per_earned_px": 1091.1,
+    "bytes_per_earned_px": 1091.0,
     "world_triangles": 15630,
     "world_px": 105530,
+    "sprite_mb": 0.63,
     "world_tri_per_px": 0.148,
     "unhealthy_kinds": [
      "bottle-kiln",
@@ -1889,6 +1959,7 @@
       "#ffffff",
       "#ffeddb"
      ],
+     "sprite_bytes": 8448,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -1915,6 +1986,7 @@
       "#a4a476",
       "#374037"
      ],
+     "sprite_bytes": 9152,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -1941,6 +2013,7 @@
       "#202024",
       "#adad80"
      ],
+     "sprite_bytes": 9152,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -1967,6 +2040,7 @@
       "#453c38",
       "#202024"
      ],
+     "sprite_bytes": 9856,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -1993,6 +2067,7 @@
       "#ada46d",
       "#524838"
      ],
+     "sprite_bytes": 9856,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -2019,6 +2094,7 @@
       "#525b49",
       "#494038"
      ],
+     "sprite_bytes": 9152,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -2045,6 +2121,7 @@
       "#525b64",
       "#929b92"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -2071,6 +2148,7 @@
       "#b6bfa4",
       "#252838"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -2097,6 +2175,7 @@
       "#c8d1b6",
       "#9ba49b"
      ],
+     "sprite_bytes": 7680,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -2123,6 +2202,7 @@
       "#2e1b1b",
       "#495252"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -2149,6 +2229,7 @@
       "#495252",
       "#605461"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -2175,6 +2256,7 @@
       "#808980",
       "#b6b6a4"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -2201,6 +2283,7 @@
       "#241212",
       "#4e4857"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -2227,6 +2310,7 @@
       "#804c0f",
       "#37240a"
      ],
+     "sprite_bytes": 7744,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -2253,6 +2337,7 @@
       "#80481a",
       "#64491b"
      ],
+     "sprite_bytes": 7744,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -2279,6 +2364,7 @@
       "#ffd1a4",
       "#c8a489"
      ],
+     "sprite_bytes": 7680,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -2305,6 +2391,7 @@
       "#767680",
       "#60606f"
      ],
+     "sprite_bytes": 14144,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -2331,6 +2418,7 @@
       "#80585c",
       "#645b5b"
      ],
+     "sprite_bytes": 7680,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -2357,6 +2445,7 @@
       "#645b37",
       "#524937"
      ],
+     "sprite_bytes": 9984,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -2383,6 +2472,7 @@
       "#9b522e",
       "#d16d37"
      ],
+     "sprite_bytes": 9216,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -2409,6 +2499,7 @@
       "#bf4912",
       "#ffa409"
      ],
+     "sprite_bytes": 19456,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -2435,6 +2526,7 @@
       "#ffe45b",
       "#402c1a"
      ],
+     "sprite_bytes": 11520,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -2461,6 +2553,7 @@
       "#1b3712",
       "#4b2012"
      ],
+     "sprite_bytes": 5760,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -2487,6 +2580,7 @@
       "#171c33",
       "#491212"
      ],
+     "sprite_bytes": 12544,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -2513,6 +2607,7 @@
       "#522409",
       "#923712"
      ],
+     "sprite_bytes": 12240,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -2539,6 +2634,7 @@
       "#6e2414",
       "#521c0f"
      ],
+     "sprite_bytes": 4096,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -2553,11 +2649,11 @@
      "tri_px": 8.232,
      "texel_px": 172.46,
      "bytes_px": 1059.0,
-     "earned": 0.967,
+     "earned": 0.969,
      "earned_bands": 0.899,
      "earned_shape": 0.384,
-     "px_per_tri_earned": 0.117,
-     "colours": 12,
+     "px_per_tri_earned": 0.118,
+     "colours": 11,
      "contrast_top2": 8.27,
      "contrast_top3": 8.27,
      "top": [
@@ -2565,6 +2661,7 @@
       "#6d2e12",
       "#a03d19"
      ],
+     "sprite_bytes": 9984,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -2591,6 +2688,7 @@
       "#371209",
       "#371b09"
      ],
+     "sprite_bytes": 8448,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -2617,6 +2715,7 @@
       "#bfbf76",
       "#722c14"
      ],
+     "sprite_bytes": 7680,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -2643,6 +2742,7 @@
       "#372e2e",
       "#12121b"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -2669,6 +2769,7 @@
       "#121212",
       "#b6402e"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -2695,6 +2796,7 @@
       "#37241b",
       "#924924"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -2721,6 +2823,7 @@
       "#405b2e",
       "#1b2e1b"
      ],
+     "sprite_bytes": 9152,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -2747,6 +2850,7 @@
       "#121b40",
       "#322838"
      ],
+     "sprite_bytes": 7680,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -2773,6 +2877,7 @@
       "#595260",
       "#6d646d"
      ],
+     "sprite_bytes": 12288,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -2799,6 +2904,7 @@
       "#121224",
       "#6d6452"
      ],
+     "sprite_bytes": 17920,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -2825,6 +2931,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 13312,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -2851,6 +2958,7 @@
       "#0052ad",
       "#001038"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -2877,6 +2985,7 @@
       "#0052ad",
       "#001038"
      ],
+     "sprite_bytes": 5760,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -2903,6 +3012,7 @@
       "#001b40",
       "#093780"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -2929,6 +3039,7 @@
       "#494448",
       "#929b80"
      ],
+     "sprite_bytes": 9984,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -2955,6 +3066,7 @@
       "#a4401b",
       "#894037"
      ],
+     "sprite_bytes": 10560,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -2981,6 +3093,7 @@
       "#b6a489",
       "#89806d"
      ],
+     "sprite_bytes": 7040,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -3007,6 +3120,7 @@
       "#6d7689",
       "#f6eddb"
      ],
+     "sprite_bytes": 7040,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -3033,6 +3147,7 @@
       "#ffbf80",
       "#645240"
      ],
+     "sprite_bytes": 9216,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -3059,6 +3174,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 17920,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -3085,6 +3201,7 @@
       "#40492e",
       "#5b5249"
      ],
+     "sprite_bytes": 14336,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -3111,6 +3228,7 @@
       "#5b2412",
       "#9b401b"
      ],
+     "sprite_bytes": 14400,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -3137,6 +3255,7 @@
       "#6d9249",
       "#2e492e"
      ],
+     "sprite_bytes": 10944,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -3163,6 +3282,7 @@
       "#371b12",
       "#ffd192"
      ],
+     "sprite_bytes": 19200,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -3189,6 +3309,7 @@
       "#122409",
       "#1b4009"
      ],
+     "sprite_bytes": 17024,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -3215,6 +3336,7 @@
       "#ffdbad",
       "#6d6464"
      ],
+     "sprite_bytes": 17024,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -3241,6 +3363,7 @@
       "#241b24",
       "#b65b24"
      ],
+     "sprite_bytes": 12480,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -3267,6 +3390,7 @@
       "#f67640",
       "#e46d37"
      ],
+     "sprite_bytes": 18240,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -3281,8 +3405,8 @@
      "tri_px": 4.553,
      "texel_px": 66.13,
      "bytes_px": 419.1,
-     "earned": 0.759,
-     "earned_bands": 0.776,
+     "earned": 0.758,
+     "earned_bands": 0.767,
      "earned_shape": 0.549,
      "px_per_tri_earned": 0.167,
      "colours": 8,
@@ -3293,6 +3417,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 18400,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -3307,10 +3432,10 @@
      "tri_px": 2.583,
      "texel_px": 70.77,
      "bytes_px": 376.0,
-     "earned": 0.797,
-     "earned_bands": 0.797,
+     "earned": 0.801,
+     "earned_bands": 0.799,
      "earned_shape": 0.239,
-     "px_per_tri_earned": 0.309,
+     "px_per_tri_earned": 0.31,
      "colours": 9,
      "contrast_top2": 4.06,
      "contrast_top3": 4.06,
@@ -3319,6 +3444,7 @@
       "#f6642e",
       "#896449"
      ],
+     "sprite_bytes": 18496,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -3345,6 +3471,7 @@
       "#fff6ad",
       "#ffbf92"
      ],
+     "sprite_bytes": 4576,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -3371,6 +3498,7 @@
       "#923712",
       "#69240f"
      ],
+     "sprite_bytes": 20160,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -3397,6 +3525,7 @@
       "#60241a",
       "#924024"
      ],
+     "sprite_bytes": 8448,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -3423,6 +3552,7 @@
       "#843620",
       "#89a42e"
      ],
+     "sprite_bytes": 11520,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -3449,6 +3579,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 10944,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -3475,6 +3606,7 @@
       "#244909",
       "#245209"
      ],
+     "sprite_bytes": 16384,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -3501,6 +3633,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 68672,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -3527,6 +3660,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 55104,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -3553,6 +3687,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 78720,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -3579,6 +3714,7 @@
       "#5b6d12",
       "#191927"
      ],
+     "sprite_bytes": 17408,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -3605,6 +3741,7 @@
       "#242e24",
       "#401b09"
      ],
+     "sprite_bytes": 21504,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -3631,6 +3768,7 @@
       "#40480a",
       "#1c2405"
      ],
+     "sprite_bytes": 12544,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -3641,13 +3779,14 @@
    "level": {
     "piece_triangles": 82043,
     "piece_px": 18273,
-    "earned_px": 10636,
+    "earned_px": 10637,
     "tri_per_px": 4.49,
-    "tri_per_earned_px": 7.714,
+    "tri_per_earned_px": 7.713,
     "bytes_per_px": 366.9,
-    "bytes_per_earned_px": 630.3,
+    "bytes_per_earned_px": 630.2,
     "world_triangles": 15630,
     "world_px": 181935,
+    "sprite_mb": 0.92,
     "world_tri_per_px": 0.086,
     "unhealthy_kinds": [
      "bottle-kiln",
@@ -3741,6 +3880,7 @@
       "#ffffff",
       "#ffeddb"
      ],
+     "sprite_bytes": 13440,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -3767,6 +3907,7 @@
       "#a4a476",
       "#374037"
      ],
+     "sprite_bytes": 16320,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -3793,6 +3934,7 @@
       "#adad80",
       "#495249"
      ],
+     "sprite_bytes": 16320,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -3819,6 +3961,7 @@
       "#b6ad80",
       "#9b9b6d"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -3845,6 +3988,7 @@
       "#ada46d",
       "#37402e"
      ],
+     "sprite_bytes": 17024,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -3871,6 +4015,7 @@
       "#494937",
       "#bfb676"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -3897,6 +4042,7 @@
       "#bfc8ad",
       "#929b92"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -3923,6 +4069,7 @@
       "#b6bfa4",
       "#899289"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -3949,6 +4096,7 @@
       "#c8d1b6",
       "#9ba49b"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -3975,6 +4123,7 @@
       "#2e1b1b",
       "#405252"
      ],
+     "sprite_bytes": 13440,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -4001,6 +4150,7 @@
       "#bfc8ad",
       "#899289"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -4027,6 +4177,7 @@
       "#808980",
       "#b6b6a4"
      ],
+     "sprite_bytes": 13440,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -4053,6 +4204,7 @@
       "#525b64",
       "#40241b"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -4079,6 +4231,7 @@
       "#6d5212",
       "#ffad1b"
      ],
+     "sprite_bytes": 12544,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -4105,6 +4258,7 @@
       "#64491b",
       "#804c1f"
      ],
+     "sprite_bytes": 12544,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -4131,6 +4285,7 @@
       "#ffd1a4",
       "#c8a489"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -4157,6 +4312,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 26112,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -4183,6 +4339,7 @@
       "#806466",
       "#ffc8a4"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -4209,6 +4366,7 @@
       "#49492e",
       "#24241b"
      ],
+     "sprite_bytes": 16320,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -4235,6 +4393,7 @@
       "#9b522e",
       "#d16d37"
      ],
+     "sprite_bytes": 14400,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -4261,6 +4420,7 @@
       "#bf4912",
       "#ffa409"
      ],
+     "sprite_bytes": 36608,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -4287,6 +4447,7 @@
       "#80642e",
       "#ffd152"
      ],
+     "sprite_bytes": 20480,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -4313,6 +4474,7 @@
       "#4b2012",
       "#5b2409"
      ],
+     "sprite_bytes": 8448,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -4339,6 +4501,7 @@
       "#ad6d1b",
       "#2e405b"
      ],
+     "sprite_bytes": 21888,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -4365,6 +4528,7 @@
       "#522409",
       "#923712"
      ],
+     "sprite_bytes": 24192,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -4391,6 +4555,7 @@
       "#6e2414",
       "#5b2412"
      ],
+     "sprite_bytes": 5760,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -4405,11 +4570,11 @@
      "tri_px": 3.575,
      "texel_px": 74.9,
      "bytes_px": 459.9,
-     "earned": 0.933,
-     "earned_bands": 0.872,
+     "earned": 0.932,
+     "earned_bands": 0.852,
      "earned_shape": 0.347,
      "px_per_tri_earned": 0.261,
-     "colours": 12,
+     "colours": 13,
      "contrast_top2": 7.81,
      "contrast_top3": 7.81,
      "top": [
@@ -4417,6 +4582,7 @@
       "#762e12",
       "#c84912"
      ],
+     "sprite_bytes": 16320,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -4443,6 +4609,7 @@
       "#371209",
       "#5b2412"
      ],
+     "sprite_bytes": 14400,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -4469,6 +4636,7 @@
       "#bfbf76",
       "#d1521b"
      ],
+     "sprite_bytes": 13312,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -4495,6 +4663,7 @@
       "#372e2e",
       "#12121b"
      ],
+     "sprite_bytes": 14400,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -4521,6 +4690,7 @@
       "#121212",
       "#b6402e"
      ],
+     "sprite_bytes": 15360,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -4547,6 +4717,7 @@
       "#924924",
       "#37241b"
      ],
+     "sprite_bytes": 14400,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -4573,6 +4744,7 @@
       "#1b2e1b",
       "#405b2e"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -4599,6 +4771,7 @@
       "#2e4076",
       "#121b40"
      ],
+     "sprite_bytes": 13312,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -4625,6 +4798,7 @@
       "#6d646d",
       "#3d3d4b"
      ],
+     "sprite_bytes": 21504,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -4651,6 +4825,7 @@
       "#121224",
       "#6d5b52"
      ],
+     "sprite_bytes": 32832,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -4677,6 +4852,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 22848,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -4703,6 +4879,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 9984,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -4729,6 +4906,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 8448,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -4755,6 +4933,7 @@
       "#003776",
       "#093780"
      ],
+     "sprite_bytes": 11648,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -4781,6 +4960,7 @@
       "#d1d1ad",
       "#929b80"
      ],
+     "sprite_bytes": 17408,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -4807,6 +4987,7 @@
       "#a4401b",
       "#894037"
      ],
+     "sprite_bytes": 18816,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -4833,6 +5014,7 @@
       "#b6a489",
       "#89806d"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -4859,6 +5041,7 @@
       "#f6eddb",
       "#6d7689"
      ],
+     "sprite_bytes": 11520,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -4885,6 +5068,7 @@
       "#ffbf80",
       "#645240"
      ],
+     "sprite_bytes": 16384,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -4911,6 +5095,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 34048,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -4937,6 +5122,7 @@
       "#5b5249",
       "#40492e"
      ],
+     "sprite_bytes": 26752,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -4963,6 +5149,7 @@
       "#5b2412",
       "#9b401b"
      ],
+     "sprite_bytes": 26880,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -4989,6 +5176,7 @@
       "#6d9249",
       "#526d37"
      ],
+     "sprite_bytes": 19968,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -5015,6 +5203,7 @@
       "#6d5b52",
       "#ffd192"
      ],
+     "sprite_bytes": 35840,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -5041,6 +5230,7 @@
       "#122409",
       "#1b4009"
      ],
+     "sprite_bytes": 32832,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -5067,6 +5257,7 @@
       "#6d6464",
       "#ffdbad"
      ],
+     "sprite_bytes": 32832,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -5093,6 +5284,7 @@
       "#403740",
       "#b65b24"
      ],
+     "sprite_bytes": 22848,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -5119,6 +5311,7 @@
       "#f67640",
       "#db642e"
      ],
+     "sprite_bytes": 34560,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -5133,8 +5326,8 @@
      "tri_px": 1.989,
      "texel_px": 28.9,
      "bytes_px": 183.1,
-     "earned": 0.756,
-     "earned_bands": 0.766,
+     "earned": 0.755,
+     "earned_bands": 0.758,
      "earned_shape": 0.542,
      "px_per_tri_earned": 0.38,
      "colours": 9,
@@ -5145,6 +5338,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 38016,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -5159,10 +5353,10 @@
      "tri_px": 1.156,
      "texel_px": 31.68,
      "bytes_px": 168.3,
-     "earned": 0.789,
-     "earned_bands": 0.8,
+     "earned": 0.791,
+     "earned_bands": 0.782,
      "earned_shape": 0.259,
-     "px_per_tri_earned": 0.682,
+     "px_per_tri_earned": 0.684,
      "colours": 7,
      "contrast_top2": 2.31,
      "contrast_top3": 4.06,
@@ -5171,6 +5365,7 @@
       "#6d6d1b",
       "#f6642e"
      ],
+     "sprite_bytes": 35328,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -5197,6 +5392,7 @@
       "#ffbf92",
       "#642e1b"
      ],
+     "sprite_bytes": 7616,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -5223,6 +5419,7 @@
       "#923712",
       "#522409"
      ],
+     "sprite_bytes": 38976,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -5249,6 +5446,7 @@
       "#401b09",
       "#924024"
      ],
+     "sprite_bytes": 15360,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -5275,6 +5473,7 @@
       "#89a42e",
       "#a4401b"
      ],
+     "sprite_bytes": 21120,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -5301,6 +5500,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 20800,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -5327,6 +5527,7 @@
       "#2e5b09",
       "#407612"
      ],
+     "sprite_bytes": 29568,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -5353,6 +5554,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 142464,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -5379,6 +5581,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 113280,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -5405,6 +5608,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 165120,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -5431,6 +5635,7 @@
       "#373749",
       "#2e2e37"
      ],
+     "sprite_bytes": 32384,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -5457,6 +5662,7 @@
       "#645249",
       "#242e24"
      ],
+     "sprite_bytes": 42240,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -5483,6 +5689,7 @@
       "#201212",
       "#243709"
      ],
+     "sprite_bytes": 23104,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -5500,6 +5707,7 @@
     "bytes_per_earned_px": 275.1,
     "world_triangles": 15630,
     "world_px": 398771,
+    "sprite_mb": 1.71,
     "world_tri_per_px": 0.039,
     "unhealthy_kinds": [
      "bottle-kiln",
@@ -5590,6 +5798,7 @@
       "#ffffff",
       "#d1b6b6"
      ],
+     "sprite_bytes": 21888,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -5616,6 +5825,7 @@
       "#a4a476",
       "#374037"
      ],
+     "sprite_bytes": 24192,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -5642,6 +5852,7 @@
       "#adad80",
       "#495240"
      ],
+     "sprite_bytes": 25344,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -5668,6 +5879,7 @@
       "#b6ad80",
       "#9b9b6d"
      ],
+     "sprite_bytes": 26496,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -5694,6 +5906,7 @@
       "#ada46d",
       "#494940"
      ],
+     "sprite_bytes": 25024,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -5720,6 +5933,7 @@
       "#404937",
       "#bfb676"
      ],
+     "sprite_bytes": 25344,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -5746,6 +5960,7 @@
       "#525b64",
       "#929b92"
      ],
+     "sprite_bytes": 18432,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -5772,6 +5987,7 @@
       "#b6bfa4",
       "#899289"
      ],
+     "sprite_bytes": 18432,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -5798,6 +6014,7 @@
       "#c8d1b6",
       "#9ba49b"
      ],
+     "sprite_bytes": 19456,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -5824,6 +6041,7 @@
       "#405252",
       "#2e1b1b"
      ],
+     "sprite_bytes": 20672,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -5850,6 +6068,7 @@
       "#bfc8ad",
       "#899289"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -5876,6 +6095,7 @@
       "#899289",
       "#b6b6a4"
      ],
+     "sprite_bytes": 20672,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -5902,6 +6122,7 @@
       "#525b64",
       "#c8c8ad"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -5928,6 +6149,7 @@
       "#6d5212",
       "#ffad1b"
      ],
+     "sprite_bytes": 18496,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -5954,6 +6176,7 @@
       "#6d521b",
       "#ffad37"
      ],
+     "sprite_bytes": 18496,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -5980,6 +6203,7 @@
       "#ffd1a4",
       "#c8a489"
      ],
+     "sprite_bytes": 19456,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -6006,6 +6230,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 40320,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -6032,6 +6257,7 @@
       "#806466",
       "#ffc8a4"
      ],
+     "sprite_bytes": 19456,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -6058,6 +6284,7 @@
       "#2e2e24",
       "#6d6440"
      ],
+     "sprite_bytes": 25536,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -6084,6 +6311,7 @@
       "#9b522e",
       "#d16d37"
      ],
+     "sprite_bytes": 23104,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -6110,6 +6338,7 @@
       "#bf4912",
       "#924012"
      ],
+     "sprite_bytes": 59136,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -6136,6 +6365,7 @@
       "#80642e",
       "#ffd152"
      ],
+     "sprite_bytes": 32000,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -6162,6 +6392,7 @@
       "#4b2012",
       "#528024"
      ],
+     "sprite_bytes": 12480,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -6188,6 +6419,7 @@
       "#ad6d1b",
       "#644909"
      ],
+     "sprite_bytes": 35328,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -6214,6 +6446,7 @@
       "#522409",
       "#923712"
      ],
+     "sprite_bytes": 37440,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -6240,6 +6473,7 @@
       "#6e2414",
       "#2e100a"
      ],
+     "sprite_bytes": 7744,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -6255,17 +6489,18 @@
      "texel_px": 42.28,
      "bytes_px": 259.6,
      "earned": 0.92,
-     "earned_bands": 0.855,
+     "earned_bands": 0.841,
      "earned_shape": 0.355,
      "px_per_tri_earned": 0.456,
      "colours": 13,
-     "contrast_top2": 8.27,
-     "contrast_top3": 8.27,
+     "contrast_top2": 7.81,
+     "contrast_top3": 7.81,
      "top": [
-      "#6d2e12",
       "#ffe4ad",
+      "#762e12",
       "#c84912"
      ],
+     "sprite_bytes": 25536,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -6292,6 +6527,7 @@
       "#371209",
       "#5b2412"
      ],
+     "sprite_bytes": 21888,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -6318,6 +6554,7 @@
       "#bfbf76",
       "#d1521b"
      ],
+     "sprite_bytes": 19456,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -6344,6 +6581,7 @@
       "#372e2e",
       "#12121b"
      ],
+     "sprite_bytes": 21888,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -6370,6 +6608,7 @@
       "#b6402e",
       "#121212"
      ],
+     "sprite_bytes": 23040,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -6396,6 +6635,7 @@
       "#924924",
       "#37241b"
      ],
+     "sprite_bytes": 21888,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -6422,6 +6662,7 @@
       "#1b2e1b",
       "#405b2e"
      ],
+     "sprite_bytes": 25344,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -6448,6 +6689,7 @@
       "#121b40",
       "#2e4076"
      ],
+     "sprite_bytes": 19200,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -6474,6 +6716,7 @@
       "#6d646d",
       "#ffd1bf"
      ],
+     "sprite_bytes": 32832,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -6500,6 +6743,7 @@
       "#6d6452",
       "#ffdb9b"
      ],
+     "sprite_bytes": 53760,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -6526,6 +6770,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 36288,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -6552,6 +6797,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 14336,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -6578,6 +6824,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 12480,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -6604,6 +6851,7 @@
       "#003776",
       "#093780"
      ],
+     "sprite_bytes": 17408,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -6630,6 +6878,7 @@
       "#929b80",
       "#d1d1ad"
      ],
+     "sprite_bytes": 26880,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -6656,6 +6905,7 @@
       "#a4401b",
       "#09126d"
      ],
+     "sprite_bytes": 28288,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -6682,6 +6932,7 @@
       "#b6a489",
       "#89806d"
      ],
+     "sprite_bytes": 17280,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -6708,6 +6959,7 @@
       "#f6eddb",
       "#6d7689"
      ],
+     "sprite_bytes": 17280,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -6734,6 +6986,7 @@
       "#645240",
       "#ffbf80"
      ],
+     "sprite_bytes": 24320,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -6760,6 +7013,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 55296,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -6786,6 +7040,7 @@
       "#40492e",
       "#5b5249"
      ],
+     "sprite_bytes": 41216,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -6812,6 +7067,7 @@
       "#5b2412",
       "#9b401b"
      ],
+     "sprite_bytes": 43264,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -6838,6 +7094,7 @@
       "#6d9249",
       "#526d37"
      ],
+     "sprite_bytes": 29568,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -6864,6 +7121,7 @@
       "#371b12",
       "#ffd192"
      ],
+     "sprite_bytes": 57600,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -6890,6 +7148,7 @@
       "#122409",
       "#1b4009"
      ],
+     "sprite_bytes": 52224,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -6916,6 +7175,7 @@
       "#766464",
       "#ffdbad"
      ],
+     "sprite_bytes": 50048,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -6942,6 +7202,7 @@
       "#403740",
       "#b65b24"
      ],
+     "sprite_bytes": 34944,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -6968,6 +7229,7 @@
       "#f67640",
       "#db642e"
      ],
+     "sprite_bytes": 54400,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -6994,6 +7256,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 61824,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -7008,18 +7271,19 @@
      "tri_px": 0.651,
      "texel_px": 17.82,
      "bytes_px": 94.7,
-     "earned": 0.785,
-     "earned_bands": 0.761,
+     "earned": 0.786,
+     "earned_bands": 0.762,
      "earned_shape": 0.251,
-     "px_per_tri_earned": 1.207,
+     "px_per_tri_earned": 1.209,
      "colours": 10,
-     "contrast_top2": 4.06,
+     "contrast_top2": 2.38,
      "contrast_top3": 4.06,
      "top": [
       "#2e3712",
-      "#f6642e",
-      "#896449"
+      "#896449",
+      "#f6642e"
      ],
+     "sprite_bytes": 55680,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -7034,18 +7298,19 @@
      "tri_px": 3.738,
      "texel_px": 38.37,
      "bytes_px": 326.3,
-     "earned": 0.795,
-     "earned_bands": 0.839,
+     "earned": 0.798,
+     "earned_bands": 0.838,
      "earned_shape": 0.523,
      "px_per_tri_earned": 0.213,
      "colours": 10,
-     "contrast_top2": 9.77,
+     "contrast_top2": 1.45,
      "contrast_top3": 9.77,
      "top": [
       "#fff6ad",
-      "#642e1b",
-      "#ffbf92"
+      "#ffbf92",
+      "#642e1b"
      ],
+     "sprite_bytes": 11424,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -7072,6 +7337,7 @@
       "#923712",
       "#522409"
      ],
+     "sprite_bytes": 61568,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -7098,6 +7364,7 @@
       "#401b09",
       "#924024"
      ],
+     "sprite_bytes": 23040,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -7124,6 +7391,7 @@
       "#a4401b",
       "#89a42e"
      ],
+     "sprite_bytes": 33600,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -7150,6 +7418,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 33792,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -7176,6 +7445,7 @@
       "#2e5b09",
       "#407612"
      ],
+     "sprite_bytes": 48384,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -7202,6 +7472,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 238464,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -7228,6 +7499,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 187264,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -7254,6 +7526,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 279552,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -7280,6 +7553,7 @@
       "#373749",
       "#2e2e37"
      ],
+     "sprite_bytes": 51968,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -7306,6 +7580,7 @@
       "#645249",
       "#642412"
      ],
+     "sprite_bytes": 68096,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -7332,6 +7607,7 @@
       "#526d12",
       "#2e4909"
      ],
+     "sprite_bytes": 36864,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -7342,13 +7618,14 @@
    "level": {
     "piece_triangles": 82043,
     "piece_px": 73118,
-    "earned_px": 42696,
+    "earned_px": 42697,
     "tri_per_px": 1.122,
     "tri_per_earned_px": 1.922,
     "bytes_per_px": 91.7,
     "bytes_per_earned_px": 157.0,
     "world_triangles": 15630,
     "world_px": 698338,
+    "sprite_mb": 2.7,
     "world_tri_per_px": 0.022,
     "unhealthy_kinds": [
      "bottle-kiln",
@@ -7436,6 +7713,7 @@
       "#ffffff",
       "#d1b6b6"
      ],
+     "sprite_bytes": 65472,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -7462,6 +7740,7 @@
       "#a4a476",
       "#374037"
      ],
+     "sprite_bytes": 75392,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -7488,6 +7767,7 @@
       "#adad80",
       "#495240"
      ],
+     "sprite_bytes": 77376,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -7514,6 +7794,7 @@
       "#b6ad80",
       "#9b9b6d"
      ],
+     "sprite_bytes": 83968,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -7540,6 +7821,7 @@
       "#ada46d",
       "#37402e"
      ],
+     "sprite_bytes": 80640,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -7566,6 +7848,7 @@
       "#404937",
       "#bfb676"
      ],
+     "sprite_bytes": 81920,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -7592,6 +7875,7 @@
       "#525b64",
       "#929b92"
      ],
+     "sprite_bytes": 55296,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -7618,6 +7902,7 @@
       "#b6bfa4",
       "#899289"
      ],
+     "sprite_bytes": 55296,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -7644,6 +7929,7 @@
       "#c8d1b6",
       "#9ba49b"
      ],
+     "sprite_bytes": 59136,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -7670,6 +7956,7 @@
       "#405252",
       "#2e1b1b"
      ],
+     "sprite_bytes": 61248,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -7696,6 +7983,7 @@
       "#bfc8ad",
       "#899289"
      ],
+     "sprite_bytes": 53248,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -7722,6 +8010,7 @@
       "#899289",
       "#b6b6a4"
      ],
+     "sprite_bytes": 61248,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -7748,6 +8037,7 @@
       "#525b64",
       "#c8c8ad"
      ],
+     "sprite_bytes": 53248,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -7774,6 +8064,7 @@
       "#6d5212",
       "#644912"
      ],
+     "sprite_bytes": 55680,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -7800,6 +8091,7 @@
       "#64491b",
       "#ffad37"
      ],
+     "sprite_bytes": 55680,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -7826,6 +8118,7 @@
       "#ffd1a4",
       "#c8a489"
      ],
+     "sprite_bytes": 59136,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -7852,6 +8145,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 133760,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -7878,6 +8172,7 @@
       "#ffc8a4",
       "#bf9b89"
      ],
+     "sprite_bytes": 57024,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -7904,6 +8199,7 @@
       "#6d6440",
       "#24241b"
      ],
+     "sprite_bytes": 82688,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -7930,6 +8226,7 @@
       "#9b522e",
       "#d16d37"
      ],
+     "sprite_bytes": 71808,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -7956,6 +8253,7 @@
       "#522409",
       "#924012"
      ],
+     "sprite_bytes": 206336,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -7982,6 +8280,7 @@
       "#80642e",
       "#ffd152"
      ],
+     "sprite_bytes": 105984,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -8008,6 +8307,7 @@
       "#5b2409",
       "#528024"
      ],
+     "sprite_bytes": 33600,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -8034,6 +8334,7 @@
       "#ad6d12",
       "#644909"
      ],
+     "sprite_bytes": 112832,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -8060,6 +8361,7 @@
       "#522409",
       "#923712"
      ],
+     "sprite_bytes": 126720,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -8086,6 +8388,7 @@
       "#5b2412",
       "#a4401b"
      ],
+     "sprite_bytes": 19584,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -8100,11 +8403,11 @@
      "tri_px": 0.51,
      "texel_px": 10.69,
      "bytes_px": 65.6,
-     "earned": 0.971,
-     "earned_bands": 0.93,
+     "earned": 0.97,
+     "earned_bands": 0.926,
      "earned_shape": 0.398,
-     "px_per_tri_earned": 1.902,
-     "colours": 13,
+     "px_per_tri_earned": 1.901,
+     "colours": 12,
      "contrast_top2": 7.81,
      "contrast_top3": 7.81,
      "top": [
@@ -8112,6 +8415,7 @@
       "#762e12",
       "#c84912"
      ],
+     "sprite_bytes": 80256,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -8138,6 +8442,7 @@
       "#371209",
       "#5b2412"
      ],
+     "sprite_bytes": 67584,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -8164,6 +8469,7 @@
       "#bfbf76",
       "#d1521b"
      ],
+     "sprite_bytes": 60928,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -8190,6 +8496,7 @@
       "#1b1b1b",
       "#12121b"
      ],
+     "sprite_bytes": 67584,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -8216,6 +8523,7 @@
       "#b6402e",
       "#121212"
      ],
+     "sprite_bytes": 71680,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -8242,6 +8550,7 @@
       "#37241b",
       "#40241b"
      ],
+     "sprite_bytes": 69632,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -8268,6 +8577,7 @@
       "#1b2e1b",
       "#405b2e"
      ],
+     "sprite_bytes": 81920,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -8294,6 +8604,7 @@
       "#2e4076",
       "#121b40"
      ],
+     "sprite_bytes": 59904,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -8320,6 +8631,7 @@
       "#6d646d",
       "#b6a49b"
      ],
+     "sprite_bytes": 108800,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -8346,6 +8658,7 @@
       "#6d6452",
       "#121224"
      ],
+     "sprite_bytes": 183040,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -8372,6 +8685,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 119168,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -8398,6 +8712,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 41472,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -8424,6 +8739,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 36608,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -8450,6 +8766,7 @@
       "#003776",
       "#093780"
      ],
+     "sprite_bytes": 50112,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -8476,6 +8793,7 @@
       "#929b80",
       "#d1d1ad"
      ],
+     "sprite_bytes": 85248,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -8502,6 +8820,7 @@
       "#a4401b",
       "#09126d"
      ],
+     "sprite_bytes": 92160,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -8528,6 +8847,7 @@
       "#b6a489",
       "#89806d"
      ],
+     "sprite_bytes": 53248,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -8554,6 +8874,7 @@
       "#f6eddb",
       "#6d7689"
      ],
+     "sprite_bytes": 49600,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -8580,6 +8901,7 @@
       "#645240",
       "#ed9b2e"
      ],
+     "sprite_bytes": 76160,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -8606,6 +8928,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 188672,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -8632,6 +8955,7 @@
       "#40492e",
       "#5b5249"
      ],
+     "sprite_bytes": 137088,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -8658,6 +8982,7 @@
       "#5b2412",
       "#9b401b"
      ],
+     "sprite_bytes": 144384,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -8684,6 +9009,7 @@
       "#6d9249",
       "#526d37"
      ],
+     "sprite_bytes": 89792,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -8710,6 +9036,7 @@
       "#ffd192",
       "#371b12"
      ],
+     "sprite_bytes": 192960,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -8736,6 +9063,7 @@
       "#122409",
       "#1b4009"
      ],
+     "sprite_bytes": 173376,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -8762,6 +9090,7 @@
       "#6d6464",
       "#ffdbad"
      ],
+     "sprite_bytes": 169344,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -8788,6 +9117,7 @@
       "#403740",
       "#b65b24"
      ],
+     "sprite_bytes": 113664,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -8814,6 +9144,7 @@
       "#f67640",
       "#db642e"
      ],
+     "sprite_bytes": 188416,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -8828,10 +9159,10 @@
      "tri_px": 0.28,
      "texel_px": 4.06,
      "bytes_px": 25.8,
-     "earned": 0.748,
-     "earned_bands": 0.759,
+     "earned": 0.747,
+     "earned_bands": 0.751,
      "earned_shape": 0.54,
-     "px_per_tri_earned": 2.672,
+     "px_per_tri_earned": 2.671,
      "colours": 8,
      "contrast_top2": 1.28,
      "contrast_top3": 1.63,
@@ -8840,6 +9171,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 225280,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -8854,10 +9186,10 @@
      "tri_px": 0.163,
      "texel_px": 4.46,
      "bytes_px": 23.7,
-     "earned": 0.779,
-     "earned_bands": 0.758,
+     "earned": 0.781,
+     "earned_bands": 0.759,
      "earned_shape": 0.26,
-     "px_per_tri_earned": 4.785,
+     "px_per_tri_earned": 4.795,
      "colours": 10,
      "contrast_top2": 4.06,
      "contrast_top3": 4.06,
@@ -8866,6 +9198,7 @@
       "#f6642e",
       "#6d6d1b"
      ],
+     "sprite_bytes": 189952,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -8881,7 +9214,7 @@
      "texel_px": 9.63,
      "bytes_px": 81.9,
      "earned": 0.796,
-     "earned_bands": 0.839,
+     "earned_bands": 0.837,
      "earned_shape": 0.516,
      "px_per_tri_earned": 0.849,
      "colours": 9,
@@ -8892,6 +9225,7 @@
       "#642e1b",
       "#ffbf92"
      ],
+     "sprite_bytes": 36480,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -8906,10 +9240,10 @@
      "tri_px": 0.125,
      "texel_px": 0.37,
      "bytes_px": 6.5,
-     "earned": 0.867,
+     "earned": 0.868,
      "earned_bands": 0.858,
      "earned_shape": 0.515,
-     "px_per_tri_earned": 6.909,
+     "px_per_tri_earned": 6.915,
      "colours": 9,
      "contrast_top2": 1.59,
      "contrast_top3": 2.74,
@@ -8918,6 +9252,7 @@
       "#923712",
       "#522409"
      ],
+     "sprite_bytes": 211968,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -8944,6 +9279,7 @@
       "#401b09",
       "#924024"
      ],
+     "sprite_bytes": 71680,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -8970,6 +9306,7 @@
       "#a4401b",
       "#89a42e"
      ],
+     "sprite_bytes": 112320,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -8996,6 +9333,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 115168,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -9022,6 +9360,7 @@
       "#2e5b09",
       "#407612"
      ],
+     "sprite_bytes": 163072,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -9048,6 +9387,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 891904,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -9074,6 +9414,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 677056,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -9100,6 +9441,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 1043712,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -9126,6 +9468,7 @@
       "#373749",
       "#808912"
      ],
+     "sprite_bytes": 176256,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -9152,6 +9495,7 @@
       "#645249",
       "#edad80"
      ],
+     "sprite_bytes": 231744,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -9178,6 +9522,7 @@
       "#80a412",
       "#526d12"
      ],
+     "sprite_bytes": 121088,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -9188,13 +9533,14 @@
    "level": {
     "piece_triangles": 82043,
     "piece_px": 292483,
-    "earned_px": 169248,
+    "earned_px": 169261,
     "tri_per_px": 0.281,
     "tri_per_earned_px": 0.485,
     "bytes_per_px": 22.9,
     "bytes_per_earned_px": 39.6,
     "world_triangles": 15630,
     "world_px": 2730796,
+    "sprite_mb": 9.1,
     "world_tri_per_px": 0.006,
     "unhealthy_kinds": [
      "bottle-kiln",
@@ -9276,6 +9622,7 @@
       "#ffffff",
       "#d1b6b6"
      ],
+     "sprite_bytes": 132352,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -9302,6 +9649,7 @@
       "#a4a476",
       "#374037"
      ],
+     "sprite_bytes": 158400,
      "mesh": "pot-vase-deep",
      "authored": null,
      "texels": 16384,
@@ -9328,6 +9676,7 @@
       "#adad80",
       "#495240"
      ],
+     "sprite_bytes": 161280,
      "mesh": "pot-vase-medium",
      "authored": null,
      "texels": 16384,
@@ -9354,6 +9703,7 @@
       "#b6ad80",
       "#9b9b6d"
      ],
+     "sprite_bytes": 169920,
      "mesh": "pot-vase-shallow",
      "authored": null,
      "texels": 16384,
@@ -9380,6 +9730,7 @@
       "#ada46d",
       "#37402e"
      ],
+     "sprite_bytes": 167872,
      "mesh": "pot-vase-painted",
      "authored": null,
      "texels": 16384,
@@ -9406,6 +9757,7 @@
       "#404937",
       "#bfb676"
      ],
+     "sprite_bytes": 167040,
      "mesh": "pot-vase-carved-painted",
      "authored": null,
      "texels": 16384,
@@ -9432,6 +9784,7 @@
       "#525b64",
       "#929b92"
      ],
+     "sprite_bytes": 111872,
      "mesh": "pot-jar-plain",
      "authored": null,
      "texels": 16384,
@@ -9458,6 +9811,7 @@
       "#b6bfa4",
       "#899289"
      ],
+     "sprite_bytes": 111872,
      "mesh": "pot-jar-wonky",
      "authored": null,
      "texels": 16384,
@@ -9484,6 +9838,7 @@
       "#c8d1b6",
       "#9ba49b"
      ],
+     "sprite_bytes": 117312,
      "mesh": "pot-jar-glossy",
      "authored": null,
      "texels": 16384,
@@ -9510,6 +9865,7 @@
       "#405252",
       "#2e1b1b"
      ],
+     "sprite_bytes": 129024,
      "mesh": "pot-jar-drips",
      "authored": null,
      "texels": 16384,
@@ -9536,6 +9892,7 @@
       "#bfc8ad",
       "#899289"
      ],
+     "sprite_bytes": 108928,
      "mesh": "pot-jar-crackle",
      "authored": null,
      "texels": 16384,
@@ -9562,6 +9919,7 @@
       "#899289",
       "#b6b6a4"
      ],
+     "sprite_bytes": 125952,
      "mesh": "pot-jar-speckle",
      "authored": null,
      "texels": 16384,
@@ -9588,6 +9946,7 @@
       "#525b64",
       "#c8c8ad"
      ],
+     "sprite_bytes": 108928,
      "mesh": "pot-jar-blocks",
      "authored": null,
      "texels": 16384,
@@ -9614,6 +9973,7 @@
       "#6d5212",
       "#644912"
      ],
+     "sprite_bytes": 115584,
      "mesh": "pot-jug-thick",
      "authored": null,
      "texels": 16384,
@@ -9640,6 +10000,7 @@
       "#64491b",
       "#ffad37"
      ],
+     "sprite_bytes": 115584,
      "mesh": "pot-jug-thin",
      "authored": null,
      "texels": 16384,
@@ -9666,6 +10027,7 @@
       "#ffd1a4",
       "#c8a489"
      ],
+     "sprite_bytes": 120320,
      "mesh": "pot-crock-lettered",
      "authored": null,
      "texels": 16384,
@@ -9692,6 +10054,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 285120,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -9718,6 +10081,7 @@
       "#ffc8a4",
       "#bf9b89"
      ],
+     "sprite_bytes": 114304,
      "mesh": "pot-bowl-open",
      "authored": null,
      "texels": 16384,
@@ -9744,6 +10108,7 @@
       "#6d6440",
       "#24241b"
      ],
+     "sprite_bytes": 165888,
      "mesh": "pot-tea-tray",
      "authored": null,
      "texels": 16384,
@@ -9770,6 +10135,7 @@
       "#9b522e",
       "#d16d37"
      ],
+     "sprite_bytes": 144384,
      "mesh": null,
      "authored": "board",
      "texels": 0,
@@ -9796,6 +10162,7 @@
       "#522409",
       "#924012"
      ],
+     "sprite_bytes": 436800,
      "mesh": "daybed",
      "authored": null,
      "texels": 16384,
@@ -9822,6 +10189,7 @@
       "#80642e",
       "#ffd152"
      ],
+     "sprite_bytes": 219648,
      "mesh": "floor-lamp",
      "authored": null,
      "texels": 16384,
@@ -9848,6 +10216,7 @@
       "#5b2409",
       "#528024"
      ],
+     "sprite_bytes": 67200,
      "mesh": "plant",
      "authored": null,
      "texels": 16384,
@@ -9874,6 +10243,7 @@
       "#644909",
       "#ad6d12"
      ],
+     "sprite_bytes": 237888,
      "mesh": "studio-wheel",
      "authored": null,
      "texels": 16384,
@@ -9900,6 +10270,7 @@
       "#522409",
       "#923712"
      ],
+     "sprite_bytes": 272160,
      "mesh": "workbench",
      "authored": null,
      "texels": 16384,
@@ -9926,6 +10297,7 @@
       "#5b2412",
       "#a4401b"
      ],
+     "sprite_bytes": 36800,
      "mesh": "tea-tray",
      "authored": null,
      "texels": 16384,
@@ -9940,11 +10312,11 @@
      "tri_px": 0.226,
      "texel_px": 4.74,
      "bytes_px": 29.1,
-     "earned": 0.97,
+     "earned": 0.969,
      "earned_bands": 0.896,
      "earned_shape": 0.388,
-     "px_per_tri_earned": 4.288,
-     "colours": 13,
+     "px_per_tri_earned": 4.286,
+     "colours": 12,
      "contrast_top2": 7.81,
      "contrast_top3": 7.81,
      "top": [
@@ -9952,6 +10324,7 @@
       "#762e12",
       "#c84912"
      ],
+     "sprite_bytes": 168960,
      "mesh": "washstand",
      "authored": null,
      "texels": 16384,
@@ -9978,6 +10351,7 @@
       "#371209",
       "#5b2412"
      ],
+     "sprite_bytes": 135360,
      "mesh": "camp-trunk",
      "authored": null,
      "texels": 16384,
@@ -10004,6 +10378,7 @@
       "#bfbf76",
       "#d1521b"
      ],
+     "sprite_bytes": 125440,
      "mesh": "chair-desk",
      "authored": null,
      "texels": 16384,
@@ -10030,6 +10405,7 @@
       "#1b1b1b",
       "#6d6476"
      ],
+     "sprite_bytes": 135360,
      "mesh": "pot-urn-two",
      "authored": null,
      "texels": 16384,
@@ -10056,6 +10432,7 @@
       "#b6402e",
       "#121212"
      ],
+     "sprite_bytes": 144000,
      "mesh": "pot-urn-three",
      "authored": null,
      "texels": 16384,
@@ -10082,6 +10459,7 @@
       "#37241b",
       "#40241b"
      ],
+     "sprite_bytes": 138240,
      "mesh": "pot-urn-low",
      "authored": null,
      "texels": 16384,
@@ -10108,6 +10486,7 @@
       "#1b2e1b",
       "#405b2e"
      ],
+     "sprite_bytes": 167040,
      "mesh": "pot-jar-scales",
      "authored": null,
      "texels": 16384,
@@ -10134,6 +10513,7 @@
       "#2e4076",
       "#121b40"
      ],
+     "sprite_bytes": 123136,
      "mesh": "pot-gourd-painted",
      "authored": null,
      "texels": 16384,
@@ -10160,6 +10540,7 @@
       "#6d646d",
       "#b6a49b"
      ],
+     "sprite_bytes": 225792,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -10186,6 +10567,7 @@
       "#6d6452",
       "#121224"
      ],
+     "sprite_bytes": 389120,
      "mesh": "fig-roosevelt-camp-v2",
      "authored": null,
      "texels": 16384,
@@ -10212,6 +10594,7 @@
       "#ffdbb6",
       "#bf9b89"
      ],
+     "sprite_bytes": 253440,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -10238,6 +10621,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 80256,
      "mesh": "pot-mug-thin",
      "authored": null,
      "texels": 16384,
@@ -10264,6 +10648,7 @@
       "#0052ad",
       "#004089"
      ],
+     "sprite_bytes": 69120,
      "mesh": "pot-mug-thin-quads",
      "authored": null,
      "texels": 16384,
@@ -10290,6 +10675,7 @@
       "#003776",
       "#093780"
      ],
+     "sprite_bytes": 99712,
      "mesh": "pot-teapot",
      "authored": null,
      "texels": 16384,
@@ -10316,6 +10702,7 @@
       "#929b80",
       "#d1d1ad"
      ],
+     "sprite_bytes": 176384,
      "mesh": "pot-jar-open",
      "authored": null,
      "texels": 16384,
@@ -10342,6 +10729,7 @@
       "#a4401b",
       "#09126d"
      ],
+     "sprite_bytes": 188160,
      "mesh": "pot-plate-painted",
      "authored": null,
      "texels": 16384,
@@ -10368,6 +10756,7 @@
       "#b6a489",
       "#89806d"
      ],
+     "sprite_bytes": 108928,
      "mesh": "pot-jar-sgraffito",
      "authored": null,
      "texels": 16384,
@@ -10394,6 +10783,7 @@
       "#6d7689",
       "#f6eddb"
      ],
+     "sprite_bytes": 100800,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -10420,6 +10810,7 @@
       "#ed9b2e",
       "#645240"
      ],
+     "sprite_bytes": 156800,
      "mesh": "pot-still-three",
      "authored": null,
      "texels": 16384,
@@ -10446,6 +10837,7 @@
       "#767680",
       "#d1b6b6"
      ],
+     "sprite_bytes": 401408,
      "mesh": null,
      "authored": "plinth",
      "texels": 0,
@@ -10472,6 +10864,7 @@
       "#40492e",
       "#5b5249"
      ],
+     "sprite_bytes": 292800,
      "mesh": "pot-still-six",
      "authored": null,
      "texels": 16384,
@@ -10498,6 +10891,7 @@
       "#5b2412",
       "#9b401b"
      ],
+     "sprite_bytes": 304640,
      "mesh": "desk",
      "authored": null,
      "texels": 16384,
@@ -10524,6 +10918,7 @@
       "#6d9249",
       "#526d37"
      ],
+     "sprite_bytes": 187968,
      "mesh": null,
      "authored": "greybox",
      "texels": 0,
@@ -10550,6 +10945,7 @@
       "#371b12",
       "#ffd192"
      ],
+     "sprite_bytes": 407680,
      "mesh": "fig-roosevelt-camp",
      "authored": null,
      "texels": 16384,
@@ -10576,6 +10972,7 @@
       "#122409",
       "#ff9b64"
      ],
+     "sprite_bytes": 369024,
      "mesh": "fig-roosevelt-singlet",
      "authored": null,
      "texels": 16384,
@@ -10602,6 +10999,7 @@
       "#766464",
       "#ffdbad"
      ],
+     "sprite_bytes": 363072,
      "mesh": "fig-santa",
      "authored": null,
      "texels": 16384,
@@ -10628,6 +11026,7 @@
       "#403740",
       "#b65b24"
      ],
+     "sprite_bytes": 237440,
      "mesh": "fig-toby-pirate",
      "authored": null,
      "texels": 16384,
@@ -10654,6 +11053,7 @@
       "#f67640",
       "#db642e"
      ],
+     "sprite_bytes": 397056,
      "mesh": "fig-haniwa-ninja",
      "authored": null,
      "texels": 16384,
@@ -10671,7 +11071,7 @@
      "earned": 0.83,
      "earned_bands": 0.838,
      "earned_shape": 0.692,
-     "px_per_tri_earned": 6.674,
+     "px_per_tri_earned": 6.672,
      "colours": 8,
      "contrast_top2": 1.28,
      "contrast_top3": 1.63,
@@ -10680,6 +11080,7 @@
       "#6d2e12",
       "#922e09"
      ],
+     "sprite_bytes": 736320,
      "mesh": "studio-kiln",
      "authored": null,
      "texels": 16384,
@@ -10694,10 +11095,10 @@
      "tri_px": 0.072,
      "texel_px": 1.98,
      "bytes_px": 10.5,
-     "earned": 0.771,
-     "earned_bands": 0.754,
+     "earned": 0.773,
+     "earned_bands": 0.756,
      "earned_shape": 0.254,
-     "px_per_tri_earned": 10.662,
+     "px_per_tri_earned": 10.688,
      "colours": 10,
      "contrast_top2": 4.06,
      "contrast_top3": 4.06,
@@ -10706,6 +11107,7 @@
       "#f6642e",
       "#6d6d1b"
      ],
+     "sprite_bytes": 404096,
      "mesh": "woodpile-summer",
      "authored": null,
      "texels": 16384,
@@ -10720,10 +11122,10 @@
      "tri_px": 0.416,
      "texel_px": 4.27,
      "bytes_px": 36.3,
-     "earned": 0.799,
-     "earned_bands": 0.841,
+     "earned": 0.787,
+     "earned_bands": 0.826,
      "earned_shape": 0.518,
-     "px_per_tri_earned": 1.921,
+     "px_per_tri_earned": 1.892,
      "colours": 10,
      "contrast_top2": 9.77,
      "contrast_top3": 9.77,
@@ -10732,6 +11134,7 @@
       "#642e1b",
       "#ffbf92"
      ],
+     "sprite_bytes": 75680,
      "mesh": "tree-stump",
      "authored": null,
      "texels": 4096,
@@ -10746,10 +11149,10 @@
      "tri_px": 0.056,
      "texel_px": 0.16,
      "bytes_px": 2.9,
-     "earned": 0.867,
+     "earned": 0.868,
      "earned_bands": 0.854,
      "earned_shape": 0.516,
-     "px_per_tri_earned": 15.554,
+     "px_per_tri_earned": 15.573,
      "colours": 9,
      "contrast_top2": 1.59,
      "contrast_top3": 2.74,
@@ -10758,6 +11161,7 @@
       "#923712",
       "#522409"
      ],
+     "sprite_bytes": 452480,
      "mesh": "lantern-post",
      "authored": null,
      "texels": 4096,
@@ -10784,6 +11188,7 @@
       "#401b09",
       "#924024"
      ],
+     "sprite_bytes": 144000,
      "mesh": "log-bench",
      "authored": null,
      "texels": 16384,
@@ -10810,6 +11215,7 @@
       "#a4401b",
       "#89a42e"
      ],
+     "sprite_bytes": 240768,
      "mesh": "flower-bed",
      "authored": null,
      "texels": 16384,
@@ -10836,6 +11242,7 @@
       "#5b6d1b",
       "#c83764"
      ],
+     "sprite_bytes": 244928,
      "mesh": "shrub-flowering",
      "authored": null,
      "texels": 4096,
@@ -10862,6 +11269,7 @@
       "#2e5b09",
       "#407612"
      ],
+     "sprite_bytes": 345600,
      "mesh": "shrub-round",
      "authored": null,
      "texels": 4096,
@@ -10888,6 +11296,7 @@
       "#244900",
       "#406d09"
      ],
+     "sprite_bytes": 1961344,
      "mesh": "tree-apple",
      "authored": null,
      "texels": 16384,
@@ -10914,6 +11323,7 @@
       "#6d9b12",
       "#527609"
      ],
+     "sprite_bytes": 1485120,
      "mesh": "tree-birch",
      "authored": null,
      "texels": 4096,
@@ -10940,6 +11350,7 @@
       "#64a424",
       "#498024"
      ],
+     "sprite_bytes": 2289600,
      "mesh": "tree-fir",
      "authored": null,
      "texels": 4096,
@@ -10966,6 +11377,7 @@
       "#373749",
       "#808912"
      ],
+     "sprite_bytes": 374144,
      "mesh": "boulder",
      "authored": null,
      "texels": 4096,
@@ -10992,6 +11404,7 @@
       "#526437",
       "#642412"
      ],
+     "sprite_bytes": 504000,
      "mesh": "way-post",
      "authored": null,
      "texels": 4096,
@@ -11018,6 +11431,7 @@
       "#80a412",
       "#2e4909"
      ],
+     "sprite_bytes": 254016,
      "mesh": "fern-clump",
      "authored": null,
      "texels": 4096,
@@ -11028,13 +11442,14 @@
    "level": {
     "piece_triangles": 82043,
     "piece_px": 658065,
-    "earned_px": 377777,
+    "earned_px": 377803,
     "tri_per_px": 0.125,
     "tri_per_earned_px": 0.217,
     "bytes_per_px": 10.2,
     "bytes_per_earned_px": 17.7,
     "world_triangles": 15630,
     "world_px": 6097695,
+    "sprite_mb": 19.56,
     "world_tri_per_px": 0.003,
     "unhealthy_kinds": [
      "chair-desk",
@@ -11185,43 +11600,47 @@
  },
  "coherence": {
   "zoom": "macro",
-  "kinds": [
-   "workbench",
-   "shelf-board",
-   "daybed"
-  ],
-  "wood_share": {
-   "workbench": 0.86,
-   "shelf-board": 1.0,
-   "daybed": 0.7
-  },
-  "median": [
-   "43.8",
-   "31.0",
-   "45.2"
-  ],
-  "spread_mean_de": 4.4,
-  "spread_max_de": 7.5,
-  "pairwise_max_de": 10.1,
-  "per_kind_de": {
-   "workbench": 3.1,
-   "shelf-board": 7.5,
-   "daybed": 2.7
-  },
-  "pixel_sd_lab": [
-   9.4,
-   7.6,
-   8.8
-  ],
-  "ramp_median_de": {
-   "pine": 11.2,
-   "oak": 10.0,
-   "walnut": 10.7,
-   "weathered": 23.4,
-   "painted": 40.3
-  },
-  "target": null,
-  "target_de": null,
-  "best_species": "oak"
+  "groups": {
+   "all": {
+    "kinds": [
+     "workbench",
+     "shelf-board",
+     "daybed"
+    ],
+    "wood_share": {
+     "workbench": 0.86,
+     "shelf-board": 1.0,
+     "daybed": 0.7
+    },
+    "median": [
+     "43.8",
+     "31.0",
+     "45.2"
+    ],
+    "spread_mean_de": 4.4,
+    "spread_max_de": 7.5,
+    "pairwise_max_de": 10.1,
+    "per_kind_de": {
+     "workbench": 3.1,
+     "shelf-board": 7.5,
+     "daybed": 2.7
+    },
+    "pixel_sd_lab": [
+     9.4,
+     7.6,
+     8.8
+    ],
+    "ramp_median_de": {
+     "pine": 11.2,
+     "oak": 10.0,
+     "walnut": 10.7,
+     "weathered": 23.4,
+     "painted": 40.3
+    },
+    "target": "all",
+    "target_de": null,
+    "best_species": "oak"
+   }
+  }
  }
 }

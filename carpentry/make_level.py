@@ -1,0 +1,311 @@
+"""Writes cottage/levels/carpentry.json: the pirate's carpentry studio as a level of the dollhouse game. Free.
+
+    python3 carpentry/joinery.py && python3 carpentry/make_level.py
+
+A boathouse workshop and its yard, and our lab for building wooden things cheaply and in one style. Inside, his
+workshop: a workbench, sawhorses with a plank across, a lumber rack by species, a tool wall, a treadle lathe, a ship
+model, barrels and rope, and a half-built boat on stocks (he wants a ship). Outside, the sample yard: the same pieces
+built several ways side by side, each with a museum card, as the pottery has them.
+
+Every wooden piece here is a joinery recipe (cottage/joinery.json, written by carpentry/joinery.py): boards, turned and
+bent parts and lattices in one shared wood material (gallery/cottage-wood.js, cottage/wood.json). The TRELLIS pieces are
+the catalogue's own meshes (the workbench, the rose arch, the log bench), once as TRELLIS made them and once re-mapped to
+a species; the non-boxy pieces still to be made (carpentry/pictures/) are greyboxes in their own profiles until then.
+
+Measures: metres, x east, y south; a room's items from its own north-west inside corner.
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+OUT = os.path.join(REPO, "cottage", "levels", "carpentry.json")
+RECIPES = json.load(open(os.path.join(REPO, "cottage", "joinery.json")))["recipes"]
+RESULTS = json.load(open(os.path.join(HERE, "results.json"))) if os.path.exists(os.path.join(HERE, "results.json")) else {}
+TRELLIS = json.load(open(os.path.join(HERE, "pieces.json")))["pieces"]   # the non-boxy pieces for TRELLIS (pictures drawn, jobs not run)
+
+W, D = 22, 19
+SHOP_AT, SHOP_W, SHOP_D = [2, 2], 11.5, 6.5
+NOT_WOOD = {"rope-coil", "rope-coil-tall"}
+
+KINDS, USED = {}, set()
+
+
+def kit(kind, recipe, name=None, look=None, species=None, group="Carpentry", **extra):
+    """A kind built from a joinery recipe (one batch, no TRELLIS)."""
+    r = RECIPES[recipe]
+    USED.add(recipe)
+    k = {"name": name or r["name"], "group": group, "w": r["w"], "d": r["d"], "h": r["h"], "price": 20, "vis": 0.5, "joinery": recipe, "new": True,
+         "triangles": r["triangles"]}
+    if recipe not in NOT_WOOD:
+        k["wood"] = True
+    if look:
+        k["look"] = look
+    if species:
+        k["pin_species"] = species
+    k.update(extra)
+    KINDS[kind] = k
+    return kind
+
+
+# the workshop's own pieces, in the page's look (the Look chips)
+for kind, recipe in [("workbench", "workbench"), ("sawhorse", "sawhorse"), ("plank", "plank"), ("lumber-rack", "lumber-rack"), ("tool-wall", "tool-wall"),
+                     ("lathe", "lathe"), ("boat-on-stocks", "boat-on-stocks"), ("ship-model", "ship-model"), ("barrel", "barrel"), ("shelf", "shelf"),
+                     ("chair", "chair"), ("bench", "bench"), ("crate", "box"), ("rope-coil", "rope-coil"), ("rope-coil-tall", "rope-coil-tall"),
+                     ("capstan", "capstan"), ("spindle", "spindle"), ("turned-table", "turned-table"), ("table-top", "table-top-only")]:
+    kit("kit-" + kind, recipe)
+KINDS["kit-tool-wall"]["mount"] = "wall"   # it hangs on the wall over the bench
+# the sample yard's comparisons: one recipe, each look pinned, so the three stand side by side
+for look in ("flat", "grain", "textured"):
+    kit("kit-workbench-" + look, "workbench", name="Workbench, kit, %s" % look, look=look)
+for way in ("boxes", "card", "decal"):
+    kit("kit-arbor-" + way, "arbor-" + way)
+    kit("kit-trellis-" + way, "trellis-" + way)
+    kit("kit-net-" + way, "net-" + way)
+for sp in ("pine", "oak", "walnut", "weathered", "painted"):
+    kit("kit-plank-" + sp, "plank", name="A plank of %s" % sp, species=sp)
+
+# TRELLIS as made, and the same mesh with its wood re-mapped to a species
+KINDS["trellis-workbench-oak"] = {"name": "Workbench, TRELLIS, re-mapped to oak", "group": "Carpentry", "w": 1.75, "d": 0.625, "h": 1.05, "price": 20, "vis": 0.5,
+                                  "mesh": "workbench", "species": "oak", "wood": True}
+KINDS["trellis-log-bench-oak"] = {"name": "Log bench, TRELLIS, re-mapped to oak", "group": "Carpentry", "w": 1.5, "d": 0.6, "h": 0.5, "price": 20, "vis": 0.5,
+                                  "mesh": "log-bench", "species": "oak", "wood": True}
+KINDS["trellis-rose-arch-weathered"] = {"name": "Rose arch, TRELLIS, its wood re-mapped to weathered", "group": "Carpentry", "w": 1.75, "d": 0.6, "h": 2.3, "price": 20,
+                                        "vis": 0.5, "mesh": "rose-arch", "species": "weathered", "wood": True}
+# the non-boxy pieces for TRELLIS: greyboxes in their own profiles until their meshes exist
+for name, p in TRELLIS.items():
+    KINDS[name] = {"name": p["title"], "group": "Carpentry", "w": p["w"], "d": p["d"], "h": p["h"], "price": 30, "vis": 0.5, "mesh": name, "species": p["species"],
+                   "vessel": p["shape"], "proxy": p["proxy"], "wood": True, "new": True}
+KINDS["pirate-standing"] = {"name": "The pirate, standing", "group": "Figures", "w": 0.6, "d": 0.5, "h": 1.7, "figure": True, "proxy": "#1f2c4d"}
+
+# ---------- the workshop: a red boathouse with wide doors to the yard ----------
+SHOP = {"id": "workshop", "name": "The workshop", "kind": "workshop", "floor": 0, "at": SHOP_AT, "w": SHOP_W, "d": SHOP_D, "ceiling": 3.2,
+        "finish": {"floor": "boards-camp", "wall": "plank-brown", "outside": "plank-red"},
+        "door": {"wall": "S", "at": 4.4, "width": 2.4, "height": 2.4, "front": True},
+        "windows": [{"wall": "S", "at": 0.7, "width": 1.6, "sill": 0.9, "head": 2.2, "looksAt": "the sample yard", "view": 0.9, "glow": 0.35},
+                    {"wall": "S", "at": 8.6, "width": 1.6, "sill": 0.9, "head": 2.2, "looksAt": "the arbors", "view": 0.8, "glow": 0.35},
+                    {"wall": "E", "at": 2.4, "width": 1.4, "sill": 1.0, "head": 2.2, "looksAt": "the nets", "view": 0.7, "glow": 0.3},
+                    {"wall": "N", "at": 9.0, "width": 1.4, "sill": 1.8, "head": 2.5, "looksAt": "the north sky", "view": 0.5, "glow": 0.05}],
+        "site": {"walk": 6, "links": [], "seclusion": 0.5, "about": "the bench, the rack, the lathe, and the boat in the middle of the floor"},
+        "traits": ["Doors wide enough for a boat", "A lumber rack sorted by species", "A boat on stocks, half planked"]}
+SHOP_LAYOUT = [
+    {"kind": "kit-lumber-rack", "x": 1.6, "y": 0.3, "rot": 0},
+    {"kind": "kit-tool-wall", "x": 5.0, "y": 0.07, "rot": 0},
+    {"kind": "kit-workbench", "x": 5.0, "y": 0.45, "rot": 0},
+    {"kind": "kit-chair", "x": 4.2, "y": 1.15, "rot": 180},
+    {"kind": "kit-lathe", "x": 8.0, "y": 0.4, "rot": 0},
+    {"kind": "kit-shelf", "x": 10.5, "y": 0.14, "rot": 0, "h": 1.3},
+    {"kind": "kit-ship-model", "x": 10.5, "y": 0.16, "rot": 0, "on": "kit-shelf", "h": 1.6},
+    {"kind": "kit-boat-on-stocks", "x": 5.4, "y": 3.5, "rot": 0},
+    {"kind": "kit-sawhorse", "x": 1.4, "y": 4.4, "rot": 90}, {"kind": "kit-sawhorse", "x": 2.6, "y": 4.4, "rot": 90},
+    {"kind": "kit-plank", "x": 2.0, "y": 4.4, "rot": 0, "on": "kit-sawhorse", "h": 0.62},
+    {"kind": "kit-barrel", "x": 10.8, "y": 5.8, "rot": 0}, {"kind": "kit-barrel", "x": 10.1, "y": 5.95, "rot": 0},
+    {"kind": "kit-rope-coil-tall", "x": 10.8, "y": 4.9, "rot": 0},
+    {"kind": "kit-crate", "x": 0.45, "y": 6.0, "rot": 90}, {"kind": "kit-crate", "x": 0.45, "y": 6.0, "rot": 90, "on": "kit-crate", "h": 0.45},
+    {"kind": "kit-spindle", "x": 9.2, "y": 0.95, "rot": 0},
+    {"kind": "carp-ships-wheel", "x": 9.9, "y": 3.4, "rot": 270},          # waiting for the boat
+]
+for item in SHOP_LAYOUT:
+    item.update({"room": "workshop", "floor": 0})
+
+# ---------- the sample yard: rows from tall at the back to low at the front ----------
+BACK, MID, FRONT, SAMPLES = 10.9, 13.3, 15.3, 17.0
+ROWS = [
+    ("arbors", "Lattice three ways: arbors and a trellis panel", BACK, [
+        ("rose-arch", "trellis-rose-arch-weathered", "TRELLIS's rose arch, its wood re-mapped to weathered (the catalogue mesh)", "the TRELLIS way: one mesh of about 1,100 triangles",
+         "Reads as an arch with roses; its thin lattice is lumps, as the pottery's thin-parts rule says"),
+        ("arbor-boxes", "kit-arbor-boxes", "Arbor, lattice of thin boxes", "lattice as merged thin boxes: 12 triangles a slat",
+         "Crisp close up, but the most triangles for the fewest pixels: every slat is a box under a pixel thick at Plan"),
+        ("arbor-card", "kit-arbor-card", "Arbor, lattice as a pixel card", "lattice as one alpha-cut card a side, drawn by the shader",
+         "The same picture as the boxes for 2 triangles a panel; slats never thinner than a pixel, a dither where the gaps get small"),
+        ("arbor-decal", "kit-arbor-decal", "Arbor, lattice as a decal", "lattice painted on a solid panel, a creeper behind",
+         "Cheapest to read: no holes, so nothing behind shows through; right where a lattice stands against a wall or a hedge"),
+        ("arbor-trellis", "carp-arbor-scroll", "Arbor with a scrolled top, TRELLIS (to be made)", "TRELLIS for the curved, carved top; side panels solid",
+         "The scrolls read at Room zoom; at Plan it is the kit arbor's outline for four times the triangles"),
+        ("trellis-card", "kit-trellis-card", "Trellis panel, as a pixel card", "a square lattice, free-standing",
+         "Never edge-on: the camera stands at a 45 degree corner, so a panel square to the site is always seen at 45 degrees"),
+    ]),
+    ("workbench", "One workbench, five ways", MID, [
+        ("trellis", "workbench", "TRELLIS, as made (the catalogue's workbench)", "TRELLIS's form and TRELLIS's colours",
+         "About 1,300 triangles and a 128-pixel picture; its brown is its own, not the yard's"),
+        ("remapped", "trellis-workbench-oak", "TRELLIS, its wood re-mapped to oak", "the same mesh, its colours thrown away and re-mapped by brightness onto oak",
+         "Keeps TRELLIS's light and dark, takes the shared oak's colours: coherent without a new job"),
+        ("flat", "kit-workbench-flat", "Kit, flat colour blocks", "the joinery recipe: 16 boards, about 190 triangles, no picture",
+         "At Plan it should earn as many pixels as the TRELLIS bench for a seventh of the triangles"),
+        ("grain", "kit-workbench-grain", "Kit, pixel grain", "the same boards, grain drawn by the shader from Room zoom in",
+         "Wood that reads as wood close up, flat blocks at Plan; no texture memory"),
+        ("textured", "kit-workbench-textured", "Kit, textured", "the same boards, grain from a small picture per species",
+         "Looks like the grain but swims at Plan (a texel per pixel or less), and costs texels"),
+    ]),
+    ("turned", "Turned, bent and carved", FRONT, [
+        ("barrel", "kit-barrel", "Barrel, turned", "a lathe profile of 10 staves, four iron hoops", "Unmistakably a barrel at every zoom, for about 180 triangles"),
+        ("barrel-trellis", "carp-barrel", "Barrel, TRELLIS (to be made)", "the control: TRELLIS for what the lathe already does", "The same barrel for six times the triangles and a picture"),
+        ("capstan", "kit-capstan", "Capstan, turned", "a lathe-turned drum and four bars", "Reads as a capstan from above (the bars make the star)"),
+        ("capstan-trellis", "carp-capstan", "Capstan, TRELLIS (to be made)", "TRELLIS for the same capstan", "Compared with the turned one: does TRELLIS add anything a lathe profile lacks?"),
+        ("table-turned", "kit-turned-table", "Table on turned legs", "four lathe-turned legs, a board top", "The legs' beads show at Detail; at Plan, a dark top on four lines"),
+        ("table-hybrid", "kit-table-top", "Table, kit top on TRELLIS cabriole legs (legs to be made)", "a hybrid: kit boards, one TRELLIS leg used four times",
+         "One small TRELLIS job buys a curved leg for every table in the world"),
+        ("chair", "kit-chair", "Slat-back chair, kit", "boards only", "A chair at Room zoom and closer; a dark L at Plan"),
+        ("chair-carved", "carp-chair-carved", "Chair with a carved back (to be made)", "TRELLIS for the carved splat, re-mapped to walnut", "Carving smooths away in the clean-up (rule 1): expect the back to read as a solid panel"),
+        ("figurehead", "carp-figurehead", "Figurehead (to be made)", "TRELLIS for form only, re-mapped to the painted finish", "The face must be the lightest thing on it (rule 3)"),
+    ]),
+    ("species", "The species library: one plank of each", SAMPLES, [
+        (sp, "kit-plank-" + sp, {"pine": "Pine", "oak": "Oak", "walnut": "Walnut", "weathered": "Ship-weathered", "painted": "Painted navy (his colours)"}[sp],
+         "one ramp of five colours in cottage/wood.json", "Every plank of this species anywhere in the world is these colours, whatever made it")
+        for sp in ("pine", "oak", "walnut", "weathered", "painted")
+    ]),
+]
+SPACING = {"arbors": 2.35, "workbench": 2.4, "turned": 1.7, "species": 1.4}
+ITEMS, LABEL_ROWS, n = [], [], 1
+for key, title, y, cards in ROWS:
+    x0 = 2.4
+    row = []
+    for k, (cid, kind, ctitle, variable, hypothesis) in enumerate(cards):
+        x = x0 + k * SPACING[key]
+        ITEMS.append({"kind": kind, "x": round(x, 3), "y": y, "rot": 0})
+        if cid == "table-hybrid":   # the four TRELLIS legs under the kit top
+            for sx in (-1, 1):
+                for sz in (-1, 1):
+                    ITEMS.append({"kind": "carp-cabriole-leg", "x": round(x + sx * 0.5, 3), "y": round(y + sz * 0.27, 3), "rot": 0 if sx > 0 else 180})
+        row.append({"n": n, "title": ctitle, "variable": variable, "hypothesis": hypothesis, "result": RESULTS.get(cid)})
+        n += 1
+    LABEL_ROWS.append({"title": title, "cards": row})
+# the nets, along the east side of the yard, facing west
+NETS_X = 19.6
+for k, way in enumerate(("boxes", "card", "decal")):
+    ITEMS.append({"kind": "kit-net-" + way, "x": NETS_X, "y": 10.8 + k * 2.6, "rot": 90})
+LABEL_ROWS.insert(1, {"title": "Rope nets (along the east fence)", "cards": [
+    {"n": n + k, "title": "Rope net as " + way, "variable": {"boxes": "every strand a thin box", "card": "one alpha-cut card in hemp", "decal": "painted on a solid panel"}[way],
+     "hypothesis": {"boxes": "Strands under a pixel at Plan: shimmer and triangles", "card": "A net at every zoom for 2 triangles; dithers where the mesh is fine", "decal": "Reads as a net but blocks the view through it"}[way],
+     "result": RESULTS.get("net-" + way)} for k, way in enumerate(("boxes", "card", "decal"))]})
+n += 3
+# the rest of the yard: salvage, rope, the pirate's bench, lamps
+ITEMS += [
+    {"kind": "kit-crate", "x": 17.0, "y": 3.0, "rot": 0}, {"kind": "kit-crate", "x": 17.7, "y": 3.2, "rot": 90}, {"kind": "kit-crate", "x": 17.3, "y": 3.1, "rot": 0, "on": "kit-crate", "h": 0.45},
+    {"kind": "kit-barrel", "x": 16.0, "y": 3.4, "rot": 0},
+    {"kind": "kit-plank-weathered", "x": 16.4, "y": 4.6, "rot": 0}, {"kind": "kit-plank-weathered", "x": 16.5, "y": 4.9, "rot": 0},
+    {"kind": "kit-rope-coil", "x": 18.3, "y": 4.4, "rot": 0}, {"kind": "kit-rope-coil", "x": NETS_X - 0.9, "y": 16.0, "rot": 0},
+    {"kind": "kit-capstan", "x": 16.0, "y": 6.6, "rot": 0},
+    {"kind": "kit-bench", "x": 15.4, "y": 9.2, "rot": 0},
+    {"kind": "woodpile-summer", "x": 14.9, "y": 2.4, "rot": 0},
+    {"kind": "lantern-post", "x": 7.2, "y": 9.6, "rot": 0}, {"kind": "lantern-post", "x": 15.0, "y": 12.0, "rot": 0},
+    {"kind": "tree-birch", "x": 20.6, "y": 2.0, "rot": 0}, {"kind": "tree-fir", "x": 0.9, "y": 1.2, "rot": 0},
+    {"kind": "shrub-round", "x": 1.0, "y": 9.8, "rot": 0}, {"kind": "fern-clump", "x": 14.0, "y": 8.9, "rot": 0},
+    {"kind": "log-bench", "x": 17.0, "y": 17.4, "rot": 0},
+    {"kind": "trellis-log-bench-oak", "x": 13.0, "y": 17.4, "rot": 0},
+    {"kind": "kit-bench", "x": 15.0, "y": 17.4, "rot": 0},
+]
+LABEL_ROWS.append({"title": "In the workshop", "cards": [
+    {"n": n + 3, "title": "Ship's wheel on its stand, TRELLIS (to be made)", "variable": "thin spokes, on purpose: the one thin piece of the set",
+     "hypothesis": "TRELLIS keeps the spokes; the lumps clean-up keeps them as one-pixel lines at Room zoom (rule 4)", "result": RESULTS.get("ships-wheel")},
+    {"n": n + 4, "title": "The boat on stocks, kit", "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles",
+     "hypothesis": "Reads as a hull being built from Plan in; the ribs are the picture", "result": RESULTS.get("boat")},
+    {"n": n + 5, "title": "The lumber rack, by species", "variable": "pine, oak, walnut, ship-weathered, navy: the library on one rack",
+     "hypothesis": "Five clear bands at Room zoom; at Plan the top (navy) wins, as the top colour always does", "result": RESULTS.get("rack")}]})
+LABEL_ROWS.append({"title": "Benches by the gate", "cards": [
+    {"n": n, "title": "Log bench, TRELLIS, re-mapped to oak", "variable": "TRELLIS's log bench, its wood moved onto oak", "hypothesis": "Joins the oak family without a new job", "result": RESULTS.get("bench-remapped")},
+    {"n": n + 1, "title": "Bench, kit", "variable": "two boards, two ends, a stretcher: 60 triangles", "hypothesis": "The bench, for an eighth of the triangles", "result": RESULTS.get("bench-kit")},
+    {"n": n + 2, "title": "Log bench, TRELLIS as made (the catalogue's)", "variable": "TRELLIS's own colours", "hypothesis": "Its own brown, beside the shared oak", "result": RESULTS.get("bench-trellis")}]})
+
+GATE_X = 7.2
+DOOR_X = SHOP_AT[0] + 4.4 + 1.2
+PATHS = [{"id": "to-the-doors", "surface": "gravel", "width": 1.6, "pts": [[GATE_X, 18.4], [GATE_X, 9.7], [DOOR_X, 9.7], [DOOR_X, SHOP_AT[1] + SHOP_D + 0.15]]}]
+PATIOS = [{"id": "slipway", "surface": "flag", "up": 0.04, "x0": DOOR_X - 1.6, "y0": SHOP_AT[1] + SHOP_D + 0.2, "x1": DOOR_X + 1.6, "y1": 9.3},
+          {"id": "salvage", "surface": "sand", "up": 0.03, "x0": 15.3, "y0": 2.0, "x1": 18.9, "y1": 7.6}]
+FENCES = [{"id": "front-picket", "kind": "picket", "h": 0.9, "pts": [[0.5, 18.6], [21.5, 18.6]], "gates": [{"segment": 0, "at": GATE_X - 0.5 - 0.65, "width": 1.3}]},
+          {"id": "west-hedge", "kind": "hedge", "h": 1.0, "thick": 0.7, "pts": [[0.4, 18.2], [0.4, 9.0]]}]
+SPOTS = [
+    {"id": "bench-and-rack", "name": "The bench and the rack", "box": [SHOP_AT[0], SHOP_AT[1], SHOP_AT[0] + 7, SHOP_AT[1] + 2.4], "top": 2.2},
+    {"id": "boat", "name": "The boat on stocks", "box": [SHOP_AT[0] + 2.4, SHOP_AT[1] + 2.0, SHOP_AT[0] + 8.4, SHOP_AT[1] + 5.2], "top": 1.6},
+    {"id": "arbors", "name": "Lattice three ways", "box": [1.2, 9.8, 14.0, 12.0], "top": 3.1},
+    {"id": "workbenches", "name": "One workbench, five ways", "box": [1.2, 12.4, 13.0, 14.2], "top": 1.1},
+    {"id": "turned", "name": "Turned, bent and carved", "box": [1.2, 14.5, 16.0, 17.6], "top": 1.1},
+    {"id": "nets", "name": "Rope nets", "box": [18.4, 9.4, 21.4, 16.4], "top": 2.3},
+]
+
+# ---------- the pirate ----------
+PIRATE = {
+    "id": "pirate", "name": "The pirate", "short": "The pirate", "colour": "#1f2c4d", "figure": "pirate-standing",
+    "who": "A stocky deckhand who believes he is a captain. Practical, good with ropes and salvage, and he wants a ship. This is his workshop: the Square Deal Construction Company's, really, but the boat in the middle is his alone.",
+    "brief": ["Pick a board from the rack, by species", "Plane it at the bench", "Turn a spindle on the lathe", "Fit a rib to the boat", "Walk the sample yard and choose the better bench",
+              "Sit under the arbor at dusk"],
+    "like": "Talks to the boat. Calls the oak \"good honest stuff\" and the walnut \"for the captain's cabin\". Never throws away a board: everything salvaged goes on the stack.",
+    "budget": 0, "radius": 0.36, "height": 1.7, "party": {"adults": 1, "child": 0}, "sturdy": True, "luggage": [], "storage": {"hang": 0, "fold": 0, "what": "his own workshop"},
+    "comfortTemp": [8, 26], "noise": 0.8, "sleepsLight": 0.4, "walk": {"enjoys": 0.6, "burden": 0.0, "stairs": 0.0}, "wantsSeclusion": 0.3,
+    "weights": {"sleep": 0, "light": 1, "quiet": 0.3, "privacy": 0.5, "luggage": 0, "arrival": 1, "ease": 1, "calm": 1, "comfort": 1, "purpose": 3, "character": 2},
+    "delights": [{"id": "the-boat", "say": "his boat, a little further on", "test": "kit-boat-on-stocks in the workshop"},
+                 {"id": "by-species", "say": "every board where it belongs", "test": "kit-lumber-rack in the workshop"}],
+    "schedule": [
+        {"do": "arrive", "label": "Opens the boat doors", "t0": 15, "t1": 15.5},
+        {"do": "rack", "label": "Picks a board by species", "t0": 15.5, "t1": 16.1},
+        {"do": "bench", "label": "Planes it at the bench", "t0": 16.1, "t1": 16.9},
+        {"do": "lathe", "label": "Turns a spindle", "t0": 16.9, "t1": 17.6},
+        {"do": "boat", "label": "Fits a rib to the boat", "t0": 17.6, "t1": 18.6},
+        {"do": "yard", "label": "Judges the benches in the yard", "t0": 18.6, "t1": 19.4},
+        {"do": "arbor", "label": "Sits under the arbor at dusk", "t0": 19.4, "t1": 20.5},
+    ],
+    "sprite": "pirate",
+    "day": {
+        "about": "His afternoon in the workshop and the yard. There is no sprite sheet of him yet: the page falls back to the stand-in sheet (Roosevelt's walk) until one is baked (just cottage-figure).",
+        "from": 15, "to": 20.5,
+        "stops": [
+            {"do": "arrive", "label": "Opens the boat doors", "t0": 15, "t1": 15.5, "at": {"x": DOOR_X, "y": 9.2}, "face": "N", "pose": "idle",
+             "moodlet": {"need": "character", "score": 0.9, "title": "Doors wide enough for a ship", "why": "a red boathouse, the doors thrown open, the boat inside"}},
+            {"do": "rack", "label": "Picks a board by species", "t0": 15.5, "t1": 16.1, "at": {"room": "workshop", "x": 1.6, "y": 1.1}, "face": "N", "pose": "reach",
+             "moodlet": {"need": "purpose", "score": 0.85, "title": "Good honest oak", "why": "the rack sorted pine, oak, walnut, salvage, and his navy-painted boards on top"}},
+            {"do": "bench", "label": "Planes it at the bench", "t0": 16.1, "t1": 16.9, "at": {"room": "workshop", "x": 5.6, "y": 1.3}, "face": "N", "pose": "reach",
+             "moodlet": {"need": "purpose", "score": 0.9, "title": "Shavings", "why": "the bench, the vise, the tools on the wall where he can reach them"}},
+            {"do": "lathe", "label": "Turns a spindle", "t0": 16.9, "t1": 17.6, "at": {"room": "workshop", "x": 8.0, "y": 1.2}, "face": "N", "pose": "reach",
+             "moodlet": {"need": "purpose", "score": 0.85, "title": "Round and round", "why": "a walnut spindle on the lathe, for the boat's rail"}},
+            {"do": "boat", "label": "Fits a rib to the boat", "t0": 17.6, "t1": 18.6, "at": {"room": "workshop", "x": 5.4, "y": 5.0}, "face": "N", "pose": "reach",
+             "moodlet": {"need": "character", "score": 1.0, "title": "She'll float", "why": "seven ribs up, two strakes on, the transom in his navy: a ship, someday"}},
+            {"do": "yard", "label": "Judges the benches in the yard", "t0": 18.6, "t1": 19.4, "at": {"x": 9.0, "y": 14.4}, "face": "N", "pose": "idle",
+             "moodlet": {"need": "purpose", "score": 0.8, "title": "The kit bench wins", "why": "five workbenches side by side: the one from boards is the one he would build"}},
+            {"do": "arbor", "label": "Sits under the arbor at dusk", "t0": 19.4, "t1": 20.5, "at": {"x": 7.6, "y": 12.0}, "face": "S", "pose": "idle",
+             "moodlet": {"need": "comfort", "score": 0.9, "title": "A lattice of his own", "why": "the arbor's slats against the sunset, the lamp coming on"}},
+        ],
+    },
+    "now": {"do": "boat", "room": "workshop", "x": 5.4, "y": 5.0, "rot": 0, "pose": "standing"},
+}
+
+level = {
+    "format": "forge-level/1", "id": "carpentry", "name": "The pirate's carpentry studio",
+    "lede": "A red boathouse workshop and its yard, and our lab for building wooden things cheaply and in one style. Every board, post and lattice is drawn from one wood library; the yard shows the same pieces built several ways, with their cards. Try the Look chips.",
+    "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The TRELLIS pieces still to be made are greyboxes in their own profiles.",
+    "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
+    "grid": 0.125, "catalogue": "../catalogue.json",
+    "site": {"w": W, "d": D, "season": "summer", "fireflies": True, "top": 3.3},
+    "time": {"hour": 16.5, "dusk": 0.3},
+    "motif": {"name": "oak, navy and oxblood", "about": "honest oak and salvage grey, with the pirate's navy and oxblood paint"},
+    "kinds": KINDS,
+    "joinery": {k: RECIPES[k] for k in sorted(USED)},
+    "floors": [{"index": 0, "z": 0, "name": "Ground"}],
+    "buildings": [{"id": "workshop", "name": "The workshop", "rooms": ["workshop"], "focus": [SHOP_AT[0] + SHOP_W / 2, SHOP_AT[1] + SHOP_D / 2],
+                   "roofs": [{"kind": "gable", "ridge": "EW", "over": [SHOP_AT[0], SHOP_AT[1], SHOP_AT[0] + SHOP_W, SHOP_AT[1] + SHOP_D], "eaves": 3.2, "rise": 1.7, "overhang": 0.35}],
+                   "chimneys": [{"x": SHOP_AT[0] + 10.6, "y": SHOP_AT[1] + 0.4, "w": 0.35, "d": 0.35, "from": 3.2, "top": 5.2, "smoke": True}]}],
+    "rooms": [SHOP],
+    "build": {"wall": {"thick": 0.125, "cut": 0.3}, "stairs": []},
+    "layout": {"items": SHOP_LAYOUT},
+    "landscape": {
+        "about": "The sample yard south of the workshop (rows from tall at the back to low at the front), the nets along the east, the salvage stack to the north-east.",
+        "terrain": {"cell": 2, "step": 0.25, "heights": [[0] * (W // 2) for _ in range(-(-D // 2))]},
+        "paths": PATHS, "patios": PATIOS, "fences": FENCES,
+        "zones": [{"id": "sample-yard", "kind": "outdoor-room", "x0": 1.2, "y0": 9.8, "x1": 17.0, "y1": 18.0, "about": "the same pieces built several ways, with their cards"},
+                  {"id": "salvage", "kind": "outdoor-room", "x0": 15.3, "y0": 2.0, "x1": 18.9, "y1": 7.6, "about": "salvage: crates, weathered boards, a barrel and rope"}],
+        "items": ITEMS,
+        "backdrop": {"about": "None yet: where the studio stands is proposed canon (carpentry/STUDIO.md).", "resort": []},
+    },
+    "lights": {"about": "Two pendants over the bench and the boat; the yard's lamps come from the catalogue.",
+               "fittings": [{"id": "shop-bench", "kind": "pendant", "floor": 0, "room": "workshop", "x": 5.0, "y": 1.6, "h": 2.8, "colour": "#ffd9a0", "range": 3.6, "on": "dusk"},
+                            {"id": "shop-boat", "kind": "pendant", "floor": 0, "room": "workshop", "x": 5.4, "y": 4.2, "h": 2.8, "colour": "#ffd9a0", "range": 3.6, "on": "dusk"}]},
+    "spots": SPOTS,
+    "labels": {"title": "The cards", "about": "The yard shows the same pieces built several ways. A kit piece is a joinery recipe: boards, turned and bent parts in the shared wood. "
+                                             "A TRELLIS piece is a mesh, once as TRELLIS made it and once with its wood re-mapped to a species. Results are measured by "
+                                             "`just efficiency carpentry` (evidence/efficiency/carpentry/).", "rows": LABEL_ROWS},
+    "occupants": [PIRATE],
+}
+
+with open(OUT, "w") as f:
+    json.dump(level, f, indent=1)
+    f.write("\n")
+print("LEVEL written", os.path.relpath(OUT, REPO), len(SHOP_LAYOUT), "in the workshop,", len(ITEMS), "in the yard,", len(KINDS), "kinds,", len(USED), "recipes,", len(RESULTS), "results")

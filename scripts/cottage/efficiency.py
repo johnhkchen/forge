@@ -1,7 +1,7 @@
 """Efficiency: how many pixels each piece's triangles and texels buy, at every zoom and view. Free.
 
     python3 scripts/cottage/efficiency.py <level> [--port 8074] [--views 0,1,2,3] [--zooms board,plan,...]
-                                         [--wood kind,kind,...] [--species oak] [--no-earned] [--out evidence/efficiency]
+                                         [--wood kind,kind,...] [--look grain] [--no-earned] [--out evidence/efficiency]
                                          [--recognise "CMD {png}"]
 
 The gallery must be running on the port. The level is opened at phone size; gallery/cottage-efficiency.js draws it at
@@ -20,12 +20,16 @@ each view, mid-afternoon, ground floor cut away, toons left out. Per piece kind,
                 other does not); the rest is paint and line inside both. px_per_tri_earned: earned pixels per triangle
   colours       distinct colours that survive (each 3% or more of the piece's pixels, after merging colours under dE 5)
   contrast      the luminance contrast (WCAG ratio, 1 to 21) between the lightest and darkest of the top 2 and the top 3 colours
-  coherence     for a set of wood kinds (--wood, or the level's kinds that name a `species`): how tightly their wood pixels
+  coherence     for a set of wood kinds (--wood, or the level's kinds marked `wood` or naming a `species`): how tightly their wood pixels
                 cluster in CIE Lab, measured on the colours they are made of (lit by a flat white light). spread: the mean
                 dE2000 of each kind's median colour from the set's median; ramp: the median dE2000 of every wood pixel to
                 the nearest colour of the target species ramp (cottage/wood.json)
 
-and per level and zoom: triangles and bytes per covered pixel and per earned pixel, beside a mid- to low-range phone's budget.
+and per level and zoom: triangles and bytes per covered pixel and per earned pixel, beside a mid- to low-range phone's budget,
+and sprite_mb: what every kind would hold as a lit sprite sheet (four views, this zoom only, as the toons are baked).
+
+--look textured|flat|grain sets the wood's look for the whole level first (gallery/cottage-wood.js; pieces that pin a look
+keep it) and writes to evidence/efficiency/<level>-<look>/.
 
 Out: evidence/efficiency/<level>/efficiency.json (everything), table.md (the numbers), and pictures: <zoom>-lit.png and
 <zoom>-heat.png (each piece coloured by its triangles per pixel: green under 0.25, yellow under 1, orange under 4, red 4
@@ -120,11 +124,12 @@ def merged(colours, within=5.0):
     return sorted(out, key=lambda o: -o[3])
 
 
-def wood_like(L):
-    """Pixels that could be wood (browns, tans, greys of weathered wood, paint is excluded): CIE Lab hue 20-100 degrees, or nearly grey."""
+def wood_like(L, greys=True):
+    """Pixels that could be wood (browns and tans; with `greys`, the greys of weathered wood; paint is excluded): CIE Lab
+    hue 15-105 degrees, or nearly grey."""
     l, a, b = L
     c, h = math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
-    return 8 <= l <= 92 and ((4 <= c <= 70 and 15 <= h <= 105) or c < 6)
+    return 8 <= l <= 92 and ((4 <= c <= 70 and 15 <= h <= 105) or (greys and c < 6))
 
 
 def median_lab(samples):
@@ -142,7 +147,7 @@ def median_lab(samples):
 
 
 # ---------- the page ----------
-def measure(level, port, views, zooms, earned):
+def measure(level, port, views, zooms, earned, look=None):
     page = Page("http://localhost:%s/" % port, gpu=True)
     try:
         page.size(*PHONE)
@@ -151,7 +156,7 @@ def measure(level, port, views, zooms, earned):
         presets = said.get("presets") or []
         if zooms:
             presets = [p for p in presets if p["id"] in zooms]
-        options = {"views": views, "presets": presets, "earned": earned}
+        options = {"views": views, "presets": presets, "earned": earned, "look": look}
         page.value("window.__efficiency = null; import('/cottage-efficiency.js').then((m) => m.measureLevel(document.querySelector('.cottage-page').cottage, %s))"
                    ".then((r) => { window.__efficiency = JSON.stringify(r); }, (e) => { window.__efficiency = JSON.stringify({ error: String(e.stack || e) }); }); 1" % json.dumps(options))
         got = json.loads(page.until("window.__efficiency", 3600))
@@ -164,7 +169,7 @@ def measure(level, port, views, zooms, earned):
 
 
 # ---------- the numbers ----------
-def analyse(raw, wood, species, ramps):
+def analyse(raw, wood, ramps):
     spans = raw["spans"]
     kinds = {}
     for k, s in enumerate(spans):
@@ -180,7 +185,7 @@ def analyse(raw, wood, species, ramps):
             geo_bytes = sum(spans[k]["geometry_bytes"] for k in members)
             texels = first["texels"]
             tile_bytes = (first["tile"][0] + 2) * (first["tile"][1] + 2) * 4 if texels else 0
-            px_views, seen_views, earned, earned_b, shape, lit, alb = [], [], [], [], [], {}, {}
+            px_views, seen_views, earned, earned_b, shape, lit, alb, sprite = [], [], [], [], [], {}, {}, 0
             for v in z["views"]:
                 pxs = [v["piece_px"][k] for k in members]
                 shown = [p for p in pxs if p > 0]
@@ -191,6 +196,7 @@ def analyse(raw, wood, species, ramps):
                     earned.append(e["earned"])
                     earned_b.append(e["earned_bands"])
                     shape.append(e["shape"])
+                    sprite += e["crop"][0] * e["crop"][1] * 4   # a lit sprite of it, this view, at this zoom (RGBA: facing and palette, as the toons')
                 for src, dst in ((v["lit"].get(kind), lit), (v["albedo"].get(kind), alb)):
                     for r, g, b, n in (src or {}).get("colours", []):
                         dst[(r, g, b)] = dst.get((r, g, b), 0) + n
@@ -213,6 +219,7 @@ def analyse(raw, wood, species, ramps):
                 "contrast_top3": round(contrast(pal[:3]), 2) if len(pal) >= 3 else (round(contrast(pal[:2]), 2) if len(pal) >= 2 else 1.0),
                 "top": ["#%02x%02x%02x" % tuple(p[:3]) for p in pal[:3]],
                 "albedo": alb,
+                "sprite_bytes": sprite * 4 // max(1, nviews),   # four views
                 "mesh": first["mesh"], "authored": first["authored"], "texels": texels, "geometry_bytes": geo_bytes, "tile_bytes": tile_bytes,
             }
         piece_tri = sum(spans[k]["triangles"] for k in range(len(spans)))
@@ -229,24 +236,31 @@ def analyse(raw, wood, species, ramps):
                 "bytes_per_px": round(all_bytes / piece_px, 1) if piece_px else None,
                 "bytes_per_earned_px": round(all_bytes / earned_px, 1) if earned_px else None,
                 "world_triangles": world_tri, "world_px": round(world_px),
+                "sprite_mb": round(sum(r["sprite_bytes"] for r in rows.values()) / 1e6, 2),   # every kind as a lit sprite, four views, this zoom only
                 "world_tri_per_px": round(world_tri / world_px, 3) if world_px else None,
                 "unhealthy_kinds": sorted([k for k, r in rows.items() if r["tri_px"] and r["tri_px"] > HEALTHY_TRI_PX]),
             },
         })
-    out = {"level": raw["level"], "name": raw["name"], "views": raw["views"], "seconds": raw.get("seconds"), "zooms": zooms,
+    out = {"look": raw.get("look"), "level": raw["level"], "name": raw["name"], "views": raw["views"], "seconds": raw.get("seconds"), "zooms": zooms,
            "budget": {"page": raw.get("reading"), "phone": PHONE_BUDGET}}
-    out["coherence"] = coherence(zooms, wood, species, ramps)
+    out["coherence"] = coherence(zooms, wood, ramps)
     for z in zooms:
         for r in z["kinds"].values():
             r.pop("albedo", None)
     return out
 
 
-def coherence(zooms, wood, species, ramps):
-    """How tightly the wood kinds' wood pixels cluster, at the closest zoom measured (the most pixels)."""
-    if not wood:
+def coherence(zooms, groups, ramps):
+    """How tightly each group of wood kinds (one species, or "all") clusters, at the closest zoom measured."""
+    if not groups:
         return None
     z = max(zooms, key=lambda z: z["ppm"])
+    got = {name: cohere(z, kinds, name, ramps) for name, kinds in groups.items()}
+    return {"zoom": z["id"], "groups": {k: v for k, v in got.items() if v}}
+
+
+def cohere(z, wood, species, ramps):
+    greys = species in ("weathered", "all")
     per = {}
     pooled = []
     kept_share = {}
@@ -258,7 +272,7 @@ def coherence(zooms, wood, species, ramps):
         for (rr, g, b), n in r["albedo"].items():
             total += n
             L = lab(rr, g, b)
-            if wood_like(L):
+            if species == "painted" or wood_like(L, greys):   # paint is all the piece is
                 samples.append((L, n))
         if not samples:
             continue
@@ -284,7 +298,7 @@ def coherence(zooms, wood, species, ramps):
                 break
         ramp_fit[name] = round(med, 1)
     return {
-        "zoom": z["id"], "kinds": list(per), "wood_share": kept_share,
+        "kinds": list(per), "wood_share": kept_share,
         "median": ["%.1f" % v for v in centre], "spread_mean_de": round(sum(spread.values()) / len(spread), 1), "spread_max_de": max(spread.values()),
         "pairwise_max_de": round(max(pairs), 1) if pairs else 0, "per_kind_de": spread,
         "pixel_sd_lab": [round(v, 1) for v in sd],
@@ -319,9 +333,9 @@ def table(out):
             lines.append("| %s%s | %d | %s | %s | %s | %s | %s | %s (%s) | %s | %s | %d | %s / %s | %s |" % (
                 kind, "" if r["mesh"] else " (%s)" % (r["authored"] or "authored"), r["count"], "{:,}".format(r["triangles"]), r["px"], r["tri_px"], r["texel_px"], r["bytes_px"],
                 pct(r["earned"]), pct(r["earned_shape"]), pct(r["earned_bands"]), r["px_per_tri_earned"], r["colours"], r["contrast_top2"], r["contrast_top3"], " ".join(r["top"])))
-    c = out.get("coherence")
-    if c:
-        lines += ["", "## Wood coherence (at %s)" % c["zoom"], "",
+    co = out.get("coherence")
+    for name, c in (co or {}).get("groups", {}).items():
+        lines += ["", "## Wood coherence: %s (at %s)" % (name, co["zoom"]), "",
                   "Kinds: %s." % ", ".join(c["kinds"]), "",
                   "- spread: each kind's median wood colour from the set's median, mean **dE2000 %s**, worst %s; worst pair %s" % (c["spread_mean_de"], c["spread_max_de"], c["pairwise_max_de"]),
                   "- every wood pixel's spread (L*, a*, b* standard deviation): %s" % ", ".join(map(str, c["pixel_sd_lab"])),
@@ -351,19 +365,37 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     level_doc = json.load(open(os.path.join(REPO, "cottage", "levels", level + ".json")))
     wood = opt("--wood", None)
-    wood = wood.split(",") if wood else ([k for k, v in (level_doc.get("kinds") or {}).items() if v.get("species")] or WOOD.get(level, []))
+    if wood:
+        groups = {"all": wood.split(",")}
+    else:
+        # the level's wood kinds, grouped by the species each is (its own, the one it is pinned to, or its recipe's)
+        groups, recipes = {}, level_doc.get("joinery") or {}
+        for k, v in (level_doc.get("kinds") or {}).items():
+            if not (v.get("wood") or v.get("species")):
+                continue
+            if v.get("mesh") and not os.path.exists(os.path.join(REPO, "cottage", "meshes", v["mesh"] + ".glb")):
+                continue   # a greybox until its mesh is made: its colour is a stand-in, not wood
+            sp = v.get("pin_species") or v.get("species") or (recipes.get(v["joinery"], {}).get("species") if isinstance(v.get("joinery"), str) else None) or "all"
+            groups.setdefault(sp.split(":")[0], []).append(k)
+        if groups:
+            groups["all"] = [k for ks in list(groups.values()) for k in ks]
+        else:
+            groups = {"all": WOOD.get(level, [])}
     wood_doc = json.load(open(os.path.join(REPO, "cottage", "wood.json"))) if os.path.exists(os.path.join(REPO, "cottage", "wood.json")) else {"species": {}}
-    ramps = {k: v["ramp"] for k, v in wood_doc.get("species", {}).items()}
-    species = opt("--species", None)
+    ramps = {k: v["ramp"] for k, v in wood_doc.get("species", {}).items() if not v.get("material")}
 
-    raw = measure(level, port, views, zooms, "--no-earned" not in args)
+    look = opt("--look", None)
+    if look:
+        out_dir = out_dir + "-" + look
+        os.makedirs(out_dir, exist_ok=True)
+    raw = measure(level, port, views, zooms, "--no-earned" not in args, look)
     for zid, pics in raw.pop("pictures", {}).items():
         save_png(os.path.join(out_dir, "%s-lit.png" % zid), pics["lit"])
         save_png(os.path.join(out_dir, "%s-heat.png" % zid), pics["heat"])
     sheet = raw.pop("sheet", None)
     if sheet:
         save_png(os.path.join(out_dir, "earned.png"), sheet)
-    out = analyse(raw, wood, species, ramps)
+    out = analyse(raw, groups, ramps)
     hook = opt("--recognise", None)
     if hook:   # later: a vision model names each crop; nothing here calls one by itself
         out["recognition"] = {"hook": hook, "answers": {}}
@@ -371,15 +403,15 @@ def main():
             out["recognition"]["answers"]["earned.png"] = subprocess.run(hook.format(png=os.path.join(out_dir, "earned.png")), shell=True, capture_output=True, text=True).stdout.strip()
     json.dump(out, open(os.path.join(out_dir, "efficiency.json"), "w"), indent=1)
     open(os.path.join(out_dir, "table.md"), "w").write(table(out))
-    print("EFFICIENCY %s in %ds" % (level, out["seconds"] or 0))
+    print("EFFICIENCY %s%s in %ds" % (level, " (look: %s)" % look if look else "", out["seconds"] or 0))
     for z in out["zooms"]:
         L = z["level"]
         print("  %-7s %3s px/m  pieces %7s tris over %8s px: %6s tri/px, %6s tri/earned px, %7s bytes/px; %d of %d kinds over %.2f" % (
             z["label"], z["ppm"], "{:,}".format(L["piece_triangles"]), "{:,}".format(L["piece_px"]), L["tri_per_px"], L["tri_per_earned_px"], L["bytes_per_px"],
             len(L["unhealthy_kinds"]), len(z["kinds"]), HEALTHY_TRI_PX))
-    if out.get("coherence"):
-        c = out["coherence"]
-        print("  wood coherence: spread dE %s (worst %s), pixel sd %s, best species %s" % (c["spread_mean_de"], c["spread_max_de"], c["pixel_sd_lab"], c["best_species"]))
+    for name, c in (out.get("coherence") or {}).get("groups", {}).items():
+        print("  wood coherence, %-9s %2d kinds: spread dE %4s (worst %4s), pixel sd %s, to its ramp %s, best fit %s" % (
+            name, len(c["kinds"]), c["spread_mean_de"], c["spread_max_de"], c["pixel_sd_lab"], c["target_de"], c["best_species"]))
     print("  -> %s" % os.path.relpath(out_dir, REPO))
 
 

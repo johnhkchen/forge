@@ -21,6 +21,7 @@ import { Geo, GROUP, SHADOW_UP, authoredPiece, buildWorld, lightsOf, loopAt, pie
 import { SIZES, Sim, Walker } from "./cottage-sprites.js";
 import { CameraRig, PEEL_NAMES, ICONS, layoutConsole, pixelScale, viewerChrome, wireCamera } from "./cottage-controls.js";
 import { DISPLAYS, Display, rememberDisplay, rememberedDisplay } from "./cottage-display.js";
+import { LOOKS, WoodGeo, joineryPiece, loadWood, remapToSpecies, woodMesh } from "./cottage-wood.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
 const TICK = 1 / 12;        // the idle loops move twelve times a second
@@ -301,11 +302,16 @@ class Cottage {
     // a colourway is the same mesh with its little picture's colours moved: one more tile on the sheet for each
     // mesh-and-colourway that is used, and nothing else
     const tiles = new Map();
+    // wood (gallery/cottage-wood.js): pieces built from a joinery recipe go into one batch of their own, and a mesh whose
+    // kind (or item) names a species has its own wood colours moved onto that species' ramp: one more tile each
+    this.woodLib = standing.some((p) => p.kind.joinery || p.kind.species || p.item.species) ? await loadWood() : null;
     for (const p of standing) {
-      if (!p.kind.mesh || !this.manifest.meshes[p.kind.mesh]) continue;
+      if (!p.kind.mesh || !this.manifest.meshes[p.kind.mesh] || p.kind.joinery) continue;
       p.way = wayOf(p.item, p.kind);
       p.tile = p.way ? `${p.kind.mesh}@${p.way}` : p.kind.mesh;
-      tiles.set(p.tile, { mesh: p.kind.mesh, way: p.way, families: p.kind.swaps });
+      const species = this.woodLib && (p.item.species || p.kind.species);
+      if (species && this.woodLib.index[species] !== undefined) p.tile += `#${species}`;
+      tiles.set(p.tile, { mesh: p.kind.mesh, way: p.way, families: p.kind.swaps, species: p.tile.includes("#") ? species : null });
     }
     const loader = new GLTFLoader();
     const loaded = {};
@@ -316,7 +322,8 @@ class Cottage {
       gltf.scene.traverse((o) => { if (o.isMesh) parts.push(o); });
       loaded[name] = { parts, image: parts[0]?.material.map?.image || null };
     }));
-    const recoloured = ({ mesh, way, families }) => {
+    const recoloured = ({ mesh, way, families, species }) => {
+      if (species) return remapToSpecies(recoloured({ mesh, way, families }), this.woodLib.rows[this.woodLib.index[species]]);
       const image = loaded[mesh].image;
       if (!image || !way) return image;
       const canvas = document.createElement("canvas"); canvas.width = image.width; canvas.height = image.height;
@@ -333,6 +340,7 @@ class Cottage {
     this.sheet = sheet;
 
     const still = new Geo({ uv: true }), moving = new Geo({ uv: true, anim: true }), shadows = [];
+    const woodGeo = this.woodLib ? new WoodGeo(this.woodLib) : null;
     this.counts = { meshes: 0, greybox: 0, authored: 0, kinds: {} };
     this.costs = {};
     this.spans = [];   // where each piece is in its batch (vertices and triangles), for gallery/cottage-efficiency.js
@@ -344,8 +352,16 @@ class Cottage {
       const c = Math.cos(place.turn), s = Math.sin(place.turn), k = place.scale;
       const to = (q) => [place.x + (q[0] * c + q[2] * s) * k, place.y + q[1] * k, place.z + (-q[0] * s + q[2] * c) * k];
       const first = g.count, firstIndex = g.i.length;
+      const joined = !!(kind.joinery && woodGeo), woodFirst = woodGeo?.count, woodFirstIndex = woodGeo?.i.length;
       let fit = null;
-      if (source) {
+      if (joined) {
+        // a recipe by name is the level's own (`joinery`: the shared recipes it uses, cottage/joinery.json), or written into the kind
+        const recipe = typeof kind.joinery === "string" ? this.level.joinery?.[kind.joinery] : kind.joinery;
+        if (!recipe) throw new Error(`no joinery recipe ${kind.joinery} for ${piece.id}`);
+        joineryPiece(woodGeo, recipe, { to, data: [place.group, 0, 0, 0], key: `${piece.id}#${n}`, look: piece.item.look || kind.look, species: piece.item.species || kind.pin_species });
+        this.counts.authored++;
+        fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
+      } else if (source) {
         // fit the mesh to the kind's footprint and height, standing on the floor, front to the south at turn 0
         const box = new THREE.Box3();
         for (const part of source.parts) box.union(new THREE.Box3().setFromBufferAttribute(part.geometry.attributes.position).applyMatrix4(part.matrixWorld));
@@ -395,7 +411,7 @@ class Cottage {
         fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
       }
       this.counts.kinds[piece.id] = (this.counts.kinds[piece.id] || 0) + 1;
-      this.spans.push({ id: piece.id, n, batch: moves ? "moving" : "still", v0: first, v1: g.count, i0: firstIndex, i1: g.i.length, group: place.group,
+      this.spans.push({ id: piece.id, n, group: place.group, ...(joined ? { batch: "wood", v0: woodFirst, v1: woodGeo.count, i0: woodFirstIndex, i1: woodGeo.i.length } : { batch: moves ? "moving" : "still", v0: first, v1: g.count, i0: firstIndex, i1: g.i.length }),
         mesh: source ? kind.mesh : null, tile: source && sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], authored: kind.authored || (source ? null : "greybox") });
       if (source) {
         const cost = this.costs[piece.id] || (this.costs[piece.id] = { count: 0, vertices: g.count - first, triangles: 0, tile: sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], fit, moves });
@@ -430,6 +446,12 @@ class Cottage {
     });
     this.still = this.mesh(still, { USE_SHEET: "", BOTH_SIDES: "" });
     this.moving = this.mesh(moving, { USE_SHEET: "", USE_LOOPS: "", BOTH_SIDES: "" });
+    if (woodGeo?.count) {
+      this.wood = woodMesh(this.woodLib, woodGeo, { uniforms: this.uniforms, lightGlsl: LIGHT_GLSL, groupCount: GROUP.count, glowCount: LIGHTS + 2 });
+      const ppm = this.wood.material.uniforms.uPpm;
+      this.wood.onBeforeRender = () => { ppm.value = this.ppm || 16; };
+      this.scene.add(this.wood);
+    }
     this.addShadows(shadows);
     this.addDots();
     this.ready = true;
@@ -792,11 +814,12 @@ class Cottage {
   // What the graphics card is holding for this page, in MB, counted from what was handed to it.
   memory() {
     const [w, h] = this.size;
-    const geometry = [this.world, this.still, this.moving, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
+    const geometry = [this.world, this.still, this.moving, this.wood, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
+    const woodPicture = this.wood?.userData.atlasBytes || 0;   // the textured look's grain tiles
     const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared)
     const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0)         // and the picture drawn aside, when everything has a line
       + this.display.bytes(w * this.zoom, h * this.zoom);                               // and a display's targets and its bigger canvas, when there is one
-    return { geometry: geometry / 1e6, sheet: this.sheet.bytes / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + sprites + picture) / 1e6 };
+    return { geometry: geometry / 1e6, sheet: (this.sheet.bytes + woodPicture) / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + woodPicture + sprites + picture) / 1e6 };
   }
 
   // Meshes or cards? What the pieces that have a mesh cost as they are drawn now, and what the same pieces would
@@ -834,7 +857,8 @@ class Cottage {
       sim: !!this.state.sim, says: this.says || [],
       camera: { view: this.state.view, zoom: this.state.zoom, ppm: this.ppm, pan: this.state.pan, focus: this.state.focus, angle: this.cam.angle ?? this.state.view, moving: !!this.cam.moving },
       sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), by_size_mb: x.walker.meta.by_size_mb || null, memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
-      batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles },
+      batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles, ...(this.wood ? { wood: this.wood.userData.triangles } : {}) },
+      ...(this.wood ? { wood_look: this.wood.userData.look() } : {}),
     };
   }
 
@@ -863,6 +887,7 @@ class Cottage {
     for (const entry of this.walkers || []) { entry.lit.dispose(); entry.flat?.dispose(); }
     this.aside?.dispose(); this.liner?.quad.material.dispose(); this.display.dispose();
     this.sheet?.texture.dispose();
+    this.wood?.userData.dispose();
     this.renderer.dispose();
   }
 }
@@ -952,6 +977,10 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
   ui.section("view", "View", viewName, reset);
   ui.section("cutaway", "Cutaway", ...peelChips);
   ui.section("look", "Look at", focusRow);
+  // a level with joinery (gallery/cottage-wood.js) offers its wood looks
+  const woodRow = h("span", { class: "cottage-chips" });
+  const woodSection = ui.section("woodlook", "Look", woodRow);
+  woodSection.hidden = true;
   const seasonSection = ui.section("season", "Season", seasonRow);
   seasonSection.hidden = true;
   const santaSection = made ? null : ui.section("figure", "Santa", ...figureChips);
@@ -1052,6 +1081,10 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
       );
       await cottage.load();
+      if (cottage.wood) {
+        woodRow.append(...pick(LOOKS, cottage.wood.userData.look(), (look) => { cottage.wood.userData.setLook(look); cottage.invalidate(); }));
+        woodSection.hidden = false;
+      }
       // whoever walks their day can be followed, and is, to begin with
       cottage.walkers.forEach(({ who }) => {
         const i = focusChips.length;
