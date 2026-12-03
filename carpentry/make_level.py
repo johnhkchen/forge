@@ -109,7 +109,7 @@ for item in SHOP_LAYOUT:
     item.update({"room": "workshop", "floor": 0})
 
 # ---------- the sample yard: rows from tall at the back to low at the front ----------
-BACK, MID, FRONT, SAMPLES = 10.9, 13.3, 15.3, 17.0
+BACK, MID, FRONT, SAMPLES = 11.4, 13.7, 15.7, 17.5   # (the walk to the doors runs along y 9.7, in front of the arbors)
 ROWS = [
     ("arbors", "Lattice three ways: arbors and a trellis panel", BACK, [
         ("rose-arch", "trellis-rose-arch-weathered", "TRELLIS's rose arch, its wood re-mapped to weathered (the catalogue mesh)", "the TRELLIS way: one mesh of about 1,100 triangles",
@@ -186,14 +186,14 @@ ITEMS += [
     {"kind": "kit-plank-weathered", "x": 16.4, "y": 4.6, "rot": 0}, {"kind": "kit-plank-weathered", "x": 16.5, "y": 4.9, "rot": 0},
     {"kind": "kit-rope-coil", "x": 18.3, "y": 4.4, "rot": 0}, {"kind": "kit-rope-coil", "x": NETS_X - 0.9, "y": 16.0, "rot": 0},
     {"kind": "kit-capstan", "x": 16.0, "y": 6.6, "rot": 0},
-    {"kind": "kit-bench", "x": 15.4, "y": 9.2, "rot": 0},
+    {"kind": "kit-bench", "x": 14.4, "y": 7.7, "rot": 0},
     {"kind": "woodpile-summer", "x": 14.9, "y": 2.4, "rot": 0},
-    {"kind": "lantern-post", "x": 7.2, "y": 9.6, "rot": 0}, {"kind": "lantern-post", "x": 15.0, "y": 12.0, "rot": 0},
+    {"kind": "lantern-post", "x": 16.4, "y": 11.2, "rot": 0}, {"kind": "lantern-post", "x": 10.4, "y": 8.95, "rot": 0},
     {"kind": "tree-birch", "x": 20.6, "y": 2.0, "rot": 0}, {"kind": "tree-fir", "x": 0.9, "y": 1.2, "rot": 0},
-    {"kind": "shrub-round", "x": 1.0, "y": 9.8, "rot": 0}, {"kind": "fern-clump", "x": 14.0, "y": 8.9, "rot": 0},
-    {"kind": "log-bench", "x": 17.0, "y": 17.4, "rot": 0},
-    {"kind": "trellis-log-bench-oak", "x": 13.0, "y": 17.4, "rot": 0},
-    {"kind": "kit-bench", "x": 15.0, "y": 17.4, "rot": 0},
+    {"kind": "shrub-round", "x": 1.0, "y": 9.8, "rot": 0}, {"kind": "fern-clump", "x": 13.9, "y": 6.6, "rot": 0},
+    {"kind": "log-bench", "x": 14.6, "y": 17.6, "rot": 0},
+    {"kind": "trellis-log-bench-oak", "x": 10.6, "y": 17.6, "rot": 0},
+    {"kind": "kit-bench", "x": 12.6, "y": 17.6, "rot": 0},
 ]
 LABEL_ROWS.append({"title": "In the workshop", "cards": [
     {"n": n + 3, "title": "Ship's wheel on its stand, TRELLIS (to be made)", "variable": "thin spokes, on purpose: the one thin piece of the set",
@@ -207,7 +207,7 @@ LABEL_ROWS.append({"title": "Benches by the gate", "cards": [
     {"n": n + 1, "title": "Bench, kit", "variable": "two boards, two ends, a stretcher: 60 triangles", "hypothesis": "The bench, for an eighth of the triangles", "result": RESULTS.get("bench-kit")},
     {"n": n + 2, "title": "Log bench, TRELLIS as made (the catalogue's)", "variable": "TRELLIS's own colours", "hypothesis": "Its own brown, beside the shared oak", "result": RESULTS.get("bench-trellis")}]})
 
-GATE_X = 7.2
+GATE_X = 17.4   # the gate and the walk run east of the sample rows, then along the front of the workshop
 DOOR_X = SHOP_AT[0] + 4.4 + 1.2
 PATHS = [{"id": "to-the-doors", "surface": "gravel", "width": 1.6, "pts": [[GATE_X, 18.4], [GATE_X, 9.7], [DOOR_X, 9.7], [DOOR_X, SHOP_AT[1] + SHOP_D + 0.15]]}]
 PATIOS = [{"id": "slipway", "surface": "flag", "up": 0.04, "x0": DOOR_X - 1.6, "y0": SHOP_AT[1] + SHOP_D + 0.2, "x1": DOOR_X + 1.6, "y1": 9.3},
@@ -217,9 +217,9 @@ FENCES = [{"id": "front-picket", "kind": "picket", "h": 0.9, "pts": [[0.5, 18.6]
 SPOTS = [
     {"id": "bench-and-rack", "name": "The bench and the rack", "box": [SHOP_AT[0], SHOP_AT[1], SHOP_AT[0] + 7, SHOP_AT[1] + 2.4], "top": 2.2},
     {"id": "boat", "name": "The boat on stocks", "box": [SHOP_AT[0] + 2.4, SHOP_AT[1] + 2.0, SHOP_AT[0] + 8.4, SHOP_AT[1] + 5.2], "top": 1.6},
-    {"id": "arbors", "name": "Lattice three ways", "box": [1.2, 9.8, 14.0, 12.0], "top": 3.1},
-    {"id": "workbenches", "name": "One workbench, five ways", "box": [1.2, 12.4, 13.0, 14.2], "top": 1.1},
-    {"id": "turned", "name": "Turned, bent and carved", "box": [1.2, 14.5, 16.0, 17.6], "top": 1.1},
+    {"id": "arbors", "name": "Lattice three ways", "box": [1.2, 10.3, 15.2, 12.5], "top": 3.1},
+    {"id": "workbenches", "name": "One workbench, five ways", "box": [1.2, 12.8, 13.0, 14.6], "top": 1.1},
+    {"id": "turned", "name": "Turned, bent and carved", "box": [1.2, 14.9, 16.4, 18.2], "top": 1.1},
     {"id": "nets", "name": "Rope nets", "box": [18.4, 9.4, 21.4, 16.4], "top": 2.3},
 ]
 
@@ -228,7 +228,7 @@ PIRATE = {
     "id": "pirate", "name": "The pirate", "short": "The pirate", "colour": "#1f2c4d", "figure": "pirate-standing",
     "who": "A stocky deckhand who believes he is a captain. Practical, good with ropes and salvage, and he wants a ship. This is his workshop: the Square Deal Construction Company's, really, but the boat in the middle is his alone.",
     "brief": ["Pick a board from the rack, by species", "Plane it at the bench", "Turn a spindle on the lathe", "Fit a rib to the boat", "Walk the sample yard and choose the better bench",
-              "Sit under the arbor at dusk"],
+              "Look over the arbors at dusk"],
     "like": "Talks to the boat. Calls the oak \"good honest stuff\" and the walnut \"for the captain's cabin\". Never throws away a board: everything salvaged goes on the stack.",
     "budget": 0, "radius": 0.36, "height": 1.7, "party": {"adults": 1, "child": 0}, "sturdy": True, "luggage": [], "storage": {"hang": 0, "fold": 0, "what": "his own workshop"},
     "comfortTemp": [8, 26], "noise": 0.8, "sleepsLight": 0.4, "walk": {"enjoys": 0.6, "burden": 0.0, "stairs": 0.0}, "wantsSeclusion": 0.3,
@@ -242,14 +242,14 @@ PIRATE = {
         {"do": "lathe", "label": "Turns a spindle", "t0": 16.9, "t1": 17.6},
         {"do": "boat", "label": "Fits a rib to the boat", "t0": 17.6, "t1": 18.6},
         {"do": "yard", "label": "Judges the benches in the yard", "t0": 18.6, "t1": 19.4},
-        {"do": "arbor", "label": "Sits under the arbor at dusk", "t0": 19.4, "t1": 20.5},
+        {"do": "arbor", "label": "Looks over the arbors at dusk", "t0": 19.4, "t1": 20.5},
     ],
     "sprite": "pirate",
     "day": {
         "about": "His afternoon in the workshop and the yard. There is no sprite sheet of him yet: the page falls back to the stand-in sheet (Roosevelt's walk) until one is baked (just cottage-figure).",
         "from": 15, "to": 20.5,
         "stops": [
-            {"do": "arrive", "label": "Opens the boat doors", "t0": 15, "t1": 15.5, "at": {"x": DOOR_X, "y": 9.2}, "face": "N", "pose": "idle",
+            {"do": "arrive", "label": "Opens the boat doors", "t0": 15, "t1": 15.5, "at": {"room": "workshop", "x": 5.6, "y": 5.9}, "face": "N", "pose": "idle",
              "moodlet": {"need": "character", "score": 0.9, "title": "Doors wide enough for a ship", "why": "a red boathouse, the doors thrown open, the boat inside"}},
             {"do": "rack", "label": "Picks a board by species", "t0": 15.5, "t1": 16.1, "at": {"room": "workshop", "x": 1.6, "y": 1.1}, "face": "N", "pose": "reach",
              "moodlet": {"need": "purpose", "score": 0.85, "title": "Good honest oak", "why": "the rack sorted pine, oak, walnut, salvage, and his navy-painted boards on top"}},
@@ -261,7 +261,7 @@ PIRATE = {
              "moodlet": {"need": "character", "score": 1.0, "title": "She'll float", "why": "seven ribs up, two strakes on, the transom in his navy: a ship, someday"}},
             {"do": "yard", "label": "Judges the benches in the yard", "t0": 18.6, "t1": 19.4, "at": {"x": 9.0, "y": 14.4}, "face": "N", "pose": "idle",
              "moodlet": {"need": "purpose", "score": 0.8, "title": "The kit bench wins", "why": "five workbenches side by side: the one from boards is the one he would build"}},
-            {"do": "arbor", "label": "Sits under the arbor at dusk", "t0": 19.4, "t1": 20.5, "at": {"x": 7.6, "y": 12.0}, "face": "S", "pose": "idle",
+            {"do": "arbor", "label": "Looks over the arbors at dusk", "t0": 19.4, "t1": 20.5, "at": {"x": 8.3, "y": 12.6}, "face": "N", "pose": "idle",
              "moodlet": {"need": "comfort", "score": 0.9, "title": "A lattice of his own", "why": "the arbor's slats against the sunset, the lamp coming on"}},
         ],
     },

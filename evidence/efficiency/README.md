@@ -44,18 +44,19 @@ crop. Nothing calls a paid API by itself.
 
 ## The baselines (2026-12-03)
 
-| | Pottery | Santa's cottage |
-|---|---|---|
-| Page budget, phone | 98,142 triangles, 13.5 MB, 7 draws | 79,548 triangles, 13.9 MB, 7 draws |
-| Pieces | 68 kinds, 82,043 triangles | 43 kinds, 65,106 triangles |
-| **Board** (12 and 8 px/m): tri/px; tri per earned px | **8.0; 13.4** | **11.3; 14.0** |
-| **Plan** (16): tri/px; tri per earned px; bytes/px | **4.5; 7.7; 367** | **2.8; 3.5; 215** |
-| Room (24): tri/px | 2.0 | 1.26 |
-| Close (32 and 48): tri/px | 1.12 | 0.31 |
-| Detail (64): tri/px | 0.28 | 0.18 |
-| Macro (96): tri/px | 0.125 | 0.08 |
-| Kinds over 0.25 tri/px at Plan | 63 of 68 | 36 of 43 |
-| Wood coherence: spread dE2000 mean (worst) | 4.4 (7.5), 3 kinds | **11.5 (43.1)**, 14 kinds |
+| | Pottery | Santa's cottage | The carpentry studio (kit wood) |
+|---|---|---|---|
+| Page budget, phone | 98,142 triangles, 13.5 MB, 7 draws | 79,548 triangles, 13.9 MB, 7 draws | 21,137 triangles, 7.5 MB, 8 draws |
+| Pieces | 68 kinds, 82,043 triangles | 43 kinds, 65,106 triangles | 52 kinds, 16,276 triangles |
+| **Board** (12, 8 and 12 px/m): tri/px; tri per earned px | **8.0; 13.4** | **11.3; 14.0** | **2.0; 3.1** |
+| **Plan** (16): tri/px; tri per earned px; bytes/px | **4.5; 7.7; 367** | **2.8; 3.5; 215** | **1.13; 1.75; 111** |
+| Room (24): tri/px | 2.0 | 1.26 | 0.51 |
+| Close (32, 48 and 32): tri/px | 1.12 | 0.31 | 0.29 |
+| Detail (64): tri/px | 0.28 | 0.18 | 0.075 |
+| Macro (96): tri/px | 0.125 | 0.08 | 0.032 |
+| Kinds over 0.25 tri/px at Plan | 63 of 68 | 36 of 43 | 42 of 52 |
+| Wood: a wood pixel to its (nearest) species ramp, median dE2000 | 10.0 | **11.2** | **1.3 to 2.8** per species |
+| Wood: each kind's median colour from the set's, mean (worst) | 4.4 (7.5), 3 kinds | **11.5 (43.1)**, 14 kinds | 3.8 to 11.4 within a species (single planks are one ramp step off by design) |
 
 What it says:
 
@@ -65,5 +66,8 @@ What it says:
   pixels are earned, but at about a thousand triangles for some 20 to 50 pixels. The plinth, a box itself, earns 3% (the
   control).
 - **The world is cheap.** The authored batch draws about 0.06 to 0.15 triangles a pixel at Plan. Boxes are efficient.
+- **The carpentry studio** (`carpentry/STUDIO.md`, `evidence/efficiency/carpentry/comparisons.md`) is the same
+  measurement with the wood built from joinery recipes in one shared material: 4 times fewer triangles a pixel at
+  Plan than the pottery, with every wood pixel within about dE 2 of its species ramp.
 - **Santa's wood is incoherent.** Its 14 wooden pieces scatter dE 11.5 on average about their common wood colour, and
   the woodpile and parcel cupboard are 40 or more away. Each TRELLIS piece brought its own brown.

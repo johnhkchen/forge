@@ -29,6 +29,13 @@
   }
  },
  "pieces": {
+  "carp-figurehead": {"tris": 900, "why": "the carpentry studio: budgets from evidence/efficiency (about 1 triangle a pixel at Room zoom, not 1,200 for every piece); a figure keeps a figure's face triangles"},
+  "carp-cabriole-leg": {"tris": 200, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the carpentry studio: one leg used four times under a kit top, about 40 pixels each at Room zoom; its colour is re-mapped to walnut, so a small picture is enough"},
+  "carp-chair-carved": {"tris": 600, "voxels": 48, "why": "the carpentry studio: a pierced splat; the coarse skin first (rule 5), at a chair's pixels"},
+  "carp-capstan": {"tris": 400, "why": "the carpentry studio: the lathe recipe is 200 triangles for about 400 pixels at Room; TRELLIS gets twice that, to see what it adds"},
+  "carp-ships-wheel": {"tris": 900, "shape": "lumps", "why": "the carpentry studio: thin spokes on purpose; lumps keeps thin parts (rule 4)"},
+  "carp-arbor-scroll": {"tris": 900, "why": "the carpentry studio: against the kit arbor (272 to 652 triangles)"},
+  "carp-barrel": {"tris": 400, "why": "the carpentry studio: the control for the lathe barrel (176 triangles)"},
   "pot-mug-thin": {"shape": "lumps", "why": "the pottery, round two: rule 6, the lumps half of the pair"},
   "pot-mug-thin-quads": {"shape": "quad", "why": "the pottery, round two: rule 6, the quads half of the pair (cottage/raw/pot-mug-thin-quads is a copy of pot-mug-thin's raw mesh: no job of its own)"},
   "pot-teapot": {"shape": "lumps", "why": "the pottery, round two: rule 6 on a spout and a handle"},

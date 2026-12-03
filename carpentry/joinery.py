@@ -53,8 +53,9 @@ def planks(x0, x1, y, z0, z1, n, thick, along="x", **kw):
     return out
 
 
-SPINDLE = [[0.035, 0], [0.04, 0.06], [0.028, 0.12], [0.045, 0.3], [0.03, 0.55], [0.042, 0.7], [0.028, 0.85], [0.04, 0.94], [0.035, 1]]
-TURNED_LEG = [[0.03, 0], [0.032, 0.1], [0.045, 0.25], [0.03, 0.45], [0.038, 0.7], [0.05, 0.78], [0.05, 1]]
+# Small turned parts are faceted lightly (6 sides, 5 or 6 rings): the efficiency run showed 8 sides and 9 rings cost 10 triangles a pixel at Plan
+SPINDLE = [[0.035, 0], [0.045, 0.3], [0.028, 0.5], [0.042, 0.72], [0.03, 0.9], [0.035, 1]]
+TURNED_LEG = [[0.03, 0], [0.045, 0.25], [0.03, 0.5], [0.05, 0.78], [0.05, 1]]
 BARREL = [[0.24, 0], [0.275, 0.18], [0.295, 0.5], [0.275, 0.82], [0.24, 1]]
 
 R = {}
@@ -114,7 +115,7 @@ R["lathe"] = {"name": "Treadle lathe", "species": "oak", "w": 1.7, "d": 0.5, "h"
     legs(1.5, 0.4, 0.82, 0.08)
     + [B([0, 0.86, sz * 0.07], [1.6, 0.1, 0.07]) for sz in (-1, 1)]
     + [B([-0.6, 1.0, 0], [0.22, 0.24, 0.24], species="iron"), B([0.55, 0.97, 0], [0.14, 0.18, 0.18], species="iron"), B([0.05, 0.95, 0.12], [0.06, 0.16, 0.06], species="iron")]
-    + [T([-0.03, 1.02, 0], 0.98, SPINDLE, axis="x", species="walnut", sides=8)]
+    + [T([-0.03, 1.02, 0], 0.98, SPINDLE, axis="x", species="walnut", sides=6, caps=False)]
     + [B([0, 0.08, 0.1], [0.9, 0.04, 0.22], species="pine")]}   # the treadle
 
 R["boat-on-stocks"] = {"name": "Half-built boat on stocks", "species": "oak", "w": 4.6, "d": 1.8, "h": 1.5, "parts":
@@ -145,11 +146,11 @@ R["capstan"] = {"name": "Capstan (turned)", "species": "oak", "w": 1.6, "d": 1.6
     + [B([0, 0.92, 0], [1.5, 0.05, 0.05], r=[0, a, 0], species="walnut") for a in (0, 45, 90, 135)]
     + [T([0, 0.03, 0], 0.06, [[0.36, 0], [0.36, 1]], sides=10, species="iron")]}
 
-R["spindle"] = {"name": "Turned spindle", "species": "walnut", "w": 0.12, "d": 0.12, "h": 0.9, "parts": [T([0, 0.45, 0], 0.9, SPINDLE)]}
+R["spindle"] = {"name": "Turned spindle", "species": "walnut", "w": 0.12, "d": 0.12, "h": 0.9, "parts": [T([0, 0.45, 0], 0.9, SPINDLE, sides=6)]}
 
 R["turned-table"] = {"name": "Table on turned legs", "species": "walnut", "w": 1.2, "d": 0.7, "h": 0.75, "parts":
     planks(-0.6, 0.6, 0.73, -0.35, 0.35, 3, 0.04)
-    + [T([sx * 0.5, 0.355, sz * 0.27], 0.71, TURNED_LEG, sides=8) for sx in (-1, 1) for sz in (-1, 1)]
+    + [T([sx * 0.5, 0.355, sz * 0.27], 0.71, TURNED_LEG, sides=6, caps=False) for sx in (-1, 1) for sz in (-1, 1)]
     + [B([0, 0.66, sz * 0.27], [0.94, 0.08, 0.025]) for sz in (-1, 1)]}
 
 R["table-top-only"] = {"name": "Table top and aprons (for TRELLIS legs)", "species": "walnut", "w": 1.2, "d": 0.7, "h": 0.75, "parts":

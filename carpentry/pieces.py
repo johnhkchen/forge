@@ -157,7 +157,7 @@ def sheet():
           const x = c.getContext('2d'); x.fillStyle = '#f4f1ea'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#222'; x.font = '15px sans-serif';
           for (let i = 0; i < cells.length; i++) { const im = new Image(); im.src = cells[i][1]; await im.decode(); const cx = (i % cols) * S, cy = Math.floor(i / cols) * (S + 30);
             x.drawImage(im, cx + 6, cy + 6, S - 12, S - 12); x.fillText((i + 1) + '. ' + cells[i][0].slice(0, 36), cx + 8, cy + S + 18); }
-          return c.toDataURL('image/jpeg', 0.85); })(%s)""" % json.dumps(cells)
+          return c.toDataURL("image/jpeg", 0.85); })(CELLS)""".replace("CELLS", json.dumps(cells))
         url = page.value(js, wait=True)
         with open(os.path.join(HERE, "sheet.jpg"), "wb") as f:
             f.write(base64.b64decode(url.split(",", 1)[1]))
