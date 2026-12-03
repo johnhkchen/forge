@@ -776,6 +776,10 @@ campground port="8070":
     node scripts/cottage/test_level.mjs campground
     python3 campground/shots.py --port {{port}}
 
+# Free: what each piece's triangles and texels buy on screen, at every zoom preset and view: pixels, triangles and bytes per pixel, the pixels a 12-triangle box would get wrong, colours and contrast, wood coherence (scripts/cottage/efficiency.py; the gallery must be running on that port). Out: evidence/efficiency/<level>/
+efficiency level port="8074" *flags:
+    python3 scripts/cottage/efficiency.py {{level}} --port {{port}} {{flags}}
+
 # Free: the variants sidebar (gallery/variants.js) in a headless Chrome at desktop and phone width: the cottage's levels, seasons and compares, a run, a set, the world, the look lab, rooms, catalogue, casting and tag; open, fold, pick, step with [ and ] (the gallery must be running on that port). Pictures into evidence/variants/.
 variants-check port="8072":
     python3 scripts/variants/test_variants.py --port {{port}} --gpu --shots evidence/variants

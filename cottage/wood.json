@@ -1,0 +1,16 @@
+{
+  "about": "The shared wood library: every wooden thing in the world is drawn from these, so planks, posts and turned parts agree on colour and grain wherever they stand. A ramp runs darkest (end grain, the grain lines) to lightest (a sawn face in the sun); a plank's own tone is picked from the middle of it, seeded by the plank. Read by gallery/cottage-wood.js (the page) and scripts/cottage/efficiency.py (the coherence score). Colours are as seen (sRGB).",
+  "species": {
+    "pine": { "name": "Pine", "ramp": ["#6b4526", "#97683b", "#bd8c55", "#d7ad76", "#ead0a0"], "grain": { "spacing": 0.045, "wave": 0.6, "knots": 0.35, "strength": 0.55 }, "about": "pale and yellow: new work, shelves, the lumber rack's cheap end" },
+    "oak": { "name": "Oak", "ramp": ["#55381f", "#7b5331", "#9f7346", "#be925f", "#d6b07f"], "grain": { "spacing": 0.03, "wave": 0.25, "knots": 0.08, "strength": 0.45 }, "about": "the workbench, posts and beams: strong, golden brown" },
+    "walnut": { "name": "Walnut", "ramp": ["#2c1b12", "#46291b", "#62402c", "#825a40", "#a0775a"], "grain": { "spacing": 0.035, "wave": 0.45, "knots": 0.05, "strength": 0.5 }, "about": "dark and fine: turned work, the ship model, anything good" },
+    "weathered": { "name": "Ship-weathered", "ramp": ["#43413d", "#64615b", "#87827a", "#a7a197", "#c3bdb0"], "grain": { "spacing": 0.05, "wave": 0.3, "knots": 0.2, "strength": 0.7 }, "about": "salvage: silver-grey, open grain, from old hulls and crates" },
+    "painted": { "name": "Painted (the pirate's colours)", "ramp": ["#141d33", "#1f2c4d", "#2e416b", "#40598c", "#5c78a8"], "grain": { "spacing": 0.06, "wave": 0.2, "knots": 0, "strength": 0.18 }, "paints": { "navy": ["#141d33", "#1f2c4d", "#2e416b", "#40598c", "#5c78a8"], "oxblood": ["#3d1210", "#5c1c17", "#7f2a21", "#a03b2f", "#bd5a4b"], "cream": ["#8f8466", "#b3a684", "#d4c8a4", "#e8dfc1", "#f6f0dc"] }, "about": "his colours: a navy hull, an oxblood stripe and cream trim. Paint hides most of the grain" }
+  },
+  "looks": {
+    "textured": "today's way: banded light and the line, the grain held in a small picture (texels on the graphics card)",
+    "flat": "flat colour blocks: one tone per plank from the species ramp, no picture, no grain",
+    "grain": "the pixel grain shader: grain drawn along each plank's long axis, one game pixel wide, seeded per plank; it fades to the flat tone where a line would be under three pixels apart",
+    "sprites": "baked to lit sprite sheets, as the toons are (counted, not drawn: see the efficiency notes)"
+  }
+}

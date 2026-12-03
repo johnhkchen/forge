@@ -335,6 +335,7 @@ class Cottage {
     const still = new Geo({ uv: true }), moving = new Geo({ uv: true, anim: true }), shadows = [];
     this.counts = { meshes: 0, greybox: 0, authored: 0, kinds: {} };
     this.costs = {};
+    this.spans = [];   // where each piece is in its batch (vertices and triangles), for gallery/cottage-efficiency.js
     standing.forEach((piece, n) => {
       const { kind, place } = piece, source = loaded[kind.mesh];
       const light = this.lighting.lights.find((l) => l.item === place.index);
@@ -342,7 +343,7 @@ class Cottage {
       const g = moves ? moving : still;
       const c = Math.cos(place.turn), s = Math.sin(place.turn), k = place.scale;
       const to = (q) => [place.x + (q[0] * c + q[2] * s) * k, place.y + q[1] * k, place.z + (-q[0] * s + q[2] * c) * k];
-      const first = g.count;
+      const first = g.count, firstIndex = g.i.length;
       let fit = null;
       if (source) {
         // fit the mesh to the kind's footprint and height, standing on the floor, front to the south at turn 0
@@ -394,6 +395,8 @@ class Cottage {
         fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
       }
       this.counts.kinds[piece.id] = (this.counts.kinds[piece.id] || 0) + 1;
+      this.spans.push({ id: piece.id, n, batch: moves ? "moving" : "still", v0: first, v1: g.count, i0: firstIndex, i1: g.i.length, group: place.group,
+        mesh: source ? kind.mesh : null, tile: source && sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], authored: kind.authored || (source ? null : "greybox") });
       if (source) {
         const cost = this.costs[piece.id] || (this.costs[piece.id] = { count: 0, vertices: g.count - first, triangles: 0, tile: sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], fit, moves });
         cost.count++;
