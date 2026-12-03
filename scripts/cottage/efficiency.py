@@ -16,6 +16,10 @@ each view, mid-afternoon, ground floor cut away, toons left out. Per piece kind,
   pairs         for two builds of one piece the level names (`efficiency.pairs`: a swap's near and far, a mesh and its
                 card, TRELLIS and a recipe), each drawn on its own, and the share of their pixels that differ by more than
                 dE 15 (the best of nine one-pixel offsets, as the two stand at different places). pairs.png shows them
+  segments      a rope's line segments (gallery/cottage-wood.js `woodLines`: one screen pixel wide at every zoom, no triangles)
+  crawl         for the kinds a level names (`efficiency.crawl`): the camera moved one game pixel, and the share of the piece's
+                pixels that change beyond moving with it (a screen-anchored dither crawls; a piece that holds still does not)
+  --dusk T      measure at another hour (0 mid-afternoon, 1 night), into evidence/efficiency/<level>-dusk/
   drawn         tri/px counts only what is drawn at that zoom: of a piece swapped by zoom (an item's `lod`), one half
   earned        the share of the piece's pixels (with its outline) that differ by more than dE 15 (CIE Lab) from a 12-triangle
                 box standing in the same place, painted with the piece's own top and side colours. earned_bands: against
@@ -151,7 +155,7 @@ def median_lab(samples):
 
 
 # ---------- the page ----------
-def measure(level, port, views, zooms, earned, look=None, pairs=None):
+def measure(level, port, views, zooms, earned, look=None, pairs=None, dusk=None, crawl=None):
     page = Page("http://localhost:%s/" % port, gpu=True)
     try:
         page.size(*PHONE)
@@ -160,7 +164,9 @@ def measure(level, port, views, zooms, earned, look=None, pairs=None):
         presets = said.get("presets") or []
         if zooms:
             presets = [p for p in presets if p["id"] in zooms]
-        options = {"views": views, "presets": presets, "earned": earned, "look": look, "pairs": pairs or []}
+        options = {"views": views, "presets": presets, "earned": earned, "look": look, "pairs": pairs or [], "crawl": crawl or [], "ditherScreen": "--dither-screen" in sys.argv}
+        if dusk is not None:
+            options["dusk"] = dusk
         page.value("window.__efficiency = null; import('/cottage-efficiency.js').then((m) => m.measureLevel(document.querySelector('.cottage-page').cottage, %s))"
                    ".then((r) => { window.__efficiency = JSON.stringify(r); }, (e) => { window.__efficiency = JSON.stringify({ error: String(e.stack || e) }); }); 1" % json.dumps(options))
         got = json.loads(page.until("window.__efficiency", 3600))
@@ -224,6 +230,8 @@ def analyse(raw, wood, ramps):
                 "top": ["#%02x%02x%02x" % tuple(p[:3]) for p in pal[:3]],
                 "albedo": alb,
                 "sprite_bytes": sprite * 4 // max(1, nviews),   # four views
+                "segments": first.get("segments", 0),
+                "crawl": round(sum(v["crawl"][kind]["share"] for v in z["views"] if kind in (v.get("crawl") or {})) / max(1, sum(1 for v in z["views"] if kind in (v.get("crawl") or {}))), 3) if any(kind in (v.get("crawl") or {}) for v in z["views"]) else None,
                 "mesh": first["mesh"], "authored": first["authored"], "texels": texels, "geometry_bytes": geo_bytes, "tile_bytes": tile_bytes,
             }
         piece_tri = sum(spans[k]["triangles"] for k in range(len(spans)))
@@ -412,7 +420,15 @@ def main():
     if look:
         out_dir = out_dir + "-" + look
         os.makedirs(out_dir, exist_ok=True)
-    raw = measure(level, port, views, zooms, "--no-earned" not in args, look, (level_doc.get("efficiency") or {}).get("pairs"))
+    if "--dither-screen" in args:   # the lattice cards' old dither (held by the screen), to measure its crawl
+        out_dir = out_dir + "-screen-dither"
+        os.makedirs(out_dir, exist_ok=True)
+    dusk = opt("--dusk", None)
+    if dusk is not None:   # the same, at another hour (0 mid-afternoon to 1 night): the lamps on, the cards lit by them
+        out_dir = out_dir + "-dusk"
+        os.makedirs(out_dir, exist_ok=True)
+        dusk = float(dusk)
+    raw = measure(level, port, views, zooms, "--no-earned" not in args, look, (level_doc.get("efficiency") or {}).get("pairs"), dusk, (level_doc.get("efficiency") or {}).get("crawl"))
     for zid, pics in raw.pop("pictures", {}).items():
         save_png(os.path.join(out_dir, "%s-lit.png" % zid), pics["lit"])
         save_png(os.path.join(out_dir, "%s-heat.png" % zid), pics["heat"])

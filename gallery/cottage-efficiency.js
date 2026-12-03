@@ -148,12 +148,13 @@ export async function measureLevel(c, options = {}) {
   const pictures = new Set(options.pictures || ["board", "plan", "room"]);
   const sheetZooms = options.sheet || ["plan", "close"];
   const spans = c.spans || [];
-  const meshes = { still: c.still, moving: c.moving, ...(c.wood ? { wood: c.wood } : {}) };
+  const meshes = { still: c.still, moving: c.moving, ...(c.wood ? { wood: c.wood } : {}), ...(c.ropes ? { lines: c.ropes } : {}) };
+  const day = options.dusk ?? DAY;
   const cards = c.cards?.list || [];
   const piecesShown = (on) => { for (const m of Object.values(meshes)) m.visible = on; for (const card of cards) card.hidden = !on; };
   const keep = { state: { ...c.state }, cam: c.cam, walkers: c.walkers, size: c.size, light: c.light, dots: c.dots?.visible, shadows: c.shadows?.visible };
   const u = c.uniforms;
-  c.state.live = false; c.state.sim = false; c.state.peel = "ground"; c.state.pan = [0, 0]; c.state.dusk = DAY; c.cam = {};
+  c.state.live = false; c.state.sim = false; c.state.peel = "ground"; c.state.pan = [0, 0]; c.state.dusk = options.dusk ?? DAY; c.cam = {};
   c.walkers = [];               // the toons are not pieces: they are left out of the pictures
   const sprites = (keep.walkers || []).flatMap((x) => [x.lit, x.flat]).filter(Boolean).map((w) => [w.mesh, w.mesh.visible]);
   for (const [mesh] of sprites) mesh.visible = false;
@@ -163,6 +164,7 @@ export async function measureLevel(c, options = {}) {
   c.measuring = true;           // the page's own loop draws nothing while this runs
   const lookWas = c.wood?.userData.look();
   if (options.look && c.wood) c.wood.userData.setLook(options.look);   // the wood's look for the whole level (pinned pieces keep theirs)
+  if (c.wood) c.wood.material.uniforms.uDitherScreen.value = options.ditherScreen ? 1 : 0;   // the old dither, held by the screen, to measure its crawl
 
   for (const [name, mesh] of Object.entries(meshes)) tagIds(mesh, spans, name);
   const worldIds = new Uint8Array(c.world.geometry.attributes.position.count * 3);
@@ -194,6 +196,7 @@ export async function measureLevel(c, options = {}) {
   const indexBytes = (mesh) => mesh.geometry.index.array.BYTES_PER_ELEMENT;
   const pieceCost = spans.map((s) => {
     if (s.batch === "card") return { triangles: 2, vertices: 4, geometry_bytes: 4 * 12 + 12, texels: s.tile[0] * s.tile[1] };
+    if (s.batch === "lines") return { triangles: 0, segments: (s.v1 - s.v0) / 2, vertices: s.v1 - s.v0, geometry_bytes: (s.v1 - s.v0) * bytesPerVertex(meshes.lines), texels: 0 };
     const mesh = meshes[s.batch];
     return { triangles: (s.i1 - s.i0) / 3, vertices: s.v1 - s.v0, geometry_bytes: (s.v1 - s.v0) * bytesPerVertex(mesh) + (s.i1 - s.i0) * indexBytes(mesh), texels: s.tile[0] * s.tile[1] };
   });
@@ -202,7 +205,7 @@ export async function measureLevel(c, options = {}) {
   const proxies = new Set();
   const dropProxy = (m) => { c.scene.remove(m); m.geometry.dispose(); m.material.dispose(); proxies.delete(m); };
 
-  const out = { look: options.look || lookWas || null, level: c.level.id, name: c.level.name, site: c.level.site, day: DAY, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, group: s.group, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })), lod_from: c.level.site?.lod_from ?? 24, pairs: options.pairs || [],
+  const out = { look: options.look || lookWas || null, level: c.level.id, name: c.level.name, site: c.level.site, day, views, presets, world, spans: spans.map((s, k) => ({ id: s.id, n: s.n, batch: s.batch, group: s.group, mesh: s.mesh, authored: s.authored, tile: s.tile, ...pieceCost[k] })), lod_from: c.level.site?.lod_from ?? 24, pairs: options.pairs || [],
     zooms: [], pictures: {}, sheet: null, budget: { triangles_drawn: c.last?.triangles, memory_mb: c.memory().total, calls: c.last?.calls, phone_picture: keep.size } };
   const sheetCells = [], pairCells = [];   // [kind, zoom, piece canvas, box canvas, earned]
   const started = performance.now();
@@ -345,6 +348,32 @@ export async function measureLevel(c, options = {}) {
           }
           v.pairs[`${a}|${b}`] = best;
           if (view === 0 && ["plan", "room", "close", "macro"].includes(preset.id)) pairCells.push([`${a}|${b}`, preset.id, toCanvas(A.shot, w, h), toCanvas(B.shot, w, h), best.share]);
+          await breathe();
+        }
+        // ---- crawl: the camera moved one game pixel; a piece that holds still on itself changes nowhere (a screen-anchored dither does) ----
+        v.crawl = {};
+        for (const kind of options.crawl || []) {
+          const k = spans.findIndex((s) => s.id === kind);
+          if (k < 0 || !px[k + 1]) continue;
+          const e = boxExtent(c, view, boxes[k]), w = 2 * Math.ceil(e.r * preset.ppm) + 10, h = 2 * Math.ceil(e.u * preset.ppm) + 10;
+          setSize(c, w, h);
+          const { right } = c.viewAt(view);
+          const shot = (dx) => {
+            Object.assign(c.state, { focus: "free", free: [e.mid.x + right.x * dx / preset.ppm, e.mid.y, e.mid.z + right.z * dx / preset.ppm], zoom: preset.ppm, view, pan: [0, 0] });
+            piecesShown(true); use("solo"); solo(k + 1); c.draw(); const got = readScreen(c); use("own"); solo(0);
+            piecesShown(false); c.draw(); const back = readScreen(c); piecesShown(true);
+            return { got, back };
+          };
+          const A = shot(0), B = shot(1);
+          let mask = 0, moved = 0;
+          for (let y = 0; y < h; y++) for (let x = 1; x < w - 1; x++) {
+            const i = (y * w + x) * 4, j = (y * w + x - 1) * 4;   // what was at x is at x - 1 now
+            const pa = differs(A.got, A.back, i), pb = differs(B.got, B.back, j);
+            if (!pa && !pb) continue;
+            mask++;
+            if (pa !== pb || deltaE(A.got, i, B.got, j) > EARN_DE) moved++;
+          }
+          v.crawl[kind] = { share: mask ? moved / mask : 0, px: mask };
           await breathe();
         }
         zoom.views.push(v);

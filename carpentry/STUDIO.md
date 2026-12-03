@@ -563,6 +563,233 @@ add 4 rooms, 36 pieces, 4 lamps, 3 card draws and 1.4 MB.
    room with walls.
 6. **The figurehead at the bow facing the camera,** and the pirate's sprite used with `pace_m_s` in other levels.
 
+## Round three: the boat
+
+The user's brief: "try the next round. Let's pick a suitable project that relies on performant rendering to look
+right." The project: **the pirate's boat, built in full on the slipway.**
+- **What it is:** a small sloop, 8 m on deck, half-built on purpose. The bow end is planked, painted his navy,
+  oxblood and cream, decked, and the mast stepped; the stern end is open framing.
+- **Why it suits the brief:** it has hundreds of parts, thin rigging, long curves, and it is seen at every zoom from
+  Board to Macro. It only looks right if it is drawn efficiently.
+
+**Where it stands.** A slipway east of the yard; the site grew to 36 by 26 m. Around the boat: staging along both
+sides, a cradle with shores, a steam box, a lumber stack, sawhorses, crates and rope, two lamps, and three rigging test
+stands. The workshop's greybox boat-on-stocks is gone; sawhorses with rib stock stand in its place.
+
+**The pirate's day** ends at the boat. After the yard come three stops there:
+- **steaming a plank in the steam box** (5:24 pm);
+- **hanging a strake from beside the staging** (6:30 pm);
+- **sitting by the boat at dusk** (7:24 pm), in place of the arbors.
+
+Every walk arrives within its stop, at his own 1.08 m/s. The longest, from the yard round the nets to the steam box
+(29 m), takes 82% of its stop.
+
+**How it is built.** All of it is free: `carpentry/boat.py` writes the recipes, and no TRELLIS job was run. The
+techniques, part by part, and why each:
+
+| Part | Technique | Why |
+|---|---|---|
+| Hull | A **lines plan in code** (a half-breadth and a depth at each of 17 stations, and a section shape between keel and sheer). Each strake is a `strip`, a skin through its two edges at every station, so it is bent planking that needs no bending. The keel and stem are one `sweep`; the transom is a strip. | A long curve as few, large quads. The painted forward half draws only from the paint ramps and the raw aft half from oak, so the colour is coherent by construction. |
+| Frames | Each rib is a `sweep` along its section, from sheer to keel to sheer. Inwales and deck beams are added for the open half. | The ribs are the picture of a boat being built; they show through the open end. |
+| Deck | `strip` planks between the sheer lines, a hatch, a toerail. | |
+| Mast, boom, bowsprit | `turned`, with a **far version that keeps the outline** (candidate 2): 5 sides, and only the rings that make its outline. | Round two's posts popped. |
+| Shrouds and ratlines | **One lattice card a side**, 2 triangles. The card takes any four corners (chainplates up to the masthead) and a second spacing for the ratlines. The ratlines are never under a pixel, and they dither where they would be, **the dither now held by the piece, not the screen**. | A web of 2 shrouds and 6 ratlines for 2 triangles. |
+| Stays, halyards, topping lift | **Lines** (gl.LINES, a new `line` part in its own batch): one screen pixel at every zoom, no triangles. | Thin things are never lost and never thick. |
+| Figurehead, ship's wheel | Mesh near; **a card baked only at the far sizes** (16, 12, 10, 8 and 6 px/m) far (candidate 1). | A few kilobytes of picture where she is a dozen pixels. |
+| Capstan, barrels | **Lofted from TRELLIS** (round two's mould loft). The barrel is now lofted at 24 slices, its **hoops found by colour**, all 4 of them (candidate 4). Near: the lofted recipe; far: 5 sides, its outline. | TRELLIS as a shape reference only. |
+| Cradle, staging, steam box, lumber | Boards, a few turned and swept parts. | |
+
+The rigging was also built three ways on test stands (thin boxes; a card and a line; all lines), and cards were
+measured at dusk (candidate 5).
+
+**The engine (additive):**
+- `strip`, `sweep` and `line` parts in `gallery/cottage-wood.js`, with the ropes as one more draw;
+- lattice cards with given corners and two spacings;
+- the dither held by the piece;
+- a far kind seeded like its near one (`seed_as`), so a swap keeps its board tones.
+
+**The harness:**
+- **crawl:** the camera moved one game pixel, and the share of a piece's pixels that change beyond moving with it;
+- **`--dusk`** and **`--dither-screen`** runs;
+- line segments counted.
+
+### The numbers
+
+From `evidence/efficiency/carpentry/comparisons.md` ("Round three"), averaged over the four views.
+
+**Part by part** (Plan, 16 px/m):
+
+| Part | triangles | px | tri/px | a box gets wrong |
+|---|---|---|---|---|
+| Hull | 506 | 1,133 | **0.45** | 98% |
+| Frames | 744 | 568 | 1.31 | 97% |
+| Deck | 240 | 566 | 0.42 | 69% |
+| Mast, boom, bowsprit (far) | 82 | 299 | 0.27 | 96% |
+| Shrouds and ratlines (cards) | **4** | 240 | **0.017** | 98% |
+| Stays and halyards (lines) | **0** (6 segments) | 417 | 0 | 98% |
+| Figurehead (far card) | 2 | 123 | 0.016 | 76% |
+| Ship's wheel (far card) | 2 | 80 | 0.025 | 78% |
+| Capstan (far) | 72 | 108 | 0.67 | 84% |
+| Barrel (far), each of 2 | 68 | 104 | 0.65 | 84% |
+| Cradle and shores | 108 | 270 | 0.40 | 48% |
+| Staging | 168 | 1,053 | 0.16 | 94% |
+| Steam box | 136 | 524 | 0.26 | 67% |
+| Lumber stack | 216 | 474 | 0.46 | 47% |
+
+The near parts, at Room: mast 144 triangles (0.17 tri/px), figurehead mesh 806 (2.98), wheel mesh 898 (5.0),
+capstan 200 (0.81), barrel 196 (0.70).
+
+**The whole project** (33 pieces: the boat, its fittings, staging, steam box, lumber, lamps and test stands):
+
+| Zoom | triangles drawn | px | tri/px |
+|---|---|---|---|
+| Board (8) | 4,362 | 2,004 | 2.18 |
+| **Plan (16)** | **4,362** | 7,569 | **0.58** |
+| Room (24) | 6,508 | 16,692 | 0.39 |
+| Close (48) | 6,508 | 65,260 | 0.10 |
+| Macro (96) | 6,508 | 259,448 | 0.025 |
+
+**Against the targets:**
+- **Under about 15k triangles drawn at Plan:** 4,362. ✓
+- **The boat's tri/px at Plan clearly under the TRELLIS pieces':** 0.58, against 1.5 to 8.5 for the TRELLIS pieces at
+  Plan. ✓ (The near meshes come in only from Room.)
+- **The page:** 50,609 triangles of 200,000, 12.4 MB of 70, 12 draws of 40. "Comfortable on a mid- to low-range
+  phone." ✓ One level; no split needed.
+
+| The level | page triangles | memory | draws | Plan tri/px | triangles drawn at Plan |
+|---|---|---|---|---|---|
+| Round two (the halls) | 44,615 | 11.8 MB | 11 | 1.62 | 30,916 |
+| Round three (and the boat) | 50,609 | 12.4 MB | 12 | 1.28 | 33,326 |
+
+**The rigging, three ways.** Rope pixels kept, against all-lines as 100% (the test stands' own masts and bases are
+taken out):
+
+| | Board (8) | Plan (16) | triangles for the ropes |
+|---|---|---|---|
+| Thin boxes | 38% | 65% | about 108 |
+| Card web and a line | 73% | 88% | 2 and 1 segment |
+| All lines | 100% | 100% | 0 (9 segments) |
+
+None crawls: the camera moves in whole pixels, so geometry moves with it. Thin boxes lose most of the rope where it is
+under a pixel. Lines keep all of it, and the card keeps nearly all for 2 triangles.
+
+**Crawl:** the old screen-held dither against the new piece-held one, at Board and Plan:
+- the boat's shroud web: 100% → 0%;
+- the rope net: 70–83% → 0%;
+- the arbor's lattice: 39–55% → 0%.
+
+Before this round, every lattice card in the level crawled when the camera panned at Board and Plan.
+
+**The swaps** (candidate 2): near against far, the share of pixels that differ, with the silhouette part in brackets.
+
+| Piece | Plan | Room |
+|---|---|---|
+| Mast (5 sides) | 32% (12%) | 30% (12%) |
+| Capstan (5 sides) | 27% (7%) | 27% (7%) |
+| Barrel (5 sides) | 54% (20%) | 55% (18%) |
+| Round two's barrel as a post, for comparison | 64% (34%) | 56% (30%) |
+| Figurehead, far card | 25% (8%) | 29% (11%) |
+| Ship's wheel, far card | 41% (16%) | 44% (14%) |
+
+**Cards baked at the far sizes only** (candidate 1): 0.04 MB (figurehead) and 0.03 MB (wheel), against 0.21 and 0.15
+MB for every size: 5 times less.
+
+**Cards at dusk** (candidate 5): a card against its mesh, the share of pixels that differ, by day and at dusk.
+
+| | Plan: day, dusk | Room: day, dusk |
+|---|---|---|
+| Paint shop wheel | 34%, 12% | 37%, 13% |
+| Paint shop figurehead | 18%, 35% | 9%, 33% |
+| Boat figurehead, far card | 25%, 14% | 29%, 17% |
+| Boat wheel, far card | 41%, 33% | 44%, 35% |
+
+The figurehead's card drifts from its mesh under lamplight: a pale piece's baked facing matters more when a lamp
+picks it out. The paint shop's cards stand inside a room with walls, and the cutaway behaves.
+
+**Shimmer:** the layering sweep (`just cottage-check`) takes the place at every view, cutaway and hour, with the boat
+and its lines. 84 pictures of the place, **0.00% shimmer typically, 0.01% at worst**. The pirate is seen at every stop from both south corners, 85–100%.
+
+**Coherence:** the boat's raw wood sits in the oak group (29 kinds), a median dE2000 1.8 from the oak ramp; the deck,
+mast and staging in pine (1.6). Its painted strakes draw only from the paint rows (navy, oxblood, cream), by
+construction.
+
+**Pictures,** all in `carpentry/shots/`:
+- `boat-board.png`, `boat-plan.png`, `boat-room.png`, `boat-close.png`, `boat-detail.png`, `boat-macro.png`: every zoom.
+- `boat-phone.png`: the page on a phone.
+- `boat-close-stern.png`, `boat-close-ribs.png`, `boat-close-bow.png`, `boat-close-masthead.png`: close up.
+- `boat-dusk.png` and `boat-turn.png`: the four views.
+
+### What failed
+
+1. **Far frames.** Every other rib moved 67% of the open framing's see-through outline. Every rib at three points a
+   side still moved 37–43%, to save 256 triangles. The frames are not swapped; they are drawn whole at every zoom (the
+   run is kept in `evidence/efficiency/carpentry-frames-far/`). **See-through structure doesn't take a light version.**
+2. **A card at a non-quarter turn.** The wheel stood at 300°, 30° off the nearest baked corner, and its card's
+   silhouette was 37% off the mesh's. At a quarter turn it is 16%. Cards need quarter turns, or more corners baked.
+3. **Far versions seeded apart.** The capstan's far boards took different tones from its near ones: a 67% colour pop.
+   Now a far kind seeds as its near one (27%).
+4. **The far barrel still pops** (54%, 20% silhouette), over the 15% rule. Its four hoop rings at 5 sides change more
+   than the drum does. It is better than round two's post (64%, 34%) but not good enough; the next try is 8 sides or a
+   card.
+5. **Board is heavy for the whole level.** The site grew to 36 m, so Board is 8 px/m, and the whole level draws 4.9
+   triangles a pixel there. The boat itself is 2.2. Board needs its own far versions, or a level card.
+6. **The first day order made two walks longer than their stops:** the lathe to the steam box was 36 m, and the
+   slipway back to the arbors 31 m, round the nets. The day was reordered (the yard before the boat) and now ends at the
+   boat. The yard is still a long walk from the slipway; a path past the nets would shorten it.
+7. **The hull picture** for the optional job came out blunt: a round, bathtub-like bow, finer than nothing but coarser
+   than the code's lines. Its lofted stations would likely make the hull fuller.
+
+### The paid step: optional, not run
+
+The boat is built without it. One TRELLIS job would give a hull shape reference, for `loft.py --hull` to read stations
+from. That path is tested on the sleigh's mesh: 17 stations, in proportion. The Codex picture is drawn
+(`carpentry/prompts/carp-hull.txt`, `cottage/pictures/small/carp-hull.jpg`, on a grey ground), and the cap is raised by
+1, to 171. `meshes.py plan`: **1 job, about 5 minutes of an RTX 4090, about $0.09** (a cold start; the brief's $0.04
+assumed a warm worker).
+
+```
+cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a10a82bbe600a78eb
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env carp-hull
+just cottage-clean carp-hull
+python3 carpentry/loft.py --hull carp-hull        # writes carpentry/boat-lines.json; carpentry/boat.py then lofts from it
+python3 carpentry/joinery.py && just carpentry 8074
+```
+
+To go back to the code's lines, delete `carpentry/boat-lines.json`.
+
+### What it means for dense places
+
+The Niantic, the campground and a market can all be built this way.
+
+1. **Thin things are lines:** stays, guy ropes, string lights, bunting cords, washing lines. No triangles, present at
+   every zoom, never crawling. A market's awning cords and the campground's tent guys are free.
+2. **Webs and lattices are pixel cards with the dither held by the piece:** ratlines, nets, fences, trellis and stall
+   lattices. Two triangles each, and they don't crawl.
+3. **Shells are strips and sweeps through a lines plan in code:** hulls, tents, awnings, barrels, a bandstand roof.
+   TRELLIS only as a shape reference (the loft), and the colour from the shared ramps. The Niantic's hull is this
+   boat's `boat.py` at three times the size, beached.
+4. **Fittings swap by zoom:**
+   - a carved or figure piece is a mesh near, a card baked at the far sizes far, at a quarter turn;
+   - a turned piece is the lathe near and fewer facets far (6–8 sides for small ones);
+   - each far version is seeded as its near one.
+5. **Don't swap see-through structure** (frames, scaffolds, staging). It is cheap per pixel anyway: the staging is
+   0.16 tri/px at Plan.
+6. **Budget:** the whole boat project is about 4,400 triangles at Plan and 6,500 up close. Ten such set pieces (a
+   market of stalls, the Niantic and its cove) fit a phone's 200,000 several times over. The draws stay few, because
+   every recipe piece is in the one wood batch and the ropes are one more.
+
+### Next-round candidates
+
+1. **Board's own far versions:** a whole-building card, or the halls as one card at Board, where the level is 4.9
+   tri/px.
+2. **Small turnings far at 6–8 sides,** or a card: the barrel's 54% pop.
+3. **Sails and flags:** canvas strips with a wind curve, the same `strip` part. Then the boat afloat.
+4. **The Niantic's hull:** this lines plan at three times the size, beached in the cove, its saloon inside: the place
+   with an inside and an outside.
+5. **Ropes at Macro:** a line is always 1 pixel, and at 96 px/m a rope is 2–3. Draw it as a thin sweep from Detail in
+   (a swap).
+6. **Run the hull job** and set the lofted lines beside the code's, measured.
+
 ## Proposed canon (for the director's OK; `canon/CANON.md` is not edited)
 
 - **The Square Deal boathouse.** The pirate's carpentry studio is the Square Deal Construction Company's workshop: the
@@ -572,7 +799,8 @@ add 4 rooms, 36 pieces, 4 lamps, 3 card draws and 1.4 MB.
 - **Its name.** He calls it "the yard", as in a shipyard. Roosevelt calls it "the Company's shop". The sign over the
   doors says nothing (no lettering): it is a painted anchor.
 - **The boat on stocks** is his: half-planked, never quite finished. He works on it whenever a Company job leaves him an
-  afternoon.
+  afternoon. (Round three: she is on the slipway now, the bow painted, the stern open framing. Proposed: her name is
+  painted on no board, as nothing here is lettered, but he calls her the *Square Deal*.)
 - **The lumber rack is sorted by species** because he salvages everything. Pine, oak and walnut are bought, the grey is
   from old hulls and crates, and the navy boards are offcuts of his own paint.
 - **The sample yard** is where Square Deal clients choose how a thing is built ("one bench, five ways"). It is the

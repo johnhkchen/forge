@@ -51,6 +51,84 @@ def kinds_table(doc, title, rows, note=""):
 
 
 HALL_ZOOMS = ["board", "plan", "room", "close"]
+BOAT_ZOOMS = ["board", "plan", "room", "close", "detail", "macro"]
+BOAT_PARTS = [("Hull (strakes, keel and stem, transom)", "boat-hull", None), ("Frames (ribs, inwales, beams)", "boat-frames", None), ("Deck (planks, hatch, toerail)", "boat-deck", None),
+              ("Mast, boom, bowsprit: near", "boat-mast", "near"), ("Mast, boom, bowsprit: far (5 sides, its outline)", "boat-mast-far", "far"),
+              ("Shrouds and ratlines (a card a side)", "boat-shrouds", None), ("Stays and halyards (lines)", "boat-stays", None),
+              ("Figurehead: mesh, near", "boat-figurehead", "near"), ("Figurehead: card baked at far sizes, far", "boat-figurehead-far", "far"),
+              ("Ship's wheel: mesh, near", "boat-wheel", "near"), ("Ship's wheel: card, far", "boat-wheel-far", "far"),
+              ("Capstan: lofted, near", "boat-capstan", "near"), ("Capstan: far (5 sides)", "boat-capstan-far", "far"),
+              ("Barrel (lofted, 4 hoops by colour): near", "boat-barrel", "near"), ("Barrel: far (5 sides)", "boat-barrel-far", "far"),
+              ("Cradle and shores", "boat-cradle", None), ("Staging", "boat-staging", None), ("Steam box", "steam-box", None), ("Lumber stack", "lumber-stack", None),
+              ("Rigging test: thin boxes", "rig-test-boxes", None), ("Rigging test: card (and its mast)", "rig-test-cards", None), ("Rigging test: card's stay (lines)", "rig-test-cards:lines", None),
+              ("Rigging test: mast of the lines one", "rig-test-lines", None), ("Rigging test: lines", "rig-test-lines:lines", None)]
+
+
+def the_boat(doc):
+    """Round three: the boat, part by part, and the project as a whole."""
+    out = ["", "# Round three: the boat", "",
+           "Each cell: pixels one piece covers; triangles per pixel (a line has none: its segments are in the triangles column); the share a 12-triangle box gets wrong. "
+           "A near part is drawn from Room in, a far part at Board and Plan. Mean of the four views.", "",
+           "| Part | triangles | " + " | ".join("%s (%s)" % (z.capitalize(), zoom(doc, z)["ppm"]) for z in BOAT_ZOOMS) + " |", "|---|---|" + "---|" * len(BOAT_ZOOMS)]
+    for label, kind, lod in BOAT_PARTS:
+        r0 = next((zz["kinds"][kind] for zz in doc["zooms"] if kind in zz["kinds"]), None)
+        if not r0:
+            continue
+        cost = "{:,}".format(r0["triangles"]) if r0["triangles"] or not r0.get("segments") else "%d line segments" % r0["segments"]
+        cells = []
+        for zid in BOAT_ZOOMS:
+            r = zoom(doc, zid)["kinds"].get(kind)
+            cells.append("-" if not r or not r["px"] else "%s px; %s; %s" % (round(r["px"]), r["tri_px"], pct(r["earned"])))
+        out.append("| %s | %s | %s |" % (label, cost, " | ".join(cells)))
+    out += ["", "| Swap (near against far) | " + " | ".join(z.capitalize() for z in HALL_ZOOMS) + " |", "|---|" + "---|" * len(HALL_ZOOMS)]
+    for label, a, b in (("Mast", "boat-mast", "boat-mast-far"), ("Figurehead: mesh against far card", "boat-figurehead", "boat-figurehead-far"),
+                        ("Ship's wheel: mesh against far card", "boat-wheel", "boat-wheel-far"), ("Capstan", "boat-capstan", "boat-capstan-far"), ("Barrel", "boat-barrel", "boat-barrel-far")):
+        out.append("| %s | %s |" % (label, " | ".join(pair(doc, z, a, b) for z in HALL_ZOOMS)))
+    crawl = ["boat-shrouds", "boat-stays", "rig-test-boxes", "rig-test-cards", "kit-net-card", "kit-arbor-card"]
+    screen = load("carpentry-screen-dither")
+    out += ["", "**Crawl**: the camera moved one game pixel; the share of a piece's pixels that change beyond moving with it.", "",
+            "| Piece | " + " | ".join("%s: dither held by the piece (now) / by the screen (before)" % z.capitalize() for z in ("board", "plan")) + " |", "|---|---|---|"]
+    for kind in crawl:
+        cells = []
+        for zid in ("board", "plan"):
+            now = (zoom(doc, zid)["kinds"].get(kind) or {}).get("crawl")
+            was = ((zoom(screen, zid) or {}).get("kinds", {}).get(kind) or {}).get("crawl") if screen else None
+            cells.append("%s / %s" % (pct(now), pct(was)))
+        out.append("| %s | %s |" % (kind, " | ".join(cells)))
+    dusk = load("carpentry-dusk")
+    if dusk:
+        out += ["", "**Cards at dusk** (lamps lit, 0.85 of the way to night): a card against its mesh, the share of pixels that differ, day / dusk.", "",
+                "| Pair | Plan | Room | Close |", "|---|---|---|---|"]
+        for label, a, b in (("Paint shop: wheel, four views", "hall-ships-wheel", "card-ships-wheel"), ("Paint shop: figurehead", "hall-figurehead", "card-figurehead"),
+                            ("Boat: figurehead, far card", "boat-figurehead", "boat-figurehead-far"), ("Boat: wheel, far card", "boat-wheel", "boat-wheel-far")):
+            out.append("| %s | %s |" % (label, " | ".join("%s / %s" % (pair(doc, z, a, b).split(" ")[0], pair(dusk, z, a, b).split(" ")[0]) for z in ("plan", "room", "close"))))
+    # the project as a whole: every piece on the slipway, what is drawn at each zoom
+    lvl = json.load(open(os.path.join(REPO, "cottage", "levels", "carpentry.json")))
+    slip = [it for it in lvl["landscape"]["items"] if it["x"] >= 24.0 and it["kind"] != "tree-birch"]
+    counts = {}
+    for it in slip:
+        counts[it["kind"]] = counts.get(it["kind"], 0) + 1
+    lods = {it["kind"]: it.get("lod") for it in slip}
+    out += ["", "**The project** (the boat, its fittings, staging, steam box, lumber, lamps and the rig tests: %d pieces):" % len(slip), "",
+            "| Zoom | triangles drawn | pixels | tri/px | of the level's drawn triangles |", "|---|---|---|---|---|"]
+    for z in doc["zooms"]:
+        tri = px = 0
+        for k, n in counts.items():
+            r = z["kinds"].get(k)
+            hidden = (lods[k] == "near" and z["ppm"] < 24) or (lods[k] == "far" and z["ppm"] >= 24)
+            if r and not hidden:
+                tri += r["triangles"] * n
+                px += r["px"] * n
+        lv = z["level"]
+        out.append("| %s (%s) | %s | %s | %s | %s of %s |" % (z["label"], z["ppm"], "{:,}".format(tri), "{:,}".format(round(px)), round(tri / px, 3) if px else "-", "{:,}".format(tri), "{:,}".format(lv.get("piece_triangles_drawn", lv["piece_triangles"]))))
+    old = load("carpentry-round2")
+    if old:
+        out += ["", "| The level | page triangles | memory | draws | Plan tri/px | triangles drawn at Plan |", "|---|---|---|---|---|---|"]
+        for label, d in (("round two (the halls)", old), ("round three (and the boat)", doc)):
+            page, pz = (d.get("budget") or {}).get("page") or {}, zoom(d, "plan")["level"]
+            out.append("| %s | %s | %.1f MB | %s | %s | %s |" % (label, "{:,}".format(page.get("triangles") or 0), (page.get("memory") or {}).get("total", 0), page.get("calls"), pz["tri_per_px"],
+                                                                "{:,}".format(pz.get("piece_triangles_drawn", pz["piece_triangles"]))))
+    return out
 
 
 def cell(doc, zid, kind):
@@ -145,6 +223,7 @@ def main():
         ("Ship's wheel, TRELLIS (oak): thin spokes", "carp-ships-wheel"), ("Figurehead, TRELLIS (cream paint)", "carp-figurehead"),
         ("Cabriole leg, TRELLIS (walnut), one of four", "carp-cabriole-leg"), ("Table top for the legs, kit", "kit-table-top"), ("Table on turned legs, kit", "kit-turned-table")],
         "Each TRELLIS piece is form only: its own wood colours re-mapped by brightness onto the species named. The hybrid table is the kit top plus four instances of one TRELLIS leg.")
+    lines += the_boat(base)
     lines += halls(base)
     old = load("carpentry-greybox")
     if old:
@@ -267,6 +346,20 @@ def main():
                 px = sum(k(zid, p, "px") * n for p, n in parts)
                 out_.append("%s px, %s tri/px" % (round(px), round(tris / px, 2)))
             res[cid] = "%s triangles (TRELLIS whole %s). At Plan %s; at Room %s (TRELLIS whole: %s and %s tri/px)." % (tris, k("plan", whole, "triangles"), out_[0], out_[1], k("plan", whole, "tri_px"), k("room", whole, "tri_px"))
+    for cid, kind in (("boat-hull", "boat-hull"), ("boat-frames", "boat-frames"), ("boat-deck", "boat-deck"), ("boat-shrouds", "boat-shrouds")):
+        if k("plan", kind, "px"):
+            res[cid] = "%s triangles. At Plan %s px, %s tri/px; at Close %s px. A box gets %s of it wrong at Plan." % (
+                k("plan", kind, "triangles"), round(k("plan", kind, "px")), k("plan", kind, "tri_px"), round(k("close", kind, "px")), pct(k("plan", kind, "earned")))
+    if k("plan", "boat-stays", "px"):
+        res["boat-stays"] = "No triangles: %s line segments, %s px at Board, %s at Plan, %s at Macro; never crawling (crawl %s)." % (
+            k("plan", "boat-stays", "segments"), round(k("board", "boat-stays", "px")), round(k("plan", "boat-stays", "px")), round(k("macro", "boat-stays", "px")), pct(k("plan", "boat-stays", "crawl")))
+    for cid, near, far in (("boat-mast", "boat-mast", "boat-mast-far"), ("boat-figurehead", "boat-figurehead", "boat-figurehead-far"), ("boat-wheel", "boat-wheel", "boat-wheel-far"), ("boat-capstan", "boat-capstan", "boat-capstan-far")):
+        if k("plan", far, "px"):
+            res[cid] = "Far: %s triangles, %s tri/px at Plan; near: %s triangles, %s tri/px at Room. The swap changes %s of its pixels at Room (%s at Plan)." % (
+                k("plan", far, "triangles"), k("plan", far, "tri_px"), k("room", near, "triangles"), k("room", near, "tri_px"), pr("room", near, far), pr("plan", near, far))
+    for cid, kind in (("rig-test-boxes", "rig-test-boxes"), ("rig-test-cards", "rig-test-cards"), ("rig-test-lines", "rig-test-lines:lines")):
+        if k("plan", kind, "px"):
+            res[cid] = "At Board %s px, at Plan %s px (with its mast and base where it has triangles); crawl at Board %s." % (round(k("board", kind, "px")), round(k("plan", kind, "px")), pct(k("board", kind, "crawl")))
     for sp in ("pine", "oak", "walnut", "weathered", "painted"):
         g = co.get(sp)
         if g:

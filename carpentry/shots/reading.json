@@ -21,29 +21,29 @@
   ],
   "zoom": 2,
   "ppm": 48,
-  "calls": 11,
-  "triangles": 44615,
-  "draw_ms": 0.9102040723878511,
+  "calls": 12,
+  "triangles": 50609,
+  "draw_ms": 1.131999990940094,
   "measured": {
-   "median": 0.7000000476837158,
-   "slow": 3.1999999284744263,
+   "median": 1.6999999284744263,
+   "slow": 3,
    "count": 40
   },
-  "drawn_last_second": 49,
-  "frames": 49,
+  "drawn_last_second": 50,
+  "frames": 50,
   "memory": {
-   "geometry": 2.471232,
+   "geometry": 2.98474,
    "sheet": 1.523712,
-   "sprites": 3.696032,
+   "sprites": 3.757408,
    "picture": 4.1366,
-   "total": 11.827576
+   "total": 12.40246
   },
-  "lights": 8,
+  "lights": 10,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 39,
+   "meshes": 41,
    "greybox": 0,
-   "authored": 64,
+   "authored": 94,
    "kinds": {
     "kit-lumber-rack": 1,
     "kit-tool-wall": 1,
@@ -52,16 +52,15 @@
     "kit-lathe": 1,
     "kit-shelf": 1,
     "kit-ship-model": 1,
-    "kit-boat-on-stocks": 1,
-    "kit-sawhorse": 2,
+    "kit-sawhorse": 6,
     "kit-plank": 1,
     "kit-barrel": 6,
-    "kit-rope-coil-tall": 1,
-    "kit-crate": 5,
+    "kit-rope-coil-tall": 2,
+    "kit-crate": 7,
     "kit-spindle": 1,
-    "carp-ships-wheel": 2,
-    "carp-figurehead": 3,
     "kit-turned-table": 2,
+    "carp-figurehead": 2,
+    "carp-ships-wheel": 1,
     "lod-turned-table": 1,
     "lod-turned-table-far": 1,
     "lod-barrel": 1,
@@ -90,6 +89,7 @@
     "carp-chair-carved": 2,
     "kit-chair-seat": 1,
     "carp-chair-back": 1,
+    "kit-plank-oak": 4,
     "trellis-rose-arch-weathered": 1,
     "kit-arbor-boxes": 1,
     "kit-arbor-decal": 1,
@@ -101,23 +101,44 @@
     "kit-workbench-textured": 1,
     "kit-table-top": 1,
     "kit-plank-pine": 1,
-    "kit-plank-oak": 1,
     "kit-plank-walnut": 1,
     "kit-plank-weathered": 3,
     "kit-plank-painted": 1,
     "kit-net-boxes": 1,
     "kit-net-card": 1,
     "kit-net-decal": 1,
-    "kit-rope-coil": 2,
+    "kit-rope-coil": 3,
     "kit-bench": 2,
     "woodpile-summer": 1,
-    "lantern-post": 2,
+    "lantern-post": 4,
     "tree-birch": 1,
     "tree-fir": 1,
     "shrub-round": 1,
     "fern-clump": 1,
     "log-bench": 1,
-    "trellis-log-bench-oak": 1
+    "trellis-log-bench-oak": 1,
+    "boat-cradle": 1,
+    "boat-hull": 1,
+    "boat-frames": 1,
+    "boat-deck": 1,
+    "boat-mast": 1,
+    "boat-mast-far": 1,
+    "boat-shrouds": 1,
+    "boat-stays": 1,
+    "boat-staging": 1,
+    "boat-capstan": 1,
+    "boat-capstan-far": 1,
+    "boat-barrel": 2,
+    "boat-barrel-far": 2,
+    "boat-figurehead": 1,
+    "boat-figurehead-far": 1,
+    "boat-wheel": 1,
+    "boat-wheel-far": 1,
+    "steam-box": 1,
+    "lumber-stack": 1,
+    "rig-test-boxes": 1,
+    "rig-test-cards": 1,
+    "rig-test-lines": 1
    }
   },
   "sheet": {
@@ -126,24 +147,24 @@
    "tiles": 22
   },
   "ways": {
-   "kinds": 26,
-   "pieces": 39,
+   "kinds": 28,
+   "pieces": 41,
    "ppm": 32,
    "mesh": {
-    "mb": 2.308644,
-    "geometry_mb": 0.952452,
-    "pictures_mb": 1.356192,
-    "triangles": 23430,
+    "mb": 2.479268,
+    "geometry_mb": 0.987876,
+    "pictures_mb": 1.491392,
+    "triangles": 24366,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 1.212276,
-    "triangles": 78,
+    "mb": 1.263628,
+    "triangles": 82,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 2.418468,
-    "triangles": 78,
+    "mb": 2.52086,
+    "triangles": 82,
     "draws": 1
    }
   },
@@ -209,43 +230,44 @@
    }
   ],
   "batches": {
-   "world": 11050,
-   "still": 23430,
+   "world": 12170,
+   "still": 24366,
    "moving": 0,
-   "wood": 9612
+   "wood": 13522,
+   "rope_segments": 16
   },
   "wood_look": "grain",
   "verdict": {
    "ok": true,
-   "tight": 3.6363636363636362,
+   "tight": 3.3333333333333335,
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "11.8 MB",
+     "value": "12.4 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 5.918372454338911
+     "room": 5.6440415852984005
     },
     {
      "what": "Draws a picture",
-     "value": "11",
+     "value": "12",
      "limit": "40",
      "ok": true,
-     "room": 3.6363636363636362
+     "room": 3.3333333333333335
     },
     {
      "what": "Triangles a picture",
-     "value": "44,615",
+     "value": "50,609",
      "limit": "200,000",
      "ok": true,
-     "room": 4.482797265493668
+     "room": 3.951866268845462
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "3.2 ms",
+     "value": "3.0 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 10.406250232597817
+     "room": 11.1
     }
    ],
    "guessed": false,
@@ -255,7 +277,7 @@
    {
     "id": "board",
     "label": "Board",
-    "ppm": 12
+    "ppm": 8
    },
    {
     "id": "plan",
@@ -286,35 +308,35 @@
  },
  "verdict": {
   "ok": true,
-  "tight": 3.6363636363636362,
+  "tight": 3.3333333333333335,
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "11.8 MB",
+    "value": "12.4 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 5.918372454338911
+    "room": 5.6440415852984005
    },
    {
     "what": "Draws a picture",
-    "value": "11",
+    "value": "12",
     "limit": "40",
     "ok": true,
-    "room": 3.6363636363636362
+    "room": 3.3333333333333335
    },
    {
     "what": "Triangles a picture",
-    "value": "44,615",
+    "value": "50,609",
     "limit": "200,000",
     "ok": true,
-    "room": 4.482797265493668
+    "room": 3.951866268845462
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "3.2 ms",
+    "value": "3.0 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 10.406250232597817
+    "room": 11.1
    }
   ],
   "guessed": false,
