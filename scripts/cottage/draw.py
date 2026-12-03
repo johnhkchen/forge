@@ -140,6 +140,60 @@ FIGURES = {
                            + CLAY.replace("nothing held, ", "").replace(SEAMS_HIS, SEAMS_HERS) + THREE_QUARTER + PLAIN),
 }
 
+# The pirate, redrawn (2026-12-03). His first picture (runs/2026-11-20T13-52-46-stocky-pirate-deckhand/image.png) broke
+# the measured rules (memory: what-translates-rules; pottery/GALLERY.md): a black hat on top (the top colour wins from
+# above), navy, black and dark brown merging into one dark block, a face shadowed by hat, patch and a dark beard (the face
+# must be the lightest thing), cream stripes lighter than the face, and painted scuffs and grain that never survive.
+# Redrawn in Santa's clay finish so the cast is one family, on a mid-grey ground (pale parts are cut away on white).
+GREY = ("Plain, flat, even mid-grey background, the same neutral grey everywhere, clearly darker than the figure's palest parts. "
+        "Soft, even, shadowless studio light: no cast shadows, no ground plane, no reflections. No text, letters, numbers or logos. Sharp focus.")
+PIRATE_BODY = ("A stocky, broad-shouldered, good-natured sailor in his forties as a toy figure, the man in the reference picture simplified "
+               "and made friendlier: practical and sure of himself, a deckhand who believes he is a captain. His FACE is a big, clear, warm "
+               "pale peach, the lightest and brightest area on the whole figure, lighter than any clothing; a short rounded beard in a "
+               "warm mid ginger-brown hugs only the jaw and chin, so the cheeks, nose and forehead stay big and pale; thick ginger-brown "
+               "eyebrows, a friendly half smile. Big fat hands in the same pale peach, fingers together like mittens. ")
+PIRATE_CLAY = (CLAY.replace(SEAMS_HIS, "(hat brim, collar, coat hem, cuffs, belt, boot tops)").replace("rosy cheeks, ", "rosy cheeks, ")
+               + "Each garment is its own clearly different VALUE, light, mid or dark, not just its own colour, so the figure reads as a "
+               "few big contrasting blocks from far away; no two neighbouring parts are close in brightness. His arms are LONG: held "
+               "straight out, each arm from shoulder to hand is as long as his leg; clear upper arm, elbow and forearm. His head with its "
+               "hat is big, a little more than a quarter of his whole height. ")
+PIRATE_REF = os.path.join(os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude"),
+                          "runs", "2026-11-20T13-52-46-stocky-pirate-deckhand", "image.png")
+FIGURES.update({
+    # A: the captain, kept close to the first picture, with every rule applied: a light-topped hat, mid-blue not navy, the
+    # patch kept but small, three broad stripes darker than the face.
+    "pirate-captain-sheet": (PIRATE_REF, SHEET.replace("mittens", "hands") + PIRATE_BODY
+        + "He wears a smooth tricorn hat in a warm mid caramel brown with a fat mustard-yellow edge band all round the brim, so from "
+          "above the hat reads warm and light, never black; a bright tomato-red bandana shows as one fat band under the brim. A small "
+          "neat black eye patch over his left eye on a fat band, the only black on his head. A short coat in a clear bright mid-blue "
+          "(cobalt, never navy, never dark) cut at the hip with fat mustard-yellow cuffs and four fat round mustard-yellow buttons; a "
+          "wide chocolate-brown belt with one big square mustard-yellow buckle; knee-length trousers with exactly three very broad "
+          "flat horizontal bands, tomato red, warm sand, tomato red, the sand clearly darker than his face; fat dark chocolate-brown "
+          "boots with a turned-down caramel top band. " + PIRATE_CLAY + GREY),
+    # B: the deckhand at work, no coat or hat: the bright bandana is the top colour, bare forearms are skin blocks (the singlet
+    # Roosevelt read best of all at Plan), and a fat tool apron for the yard.
+    "pirate-deckhand-sheet": (PIRATE_REF, SHEET.replace("mittens", "hands") + PIRATE_BODY
+        + "No hat: a big bright tomato-red bandana covers his whole head, knotted flat at the back with no loose ends, so from above he "
+          "reads red. No eye patch: two dot eyes. A short-sleeved sailor's jersey in a clear bright mid-blue (cobalt, never navy) with "
+          "one very broad tomato-red band across the chest, sleeves ending above the elbow so his thick forearms are bare pale peach; "
+          "a fat mustard-yellow neckerchief knotted flat at the throat; a short, thick carpenter's apron in a warm caramel brown tied "
+          "at the waist, with one fat pocket, sculpted as part of the body; plain dark chocolate-brown trousers; fat near-black boots "
+          "with a turned-down caramel top band. " + PIRATE_CLAY + GREY),
+    # C: the dollhouse version: a hand-painted wooden peg toy, the furniture's own language, carved simply and painted, not
+    # sculpted; the captain's costume in paint alone.
+    "pirate-wooden-sheet": (PIRATE_REF, SHEET.replace("mittens", "hands")
+        + "A stocky sailor who believes he is a captain, as ONE chunky hand-painted wooden toy figure from a dollhouse play set, the "
+          "man in the reference picture made into a toy: a big round head, a barrel body, thick rounded arms and legs as simple "
+          "turned and carved wooden shapes with fat rounded ends for hands and boots. Every edge fat and rounded. Painted in only six "
+          "flat matte colours with clean painted edges: a big warm pale peach face, the lightest thing on him, with two black dot "
+          "eyes, rosy cheeks and a small painted smile; a short rounded beard painted ginger-brown around the jaw only; a carved "
+          "tricorn hat painted warm caramel with a broad mustard-yellow edge; a clear bright mid-blue coat painted on the body, with "
+          "four mustard dots for buttons and a chocolate-brown belt band; trousers painted in three broad bands, tomato red, warm "
+          "sand, tomato red; boots painted dark chocolate brown. No eye patch. No fabric, no folds, no texture: smooth painted wood, "
+          "matte, like a well-loved nursery toy. His arms are long, as long as his legs. Nothing thin anywhere, nothing held. " + GREY),
+})
+
+
 # Round three: the resort's own furnishings, one shared catalogue for inn rooms, bungalows and the cottage. Named by the
 # needs engine's catalogue ids (gallery/rooms-data.js on the rooms branch). All in the house palette (sage, cream,
 # copper-brown), so a colourway is a swap of the sage.

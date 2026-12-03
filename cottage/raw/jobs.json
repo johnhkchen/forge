@@ -3121,5 +3121,165 @@
     "ok": false,
     "wall_seconds": 121,
     "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job de43e008-c652-4914-9a31-3003d8444df6-u1 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "carp-figurehead",
+    "queued": "2026-12-03T12:11:27",
+    "ok": true,
+    "wall_seconds": 246,
+    "job_id": "772a79d9-0dc5-43e5-afcf-04be873b1177-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9625028,
+    "seconds": {
+      "export": 11.6,
+      "generate": 40.6,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-cabriole-leg",
+    "queued": "2026-12-03T12:15:33",
+    "ok": true,
+    "wall_seconds": 37,
+    "job_id": "fc76b401-51ca-4283-99e1-f77f0f99d0ff-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9864560,
+    "seconds": {
+      "export": 11.2,
+      "generate": 15.3,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-chair-carved",
+    "queued": "2026-12-03T12:16:10",
+    "ok": true,
+    "wall_seconds": 57,
+    "job_id": "da7ce4a5-76db-4a3d-9add-668cc288df62-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9402308,
+    "seconds": {
+      "export": 18.0,
+      "generate": 28.5,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-capstan",
+    "queued": "2026-12-03T12:17:08",
+    "ok": true,
+    "wall_seconds": 69,
+    "job_id": "f4761cc5-f1c2-4881-90d7-639b3cc22472-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9750324,
+    "seconds": {
+      "export": 28.6,
+      "generate": 25.1,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-ships-wheel",
+    "queued": "2026-12-03T12:18:16",
+    "ok": true,
+    "wall_seconds": 57,
+    "job_id": "282e4e18-f0f9-482b-9129-b08689fb3bfa-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10908284,
+    "seconds": {
+      "export": 16.8,
+      "generate": 27.5,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-arbor-scroll",
+    "queued": "2026-12-03T12:19:13",
+    "ok": true,
+    "wall_seconds": 69,
+    "job_id": "97e3d241-09ba-4d40-a8d1-10c1428bb999-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9744268,
+    "seconds": {
+      "export": 19.4,
+      "generate": 39.2,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "carp-barrel",
+    "queued": "2026-12-03T12:20:23",
+    "ok": true,
+    "wall_seconds": 81,
+    "job_id": "9c2349d2-f068-4e2d-9b44-4db2ae4323c3-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9321124,
+    "seconds": {
+      "export": 17.2,
+      "generate": 50.8,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "pirate-deckhand-sheet",
+    "queued": "2026-12-03T12:21:56",
+    "ok": true,
+    "wall_seconds": 46,
+    "job_id": "a339a61f-3192-4148-86a4-181206dfce8a-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 11275808,
+    "seconds": {
+      "export": 10.6,
+      "generate": 17.0,
+      "load_at_boot": 141.2
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
   }
 ]
