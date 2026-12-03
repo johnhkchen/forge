@@ -1,0 +1,6457 @@
+{
+ "format": "forge-level/1",
+ "id": "carpentry",
+ "name": "The pirate's carpentry studio",
+ "lede": "A red boathouse workshop and its yard, and our lab for building wooden things cheaply and in one style. Every board, post and lattice is drawn from one wood library; the yard shows the same pieces built several ways, with their cards. Try the Look chips.",
+ "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The TRELLIS pieces still to be made are greyboxes in their own profiles.",
+ "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
+ "grid": 0.125,
+ "catalogue": "../catalogue.json",
+ "site": {
+  "w": 22,
+  "d": 19,
+  "season": "summer",
+  "fireflies": true,
+  "top": 3.3
+ },
+ "time": {
+  "hour": 16.5,
+  "dusk": 0.3
+ },
+ "motif": {
+  "name": "oak, navy and oxblood",
+  "about": "honest oak and salvage grey, with the pirate's navy and oxblood paint"
+ },
+ "kinds": {
+  "kit-workbench": {
+   "name": "Workbench",
+   "group": "Carpentry",
+   "w": 1.8,
+   "d": 0.7,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "workbench",
+   "new": true,
+   "triangles": 192,
+   "wood": true
+  },
+  "kit-sawhorse": {
+   "name": "Sawhorse",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.5,
+   "h": 0.62,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "sawhorse",
+   "new": true,
+   "triangles": 84,
+   "wood": true
+  },
+  "kit-plank": {
+   "name": "A plank",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true
+  },
+  "kit-lumber-rack": {
+   "name": "Lumber rack, by species",
+   "group": "Carpentry",
+   "w": 2.6,
+   "d": 0.5,
+   "h": 2.0,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "lumber-rack",
+   "new": true,
+   "triangles": 432,
+   "wood": true
+  },
+  "kit-tool-wall": {
+   "name": "Tool wall",
+   "group": "Carpentry",
+   "w": 1.6,
+   "d": 0.12,
+   "h": 2.05,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "tool-wall",
+   "new": true,
+   "triangles": 216,
+   "wood": true,
+   "mount": "wall"
+  },
+  "kit-lathe": {
+   "name": "Treadle lathe",
+   "group": "Carpentry",
+   "w": 1.7,
+   "d": 0.5,
+   "h": 1.15,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "lathe",
+   "new": true,
+   "triangles": 180,
+   "wood": true
+  },
+  "kit-boat-on-stocks": {
+   "name": "Half-built boat on stocks",
+   "group": "Carpentry",
+   "w": 4.6,
+   "d": 1.8,
+   "h": 1.5,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "boat-on-stocks",
+   "new": true,
+   "triangles": 500,
+   "wood": true
+  },
+  "kit-ship-model": {
+   "name": "Ship model on a stand",
+   "group": "Carpentry",
+   "w": 0.7,
+   "d": 0.2,
+   "h": 0.7,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "ship-model",
+   "new": true,
+   "triangles": 156,
+   "wood": true
+  },
+  "kit-barrel": {
+   "name": "Barrel",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "barrel",
+   "new": true,
+   "triangles": 180,
+   "wood": true
+  },
+  "kit-shelf": {
+   "name": "Wall shelf",
+   "group": "Carpentry",
+   "w": 1.2,
+   "d": 0.25,
+   "h": 0.3,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "shelf",
+   "new": true,
+   "triangles": 36,
+   "wood": true
+  },
+  "kit-chair": {
+   "name": "Slat-back chair",
+   "group": "Carpentry",
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.95,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "chair",
+   "new": true,
+   "triangles": 120,
+   "wood": true
+  },
+  "kit-bench": {
+   "name": "Bench",
+   "group": "Carpentry",
+   "w": 1.4,
+   "d": 0.35,
+   "h": 0.45,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "bench",
+   "new": true,
+   "triangles": 60,
+   "wood": true
+  },
+  "kit-crate": {
+   "name": "Salvage crate",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.45,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "box",
+   "new": true,
+   "triangles": 132,
+   "wood": true
+  },
+  "kit-rope-coil": {
+   "name": "Coil of rope",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.16,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "rope-coil",
+   "new": true,
+   "triangles": 120
+  },
+  "kit-rope-coil-tall": {
+   "name": "Coil of rope (flaked high)",
+   "group": "Carpentry",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.34,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "rope-coil-tall",
+   "new": true,
+   "triangles": 240
+  },
+  "kit-capstan": {
+   "name": "Capstan (turned)",
+   "group": "Carpentry",
+   "w": 1.6,
+   "d": 1.6,
+   "h": 1.05,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "capstan",
+   "new": true,
+   "triangles": 208,
+   "wood": true
+  },
+  "kit-spindle": {
+   "name": "Turned spindle",
+   "group": "Carpentry",
+   "w": 0.12,
+   "d": 0.12,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "spindle",
+   "new": true,
+   "triangles": 72,
+   "wood": true
+  },
+  "kit-turned-table": {
+   "name": "Table on turned legs",
+   "group": "Carpentry",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "turned-table",
+   "new": true,
+   "triangles": 252,
+   "wood": true
+  },
+  "kit-table-top": {
+   "name": "Table top and aprons (for TRELLIS legs)",
+   "group": "Carpentry",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "table-top-only",
+   "new": true,
+   "triangles": 84,
+   "wood": true
+  },
+  "kit-workbench-flat": {
+   "name": "Workbench, kit, flat",
+   "group": "Carpentry",
+   "w": 1.8,
+   "d": 0.7,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "workbench",
+   "new": true,
+   "triangles": 192,
+   "wood": true,
+   "look": "flat"
+  },
+  "kit-workbench-grain": {
+   "name": "Workbench, kit, grain",
+   "group": "Carpentry",
+   "w": 1.8,
+   "d": 0.7,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "workbench",
+   "new": true,
+   "triangles": 192,
+   "wood": true,
+   "look": "grain"
+  },
+  "kit-workbench-textured": {
+   "name": "Workbench, kit, textured",
+   "group": "Carpentry",
+   "w": 1.8,
+   "d": 0.7,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "workbench",
+   "new": true,
+   "triangles": 192,
+   "wood": true,
+   "look": "textured"
+  },
+  "kit-arbor-boxes": {
+   "name": "Arbor, lattice as boxes",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "arbor-boxes",
+   "new": true,
+   "triangles": 844,
+   "wood": true
+  },
+  "kit-trellis-boxes": {
+   "name": "Trellis panel, as boxes",
+   "group": "Carpentry",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "trellis-boxes",
+   "new": true,
+   "triangles": 252,
+   "wood": true
+  },
+  "kit-net-boxes": {
+   "name": "Rope net, as boxes",
+   "group": "Carpentry",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "net-boxes",
+   "new": true,
+   "triangles": 408,
+   "wood": true
+  },
+  "kit-arbor-card": {
+   "name": "Arbor, lattice as card",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "arbor-card",
+   "new": true,
+   "triangles": 272,
+   "wood": true
+  },
+  "kit-trellis-card": {
+   "name": "Trellis panel, as card",
+   "group": "Carpentry",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "trellis-card",
+   "new": true,
+   "triangles": 50,
+   "wood": true
+  },
+  "kit-net-card": {
+   "name": "Rope net, as card",
+   "group": "Carpentry",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "net-card",
+   "new": true,
+   "triangles": 26,
+   "wood": true
+  },
+  "kit-arbor-decal": {
+   "name": "Arbor, lattice as decal",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "arbor-decal",
+   "new": true,
+   "triangles": 276,
+   "wood": true
+  },
+  "kit-trellis-decal": {
+   "name": "Trellis panel, as decal",
+   "group": "Carpentry",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "trellis-decal",
+   "new": true,
+   "triangles": 52,
+   "wood": true
+  },
+  "kit-net-decal": {
+   "name": "Rope net, as decal",
+   "group": "Carpentry",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "net-decal",
+   "new": true,
+   "triangles": 28,
+   "wood": true
+  },
+  "kit-plank-pine": {
+   "name": "A plank of pine",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true,
+   "pin_species": "pine"
+  },
+  "kit-plank-oak": {
+   "name": "A plank of oak",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true,
+   "pin_species": "oak"
+  },
+  "kit-plank-walnut": {
+   "name": "A plank of walnut",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true,
+   "pin_species": "walnut"
+  },
+  "kit-plank-weathered": {
+   "name": "A plank of weathered",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true,
+   "pin_species": "weathered"
+  },
+  "kit-plank-painted": {
+   "name": "A plank of painted",
+   "group": "Carpentry",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "plank",
+   "new": true,
+   "triangles": 12,
+   "wood": true,
+   "pin_species": "painted"
+  },
+  "trellis-workbench-oak": {
+   "name": "Workbench, TRELLIS, re-mapped to oak",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 0.625,
+   "h": 1.05,
+   "price": 20,
+   "vis": 0.5,
+   "mesh": "workbench",
+   "species": "oak",
+   "wood": true
+  },
+  "trellis-log-bench-oak": {
+   "name": "Log bench, TRELLIS, re-mapped to oak",
+   "group": "Carpentry",
+   "w": 1.5,
+   "d": 0.6,
+   "h": 0.5,
+   "price": 20,
+   "vis": 0.5,
+   "mesh": "log-bench",
+   "species": "oak",
+   "wood": true
+  },
+  "trellis-rose-arch-weathered": {
+   "name": "Rose arch, TRELLIS, its wood re-mapped to weathered",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 0.6,
+   "h": 2.3,
+   "price": 20,
+   "vis": 0.5,
+   "mesh": "rose-arch",
+   "species": "weathered",
+   "wood": true
+  },
+  "carp-figurehead": {
+   "name": "Figurehead",
+   "group": "Carpentry",
+   "w": 0.7,
+   "d": 0.6,
+   "h": 1.4,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-figurehead",
+   "species": "painted:cream",
+   "vessel": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.4,
+     0.72
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.24,
+     1.0
+    ]
+   ],
+   "proxy": "#d4c8a4",
+   "wood": true,
+   "new": true
+  },
+  "carp-cabriole-leg": {
+   "name": "Cabriole leg (one, used four times)",
+   "group": "Carpentry",
+   "w": 0.14,
+   "d": 0.14,
+   "h": 0.71,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-cabriole-leg",
+   "species": "walnut",
+   "vessel": [
+    [
+     0.7,
+     0.1
+    ],
+    [
+     1.0,
+     0.22
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.85,
+     0.92
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#62402c",
+   "wood": true,
+   "new": true
+  },
+  "carp-chair-carved": {
+   "name": "Chair with a carved back",
+   "group": "Carpentry",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 1.05,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-chair-carved",
+   "species": "walnut",
+   "vessel": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.95,
+     0.5
+    ],
+    [
+     0.9,
+     1.0
+    ]
+   ],
+   "proxy": "#62402c",
+   "wood": true,
+   "new": true
+  },
+  "carp-capstan": {
+   "name": "Capstan (TRELLIS)",
+   "group": "Carpentry",
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.0,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-capstan",
+   "species": "oak",
+   "vessel": [
+    [
+     1.0,
+     0.08
+    ],
+    [
+     0.45,
+     0.2
+    ],
+    [
+     0.4,
+     0.7
+    ],
+    [
+     1.0,
+     0.85
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "carp-ships-wheel": {
+   "name": "Ship's wheel on its stand (tests thin spokes)",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.4,
+   "h": 1.15,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-ships-wheel",
+   "species": "oak",
+   "vessel": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     1.0,
+     0.45
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "carp-arbor-scroll": {
+   "name": "Arbor with a scrolled top (TRELLIS)",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 0.7,
+   "h": 2.6,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-arbor-scroll",
+   "species": "weathered",
+   "vessel": [
+    [
+     1.0,
+     0.04
+    ],
+    [
+     0.92,
+     0.78
+    ],
+    [
+     1.0,
+     0.9
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "proxy": "#87827a",
+   "wood": true,
+   "new": true
+  },
+  "carp-barrel": {
+   "name": "Barrel (TRELLIS)",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-barrel",
+   "species": "oak",
+   "vessel": [
+    [
+     0.82,
+     0.05
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.82,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "pirate-standing": {
+   "name": "The pirate, standing",
+   "group": "Figures",
+   "w": 0.6,
+   "d": 0.5,
+   "h": 1.7,
+   "figure": true,
+   "proxy": "#1f2c4d"
+  }
+ },
+ "joinery": {
+  "arbor-boxes": {
+   "name": "Arbor, lattice as boxes",
+   "species": "weathered",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      -0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "board",
+     "c": [
+      0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      3.04,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      -0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "boxes",
+     "backing": "#4c7238"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "boxes",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 844
+  },
+  "arbor-card": {
+   "name": "Arbor, lattice as card",
+   "species": "weathered",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      -0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "board",
+     "c": [
+      0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      3.04,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      -0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "card",
+     "backing": "#4c7238"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "card",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 272
+  },
+  "arbor-decal": {
+   "name": "Arbor, lattice as decal",
+   "species": "weathered",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 3.05,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      -0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "bent",
+     "c": [
+      0,
+      2.2,
+      0.45
+     ],
+     "radius": 0.8,
+     "from": 0,
+     "to": 180,
+     "s": [
+      0.08,
+      0.08
+     ],
+     "segments": 8
+    },
+    {
+     "part": "board",
+     "c": [
+      0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      3.04,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.355,
+      2.9613,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.6435,
+      2.7399,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.8114,
+      2.4174,
+      0
+     ],
+     "s": [
+      0.05,
+      0.04,
+      1.1
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      -0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "decal",
+     "backing": "#4c7238"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "decal",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 276
+  },
+  "barrel": {
+   "name": "Barrel",
+   "species": "oak",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.45,
+      0
+     ],
+     "length": 0.9,
+     "profile": [
+      [
+       0.24,
+       0
+      ],
+      [
+       0.275,
+       0.18
+      ],
+      [
+       0.295,
+       0.5
+      ],
+      [
+       0.275,
+       0.82
+      ],
+      [
+       0.24,
+       1
+      ]
+     ],
+     "sides": 10
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.12,
+      0
+     ],
+     "length": 0.05,
+     "profile": [
+      [
+       0.27,
+       0
+      ],
+      [
+       0.27,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.32,
+      0
+     ],
+     "length": 0.05,
+     "profile": [
+      [
+       0.297,
+       0
+      ],
+      [
+       0.297,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.58,
+      0
+     ],
+     "length": 0.05,
+     "profile": [
+      [
+       0.297,
+       0
+      ],
+      [
+       0.297,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.78,
+      0
+     ],
+     "length": 0.05,
+     "profile": [
+      [
+       0.27,
+       0
+      ],
+      [
+       0.27,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    }
+   ],
+   "triangles": 180
+  },
+  "bench": {
+   "name": "Bench",
+   "species": "oak",
+   "w": 1.4,
+   "d": 0.35,
+   "h": 0.45,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.43,
+      -0.0875
+     ],
+     "s": [
+      1.4,
+      0.04,
+      0.171
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.43,
+      0.0875
+     ],
+     "s": [
+      1.4,
+      0.04,
+      0.171
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.55,
+      0.205,
+      0
+     ],
+     "s": [
+      0.05,
+      0.41,
+      0.3
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0.55,
+      0.205,
+      0
+     ],
+     "s": [
+      0.05,
+      0.41,
+      0.3
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.16,
+      0
+     ],
+     "s": [
+      1.05,
+      0.06,
+      0.03
+     ]
+    }
+   ],
+   "triangles": 60
+  },
+  "boat-on-stocks": {
+   "name": "Half-built boat on stocks",
+   "species": "oak",
+   "w": 4.6,
+   "d": 1.8,
+   "h": 1.5,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.5,
+      0
+     ],
+     "s": [
+      4.2,
+      0.14,
+      0.12
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "bent",
+     "c": [
+      2.0,
+      1.3,
+      0
+     ],
+     "radius": 0.8,
+     "from": 270,
+     "to": 360,
+     "s": [
+      0.12,
+      0.12
+     ],
+     "segments": 4,
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      -2.08,
+      0.95,
+      0
+     ],
+     "s": [
+      0.12,
+      0.9,
+      0.12
+     ],
+     "species": "walnut",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -2.12,
+      1.05,
+      0
+     ],
+     "s": [
+      0.04,
+      0.55,
+      0.9
+     ],
+     "species": "painted",
+     "finish": "navy",
+     "grain": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      -1.6,
+      1.17,
+      0
+     ],
+     "radius": 0.6,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      -1.05,
+      1.35,
+      0
+     ],
+     "radius": 0.78,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      -0.5,
+      1.43,
+      0
+     ],
+     "radius": 0.86,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      0.05,
+      1.45,
+      0
+     ],
+     "radius": 0.88,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      0.6,
+      1.41,
+      0
+     ],
+     "radius": 0.84,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      1.15,
+      1.29,
+      0
+     ],
+     "radius": 0.72,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "bent",
+     "c": [
+      1.6,
+      1.0699999999999998,
+      0
+     ],
+     "radius": 0.5,
+     "from": 200,
+     "to": 340,
+     "s": [
+      0.07,
+      0.06
+     ],
+     "segments": 5,
+     "plane": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.25,
+      0.62,
+      -0.25
+     ],
+     "s": [
+      3.0,
+      0.03,
+      0.16
+     ],
+     "r": [
+      -12,
+      0,
+      0
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.25,
+      0.62,
+      0.25
+     ],
+     "s": [
+      3.0,
+      0.03,
+      0.16
+     ],
+     "r": [
+      12,
+      0,
+      0
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.25,
+      0.73,
+      -0.47
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.16
+     ],
+     "r": [
+      -30,
+      0,
+      0
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.25,
+      0.73,
+      0.47
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.16
+     ],
+     "r": [
+      30,
+      0,
+      0
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      0.22,
+      0
+     ],
+     "s": [
+      0.18,
+      0.44,
+      0.9
+     ],
+     "species": "weathered",
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.1,
+      0.22,
+      0
+     ],
+     "s": [
+      0.18,
+      0.44,
+      0.9
+     ],
+     "species": "weathered",
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      0.22,
+      -0.6
+     ],
+     "s": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "species": "weathered",
+     "r": [
+      -25,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      0.22,
+      0.6
+     ],
+     "s": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "species": "weathered",
+     "r": [
+      25,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.1,
+      0.22,
+      -0.6
+     ],
+     "s": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "species": "weathered",
+     "r": [
+      -25,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.1,
+      0.22,
+      0.6
+     ],
+     "s": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "species": "weathered",
+     "r": [
+      25,
+      0,
+      0
+     ],
+     "grain": "y"
+    }
+   ],
+   "triangles": 500
+  },
+  "box": {
+   "name": "Salvage crate",
+   "species": "weathered",
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.45,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.045,
+      -0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.045,
+      0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.145,
+      -0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.145,
+      0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.245,
+      -0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.245,
+      0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.345,
+      -0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.345,
+      0.21
+     ],
+     "s": [
+      0.6,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.288,
+      0.225,
+      0
+     ],
+     "s": [
+      0.025,
+      0.45,
+      0.395
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.288,
+      0.225,
+      0
+     ],
+     "s": [
+      0.025,
+      0.45,
+      0.395
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.012,
+      0
+     ],
+     "s": [
+      0.55,
+      0.024,
+      0.4
+     ],
+     "grain": "x"
+    }
+   ],
+   "triangles": 132
+  },
+  "capstan": {
+   "name": "Capstan (turned)",
+   "species": "oak",
+   "w": 1.6,
+   "d": 1.6,
+   "h": 1.05,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.5,
+      0
+     ],
+     "length": 1.0,
+     "profile": [
+      [
+       0.24,
+       0
+      ],
+      [
+       0.2,
+       0.25
+      ],
+      [
+       0.18,
+       0.6
+      ],
+      [
+       0.22,
+       0.74
+      ],
+      [
+       0.3,
+       0.8
+      ],
+      [
+       0.3,
+       1.0
+      ]
+     ],
+     "sides": 10
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.92,
+      0
+     ],
+     "s": [
+      1.5,
+      0.05,
+      0.05
+     ],
+     "r": [
+      0,
+      0,
+      0
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.92,
+      0
+     ],
+     "s": [
+      1.5,
+      0.05,
+      0.05
+     ],
+     "r": [
+      0,
+      45,
+      0
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.92,
+      0
+     ],
+     "s": [
+      1.5,
+      0.05,
+      0.05
+     ],
+     "r": [
+      0,
+      90,
+      0
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.92,
+      0
+     ],
+     "s": [
+      1.5,
+      0.05,
+      0.05
+     ],
+     "r": [
+      0,
+      135,
+      0
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.03,
+      0
+     ],
+     "length": 0.06,
+     "profile": [
+      [
+       0.36,
+       0
+      ],
+      [
+       0.36,
+       1
+      ]
+     ],
+     "sides": 10,
+     "species": "iron"
+    }
+   ],
+   "triangles": 208
+  },
+  "chair": {
+   "name": "Slat-back chair",
+   "species": "oak",
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.95,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.15,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.0,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.15,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.19,
+      0.215,
+      0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.19,
+      0.215,
+      0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.19,
+      0.47,
+      -0.19
+     ],
+     "s": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.19,
+      0.47,
+      -0.19
+     ],
+     "s": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.62,
+      -0.19
+     ],
+     "s": [
+      0.34,
+      0.06,
+      0.02
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.73,
+      -0.19
+     ],
+     "s": [
+      0.34,
+      0.06,
+      0.02
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.84,
+      -0.19
+     ],
+     "s": [
+      0.34,
+      0.06,
+      0.02
+     ]
+    }
+   ],
+   "triangles": 120
+  },
+  "lathe": {
+   "name": "Treadle lathe",
+   "species": "oak",
+   "w": 1.7,
+   "d": 0.5,
+   "h": 1.15,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.71,
+      0.41,
+      -0.16
+     ],
+     "s": [
+      0.08,
+      0.82,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.71,
+      0.41,
+      0.16
+     ],
+     "s": [
+      0.08,
+      0.82,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.71,
+      0.41,
+      -0.16
+     ],
+     "s": [
+      0.08,
+      0.82,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.71,
+      0.41,
+      0.16
+     ],
+     "s": [
+      0.08,
+      0.82,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.86,
+      -0.07
+     ],
+     "s": [
+      1.6,
+      0.1,
+      0.07
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.86,
+      0.07
+     ],
+     "s": [
+      1.6,
+      0.1,
+      0.07
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.6,
+      1.0,
+      0
+     ],
+     "s": [
+      0.22,
+      0.24,
+      0.24
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.55,
+      0.97,
+      0
+     ],
+     "s": [
+      0.14,
+      0.18,
+      0.18
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.05,
+      0.95,
+      0.12
+     ],
+     "s": [
+      0.06,
+      0.16,
+      0.06
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "turned",
+     "c": [
+      -0.03,
+      1.02,
+      0
+     ],
+     "length": 0.98,
+     "profile": [
+      [
+       0.035,
+       0
+      ],
+      [
+       0.045,
+       0.3
+      ],
+      [
+       0.028,
+       0.5
+      ],
+      [
+       0.042,
+       0.72
+      ],
+      [
+       0.03,
+       0.9
+      ],
+      [
+       0.035,
+       1
+      ]
+     ],
+     "axis": "x",
+     "species": "walnut",
+     "sides": 6,
+     "caps": false
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.08,
+      0.1
+     ],
+     "s": [
+      0.9,
+      0.04,
+      0.22
+     ],
+     "species": "pine"
+    }
+   ],
+   "triangles": 180
+  },
+  "lumber-rack": {
+   "name": "Lumber rack, by species",
+   "species": "oak",
+   "w": 2.6,
+   "d": 0.5,
+   "h": 2.0,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      1.0,
+      -0.2
+     ],
+     "s": [
+      0.08,
+      2.0,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.0,
+      -0.2
+     ],
+     "s": [
+      0.08,
+      2.0,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      1.0,
+      -0.2
+     ],
+     "s": [
+      0.08,
+      2.0,
+      0.08
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      0.35,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      0.75,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      1.15,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      1.55,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -1.2,
+      1.92,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.35,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.75,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.15,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.55,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.92,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      0.35,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      0.75,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      1.15,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      1.55,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.2,
+      1.92,
+      0.0
+     ],
+     "s": [
+      0.06,
+      0.05,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.39,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.422,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.39,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.422,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.79,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.822,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.79,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.822,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.19,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.19,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.59,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "weathered"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.622,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "weathered"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.59,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "weathered"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.622,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "weathered"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.96,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "painted",
+     "finish": "navy"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.992,
+      -0.12
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.12
+     ],
+     "species": "painted",
+     "finish": "navy"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.96,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "painted",
+     "finish": "navy"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.992,
+      0.02
+     ],
+     "s": [
+      2.5,
+      0.03,
+      0.11
+     ],
+     "species": "painted",
+     "finish": "navy"
+    }
+   ],
+   "triangles": 432
+  },
+  "net-boxes": {
+   "name": "Rope net, as boxes",
+   "species": "weathered",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.15,
+      0
+     ],
+     "s": [
+      2.0,
+      1.6
+     ],
+     "spacing": 0.22,
+     "slat": 0.02,
+     "diamond": true,
+     "way": "boxes",
+     "species": "hemp"
+    }
+   ],
+   "triangles": 408
+  },
+  "net-card": {
+   "name": "Rope net, as card",
+   "species": "weathered",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.15,
+      0
+     ],
+     "s": [
+      2.0,
+      1.6
+     ],
+     "spacing": 0.22,
+     "slat": 0.02,
+     "diamond": true,
+     "way": "card",
+     "species": "hemp"
+    }
+   ],
+   "triangles": 26
+  },
+  "net-decal": {
+   "name": "Rope net, as decal",
+   "species": "weathered",
+   "w": 2.2,
+   "d": 0.12,
+   "h": 2.2,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      1.05,
+      1.1,
+      0
+     ],
+     "s": [
+      0.1,
+      2.2,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.15,
+      0
+     ],
+     "s": [
+      2.0,
+      1.6
+     ],
+     "spacing": 0.22,
+     "slat": 0.02,
+     "diamond": true,
+     "way": "decal",
+     "species": "hemp"
+    }
+   ],
+   "triangles": 28
+  },
+  "plank": {
+   "name": "A plank",
+   "species": "pine",
+   "w": 2.4,
+   "d": 0.2,
+   "h": 0.03,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.015,
+      0
+     ],
+     "s": [
+      2.4,
+      0.03,
+      0.2
+     ]
+    }
+   ],
+   "triangles": 12
+  },
+  "rope-coil": {
+   "name": "Coil of rope",
+   "species": "hemp",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.16,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.08,
+      0
+     ],
+     "length": 0.16,
+     "profile": [
+      [
+       0.12,
+       0
+      ],
+      [
+       0.28,
+       0.0
+      ],
+      [
+       0.3,
+       0.5
+      ],
+      [
+       0.28,
+       1.0
+      ],
+      [
+       0.12,
+       1.0
+      ],
+      [
+       0.1,
+       0.5
+      ],
+      [
+       0.12,
+       0
+      ]
+     ],
+     "sides": 10,
+     "caps": false
+    }
+   ],
+   "triangles": 120
+  },
+  "rope-coil-tall": {
+   "name": "Coil of rope (flaked high)",
+   "species": "hemp",
+   "w": 0.5,
+   "d": 0.5,
+   "h": 0.34,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.08,
+      0
+     ],
+     "length": 0.16,
+     "profile": [
+      [
+       0.1,
+       0
+      ],
+      [
+       0.24,
+       0.0
+      ],
+      [
+       0.25,
+       0.5
+      ],
+      [
+       0.24,
+       1.0
+      ],
+      [
+       0.1,
+       1.0
+      ],
+      [
+       0.08,
+       0.5
+      ],
+      [
+       0.1,
+       0
+      ]
+     ],
+     "sides": 10,
+     "caps": false
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.25,
+      0
+     ],
+     "length": 0.16,
+     "profile": [
+      [
+       0.08,
+       0
+      ],
+      [
+       0.21,
+       0.0
+      ],
+      [
+       0.22,
+       0.5
+      ],
+      [
+       0.21,
+       1.0
+      ],
+      [
+       0.08,
+       1.0
+      ],
+      [
+       0.06,
+       0.5
+      ],
+      [
+       0.08,
+       0
+      ]
+     ],
+     "sides": 10,
+     "caps": false
+    }
+   ],
+   "triangles": 240
+  },
+  "sawhorse": {
+   "name": "Sawhorse",
+   "species": "pine",
+   "w": 0.9,
+   "d": 0.5,
+   "h": 0.62,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.57,
+      0
+     ],
+     "s": [
+      0.9,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.36,
+      0.28,
+      -0.12
+     ],
+     "s": [
+      0.06,
+      0.6,
+      0.045
+     ],
+     "r": [
+      14,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.36,
+      0.28,
+      0.12
+     ],
+     "s": [
+      0.06,
+      0.6,
+      0.045
+     ],
+     "r": [
+      -14,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.36,
+      0.28,
+      -0.12
+     ],
+     "s": [
+      0.06,
+      0.6,
+      0.045
+     ],
+     "r": [
+      14,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.36,
+      0.28,
+      0.12
+     ],
+     "s": [
+      0.06,
+      0.6,
+      0.045
+     ],
+     "r": [
+      -14,
+      0,
+      0
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.36,
+      0.3,
+      0
+     ],
+     "s": [
+      0.04,
+      0.06,
+      0.3
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.36,
+      0.3,
+      0
+     ],
+     "s": [
+      0.04,
+      0.06,
+      0.3
+     ],
+     "grain": "z"
+    }
+   ],
+   "triangles": 84
+  },
+  "shelf": {
+   "name": "Wall shelf",
+   "species": "pine",
+   "w": 1.2,
+   "d": 0.25,
+   "h": 0.3,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.28,
+      0
+     ],
+     "s": [
+      1.2,
+      0.03,
+      0.25
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.5,
+      0.14,
+      -0.08
+     ],
+     "s": [
+      0.03,
+      0.26,
+      0.09
+     ],
+     "r": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0.5,
+      0.14,
+      -0.08
+     ],
+     "s": [
+      0.03,
+      0.26,
+      0.09
+     ],
+     "r": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles": 36
+  },
+  "ship-model": {
+   "name": "Ship model on a stand",
+   "species": "walnut",
+   "w": 0.7,
+   "d": 0.2,
+   "h": 0.7,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.02,
+      0
+     ],
+     "s": [
+      0.4,
+      0.04,
+      0.14
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.12,
+      0.08,
+      0
+     ],
+     "s": [
+      0.03,
+      0.08,
+      0.03
+     ],
+     "grain": "y",
+     "species": "oak"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.12,
+      0.08,
+      0
+     ],
+     "s": [
+      0.03,
+      0.08,
+      0.03
+     ],
+     "grain": "y",
+     "species": "oak"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.17,
+      0
+     ],
+     "length": 0.62,
+     "profile": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.05,
+       0.12
+      ],
+      [
+       0.075,
+       0.4
+      ],
+      [
+       0.075,
+       0.7
+      ],
+      [
+       0.06,
+       0.92
+      ],
+      [
+       0.04,
+       1
+      ]
+     ],
+     "axis": "x",
+     "sides": 6,
+     "finish": "navy",
+     "species": "painted"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.12,
+      0.42,
+      0
+     ],
+     "s": [
+      0.012,
+      0.42,
+      0.012
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.08,
+      0.42,
+      0
+     ],
+     "s": [
+      0.012,
+      0.42,
+      0.012
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.12,
+      0.45,
+      0
+     ],
+     "s": [
+      0.16,
+      0.18,
+      0.006
+     ],
+     "species": "canvas"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.08,
+      0.45,
+      0
+     ],
+     "s": [
+      0.16,
+      0.18,
+      0.006
+     ],
+     "species": "canvas"
+    }
+   ],
+   "triangles": 156
+  },
+  "spindle": {
+   "name": "Turned spindle",
+   "species": "walnut",
+   "w": 0.12,
+   "d": 0.12,
+   "h": 0.9,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.45,
+      0
+     ],
+     "length": 0.9,
+     "profile": [
+      [
+       0.035,
+       0
+      ],
+      [
+       0.045,
+       0.3
+      ],
+      [
+       0.028,
+       0.5
+      ],
+      [
+       0.042,
+       0.72
+      ],
+      [
+       0.03,
+       0.9
+      ],
+      [
+       0.035,
+       1
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "triangles": 72
+  },
+  "table-top-only": {
+   "name": "Table top and aprons (for TRELLIS legs)",
+   "species": "walnut",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.0
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      -0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.5,
+      0.66,
+      0
+     ],
+     "s": [
+      0.025,
+      0.08,
+      0.5
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.5,
+      0.66,
+      0
+     ],
+     "s": [
+      0.025,
+      0.08,
+      0.5
+     ],
+     "grain": "z"
+    }
+   ],
+   "triangles": 84
+  },
+  "tool-wall": {
+   "name": "Tool wall",
+   "species": "pine",
+   "w": 1.6,
+   "d": 0.12,
+   "h": 2.05,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.15,
+      -0.045
+     ],
+     "s": [
+      1.6,
+      0.19,
+      0.03
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.35,
+      -0.045
+     ],
+     "s": [
+      1.6,
+      0.19,
+      0.03
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.55,
+      -0.045
+     ],
+     "s": [
+      1.6,
+      0.19,
+      0.03
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.75,
+      -0.045
+     ],
+     "s": [
+      1.6,
+      0.19,
+      0.03
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.95,
+      -0.045
+     ],
+     "s": [
+      1.6,
+      0.19,
+      0.03
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.55,
+      1.6,
+      -0.02
+     ],
+     "s": [
+      0.45,
+      0.14,
+      0.01
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.3,
+      1.6,
+      -0.015
+     ],
+     "s": [
+      0.11,
+      0.1,
+      0.03
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.05,
+      1.45,
+      -0.02
+     ],
+     "s": [
+      0.03,
+      0.32,
+      0.03
+     ],
+     "species": "walnut",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.05,
+      1.6,
+      -0.02
+     ],
+     "s": [
+      0.1,
+      0.045,
+      0.045
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.2,
+      1.62,
+      -0.02
+     ],
+     "s": [
+      0.03,
+      0.3,
+      0.01
+     ],
+     "species": "iron",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.27,
+      1.48,
+      -0.02
+     ],
+     "s": [
+      0.17,
+      0.03,
+      0.01
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.45,
+      1.38,
+      -0.02
+     ],
+     "s": [
+      0.025,
+      0.22,
+      0.025
+     ],
+     "species": "oak",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.53,
+      1.38,
+      -0.02
+     ],
+     "s": [
+      0.025,
+      0.19,
+      0.025
+     ],
+     "species": "walnut",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.61,
+      1.38,
+      -0.02
+     ],
+     "s": [
+      0.025,
+      0.16,
+      0.025
+     ],
+     "species": "oak",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.69,
+      1.38,
+      -0.02
+     ],
+     "s": [
+      0.025,
+      0.13,
+      0.025
+     ],
+     "species": "walnut",
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      1.85,
+      -0.015
+     ],
+     "s": [
+      1.3,
+      0.02,
+      0.04
+     ],
+     "species": "oak"
+    },
+    {
+     "part": "turned",
+     "c": [
+      -0.55,
+      1.88,
+      0.02
+     ],
+     "length": 0.18,
+     "profile": [
+      [
+       0.05,
+       0
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "axis": "x",
+     "species": "hemp",
+     "sides": 6
+    }
+   ],
+   "triangles": 216
+  },
+  "trellis-boxes": {
+   "name": "Trellis panel, as boxes",
+   "species": "pine",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.25,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.95,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.1,
+      0
+     ],
+     "s": [
+      1.18,
+      1.64
+     ],
+     "spacing": 0.16,
+     "slat": 0.025,
+     "way": "boxes",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 252
+  },
+  "trellis-card": {
+   "name": "Trellis panel, as card",
+   "species": "pine",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.25,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.95,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.1,
+      0
+     ],
+     "s": [
+      1.18,
+      1.64
+     ],
+     "spacing": 0.16,
+     "slat": 0.025,
+     "way": "card",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 50
+  },
+  "trellis-decal": {
+   "name": "Trellis panel, as decal",
+   "species": "pine",
+   "w": 1.3,
+   "d": 0.1,
+   "h": 2.0,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.62,
+      1.0,
+      0
+     ],
+     "s": [
+      0.06,
+      2.0,
+      0.06
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.25,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      1.95,
+      0
+     ],
+     "s": [
+      1.3,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0,
+      1.1,
+      0
+     ],
+     "s": [
+      1.18,
+      1.64
+     ],
+     "spacing": 0.16,
+     "slat": 0.025,
+     "way": "decal",
+     "backing": "#4c7238"
+    }
+   ],
+   "triangles": 52
+  },
+  "turned-table": {
+   "name": "Table on turned legs",
+   "species": "walnut",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.0
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "turned",
+     "c": [
+      -0.5,
+      0.355,
+      -0.27
+     ],
+     "length": 0.71,
+     "profile": [
+      [
+       0.03,
+       0
+      ],
+      [
+       0.045,
+       0.25
+      ],
+      [
+       0.03,
+       0.5
+      ],
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "sides": 6,
+     "caps": false
+    },
+    {
+     "part": "turned",
+     "c": [
+      -0.5,
+      0.355,
+      0.27
+     ],
+     "length": 0.71,
+     "profile": [
+      [
+       0.03,
+       0
+      ],
+      [
+       0.045,
+       0.25
+      ],
+      [
+       0.03,
+       0.5
+      ],
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "sides": 6,
+     "caps": false
+    },
+    {
+     "part": "turned",
+     "c": [
+      0.5,
+      0.355,
+      -0.27
+     ],
+     "length": 0.71,
+     "profile": [
+      [
+       0.03,
+       0
+      ],
+      [
+       0.045,
+       0.25
+      ],
+      [
+       0.03,
+       0.5
+      ],
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "sides": 6,
+     "caps": false
+    },
+    {
+     "part": "turned",
+     "c": [
+      0.5,
+      0.355,
+      0.27
+     ],
+     "length": 0.71,
+     "profile": [
+      [
+       0.03,
+       0
+      ],
+      [
+       0.045,
+       0.25
+      ],
+      [
+       0.03,
+       0.5
+      ],
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "sides": 6,
+     "caps": false
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      -0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    }
+   ],
+   "triangles": 252
+  },
+  "workbench": {
+   "name": "Workbench",
+   "species": "oak",
+   "w": 1.8,
+   "d": 0.7,
+   "h": 0.9,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.86,
+      -0.2333
+     ],
+     "s": [
+      1.8,
+      0.08,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.86,
+      -0.0
+     ],
+     "s": [
+      1.8,
+      0.08,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.86,
+      0.2333
+     ],
+     "s": [
+      1.8,
+      0.08,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.805,
+      0.41,
+      -0.255
+     ],
+     "s": [
+      0.09,
+      0.82,
+      0.09
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.805,
+      0.41,
+      0.255
+     ],
+     "s": [
+      0.09,
+      0.82,
+      0.09
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.805,
+      0.41,
+      -0.255
+     ],
+     "s": [
+      0.09,
+      0.82,
+      0.09
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.805,
+      0.41,
+      0.255
+     ],
+     "s": [
+      0.09,
+      0.82,
+      0.09
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.18,
+      -0.255
+     ],
+     "s": [
+      1.52,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.18,
+      0.255
+     ],
+     "s": [
+      1.52,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.765,
+      0.18,
+      0
+     ],
+     "s": [
+      0.05,
+      0.08,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.765,
+      0.18,
+      0
+     ],
+     "s": [
+      0.05,
+      0.08,
+      0.42
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.24,
+      -0.115
+     ],
+     "s": [
+      1.52,
+      0.03,
+      0.226
+     ],
+     "grain": "x",
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.24,
+      0.115
+     ],
+     "s": [
+      1.52,
+      0.03,
+      0.226
+     ],
+     "grain": "x",
+     "species": "pine"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.62,
+      0.84,
+      0.39
+     ],
+     "s": [
+      0.26,
+      0.12,
+      0.06
+     ],
+     "species": "walnut"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.62,
+      0.84,
+      0.44
+     ],
+     "s": [
+      0.1,
+      0.05,
+      0.08
+     ],
+     "species": "iron"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.55,
+      0.92,
+      -0.2
+     ],
+     "s": [
+      0.12,
+      0.04,
+      0.06
+     ],
+     "species": "iron"
+    }
+   ],
+   "triangles": 192
+  }
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "workshop",
+   "name": "The workshop",
+   "rooms": [
+    "workshop"
+   ],
+   "focus": [
+    7.75,
+    5.25
+   ],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "EW",
+     "over": [
+      2,
+      2,
+      13.5,
+      8.5
+     ],
+     "eaves": 3.2,
+     "rise": 1.7,
+     "overhang": 0.35
+    }
+   ],
+   "chimneys": [
+    {
+     "x": 12.6,
+     "y": 2.4,
+     "w": 0.35,
+     "d": 0.35,
+     "from": 3.2,
+     "top": 5.2,
+     "smoke": true
+    }
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "workshop",
+   "name": "The workshop",
+   "kind": "workshop",
+   "floor": 0,
+   "at": [
+    2,
+    2
+   ],
+   "w": 11.5,
+   "d": 6.5,
+   "ceiling": 3.2,
+   "finish": {
+    "floor": "boards-camp",
+    "wall": "plank-brown",
+    "outside": "plank-red"
+   },
+   "door": {
+    "wall": "S",
+    "at": 4.4,
+    "width": 2.4,
+    "height": 2.4,
+    "front": true
+   },
+   "windows": [
+    {
+     "wall": "S",
+     "at": 0.7,
+     "width": 1.6,
+     "sill": 0.9,
+     "head": 2.2,
+     "looksAt": "the sample yard",
+     "view": 0.9,
+     "glow": 0.35
+    },
+    {
+     "wall": "S",
+     "at": 8.6,
+     "width": 1.6,
+     "sill": 0.9,
+     "head": 2.2,
+     "looksAt": "the arbors",
+     "view": 0.8,
+     "glow": 0.35
+    },
+    {
+     "wall": "E",
+     "at": 2.4,
+     "width": 1.4,
+     "sill": 1.0,
+     "head": 2.2,
+     "looksAt": "the nets",
+     "view": 0.7,
+     "glow": 0.3
+    },
+    {
+     "wall": "N",
+     "at": 9.0,
+     "width": 1.4,
+     "sill": 1.8,
+     "head": 2.5,
+     "looksAt": "the north sky",
+     "view": 0.5,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 6,
+    "links": [],
+    "seclusion": 0.5,
+    "about": "the bench, the rack, the lathe, and the boat in the middle of the floor"
+   },
+   "traits": [
+    "Doors wide enough for a boat",
+    "A lumber rack sorted by species",
+    "A boat on stocks, half planked"
+   ]
+  }
+ ],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": [
+   {
+    "kind": "kit-lumber-rack",
+    "x": 1.6,
+    "y": 0.3,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-tool-wall",
+    "x": 5.0,
+    "y": 0.07,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-workbench",
+    "x": 5.0,
+    "y": 0.45,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-chair",
+    "x": 4.2,
+    "y": 1.15,
+    "rot": 180,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-lathe",
+    "x": 8.0,
+    "y": 0.4,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-shelf",
+    "x": 10.5,
+    "y": 0.14,
+    "rot": 0,
+    "h": 1.3,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-ship-model",
+    "x": 10.5,
+    "y": 0.16,
+    "rot": 0,
+    "on": "kit-shelf",
+    "h": 1.6,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-boat-on-stocks",
+    "x": 5.4,
+    "y": 3.5,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-sawhorse",
+    "x": 1.4,
+    "y": 4.4,
+    "rot": 90,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-sawhorse",
+    "x": 2.6,
+    "y": 4.4,
+    "rot": 90,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-plank",
+    "x": 2.0,
+    "y": 4.4,
+    "rot": 0,
+    "on": "kit-sawhorse",
+    "h": 0.62,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 10.8,
+    "y": 5.8,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 10.1,
+    "y": 5.95,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-rope-coil-tall",
+    "x": 10.8,
+    "y": 4.9,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-crate",
+    "x": 0.45,
+    "y": 6.0,
+    "rot": 90,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-crate",
+    "x": 0.45,
+    "y": 6.0,
+    "rot": 90,
+    "on": "kit-crate",
+    "h": 0.45,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "kit-spindle",
+    "x": 9.2,
+    "y": 0.95,
+    "rot": 0,
+    "room": "workshop",
+    "floor": 0
+   },
+   {
+    "kind": "carp-ships-wheel",
+    "x": 9.9,
+    "y": 3.4,
+    "rot": 270,
+    "room": "workshop",
+    "floor": 0
+   }
+  ]
+ },
+ "landscape": {
+  "about": "The sample yard south of the workshop (rows from tall at the back to low at the front), the nets along the east, the salvage stack to the north-east.",
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "paths": [
+   {
+    "id": "to-the-doors",
+    "surface": "gravel",
+    "width": 1.6,
+    "pts": [
+     [
+      17.4,
+      18.4
+     ],
+     [
+      17.4,
+      9.7
+     ],
+     [
+      7.6000000000000005,
+      9.7
+     ],
+     [
+      7.6000000000000005,
+      8.65
+     ]
+    ]
+   }
+  ],
+  "patios": [
+   {
+    "id": "slipway",
+    "surface": "flag",
+    "up": 0.04,
+    "x0": 6.0,
+    "y0": 8.7,
+    "x1": 9.200000000000001,
+    "y1": 9.3
+   },
+   {
+    "id": "salvage",
+    "surface": "sand",
+    "up": 0.03,
+    "x0": 15.3,
+    "y0": 2.0,
+    "x1": 18.9,
+    "y1": 7.6
+   }
+  ],
+  "fences": [
+   {
+    "id": "front-picket",
+    "kind": "picket",
+    "h": 0.9,
+    "pts": [
+     [
+      0.5,
+      18.6
+     ],
+     [
+      21.5,
+      18.6
+     ]
+    ],
+    "gates": [
+     {
+      "segment": 0,
+      "at": 16.25,
+      "width": 1.3
+     }
+    ]
+   },
+   {
+    "id": "west-hedge",
+    "kind": "hedge",
+    "h": 1.0,
+    "thick": 0.7,
+    "pts": [
+     [
+      0.4,
+      18.2
+     ],
+     [
+      0.4,
+      9.0
+     ]
+    ]
+   }
+  ],
+  "zones": [
+   {
+    "id": "sample-yard",
+    "kind": "outdoor-room",
+    "x0": 1.2,
+    "y0": 9.8,
+    "x1": 17.0,
+    "y1": 18.0,
+    "about": "the same pieces built several ways, with their cards"
+   },
+   {
+    "id": "salvage",
+    "kind": "outdoor-room",
+    "x0": 15.3,
+    "y0": 2.0,
+    "x1": 18.9,
+    "y1": 7.6,
+    "about": "salvage: crates, weathered boards, a barrel and rope"
+   }
+  ],
+  "items": [
+   {
+    "kind": "trellis-rose-arch-weathered",
+    "x": 2.4,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-arbor-boxes",
+    "x": 4.75,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-arbor-card",
+    "x": 7.1,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-arbor-decal",
+    "x": 9.45,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "carp-arbor-scroll",
+    "x": 11.8,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-trellis-card",
+    "x": 14.15,
+    "y": 11.4,
+    "rot": 0
+   },
+   {
+    "kind": "workbench",
+    "x": 2.4,
+    "y": 13.7,
+    "rot": 0
+   },
+   {
+    "kind": "trellis-workbench-oak",
+    "x": 4.8,
+    "y": 13.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-workbench-flat",
+    "x": 7.2,
+    "y": 13.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-workbench-grain",
+    "x": 9.6,
+    "y": 13.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-workbench-textured",
+    "x": 12.0,
+    "y": 13.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 2.4,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "carp-barrel",
+    "x": 4.1,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-capstan",
+    "x": 5.8,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "carp-capstan",
+    "x": 7.5,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-turned-table",
+    "x": 9.2,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-table-top",
+    "x": 10.9,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "carp-cabriole-leg",
+    "x": 10.4,
+    "y": 15.43,
+    "rot": 180
+   },
+   {
+    "kind": "carp-cabriole-leg",
+    "x": 10.4,
+    "y": 15.97,
+    "rot": 180
+   },
+   {
+    "kind": "carp-cabriole-leg",
+    "x": 11.4,
+    "y": 15.43,
+    "rot": 0
+   },
+   {
+    "kind": "carp-cabriole-leg",
+    "x": 11.4,
+    "y": 15.97,
+    "rot": 0
+   },
+   {
+    "kind": "kit-chair",
+    "x": 12.6,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "carp-chair-carved",
+    "x": 14.3,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "carp-figurehead",
+    "x": 16.0,
+    "y": 15.7,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-pine",
+    "x": 2.4,
+    "y": 17.5,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-oak",
+    "x": 3.8,
+    "y": 17.5,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-walnut",
+    "x": 5.2,
+    "y": 17.5,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-weathered",
+    "x": 6.6,
+    "y": 17.5,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-painted",
+    "x": 8.0,
+    "y": 17.5,
+    "rot": 0
+   },
+   {
+    "kind": "kit-net-boxes",
+    "x": 19.6,
+    "y": 10.8,
+    "rot": 90
+   },
+   {
+    "kind": "kit-net-card",
+    "x": 19.6,
+    "y": 13.4,
+    "rot": 90
+   },
+   {
+    "kind": "kit-net-decal",
+    "x": 19.6,
+    "y": 16.0,
+    "rot": 90
+   },
+   {
+    "kind": "kit-crate",
+    "x": 17.0,
+    "y": 3.0,
+    "rot": 0
+   },
+   {
+    "kind": "kit-crate",
+    "x": 17.7,
+    "y": 3.2,
+    "rot": 90
+   },
+   {
+    "kind": "kit-crate",
+    "x": 17.3,
+    "y": 3.1,
+    "rot": 0,
+    "on": "kit-crate",
+    "h": 0.45
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 16.0,
+    "y": 3.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-weathered",
+    "x": 16.4,
+    "y": 4.6,
+    "rot": 0
+   },
+   {
+    "kind": "kit-plank-weathered",
+    "x": 16.5,
+    "y": 4.9,
+    "rot": 0
+   },
+   {
+    "kind": "kit-rope-coil",
+    "x": 18.3,
+    "y": 4.4,
+    "rot": 0
+   },
+   {
+    "kind": "kit-rope-coil",
+    "x": 18.700000000000003,
+    "y": 16.0,
+    "rot": 0
+   },
+   {
+    "kind": "kit-capstan",
+    "x": 16.0,
+    "y": 6.6,
+    "rot": 0
+   },
+   {
+    "kind": "kit-bench",
+    "x": 14.4,
+    "y": 7.7,
+    "rot": 0
+   },
+   {
+    "kind": "woodpile-summer",
+    "x": 14.9,
+    "y": 2.4,
+    "rot": 0
+   },
+   {
+    "kind": "lantern-post",
+    "x": 16.4,
+    "y": 11.2,
+    "rot": 0
+   },
+   {
+    "kind": "lantern-post",
+    "x": 10.4,
+    "y": 8.95,
+    "rot": 0
+   },
+   {
+    "kind": "tree-birch",
+    "x": 20.6,
+    "y": 2.0,
+    "rot": 0
+   },
+   {
+    "kind": "tree-fir",
+    "x": 0.9,
+    "y": 1.2,
+    "rot": 0
+   },
+   {
+    "kind": "shrub-round",
+    "x": 1.0,
+    "y": 9.8,
+    "rot": 0
+   },
+   {
+    "kind": "fern-clump",
+    "x": 13.9,
+    "y": 6.6,
+    "rot": 0
+   },
+   {
+    "kind": "log-bench",
+    "x": 14.6,
+    "y": 17.6,
+    "rot": 0
+   },
+   {
+    "kind": "trellis-log-bench-oak",
+    "x": 10.6,
+    "y": 17.6,
+    "rot": 0
+   },
+   {
+    "kind": "kit-bench",
+    "x": 12.6,
+    "y": 17.6,
+    "rot": 0
+   }
+  ],
+  "backdrop": {
+   "about": "None yet: where the studio stands is proposed canon (carpentry/STUDIO.md).",
+   "resort": []
+  }
+ },
+ "lights": {
+  "about": "Two pendants over the bench and the boat; the yard's lamps come from the catalogue.",
+  "fittings": [
+   {
+    "id": "shop-bench",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "workshop",
+    "x": 5.0,
+    "y": 1.6,
+    "h": 2.8,
+    "colour": "#ffd9a0",
+    "range": 3.6,
+    "on": "dusk"
+   },
+   {
+    "id": "shop-boat",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "workshop",
+    "x": 5.4,
+    "y": 4.2,
+    "h": 2.8,
+    "colour": "#ffd9a0",
+    "range": 3.6,
+    "on": "dusk"
+   }
+  ]
+ },
+ "spots": [
+  {
+   "id": "bench-and-rack",
+   "name": "The bench and the rack",
+   "box": [
+    2,
+    2,
+    9,
+    4.4
+   ],
+   "top": 2.2
+  },
+  {
+   "id": "boat",
+   "name": "The boat on stocks",
+   "box": [
+    4.4,
+    4.0,
+    10.4,
+    7.2
+   ],
+   "top": 1.6
+  },
+  {
+   "id": "arbors",
+   "name": "Lattice three ways",
+   "box": [
+    1.2,
+    10.3,
+    15.2,
+    12.5
+   ],
+   "top": 3.1
+  },
+  {
+   "id": "workbenches",
+   "name": "One workbench, five ways",
+   "box": [
+    1.2,
+    12.8,
+    13.0,
+    14.6
+   ],
+   "top": 1.1
+  },
+  {
+   "id": "turned",
+   "name": "Turned, bent and carved",
+   "box": [
+    1.2,
+    14.9,
+    16.4,
+    18.2
+   ],
+   "top": 1.1
+  },
+  {
+   "id": "nets",
+   "name": "Rope nets",
+   "box": [
+    18.4,
+    9.4,
+    21.4,
+    16.4
+   ],
+   "top": 2.3
+  }
+ ],
+ "labels": {
+  "title": "The cards",
+  "about": "The yard shows the same pieces built several ways. A kit piece is a joinery recipe: boards, turned and bent parts in the shared wood. A TRELLIS piece is a mesh, once as TRELLIS made it and once with its wood re-mapped to a species. Results are measured by `just efficiency carpentry` (evidence/efficiency/carpentry/).",
+  "rows": [
+   {
+    "title": "Lattice three ways: arbors and a trellis panel",
+    "cards": [
+     {
+      "n": 1,
+      "title": "TRELLIS's rose arch, its wood re-mapped to weathered (the catalogue mesh)",
+      "variable": "the TRELLIS way: one mesh of about 1,100 triangles",
+      "hypothesis": "Reads as an arch with roses; its thin lattice is lumps, as the pottery's thin-parts rule says",
+      "result": "1,144 triangles. At Plan 386 px, 2.96 tri/px, a box gets 90% wrong; at Room 863 px, 1.326 tri/px."
+     },
+     {
+      "n": 2,
+      "title": "Arbor, lattice of thin boxes",
+      "variable": "lattice as merged thin boxes: 12 triangles a slat",
+      "hypothesis": "Crisp close up, but the most triangles for the fewest pixels: every slat is a box under a pixel thick at Plan",
+      "result": "652 triangles. At Plan 507 px, 1.286 tri/px, a box gets 91% wrong; at Room 1176 px, 0.554 tri/px."
+     },
+     {
+      "n": 3,
+      "title": "Arbor, lattice as a pixel card",
+      "variable": "lattice as one alpha-cut card a side, drawn by the shader",
+      "hypothesis": "The same picture as the boxes for 2 triangles a panel; slats never thinner than a pixel, a dither where the gaps get small",
+      "result": "272 triangles. At Plan 456 px, 0.596 tri/px, a box gets 88% wrong; at Room 1048 px, 0.26 tri/px."
+     },
+     {
+      "n": 4,
+      "title": "Arbor, lattice as a decal",
+      "variable": "lattice painted on a solid panel, a creeper behind",
+      "hypothesis": "Cheapest to read: no holes, so nothing behind shows through; right where a lattice stands against a wall or a hedge",
+      "result": "276 triangles. At Plan 662 px, 0.417 tri/px, a box gets 85% wrong; at Room 1431 px, 0.193 tri/px."
+     },
+     {
+      "n": 5,
+      "title": "Arbor with a scrolled top, TRELLIS (to be made)",
+      "variable": "TRELLIS for the curved, carved top; side panels solid",
+      "hypothesis": "The scrolls read at Room zoom; at Plan it is the kit arbor's outline for four times the triangles",
+      "result": null
+     },
+     {
+      "n": 6,
+      "title": "Trellis panel, as a pixel card",
+      "variable": "a square lattice, free-standing",
+      "hypothesis": "Never edge-on: the camera stands at a 45 degree corner, so a panel square to the site is always seen at 45 degrees",
+      "result": "50 triangles. At Plan 285 px, 0.175 tri/px, a box gets 70% wrong; at Room 469 px, 0.107 tri/px."
+     }
+    ]
+   },
+   {
+    "title": "Rope nets (along the east fence)",
+    "cards": [
+     {
+      "n": 26,
+      "title": "Rope net as boxes",
+      "variable": "every strand a thin box",
+      "hypothesis": "Strands under a pixel at Plan: shimmer and triangles",
+      "result": "312 triangles. At Plan 278 px, 1.124 tri/px, a box gets 88% wrong; at Room 633 px, 0.493 tri/px."
+     },
+     {
+      "n": 27,
+      "title": "Rope net as card",
+      "variable": "one alpha-cut card in hemp",
+      "hypothesis": "A net at every zoom for 2 triangles; dithers where the mesh is fine",
+      "result": "26 triangles. At Plan 383 px, 0.068 tri/px, a box gets 90% wrong; at Room 692 px, 0.038 tri/px."
+     },
+     {
+      "n": 28,
+      "title": "Rope net as decal",
+      "variable": "painted on a solid panel",
+      "hypothesis": "Reads as a net but blocks the view through it",
+      "result": "28 triangles. At Plan 624 px, 0.045 tri/px, a box gets 56% wrong; at Room 1397 px, 0.02 tri/px."
+     }
+    ]
+   },
+   {
+    "title": "One workbench, five ways",
+    "cards": [
+     {
+      "n": 7,
+      "title": "TRELLIS, as made (the catalogue's workbench)",
+      "variable": "TRELLIS's form and TRELLIS's colours",
+      "hypothesis": "About 1,300 triangles and a 128-pixel picture; its brown is its own, not the yard's",
+      "result": "1,298 triangles. At Plan 259 px, 5.016 tri/px, a box gets 73% wrong; at Room 579 px, 2.241 tri/px."
+     },
+     {
+      "n": 8,
+      "title": "TRELLIS, its wood re-mapped to oak",
+      "variable": "the same mesh, its colours thrown away and re-mapped by brightness onto oak",
+      "hypothesis": "Keeps TRELLIS's light and dark, takes the shared oak's colours: coherent without a new job",
+      "result": "1,298 triangles. At Plan 262 px, 4.959 tri/px, a box gets 70% wrong; at Room 582 px, 2.231 tri/px."
+     },
+     {
+      "n": 9,
+      "title": "Kit, flat colour blocks",
+      "variable": "the joinery recipe: 16 boards, about 190 triangles, no picture",
+      "hypothesis": "At Plan it should earn as many pixels as the TRELLIS bench for a seventh of the triangles",
+      "result": "192 triangles. At Plan 300 px, 0.639 tri/px, a box gets 67% wrong; at Room 693 px, 0.277 tri/px."
+     },
+     {
+      "n": 10,
+      "title": "Kit, pixel grain",
+      "variable": "the same boards, grain drawn by the shader from Room zoom in",
+      "hypothesis": "Wood that reads as wood close up, flat blocks at Plan; no texture memory",
+      "result": "192 triangles. At Plan 286 px, 0.671 tri/px, a box gets 70% wrong; at Room 634 px, 0.303 tri/px."
+     },
+     {
+      "n": 11,
+      "title": "Kit, textured",
+      "variable": "the same boards, grain from a small picture per species",
+      "hypothesis": "Looks like the grain but swims at Plan (a texel per pixel or less), and costs texels",
+      "result": "192 triangles. At Plan 328 px, 0.585 tri/px, a box gets 74% wrong; at Room 753 px, 0.255 tri/px."
+     }
+    ]
+   },
+   {
+    "title": "Turned, bent and carved",
+    "cards": [
+     {
+      "n": 12,
+      "title": "Barrel, turned",
+      "variable": "a lathe profile of 10 staves, four iron hoops",
+      "hypothesis": "Unmistakably a barrel at every zoom, for about 180 triangles",
+      "result": "176 triangles. At Plan 120 px, 1.469 tri/px, a box gets 59% wrong; at Room 270 px, 0.652 tri/px."
+     },
+     {
+      "n": 13,
+      "title": "Barrel, TRELLIS (to be made)",
+      "variable": "the control: TRELLIS for what the lathe already does",
+      "hypothesis": "The same barrel for six times the triangles and a picture",
+      "result": null
+     },
+     {
+      "n": 14,
+      "title": "Capstan, turned",
+      "variable": "a lathe-turned drum and four bars",
+      "hypothesis": "Reads as a capstan from above (the bars make the star)",
+      "result": "200 triangles. At Plan 182 px, 1.096 tri/px, a box gets 93% wrong; at Room 403 px, 0.497 tri/px."
+     },
+     {
+      "n": 15,
+      "title": "Capstan, TRELLIS (to be made)",
+      "variable": "TRELLIS for the same capstan",
+      "hypothesis": "Compared with the turned one: does TRELLIS add anything a lathe profile lacks?",
+      "result": null
+     },
+     {
+      "n": 16,
+      "title": "Table on turned legs",
+      "variable": "four lathe-turned legs, a board top",
+      "hypothesis": "The legs' beads show at Detail; at Plan, a dark top on four lines",
+      "result": "252 triangles. At Plan 160 px, 1.58 tri/px, a box gets 71% wrong; at Room 353 px, 0.714 tri/px."
+     },
+     {
+      "n": 17,
+      "title": "Table, kit top on TRELLIS cabriole legs (legs to be made)",
+      "variable": "a hybrid: kit boards, one TRELLIS leg used four times",
+      "hypothesis": "One small TRELLIS job buys a curved leg for every table in the world",
+      "result": "84 triangles. At Plan 123 px, 0.682 tri/px, a box gets 20% wrong; at Room 284 px, 0.296 tri/px. (the top only; the legs are greyboxes)"
+     },
+     {
+      "n": 18,
+      "title": "Slat-back chair, kit",
+      "variable": "boards only",
+      "hypothesis": "A chair at Room zoom and closer; a dark L at Plan",
+      "result": "120 triangles. At Plan 60 px, 2.013 tri/px, a box gets 80% wrong; at Room 132 px, 0.908 tri/px."
+     },
+     {
+      "n": 19,
+      "title": "Chair with a carved back (to be made)",
+      "variable": "TRELLIS for the carved splat, re-mapped to walnut",
+      "hypothesis": "Carving smooths away in the clean-up (rule 1): expect the back to read as a solid panel",
+      "result": null
+     },
+     {
+      "n": 20,
+      "title": "Figurehead (to be made)",
+      "variable": "TRELLIS for form only, re-mapped to the painted finish",
+      "hypothesis": "The face must be the lightest thing on it (rule 3)",
+      "result": null
+     }
+    ]
+   },
+   {
+    "title": "The species library: one plank of each",
+    "cards": [
+     {
+      "n": 21,
+      "title": "Pine",
+      "variable": "one ramp of five colours in cottage/wood.json",
+      "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
+      "result": "Its wood pixels sit a median dE2000 1.6 from the pine ramp, across 6 kinds in the studio."
+     },
+     {
+      "n": 22,
+      "title": "Oak",
+      "variable": "one ramp of five colours in cottage/wood.json",
+      "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
+      "result": "Its wood pixels sit a median dE2000 2.3 from the oak ramp, across 14 kinds in the studio."
+     },
+     {
+      "n": 23,
+      "title": "Walnut",
+      "variable": "one ramp of five colours in cottage/wood.json",
+      "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
+      "result": "Its wood pixels sit a median dE2000 1.3 from the walnut ramp, across 5 kinds in the studio."
+     },
+     {
+      "n": 24,
+      "title": "Ship-weathered",
+      "variable": "one ramp of five colours in cottage/wood.json",
+      "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
+      "result": "Its wood pixels sit a median dE2000 2.8 from the weathered ramp, across 9 kinds in the studio."
+     },
+     {
+      "n": 25,
+      "title": "Painted navy (his colours)",
+      "variable": "one ramp of five colours in cottage/wood.json",
+      "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
+      "result": "Its wood pixels sit a median dE2000 3.7 from the painted ramp, across 1 kinds in the studio."
+     }
+    ]
+   },
+   {
+    "title": "In the workshop",
+    "cards": [
+     {
+      "n": 32,
+      "title": "Ship's wheel on its stand, TRELLIS (to be made)",
+      "variable": "thin spokes, on purpose: the one thin piece of the set",
+      "hypothesis": "TRELLIS keeps the spokes; the lumps clean-up keeps them as one-pixel lines at Room zoom (rule 4)",
+      "result": null
+     },
+     {
+      "n": 33,
+      "title": "The boat on stocks, kit",
+      "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles",
+      "hypothesis": "Reads as a hull being built from Plan in; the ribs are the picture",
+      "result": "500 triangles. At Plan 676 px, 0.739 tri/px, a box gets 67% wrong; at Room 1545 px, 0.324 tri/px."
+     },
+     {
+      "n": 34,
+      "title": "The lumber rack, by species",
+      "variable": "pine, oak, walnut, ship-weathered, navy: the library on one rack",
+      "hypothesis": "Five clear bands at Room zoom; at Plan the top (navy) wins, as the top colour always does",
+      "result": "432 triangles. At Plan 595 px, 0.726 tri/px, a box gets 73% wrong; at Room 1345 px, 0.321 tri/px."
+     }
+    ]
+   },
+   {
+    "title": "Benches by the gate",
+    "cards": [
+     {
+      "n": 29,
+      "title": "Log bench, TRELLIS, re-mapped to oak",
+      "variable": "TRELLIS's log bench, its wood moved onto oak",
+      "hypothesis": "Joins the oak family without a new job",
+      "result": "484 triangles. At Plan 130 px, 3.737 tri/px, a box gets 63% wrong; at Room 298 px, 1.626 tri/px."
+     },
+     {
+      "n": 30,
+      "title": "Bench, kit",
+      "variable": "two boards, two ends, a stretcher: 60 triangles",
+      "hypothesis": "The bench, for an eighth of the triangles",
+      "result": "60 triangles. At Plan 105 px, 0.57 tri/px, a box gets 55% wrong; at Room 234 px, 0.257 tri/px."
+     },
+     {
+      "n": 31,
+      "title": "Log bench, TRELLIS as made (the catalogue's)",
+      "variable": "TRELLIS's own colours",
+      "hypothesis": "Its own brown, beside the shared oak",
+      "result": "484 triangles. At Plan 91 px, 5.319 tri/px, a box gets 57% wrong; at Room 205 px, 2.361 tri/px."
+     }
+    ]
+   }
+  ]
+ },
+ "occupants": [
+  {
+   "id": "pirate",
+   "name": "The pirate",
+   "short": "The pirate",
+   "colour": "#1f2c4d",
+   "figure": "pirate-standing",
+   "who": "A stocky deckhand who believes he is a captain. Practical, good with ropes and salvage, and he wants a ship. This is his workshop: the Square Deal Construction Company's, really, but the boat in the middle is his alone.",
+   "brief": [
+    "Pick a board from the rack, by species",
+    "Plane it at the bench",
+    "Turn a spindle on the lathe",
+    "Fit a rib to the boat",
+    "Walk the sample yard and choose the better bench",
+    "Look over the arbors at dusk"
+   ],
+   "like": "Talks to the boat. Calls the oak \"good honest stuff\" and the walnut \"for the captain's cabin\". Never throws away a board: everything salvaged goes on the stack.",
+   "budget": 0,
+   "radius": 0.36,
+   "height": 1.7,
+   "party": {
+    "adults": 1,
+    "child": 0
+   },
+   "sturdy": true,
+   "luggage": [],
+   "storage": {
+    "hang": 0,
+    "fold": 0,
+    "what": "his own workshop"
+   },
+   "comfortTemp": [
+    8,
+    26
+   ],
+   "noise": 0.8,
+   "sleepsLight": 0.4,
+   "walk": {
+    "enjoys": 0.6,
+    "burden": 0.0,
+    "stairs": 0.0
+   },
+   "wantsSeclusion": 0.3,
+   "weights": {
+    "sleep": 0,
+    "light": 1,
+    "quiet": 0.3,
+    "privacy": 0.5,
+    "luggage": 0,
+    "arrival": 1,
+    "ease": 1,
+    "calm": 1,
+    "comfort": 1,
+    "purpose": 3,
+    "character": 2
+   },
+   "delights": [
+    {
+     "id": "the-boat",
+     "say": "his boat, a little further on",
+     "test": "kit-boat-on-stocks in the workshop"
+    },
+    {
+     "id": "by-species",
+     "say": "every board where it belongs",
+     "test": "kit-lumber-rack in the workshop"
+    }
+   ],
+   "schedule": [
+    {
+     "do": "arrive",
+     "label": "Opens the boat doors",
+     "t0": 15,
+     "t1": 15.5
+    },
+    {
+     "do": "rack",
+     "label": "Picks a board by species",
+     "t0": 15.5,
+     "t1": 16.1
+    },
+    {
+     "do": "bench",
+     "label": "Planes it at the bench",
+     "t0": 16.1,
+     "t1": 16.9
+    },
+    {
+     "do": "lathe",
+     "label": "Turns a spindle",
+     "t0": 16.9,
+     "t1": 17.6
+    },
+    {
+     "do": "boat",
+     "label": "Fits a rib to the boat",
+     "t0": 17.6,
+     "t1": 18.6
+    },
+    {
+     "do": "yard",
+     "label": "Judges the benches in the yard",
+     "t0": 18.6,
+     "t1": 19.4
+    },
+    {
+     "do": "arbor",
+     "label": "Looks over the arbors at dusk",
+     "t0": 19.4,
+     "t1": 20.5
+    }
+   ],
+   "sprite": "pirate",
+   "day": {
+    "about": "His afternoon in the workshop and the yard. There is no sprite sheet of him yet: the page falls back to the stand-in sheet (Roosevelt's walk) until one is baked (just cottage-figure).",
+    "from": 15,
+    "to": 20.5,
+    "stops": [
+     {
+      "do": "arrive",
+      "label": "Opens the boat doors",
+      "t0": 15,
+      "t1": 15.5,
+      "at": {
+       "room": "workshop",
+       "x": 5.6,
+       "y": 5.9
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "character",
+       "score": 0.9,
+       "title": "Doors wide enough for a ship",
+       "why": "a red boathouse, the doors thrown open, the boat inside"
+      }
+     },
+     {
+      "do": "rack",
+      "label": "Picks a board by species",
+      "t0": 15.5,
+      "t1": 16.1,
+      "at": {
+       "room": "workshop",
+       "x": 1.6,
+       "y": 1.1
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.85,
+       "title": "Good honest oak",
+       "why": "the rack sorted pine, oak, walnut, salvage, and his navy-painted boards on top"
+      }
+     },
+     {
+      "do": "bench",
+      "label": "Planes it at the bench",
+      "t0": 16.1,
+      "t1": 16.9,
+      "at": {
+       "room": "workshop",
+       "x": 5.6,
+       "y": 1.3
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.9,
+       "title": "Shavings",
+       "why": "the bench, the vise, the tools on the wall where he can reach them"
+      }
+     },
+     {
+      "do": "lathe",
+      "label": "Turns a spindle",
+      "t0": 16.9,
+      "t1": 17.6,
+      "at": {
+       "room": "workshop",
+       "x": 8.0,
+       "y": 1.2
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.85,
+       "title": "Round and round",
+       "why": "a walnut spindle on the lathe, for the boat's rail"
+      }
+     },
+     {
+      "do": "boat",
+      "label": "Fits a rib to the boat",
+      "t0": 17.6,
+      "t1": 18.6,
+      "at": {
+       "room": "workshop",
+       "x": 5.4,
+       "y": 5.0
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "character",
+       "score": 1.0,
+       "title": "She'll float",
+       "why": "seven ribs up, two strakes on, the transom in his navy: a ship, someday"
+      }
+     },
+     {
+      "do": "yard",
+      "label": "Judges the benches in the yard",
+      "t0": 18.6,
+      "t1": 19.4,
+      "at": {
+       "x": 9.0,
+       "y": 14.4
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.8,
+       "title": "The kit bench wins",
+       "why": "five workbenches side by side: the one from boards is the one he would build"
+      }
+     },
+     {
+      "do": "arbor",
+      "label": "Looks over the arbors at dusk",
+      "t0": 19.4,
+      "t1": 20.5,
+      "at": {
+       "x": 8.3,
+       "y": 12.6
+      },
+      "face": "N",
+      "pose": "idle",
+      "moodlet": {
+       "need": "comfort",
+       "score": 0.9,
+       "title": "A lattice of his own",
+       "why": "the arbor's slats against the sunset, the lamp coming on"
+      }
+     }
+    ]
+   },
+   "now": {
+    "do": "boat",
+    "room": "workshop",
+    "x": 5.4,
+    "y": 5.0,
+    "rot": 0,
+    "pose": "standing"
+   }
+  }
+ ]
+}

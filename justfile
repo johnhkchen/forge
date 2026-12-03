@@ -739,6 +739,7 @@ cottage-check port="8065":
     node scripts/cottage/test_level.mjs campground
     node scripts/cottage/test_level.mjs landscape-kit
     node scripts/cottage/test_level.mjs pottery
+    node scripts/cottage/test_level.mjs carpentry
     node scripts/catalogue/test_catalogue.mjs
     python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
     python3 scripts/cottage/sweep.py --port {{port}} --check
@@ -746,6 +747,7 @@ cottage-check port="8065":
     python3 scripts/cottage/sweep.py --port {{port}} --level campground --check
     python3 scripts/cottage/sweep.py --port {{port}} --level landscape-kit --check
     python3 scripts/cottage/sweep.py --port {{port}} --level pottery --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level carpentry --check
     python3 scripts/cottage/test_viewer.py --port {{port}} --gpu
     python3 scripts/cottage/test_display.py --port {{port}} --gpu
 
@@ -761,6 +763,23 @@ pottery port="8071":
     node scripts/cottage/test_level.mjs pottery
     python3 pottery/shots.py --port {{port}}
 
+# Free: the pirate's carpentry studio (carpentry/STUDIO.md): the joinery recipes and the level made again, checked, measured (evidence/efficiency/carpentry*), compared, and pictured from the gallery on that port (carpentry/shots/)
+carpentry port="8074":
+    python3 carpentry/joinery.py
+    python3 carpentry/pieces.py
+    python3 carpentry/make_level.py
+    node scripts/cottage/test_level.mjs carpentry
+    python3 scripts/cottage/efficiency.py carpentry --port {{port}}
+    for look in textured flat grain; do python3 scripts/cottage/efficiency.py carpentry --port {{port}} --look $look; done
+    python3 carpentry/compare.py
+    python3 carpentry/make_level.py
+    python3 carpentry/shots.py --port {{port}}
+
+# Free: the carpentry studio's Codex pictures for its TRELLIS pieces (every one, or the ones named) and their contact sheet, carpentry/sheet.jpg
+carpentry-draw *names:
+    python3 carpentry/pieces.py --draw {{names}}
+    python3 carpentry/pieces.py --sheet
+
 # Free: the pottery's Codex pictures (every exhibit, or the ones named) and its labelled contact sheet, pottery/sheet.jpg
 pottery-draw *names:
     python3 pottery/exhibits.py --draw {{names}}
@@ -775,6 +794,10 @@ campground port="8070":
     python3 campground/make_level.py
     node scripts/cottage/test_level.mjs campground
     python3 campground/shots.py --port {{port}}
+
+# Free: what each piece's triangles and texels buy on screen, at every zoom preset and view: pixels, triangles and bytes per pixel, the pixels a 12-triangle box would get wrong, colours and contrast, wood coherence (scripts/cottage/efficiency.py; the gallery must be running on that port). Out: evidence/efficiency/<level>/
+efficiency level port="8074" *flags:
+    python3 scripts/cottage/efficiency.py {{level}} --port {{port}} {{flags}}
 
 # Free: the variants sidebar (gallery/variants.js) in a headless Chrome at desktop and phone width: the cottage's levels, seasons and compares, a run, a set, the world, the look lab, rooms, catalogue, casting and tag; open, fold, pick, step with [ and ] (the gallery must be running on that port). Pictures into evidence/variants/.
 variants-check port="8072":
