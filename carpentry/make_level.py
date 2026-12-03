@@ -10,7 +10,7 @@ built several ways side by side, each with a museum card, as the pottery has the
 Every wooden piece here is a joinery recipe (cottage/joinery.json, written by carpentry/joinery.py): boards, turned and
 bent parts and lattices in one shared wood material (gallery/cottage-wood.js, cottage/wood.json). The TRELLIS pieces are
 the catalogue's own meshes (the workbench, the rose arch, the log bench), once as TRELLIS made them and once re-mapped to
-a species; the non-boxy pieces still to be made (carpentry/pictures/) are greyboxes in their own profiles until then.
+a species; the non-boxy pieces (carpentry/pieces.py) are TRELLIS meshes re-mapped to a species (greyboxes in their own profiles if a mesh is missing).
 
 Measures: metres, x east, y south; a room's items from its own north-west inside corner.
 """
@@ -72,10 +72,23 @@ KINDS["trellis-log-bench-oak"] = {"name": "Log bench, TRELLIS, re-mapped to oak"
                                   "mesh": "log-bench", "species": "oak", "wood": True}
 KINDS["trellis-rose-arch-weathered"] = {"name": "Rose arch, TRELLIS, its wood re-mapped to weathered", "group": "Carpentry", "w": 1.75, "d": 0.6, "h": 2.3, "price": 20,
                                         "vis": 0.5, "mesh": "rose-arch", "species": "weathered", "wood": True}
-# the non-boxy pieces for TRELLIS: greyboxes in their own profiles until their meshes exist
+# the non-boxy pieces for TRELLIS (made 2026-12-03); a greybox in its own profile if a mesh is missing
+def drawn_size(name, w, d, h):
+    """Once a piece has its mesh, it is drawn in the mesh's own proportions: as tall as planned, unless that would make
+    its footprint wider than planned (cottage/meshes/<name>.json says its size). Until then the planned box."""
+    record = os.path.join(REPO, "cottage", "meshes", name + ".json")
+    if not os.path.exists(record):
+        return w, d, h
+    sx, sy, sz = json.load(open(record))["size"]   # (Blender's x across, y deep, z up)
+    k = min(h / sz, max(w, d) / max(sx, sy))
+    return round(sx * k, 3), round(sy * k, 3), round(sz * k, 3)
+
+
 for name, p in TRELLIS.items():
-    KINDS[name] = {"name": p["title"], "group": "Carpentry", "w": p["w"], "d": p["d"], "h": p["h"], "price": 30, "vis": 0.5, "mesh": name, "species": p["species"],
+    w, d, h = drawn_size(name, p["w"], p["d"], p["h"])
+    KINDS[name] = {"name": p["title"], "group": "Carpentry", "w": w, "d": d, "h": h, "price": 30, "vis": 0.5, "mesh": name, "species": p["species"],
                    "vessel": p["shape"], "proxy": p["proxy"], "wood": True, "new": True}
+TURN = {"carp-arbor-scroll": 90}   # its mesh came with the arch running front to back: turned to face the camera's side
 KINDS["pirate-standing"] = {"name": "The pirate, standing", "group": "Figures", "w": 0.6, "d": 0.5, "h": 1.7, "figure": True, "proxy": "#1f2c4d"}
 
 # ---------- the workshop: a red boathouse with wide doors to the yard ----------
@@ -104,6 +117,7 @@ SHOP_LAYOUT = [
     {"kind": "kit-crate", "x": 0.45, "y": 6.0, "rot": 90}, {"kind": "kit-crate", "x": 0.45, "y": 6.0, "rot": 90, "on": "kit-crate", "h": 0.45},
     {"kind": "kit-spindle", "x": 9.2, "y": 0.95, "rot": 0},
     {"kind": "carp-ships-wheel", "x": 9.9, "y": 3.4, "rot": 270},          # waiting for the boat
+    {"kind": "carp-figurehead", "x": 8.45, "y": 3.5, "rot": 90},           # and her figurehead, at the bow, to be fitted
 ]
 for item in SHOP_LAYOUT:
     item.update({"room": "workshop", "floor": 0})
@@ -120,7 +134,7 @@ ROWS = [
          "The same picture as the boxes for 2 triangles a panel; slats never thinner than a pixel, a dither where the gaps get small"),
         ("arbor-decal", "kit-arbor-decal", "Arbor, lattice as a decal", "lattice painted on a solid panel, a creeper behind",
          "Cheapest to read: no holes, so nothing behind shows through; right where a lattice stands against a wall or a hedge"),
-        ("arbor-trellis", "carp-arbor-scroll", "Arbor with a scrolled top, TRELLIS (to be made)", "TRELLIS for the curved, carved top; side panels solid",
+        ("arbor-trellis", "carp-arbor-scroll", "Arbor with a scrolled top, TRELLIS", "TRELLIS for the curved, carved top; side panels solid",
          "The scrolls read at Room zoom; at Plan it is the kit arbor's outline for four times the triangles"),
         ("trellis-card", "kit-trellis-card", "Trellis panel, as a pixel card", "a square lattice, free-standing",
          "Never edge-on: the camera stands at a 45 degree corner, so a panel square to the site is always seen at 45 degrees"),
@@ -139,15 +153,15 @@ ROWS = [
     ]),
     ("turned", "Turned, bent and carved", FRONT, [
         ("barrel", "kit-barrel", "Barrel, turned", "a lathe profile of 10 staves, four iron hoops", "Unmistakably a barrel at every zoom, for about 180 triangles"),
-        ("barrel-trellis", "carp-barrel", "Barrel, TRELLIS (to be made)", "the control: TRELLIS for what the lathe already does", "The same barrel for six times the triangles and a picture"),
+        ("barrel-trellis", "carp-barrel", "Barrel, TRELLIS", "the control: TRELLIS for what the lathe already does", "The same barrel for six times the triangles and a picture"),
         ("capstan", "kit-capstan", "Capstan, turned", "a lathe-turned drum and four bars", "Reads as a capstan from above (the bars make the star)"),
-        ("capstan-trellis", "carp-capstan", "Capstan, TRELLIS (to be made)", "TRELLIS for the same capstan", "Compared with the turned one: does TRELLIS add anything a lathe profile lacks?"),
+        ("capstan-trellis", "carp-capstan", "Capstan, TRELLIS", "TRELLIS for the same capstan", "Compared with the turned one: does TRELLIS add anything a lathe profile lacks?"),
         ("table-turned", "kit-turned-table", "Table on turned legs", "four lathe-turned legs, a board top", "The legs' beads show at Detail; at Plan, a dark top on four lines"),
-        ("table-hybrid", "kit-table-top", "Table, kit top on TRELLIS cabriole legs (legs to be made)", "a hybrid: kit boards, one TRELLIS leg used four times",
+        ("table-hybrid", "kit-table-top", "Table, kit top on TRELLIS cabriole legs", "a hybrid: kit boards, one TRELLIS leg used four times",
          "One small TRELLIS job buys a curved leg for every table in the world"),
         ("chair", "kit-chair", "Slat-back chair, kit", "boards only", "A chair at Room zoom and closer; a dark L at Plan"),
-        ("chair-carved", "carp-chair-carved", "Chair with a carved back (to be made)", "TRELLIS for the carved splat, re-mapped to walnut", "Carving smooths away in the clean-up (rule 1): expect the back to read as a solid panel"),
-        ("figurehead", "carp-figurehead", "Figurehead (to be made)", "TRELLIS for form only, re-mapped to the painted finish", "The face must be the lightest thing on it (rule 3)"),
+        ("chair-carved", "carp-chair-carved", "Chair with a carved back", "TRELLIS for the carved splat, re-mapped to walnut", "Carving smooths away in the clean-up (rule 1): expect the back to read as a solid panel"),
+        ("figurehead", "carp-figurehead", "Figurehead", "TRELLIS for form only, re-mapped to the painted finish", "The face must be the lightest thing on it (rule 3)"),
     ]),
     ("species", "The species library: one plank of each", SAMPLES, [
         (sp, "kit-plank-" + sp, {"pine": "Pine", "oak": "Oak", "walnut": "Walnut", "weathered": "Ship-weathered", "painted": "Painted navy (his colours)"}[sp],
@@ -155,6 +169,7 @@ ROWS = [
         for sp in ("pine", "oak", "walnut", "weathered", "painted")
     ]),
 ]
+LEG_TURN = {(1, 1): 0, (-1, 1): 0, (1, -1): 180, (-1, -1): 180}   # each leg's knee outward (set from the mesh)
 SPACING = {"arbors": 2.35, "workbench": 2.4, "turned": 1.7, "species": 1.4}
 ITEMS, LABEL_ROWS, n = [], [], 1
 for key, title, y, cards in ROWS:
@@ -162,11 +177,11 @@ for key, title, y, cards in ROWS:
     row = []
     for k, (cid, kind, ctitle, variable, hypothesis) in enumerate(cards):
         x = x0 + k * SPACING[key]
-        ITEMS.append({"kind": kind, "x": round(x, 3), "y": y, "rot": 0})
+        ITEMS.append({"kind": kind, "x": round(x, 3), "y": y, "rot": TURN.get(kind, 0)})
         if cid == "table-hybrid":   # the four TRELLIS legs under the kit top
             for sx in (-1, 1):
                 for sz in (-1, 1):
-                    ITEMS.append({"kind": "carp-cabriole-leg", "x": round(x + sx * 0.5, 3), "y": round(y + sz * 0.27, 3), "rot": 0 if sx > 0 else 180})
+                    ITEMS.append({"kind": "carp-cabriole-leg", "x": round(x + sx * 0.47, 3), "y": round(y + sz * 0.24, 3), "rot": LEG_TURN[(sx, sz)]})
         row.append({"n": n, "title": ctitle, "variable": variable, "hypothesis": hypothesis, "result": RESULTS.get(cid)})
         n += 1
     LABEL_ROWS.append({"title": title, "cards": row})
@@ -196,7 +211,7 @@ ITEMS += [
     {"kind": "kit-bench", "x": 12.6, "y": 17.6, "rot": 0},
 ]
 LABEL_ROWS.append({"title": "In the workshop", "cards": [
-    {"n": n + 3, "title": "Ship's wheel on its stand, TRELLIS (to be made)", "variable": "thin spokes, on purpose: the one thin piece of the set",
+    {"n": n + 3, "title": "Ship's wheel on its stand, TRELLIS", "variable": "thin spokes, on purpose: the one thin piece of the set",
      "hypothesis": "TRELLIS keeps the spokes; the lumps clean-up keeps them as one-pixel lines at Room zoom (rule 4)", "result": RESULTS.get("ships-wheel")},
     {"n": n + 4, "title": "The boat on stocks, kit", "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles",
      "hypothesis": "Reads as a hull being built from Plan in; the ribs are the picture", "result": RESULTS.get("boat")},
@@ -230,6 +245,7 @@ PIRATE = {
     "brief": ["Pick a board from the rack, by species", "Plane it at the bench", "Turn a spindle on the lathe", "Fit a rib to the boat", "Walk the sample yard and choose the better bench",
               "Look over the arbors at dusk"],
     "like": "Talks to the boat. Calls the oak \"good honest stuff\" and the walnut \"for the captain's cabin\". Never throws away a board: everything salvaged goes on the stack.",
+    "pace_m_s": 1.08,   # the deckhand sheet's own walk (cottage/sprites/pirate-deckhand.json), so his feet do not slide
     "budget": 0, "radius": 0.36, "height": 1.7, "party": {"adults": 1, "child": 0}, "sturdy": True, "luggage": [], "storage": {"hang": 0, "fold": 0, "what": "his own workshop"},
     "comfortTemp": [8, 26], "noise": 0.8, "sleepsLight": 0.4, "walk": {"enjoys": 0.6, "burden": 0.0, "stairs": 0.0}, "wantsSeclusion": 0.3,
     "weights": {"sleep": 0, "light": 1, "quiet": 0.3, "privacy": 0.5, "luggage": 0, "arrival": 1, "ease": 1, "calm": 1, "comfort": 1, "purpose": 3, "character": 2},
@@ -244,9 +260,9 @@ PIRATE = {
         {"do": "yard", "label": "Judges the benches in the yard", "t0": 18.6, "t1": 19.4},
         {"do": "arbor", "label": "Looks over the arbors at dusk", "t0": 19.4, "t1": 20.5},
     ],
-    "sprite": "pirate",
+    "sprite": "pirate-deckhand",   # HOOK: cottage/sprites/pirate-deckhand.{json,png} (just cottage-figure pirate-deckhand); until it exists the page falls back to the stand-in sheet
     "day": {
-        "about": "His afternoon in the workshop and the yard. There is no sprite sheet of him yet: the page falls back to the stand-in sheet (Roosevelt's walk) until one is baked (just cottage-figure).",
+        "about": "His afternoon in the workshop and the yard. His sprite is the deckhand sheet (cottage/sprites/pirate-deckhand, baked by just cottage-figure pirate-deckhand); until it exists the page falls back to the stand-in sheet (Roosevelt's walk).",
         "from": 15, "to": 20.5,
         "stops": [
             {"do": "arrive", "label": "Opens the boat doors", "t0": 15, "t1": 15.5, "at": {"room": "workshop", "x": 5.6, "y": 5.9}, "face": "N", "pose": "idle",
@@ -271,7 +287,7 @@ PIRATE = {
 level = {
     "format": "forge-level/1", "id": "carpentry", "name": "The pirate's carpentry studio",
     "lede": "A red boathouse workshop and its yard, and our lab for building wooden things cheaply and in one style. Every board, post and lattice is drawn from one wood library; the yard shows the same pieces built several ways, with their cards. Try the Look chips.",
-    "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The TRELLIS pieces still to be made are greyboxes in their own profiles.",
+    "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The seven non-boxy pieces are TRELLIS meshes, form only, re-mapped to a species; the pirate is the deckhand sprite.",
     "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
     "grid": 0.125, "catalogue": "../catalogue.json",
     "site": {"w": W, "d": D, "season": "summer", "fireflies": True, "top": 3.3},

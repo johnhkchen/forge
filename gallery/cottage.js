@@ -281,7 +281,7 @@ class Cottage {
       const room = { glsl: LIGHT_GLSL, uniforms: this.uniforms };
       const walker = new Walker(sheet.image, sheet.meta, { room });
       this.scene.add(walker.mesh);
-      const entry = { who, walker, lit: walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta) };
+      const entry = { who, walker, lit: walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta, who.pace_m_s ? { speed: who.pace_m_s } : {}) }   // (a toon may walk at their own sheet's pace);
       // the sheet he had before (lit once in the bake, tinted as a whole, a flat line), kept to set beside the new one
       entry.older = async () => {
         if (entry.flat !== undefined) return entry.flat;

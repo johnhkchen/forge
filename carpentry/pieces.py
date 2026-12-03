@@ -47,7 +47,7 @@ PIECES = {
                 "Her face and hands are a lighter cream paint than everything else, the lightest thing on the piece." + SOLID,
     },
     "carp-cabriole-leg": {
-        "title": "Cabriole leg (one, used four times)", "species": "walnut", "w": 0.14, "d": 0.14, "h": 0.71, "proxy": "#62402c",
+        "title": "Cabriole leg (one, used four times)", "species": "walnut", "w": 0.22, "d": 0.22, "h": 0.71, "proxy": "#62402c",
         "shape": [[0.7, 0.1], [1.0, 0.22], [0.55, 0.55], [0.85, 0.92], [1.0, 1.0]],
         "why": "an S-curved leg a lathe can't turn: one small TRELLIS job, then every table in the world can have it",
         "what": "One single cabriole table leg standing upright on its own: a fat rounded knee at the top that bows outward, a long "
@@ -55,7 +55,7 @@ PIECES = {
                 "where it would join the table. Thick and chunky, like a toy's leg." ,
     },
     "carp-chair-carved": {
-        "title": "Chair with a carved back", "species": "walnut", "w": 0.5, "d": 0.5, "h": 1.05, "proxy": "#62402c",
+        "title": "Chair with a carved back", "species": "walnut", "w": 0.66, "d": 0.66, "h": 1.05, "proxy": "#62402c",
         "shape": [[1.0, 0.45], [0.95, 0.5], [0.9, 1.0]],
         "why": "a carved splat: carving smooths away in the clean-up (rule 1), so this tests whether the pierced shape survives",
         "what": "A sturdy dining chair with a tall back whose middle panel is carved as one big pierced shape, a fat vase-shaped splat "
@@ -78,7 +78,7 @@ PIECES = {
                 "from a fat round hub out past the rim as round handles. The spokes are thinner than the rim but still chunky.",
     },
     "carp-arbor-scroll": {
-        "title": "Arbor with a scrolled top (TRELLIS)", "species": "weathered", "w": 1.75, "d": 0.7, "h": 2.6, "proxy": "#87827a",
+        "title": "Arbor with a scrolled top (TRELLIS)", "species": "weathered", "w": 2.0, "d": 0.9, "h": 2.6, "proxy": "#87827a",
         "shape": [[1.0, 0.04], [0.92, 0.78], [1.0, 0.9], [0.5, 1.0]],
         "why": "a curved top with scrollwork: the non-boxy part of an arbor, against the bent-board arch of the kit",
         "what": "A garden arbor gateway of weathered silver-grey wood: two fat square posts each side, and over them a broad arched top "
@@ -86,7 +86,7 @@ PIECES = {
                 "each pair of posts, a solid side panel painted darker with a simple big diamond pattern instead of open lattice." + SOLID,
     },
     "carp-barrel": {
-        "title": "Barrel (TRELLIS)", "species": "oak", "w": 0.6, "d": 0.6, "h": 0.9, "proxy": "#7b5331",
+        "title": "Barrel (TRELLIS)", "species": "oak", "w": 0.78, "d": 0.78, "h": 0.9, "proxy": "#7b5331",
         "shape": [[0.82, 0.05], [1.0, 0.5], [0.82, 1.0]],
         "why": "the control: what the lathe recipe already does for 180 triangles, to price the difference",
         "what": "A fat wooden barrel standing upright: bulging staves, a flat round lid, and four thick dark iron hoops painted darker "

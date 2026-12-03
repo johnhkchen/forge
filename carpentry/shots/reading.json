@@ -20,29 +20,29 @@
    481
   ],
   "zoom": 2,
-  "ppm": 32,
+  "ppm": 48,
   "calls": 8,
-  "triangles": 21137,
-  "draw_ms": 0.6219999980926514,
+  "triangles": 26567,
+  "draw_ms": 0.7960000014305115,
   "measured": {
-   "median": 0.7999999523162842,
-   "slow": 0.9000000953674316,
+   "median": 0.7000000476837158,
+   "slow": 3,
    "count": 40
   },
   "drawn_last_second": 50,
   "frames": 50,
   "memory": {
-   "geometry": 1.347333,
-   "sheet": 0.851968,
-   "sprites": 1.12896,
+   "geometry": 1.525398,
+   "sheet": 1.523712,
+   "sprites": 3.250368,
    "picture": 4.1366,
-   "total": 7.464861
+   "total": 10.436078
   },
   "lights": 4,
   "lamps_lit": 0,
   "pieces": {
-   "meshes": 12,
-   "greybox": 10,
+   "meshes": 23,
+   "greybox": 0,
    "authored": 48,
    "kinds": {
     "kit-lumber-rack": 1,
@@ -60,6 +60,7 @@
     "kit-crate": 5,
     "kit-spindle": 1,
     "carp-ships-wheel": 1,
+    "carp-figurehead": 2,
     "trellis-rose-arch-weathered": 1,
     "kit-arbor-boxes": 1,
     "kit-arbor-card": 1,
@@ -78,7 +79,6 @@
     "kit-table-top": 1,
     "carp-cabriole-leg": 4,
     "carp-chair-carved": 1,
-    "carp-figurehead": 1,
     "kit-plank-pine": 1,
     "kit-plank-oak": 1,
     "kit-plank-walnut": 1,
@@ -100,29 +100,29 @@
    }
   },
   "sheet": {
-   "w": 512,
+   "w": 1024,
    "h": 328,
-   "tiles": 11
+   "tiles": 18
   },
   "ways": {
-   "kinds": 11,
-   "pieces": 12,
+   "kinds": 18,
+   "pieces": 23,
    "ppm": 32,
    "mesh": {
-    "mb": 0.8277,
-    "geometry_mb": 0.33498,
-    "pictures_mb": 0.49272,
-    "triangles": 8628,
+    "mb": 1.490856,
+    "geometry_mb": 0.575112,
+    "pictures_mb": 0.915744,
+    "triangles": 14552,
     "draws": 2
    },
    "cards_fixed_light": {
-    "mb": 0.76008,
-    "triangles": 24,
+    "mb": 1.019652,
+    "triangles": 46,
     "draws": 1
    },
    "cards_relit": {
-    "mb": 1.518288,
-    "triangles": 24,
+    "mb": 2.035716,
+    "triangles": 46,
     "draws": 1
    }
   },
@@ -132,8 +132,8 @@
     "who": "pirate",
     "name": "The pirate",
     "shown": true,
-    "x": 215.21177490060924,
-    "y": 215.05355398084512,
+    "x": 214.8176623509136,
+    "y": 202.0797462875574,
     "going": false,
     "title": "Doors wide enough for a ship",
     "why": "a red boathouse, the doors thrown open, the boat inside",
@@ -147,8 +147,8 @@
   ],
   "camera": {
    "view": 0,
-   "zoom": 32,
-   "ppm": 32,
+   "zoom": 48,
+   "ppm": 48,
    "pan": [
     0,
     0
@@ -160,28 +160,36 @@
   "sprites": [
    {
     "who": "pirate",
-    "sheet": "stand-in",
+    "sheet": "pirate-deckhand",
     "size": [
-     720,
-     392
+     1368,
+     594
     ],
-    "frames": 30,
-    "colours": 17,
+    "frames": 38,
+    "colours": 13,
     "sizes": [
      8,
      12,
      16,
      24,
-     32
+     32,
+     48
     ],
-    "by_size_mb": null,
-    "memory_mb": 1.12896,
-    "fetch_kb": 54.68
+    "by_size_mb": {
+     "8": 0.186,
+     "12": 0.285,
+     "16": 0.372,
+     "24": 0.558,
+     "32": 0.744,
+     "48": 1.105
+    },
+    "memory_mb": 3.250368,
+    "fetch_kb": 466.291
    }
   ],
   "batches": {
    "world": 4402,
-   "still": 9124,
+   "still": 14552,
    "moving": 0,
    "wood": 7152
   },
@@ -192,10 +200,10 @@
    "rows": [
     {
      "what": "Memory on the graphics card",
-     "value": "7.5 MB",
+     "value": "10.4 MB",
      "limit": "70 MB",
      "ok": true,
-     "room": 9.37726770799885
+     "room": 6.707500653023099
     },
     {
      "what": "Draws a picture",
@@ -206,17 +214,17 @@
     },
     {
      "what": "Triangles a picture",
-     "value": "21,137",
+     "value": "26,567",
      "limit": "200,000",
      "ok": true,
-     "room": 9.46208071154847
+     "room": 7.528136409831746
     },
     {
      "what": "Time to draw a picture, here",
-     "value": "0.9 ms",
+     "value": "3.0 ms",
      "limit": "33 ms",
      "ok": true,
-     "room": 36.99999607933933
+     "room": 11.1
     }
    ],
    "guessed": false,
@@ -241,7 +249,7 @@
    {
     "id": "close",
     "label": "Close",
-    "ppm": 32
+    "ppm": 48
    },
    {
     "id": "detail",
@@ -261,10 +269,10 @@
   "rows": [
    {
     "what": "Memory on the graphics card",
-    "value": "7.5 MB",
+    "value": "10.4 MB",
     "limit": "70 MB",
     "ok": true,
-    "room": 9.37726770799885
+    "room": 6.707500653023099
    },
    {
     "what": "Draws a picture",
@@ -275,17 +283,17 @@
    },
    {
     "what": "Triangles a picture",
-    "value": "21,137",
+    "value": "26,567",
     "limit": "200,000",
     "ok": true,
-    "room": 9.46208071154847
+    "room": 7.528136409831746
    },
    {
     "what": "Time to draw a picture, here",
-    "value": "0.9 ms",
+    "value": "3.0 ms",
     "limit": "33 ms",
     "ok": true,
-    "room": 36.99999607933933
+    "room": 11.1
    }
   ],
   "guessed": false,

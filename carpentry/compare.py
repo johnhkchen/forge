@@ -69,8 +69,35 @@ def main():
         "Posts and arches are boards in every arbor; only the side lattices change. The card is one quad a panel, its gaps cut by the shader.")
     lines += kinds_table(base, "Turned and hybrid", [
         ("Barrel, lathe", "kit-barrel"), ("Capstan, lathe", "kit-capstan"), ("Spindle, lathe", "kit-spindle"), ("Table on turned legs", "kit-turned-table"),
-        ("Table top (TRELLIS legs to come)", "kit-table-top"), ("Chair, kit", "kit-chair"), ("Boat on stocks, kit", "kit-boat-on-stocks"),
+        ("Table top for the TRELLIS legs, kit", "kit-table-top"), ("Chair, kit", "kit-chair"), ("Boat on stocks, kit", "kit-boat-on-stocks"),
         ("Lumber rack, kit", "kit-lumber-rack"), ("Tool wall, kit", "kit-tool-wall"), ("Lathe, kit", "kit-lathe")])
+    lines += kinds_table(base, "TRELLIS for form, against the kit", [
+        ("Capstan, lathe", "kit-capstan"), ("Capstan, TRELLIS (re-mapped to oak)", "carp-capstan"),
+        ("Barrel, lathe", "kit-barrel"), ("Barrel, TRELLIS (re-mapped to oak): the control", "carp-barrel"),
+        ("Chair, kit", "kit-chair"), ("Chair with a carved back, TRELLIS (walnut)", "carp-chair-carved"),
+        ("Arbor, pixel card (kit)", "kit-arbor-card"), ("Arbor with a scrolled top, TRELLIS (weathered)", "carp-arbor-scroll"),
+        ("Ship's wheel, TRELLIS (oak): thin spokes", "carp-ships-wheel"), ("Figurehead, TRELLIS (cream paint)", "carp-figurehead"),
+        ("Cabriole leg, TRELLIS (walnut), one of four", "carp-cabriole-leg"), ("Table top for the legs, kit", "kit-table-top"), ("Table on turned legs, kit", "kit-turned-table")],
+        "Each TRELLIS piece is form only: its own wood colours re-mapped by brightness onto the species named. The hybrid table is the kit top plus four instances of one TRELLIS leg.")
+    old = load("carpentry-greybox")
+    if old:
+        lines += ["", "## Old against new: the seven TRELLIS pieces, greybox then mesh", "",
+                  "Greyboxes (tiers in the piece's profile, the proxy colour) from `evidence/efficiency/carpentry-greybox/`; meshes now. Plan and Room.", "",
+                  "| Piece | greybox triangles | mesh triangles | Plan px: greybox, mesh | Plan tri/px: greybox, mesh | Plan earned: greybox, mesh | Room earned px/tri: greybox, mesh | colours at Room: greybox, mesh |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for kind in ("carp-figurehead", "carp-cabriole-leg", "carp-chair-carved", "carp-capstan", "carp-ships-wheel", "carp-arbor-scroll", "carp-barrel"):
+            a, b = zoom(old, "plan")["kinds"].get(kind), zoom(base, "plan")["kinds"].get(kind)
+            ar, br = zoom(old, "room")["kinds"].get(kind), zoom(base, "room")["kinds"].get(kind)
+            if not (a and b and ar and br):
+                continue
+            lines.append("| %s | %s | %s | %s, %s | %s, %s | %s, %s | %s, %s | %d, %d |" % (kind, a["triangles"], "{:,}".format(b["triangles"]), a["px"], b["px"], a["tri_px"], b["tri_px"],
+                                                                         pct(a["earned"]), pct(b["earned"]), ar["px_per_tri_earned"], br["px_per_tri_earned"], ar["colours"], br["colours"]))
+        lines += ["", "| Level | piece triangles | Plan tri/px | Plan tri per earned px | Room tri/px | bytes/px at Plan | page memory |", "|---|---|---|---|---|---|---|"]
+        for label, d in (("with greyboxes", old), ("with the meshes", base)):
+            pz, rz = zoom(d, "plan")["level"], zoom(d, "room")["level"]
+            mem = ((d.get("budget") or {}).get("page") or {}).get("memory", {}).get("total")
+            lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (label, "{:,}".format(pz["piece_triangles"]), pz["tri_per_px"], pz["tri_per_earned_px"], rz["tri_per_px"], pz["bytes_per_px"],
+                                                                 "%.1f MB" % mem if mem else "?"))
     lines += kinds_table(base, "Benches", [("Log bench, TRELLIS as made", "log-bench"), ("Log bench, TRELLIS re-mapped to oak", "trellis-log-bench-oak"), ("Bench, kit", "kit-bench")])
 
     # the looks, the whole level each way
@@ -113,6 +140,18 @@ def main():
     open(out, "w").write("\n".join(lines) + "\n")
     print("COMPARE", os.path.relpath(out, REPO))
 
+    def hybrid():
+        """The kit top and its four TRELLIS legs, together."""
+        out = []
+        for zid in ("plan", "room"):
+            t, l = zoom(base, zid)["kinds"].get("kit-table-top"), zoom(base, zid)["kinds"].get("carp-cabriole-leg")
+            if not t or not l:
+                return said("kit-table-top", " (the top only)")
+            tri, px = t["triangles"] + 4 * l["triangles"], t["px"] + 4 * l["px"]
+            out.append((tri, px))
+        return "%s triangles (84 for the top, 4 legs of %s). At Plan %d px, %s tri/px; at Room %d px, %s tri/px." % (
+            "{:,}".format(out[0][0]), "{:,}".format((out[0][0] - 84) // 4), round(out[0][1]), round(out[0][0] / out[0][1], 2), round(out[1][1]), round(out[1][0] / out[1][1], 2))
+
     # the cards' results: one line each, from Plan and Room
     def said(kind, extra=""):
         p, r = zoom(base, "plan")["kinds"].get(kind), zoom(base, "room")["kinds"].get(kind)
@@ -124,11 +163,15 @@ def main():
         "rose-arch": said("trellis-rose-arch-weathered"), "arbor-boxes": said("kit-arbor-boxes"), "arbor-card": said("kit-arbor-card"), "arbor-decal": said("kit-arbor-decal"),
         "trellis-card": said("kit-trellis-card"), "trellis": said("workbench"), "remapped": said("trellis-workbench-oak"), "flat": said("kit-workbench-flat"),
         "grain": said("kit-workbench-grain"), "textured": said("kit-workbench-textured"), "barrel": said("kit-barrel"), "capstan": said("kit-capstan"),
-        "table-turned": said("kit-turned-table"), "table-hybrid": said("kit-table-top", " (the top only; the legs are greyboxes)"), "chair": said("kit-chair"),
+        "table-turned": said("kit-turned-table"), "table-hybrid": hybrid(), "chair": said("kit-chair"),
         "net-boxes": said("kit-net-boxes"), "net-card": said("kit-net-card"), "net-decal": said("kit-net-decal"),
         "boat": said("kit-boat-on-stocks"), "rack": said("kit-lumber-rack"),
         "bench-remapped": said("trellis-log-bench-oak"), "bench-kit": said("kit-bench"), "bench-trellis": said("log-bench"),
     }
+    for cid, kind in (("capstan-trellis", "carp-capstan"), ("barrel-trellis", "carp-barrel"), ("chair-carved", "carp-chair-carved"), ("figurehead", "carp-figurehead"),
+                      ("arbor-trellis", "carp-arbor-scroll"), ("ships-wheel", "carp-ships-wheel")):
+        if os.path.exists(os.path.join(REPO, "cottage", "meshes", kind + ".glb")):
+            res[cid] = said(kind)
     for sp in ("pine", "oak", "walnut", "weathered", "painted"):
         g = co.get(sp)
         if g:

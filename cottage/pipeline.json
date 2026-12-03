@@ -29,10 +29,10 @@
   }
  },
  "pieces": {
-  "carp-figurehead": {"tris": 900, "why": "the carpentry studio: budgets from evidence/efficiency (about 1 triangle a pixel at Room zoom, not 1,200 for every piece); a figure keeps a figure's face triangles"},
-  "carp-cabriole-leg": {"tris": 200, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the carpentry studio: one leg used four times under a kit top, about 40 pixels each at Room zoom; its colour is re-mapped to walnut, so a small picture is enough"},
+  "carp-figurehead": {"tris": 900, "voxels": 48, "why": "the carpentry studio: budgets from evidence/efficiency (about 1 triangle a pixel at Room zoom, not 1,200 for every piece); a figure keeps a figure's face triangles. With the usual skin the even grid of quads failed (3,301 scraps, 2,146 triangles), so the coarser skin (rule 5)"},
+  "carp-cabriole-leg": {"tris": 300, "shape": "lumps", "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the carpentry studio: one leg used four times under a kit top, about 40 pixels each at Room zoom; its colour is re-mapped to walnut, so a small picture is enough. The even grid of quads at 200 lost the slender S-curve (a knee block and a ball foot, nothing between: carpentry/shots/hybrid-table-legs-quads-failed.png), so lumps (rule 4)"},
   "carp-chair-carved": {"tris": 600, "voxels": 48, "why": "the carpentry studio: a pierced splat; the coarse skin first (rule 5), at a chair's pixels"},
-  "carp-capstan": {"tris": 400, "why": "the carpentry studio: the lathe recipe is 200 triangles for about 400 pixels at Room; TRELLIS gets twice that, to see what it adds"},
+  "carp-capstan": {"tris": 400, "voxels": 48, "why": "the carpentry studio: the lathe recipe is 200 triangles for about 400 pixels at Room; TRELLIS gets twice that, to see what it adds. With the usual skin the even grid of quads failed (4,475 scraps, 3,019 triangles), so the coarser skin (rule 5)"},
   "carp-ships-wheel": {"tris": 900, "shape": "lumps", "why": "the carpentry studio: thin spokes on purpose; lumps keeps thin parts (rule 4)"},
   "carp-arbor-scroll": {"tris": 900, "why": "the carpentry studio: against the kit arbor (272 to 652 triangles)"},
   "carp-barrel": {"tris": 400, "why": "the carpentry studio: the control for the lathe barrel (176 triangles)"},

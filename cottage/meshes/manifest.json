@@ -229,6 +229,90 @@
       "bytes": 144780,
       "raw_triangles": 285534
     },
+    "carp-arbor-scroll": {
+      "file": "carp-arbor-scroll.glb",
+      "triangles": 900,
+      "vertices": 452,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 38572,
+      "raw_triangles": 296532
+    },
+    "carp-barrel": {
+      "file": "carp-barrel.glb",
+      "triangles": 310,
+      "vertices": 157,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 17952,
+      "raw_triangles": 285052
+    },
+    "carp-cabriole-leg": {
+      "file": "carp-cabriole-leg.glb",
+      "triangles": 300,
+      "vertices": 152,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 17712,
+      "raw_triangles": 291360
+    },
+    "carp-capstan": {
+      "file": "carp-capstan.glb",
+      "triangles": 428,
+      "vertices": 216,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 21728,
+      "raw_triangles": 281914
+    },
+    "carp-chair-carved": {
+      "file": "carp-chair-carved.glb",
+      "triangles": 576,
+      "vertices": 283,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 31584,
+      "raw_triangles": 290093
+    },
+    "carp-figurehead": {
+      "file": "carp-figurehead.glb",
+      "triangles": 806,
+      "vertices": 405,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 31424,
+      "raw_triangles": 281978
+    },
+    "carp-ships-wheel": {
+      "file": "carp-ships-wheel.glb",
+      "triangles": 898,
+      "vertices": 435,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 55600,
+      "raw_triangles": 282058
+    },
     "chair-desk": {
       "file": "chair-desk.glb",
       "triangles": 1228,
