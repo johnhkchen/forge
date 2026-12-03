@@ -397,7 +397,7 @@ const SPRITE_VERT = /* glsl */ `
 // faces and where it is, the light on it. A sheet with no normals (the first kind) is tinted as a whole, as before.
 const spriteFrag = (light) => /* glsl */ `
   precision highp float;
-  uniform sampler2D uSheet; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip; uniform vec3 uPalette[32];      // few, so the shader's list of numbers stays inside what a modest phone allows
+  uniform sampler2D uSheet; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip, uOwn; uniform vec3 uPalette[32];      // few, so the shader's list of numbers stays inside what a modest phone allows
   varying vec2 vUv; varying vec3 vAt;
   ${light}
   void main() {
@@ -414,7 +414,7 @@ const spriteFrag = (light) => /* glsl */ `
       vec2 f = c.rg * 2.0 - 1.0;
       if (uFlip > 0.5) f.x = -f.x;                                // a mirrored frame faces the other way across
       vec3 n = normalize(f.x * uRight + f.y * uUp + sqrt(max(0.0, 1.0 - dot(f, f))) * uTowards);   // what faces the camera is all there is to see
-      col = paint * (lightOn(n, vAt) + vec3(0.12));               // the room's light, and a little of his own, so he is never lost in a dark corner
+      col = paint * (lightOn(n, vAt) + vec3(uOwn));               // the room's light, and a little of his own (0.12), so he is never lost in a dark corner (a prop's card: none)
     }
     gl_FragColor = vec4(floor(min(col, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
   }`;
@@ -434,7 +434,7 @@ export class Walker {
     g.setIndex([0, 1, 2, 0, 2, 3]);
     this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uPalette: { value: paints }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
       uUpPerPx: { value: 0.03 }, uAhead: { value: 0 }, uScale: { value: 1 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
-      uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
+      uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uOwn: { value: 0.12 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
     const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
     this.mesh.frustumCulled = false;

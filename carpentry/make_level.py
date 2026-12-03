@@ -321,6 +321,174 @@ level = {
     "occupants": [PIRATE],
 }
 
+# ---------- round two: the halls (carpentry/STUDIO.md, "Round two: the halls") ----------
+# A north wing of four halls, built onto the boathouse's north wall as the pottery's second wing is: the yard and the
+# boathouse move south to make room. Each hall is one experiment, its pieces built the competing ways side by side.
+DY = 6.125            # the boathouse's inside now starts here: the halls' south wall is its north wall
+HALL_Y, HALL_D = 1.5, 6.5
+
+
+def shift(level, dy):
+    """Everything on the site moved south by dy (room-relative things stay as they are)."""
+    for r in level["rooms"]:
+        r["at"] = [r["at"][0], r["at"][1] + dy]
+    for b in level["buildings"]:
+        b["focus"] = [b["focus"][0], b["focus"][1] + dy]
+        for rf in b["roofs"]:
+            rf["over"] = [rf["over"][0], rf["over"][1] + dy, rf["over"][2], rf["over"][3] + dy]
+        for c in b["chimneys"]:
+            c["y"] += dy
+    ls = level["landscape"]
+    for path in ls["paths"] + ls["fences"]:
+        path["pts"] = [[x, y + dy] for x, y in path["pts"]]
+    for t in ls["patios"] + ls["zones"]:
+        t["y0"] += dy
+        t["y1"] += dy
+    for it in ls["items"]:
+        it["y"] += dy
+    for spot in level["spots"]:
+        spot["box"] = [spot["box"][0], spot["box"][1] + dy, spot["box"][2], spot["box"][3] + dy]
+    for f in level["lights"]["fittings"]:
+        if not f.get("room"):
+            f["y"] += dy
+    for who in level["occupants"]:
+        for stop in who["day"]["stops"]:
+            if not stop["at"].get("room"):
+                stop["at"]["y"] += dy
+        if not who["now"].get("room"):
+            who["now"]["y"] += dy
+
+
+shift(level, DY)
+W = 24
+D = int(D + DY + 1)
+level["site"].update({"w": W, "d": D, "lod_from": 24})
+level["landscape"]["terrain"]["heights"] = [[0] * (W // 2) for _ in range(-(-D // 2))]
+SHOP["windows"] = [w for w in SHOP["windows"] if w["wall"] != "N"]
+SHOP["shared"] = ["N"]   # its north wall is the halls' south wall, with their doorways in it
+for f in level["landscape"]["fences"]:
+    if f["id"] == "front-picket":
+        f["pts"][-1][0] = W - 0.5
+for it in level["landscape"]["items"]:
+    if it["kind"] == "tree-birch" and it["x"] > 20:
+        it.update({"x": 23.4, "y": 13.6})   # (it stood at the carving shed's door)
+    if it["kind"] == "tree-fir":
+        it.update({"x": 23.2, "y": 22.8})   # (the south-east corner: by the halls it hid the carving shed)
+
+# this round's own kinds: the near and far halves of each swapped piece, the cards, the lofted recipes, the ornaments
+for kind, recipe in [("lod-turned-table", "turned-table"), ("lod-barrel", "barrel"), ("kit-arbor-posts", "arbor-posts"), ("kit-chair-seat", "chair-seat"),
+                     ("kit-turned-leg", "turned-leg"), ("loft-barrel", "loft-barrel"), ("loft-capstan", "loft-capstan"), ("loft-cabriole-leg", "loft-cabriole-leg")]:
+    kit(kind, recipe)
+for kind, recipe in [("lod-turned-table-far", "turned-table-far"), ("lod-barrel-far", "barrel-far")]:
+    kit(kind, recipe, name=RECIPES[recipe]["name"])
+    near = KINDS[kind.replace("-far", "")]
+    KINDS[kind].update({"w": near["w"], "d": near["d"], "h": near["h"]})
+for name in ("figurehead", "ships-wheel"):
+    base = KINDS["carp-" + name]
+    KINDS["lod-" + name] = {**base, "name": base["name"] + " (full, from Room in)"}
+    KINDS["lod-%s-far" % name] = {**base, "name": base["name"] + " (far: a lighter clean-up)", "mesh": "carp-%s-far" % name}
+    KINDS["hall-" + name] = {**base, "name": base["name"] + " (the mesh, beside its card)"}
+for card, of in (("card-ships-wheel", "ships-wheel"), ("card-ships-wheel-2", "ships-wheel"), ("card-figurehead", "figurehead")):
+    base = KINDS["carp-" + of]
+    KINDS[card] = {k: v for k, v in base.items() if k not in ("mesh", "vessel")} | {"name": base["name"] + (" as a card, two views" if card.endswith("-2") else " as a card, four views"), "card": card}
+KINDS["carp-chair-back"] = {"name": "Carved chair back, cut from TRELLIS's chair", "group": "Carpentry", "price": 20, "vis": 0.5, "mesh": "carp-chair-back", "species": "walnut", "wood": True,
+                            "vessel": [[1.0, 1.0]], "proxy": "#62402c"}
+KINDS["carp-chair-back"].update(dict(zip(("w", "d", "h"), drawn_size("carp-chair-back", 0.45, 0.2, 0.5))))
+KINDS["carp-arbor-top"] = {"name": "Scrolled arbor top, cut from TRELLIS's arbor", "group": "Carpentry", "price": 20, "vis": 0.5, "mesh": "carp-arbor-top", "species": "weathered", "wood": True,
+                           "vessel": [[1.0, 1.0]], "proxy": "#87827a"}
+KINDS["carp-arbor-top"].update(dict(zip(("w", "d", "h"), drawn_size("carp-arbor-top", 0.3, 1.8, 0.6))))
+
+
+def hall(id_, name, x, w, finish, door_at, door_to, about, traits, east_door=None, ceiling=3.0):
+    room = {"id": id_, "name": name, "kind": "workshop", "floor": 0, "at": [x, HALL_Y], "w": w, "d": HALL_D, "ceiling": ceiling, "finish": finish,
+            "door": {"wall": "S", "at": door_at, "width": 1.1, "height": 2.2, **({"to": door_to} if door_to else {"front": True})},
+            "windows": [{"wall": "N", "at": round(w / 2 - 0.8, 2), "width": 1.6, "sill": 1.8, "head": 2.6, "looksAt": "the north sky", "view": 0.5, "glow": 0.05}],
+            "site": {"walk": 4, "links": [door_to] if door_to else [], "seclusion": 0.5, "about": about}, "traits": traits}
+    if x > 1.5:
+        room["shared"] = ["W"]   # its west wall is the hall before's east wall
+    if east_door:
+        room["doors"] = [{"wall": "E", "at": 2.6, "width": 1.0, "height": 2.1, "to": east_door}]
+    return room
+
+
+HALLS = [
+    hall("joinery-hall", "The joinery hall", 1.0, 5.4, {"floor": "boards-camp", "wall": "plank-brown", "outside": "plank-red"}, 2.0, "workshop",
+         "Swap by zoom: each piece two ways, the full one from Room in and a light one further out", ["The back row always full", "The front row swaps at Room zoom"], "paint-shop"),
+    hall("paint-shop", "The paint shop", 6.525, 4.4, {"floor": "concrete", "wall": "limewash", "outside": "plank-red"}, 1.7, "workshop",
+         "Flat cards from 3D pieces: each mesh beside its picture card", ["Pale walls for judging paint", "Two meshes and their cards"], "mould-loft"),
+    hall("mould-loft", "The mould loft", 11.05, 5.4, {"floor": "boards-pale", "wall": "limewash", "outside": "plank-red"}, 3.8, None,
+         "TRELLIS for the shape, a recipe for the build: each TRELLIS piece, the recipe lofted from it, and the hand-written one", ["A pale floor to draw the lines on", "Three pieces, three ways"], "carving-shed"),
+    hall("carving-shed", "The carving shed", 16.575, 6.6, {"floor": "boards-camp", "wall": "plank-brown", "outside": "plank-red"}, 2.5, None,
+         "Recipe furniture with a TRELLIS ornament: the carving only where it shows", ["Arbors and chairs, three ways each"], None, ceiling=3.3),
+]
+HALL_LAYOUT = {
+    "joinery-hall": [   # the back row always full; the front row the same pieces, each a near and a far at one spot
+        {"kind": "kit-turned-table", "x": 0.9, "y": 1.4}, {"kind": "kit-barrel", "x": 2.2, "y": 1.4}, {"kind": "carp-figurehead", "x": 3.4, "y": 1.4}, {"kind": "carp-ships-wheel", "x": 4.6, "y": 1.4},
+    ] + [it for k, x in (("turned-table", 0.9), ("barrel", 2.2), ("figurehead", 3.4), ("ships-wheel", 4.6))
+         for it in ({"kind": "lod-" + k, "x": x, "y": 4.4, "lod": "near"}, {"kind": "lod-%s-far" % k, "x": x, "y": 4.4, "lod": "far", "h": 0})],
+    "paint-shop": [
+        {"kind": "hall-ships-wheel", "x": 1.2, "y": 1.3}, {"kind": "card-ships-wheel", "x": 3.2, "y": 1.3},
+        {"kind": "hall-figurehead", "x": 1.2, "y": 3.4}, {"kind": "card-figurehead", "x": 3.2, "y": 3.4},
+        {"kind": "card-ships-wheel-2", "x": 2.2, "y": 5.4},
+    ],
+    "mould-loft": [it for row, (trellis, loft, hand) in enumerate((("carp-barrel", "loft-barrel", "kit-barrel"), ("carp-capstan", "loft-capstan", "kit-capstan"),
+                                                                  ("carp-cabriole-leg", "loft-cabriole-leg", "kit-turned-leg")))
+                   for it in ({"kind": trellis, "x": 0.95, "y": 1.3 + 2.0 * row}, {"kind": loft, "x": 2.7, "y": 1.3 + 2.0 * row}, {"kind": hand, "x": 4.45, "y": 1.3 + 2.0 * row})],
+    "carving-shed": [
+        {"kind": "kit-arbor-card", "x": 1.1, "y": 1.3}, {"kind": "carp-arbor-scroll", "x": 3.3, "y": 1.3, "rot": 90},
+        {"kind": "kit-arbor-posts", "x": 5.5, "y": 1.3},
+        {"kind": "carp-arbor-top", "x": 5.5, "y": 0.85, "rot": 90, "on": "kit-arbor-posts", "h": 2.3}, {"kind": "carp-arbor-top", "x": 5.5, "y": 1.75, "rot": 90, "on": "kit-arbor-posts", "h": 2.3},
+        {"kind": "kit-chair", "x": 1.5, "y": 4.6}, {"kind": "carp-chair-carved", "x": 3.3, "y": 4.6},
+        {"kind": "kit-chair-seat", "x": 5.1, "y": 4.6}, {"kind": "carp-chair-back", "x": 5.1, "y": 4.43, "on": "kit-chair-seat", "h": 0.46},
+    ],
+}
+for room in HALLS:
+    for it in HALL_LAYOUT[room["id"]]:
+        it.setdefault("rot", 0)
+        it.update({"room": room["id"], "floor": 0})
+        level["layout"]["items"].append(it)
+level["rooms"] = HALLS + level["rooms"]
+level["buildings"].append({"id": "halls", "name": "The halls", "rooms": [h["id"] for h in HALLS], "focus": [12.1, HALL_Y + HALL_D / 2],
+                           "roofs": [{"kind": "gable", "ridge": "EW", "over": [1.0, HALL_Y, 23.175, HALL_Y + HALL_D], "eaves": 3.3, "rise": 1.3, "overhang": 0.3}], "chimneys": []})
+level["lights"]["fittings"] += [{"id": "hall-" + h["id"], "kind": "pendant", "floor": 0, "room": h["id"], "x": h["w"] / 2, "y": 3.2, "h": 2.7, "colour": "#ffd9a0", "range": 3.4, "on": "dusk"}
+                                for h in HALLS]
+level["spots"] = [{"id": h["id"], "name": h["name"].replace("The ", "").capitalize(), "box": [h["at"][0], h["at"][1], h["at"][0] + h["w"], h["at"][1] + h["d"]], "top": 3.0}
+                  for h in HALLS] + level["spots"]
+level["joinery"] = {k: RECIPES[k] for k in sorted(USED)}
+# what scripts/cottage/efficiency.py sets side by side (two builds of one piece: a pixel-for-pixel difference at each zoom)
+level["efficiency"] = {"pairs": [["lod-" + k, "lod-%s-far" % k] for k in ("turned-table", "barrel", "figurehead", "ships-wheel")]
+                       + [["hall-ships-wheel", "card-ships-wheel"], ["hall-ships-wheel", "card-ships-wheel-2"], ["hall-figurehead", "card-figurehead"]]
+                       + [["carp-barrel", "loft-barrel"], ["carp-barrel", "kit-barrel"], ["carp-capstan", "loft-capstan"], ["carp-capstan", "kit-capstan"],
+                          ["carp-cabriole-leg", "loft-cabriole-leg"], ["carp-cabriole-leg", "kit-turned-leg"]]}
+
+
+def card(n, title, variable, hypothesis, rid):
+    return {"n": n, "title": title, "variable": variable, "hypothesis": hypothesis, "result": RESULTS.get(rid)}
+
+
+n0 = max(c["n"] for row in LABEL_ROWS for c in row["cards"]) + 1
+HALL_ROWS = [
+    {"title": "The joinery hall: swap by zoom", "cards": [
+        card(n0, "Turned table, swapped", "turned legs as posts at Board and Plan (108 triangles), lathe legs from Room in (252)", "Half the triangles at Plan, and the swap is hard to see", "lod-turned-table"),
+        card(n0 + 1, "Barrel, swapped", "a post for the barrel at Board and Plan (60), the lathe barrel from Room in (180)", "A box barrel shows: a pop when zooming in", "lod-barrel"),
+        card(n0 + 2, "Figurehead, swapped", "TRELLIS cleaned light (200 triangles) at Board and Plan, the full clean-up (806) from Room in", "Four times fewer triangles where she is 130 pixels", "lod-figurehead"),
+        card(n0 + 3, "Ship's wheel, swapped", "lumps at 240 triangles further out, 898 from Room in", "The worst piece per pixel becomes ordinary", "lod-ships-wheel")]},
+    {"title": "The paint shop: flat cards from 3D pieces", "cards": [
+        card(n0 + 4, "Ship's wheel, as a card", "baked from the mesh, four corners, every size the toons use: 2 triangles", "Every pixel of the mesh for 2 triangles and a small picture", "card-ships-wheel"),
+        card(n0 + 5, "Figurehead, as a card", "the same, four corners", "Her face reads as well as the mesh's", "card-figurehead"),
+        card(n0 + 6, "Ship's wheel, two views", "front and back baked, the others drawn as mirrors: half the picture", "Right for a piece that is the same left and right", "card-ships-wheel-2")]},
+    {"title": "The mould loft: TRELLIS for the shape, a recipe for the build", "cards": [
+        card(n0 + 7, "Barrel, lofted", "a lathe recipe read off TRELLIS's barrel: rings, and its dark hoops as iron", "As close to TRELLIS as the hand recipe, for fewer triangles", "loft-barrel"),
+        card(n0 + 8, "Capstan, lofted", "the same, with bars found where the shape stands out", "Gets the drum; the bars are the test", "loft-capstan"),
+        card(n0 + 9, "Cabriole leg, lofted", "rings that follow the leg's bends: a lathe cannot, a loft can", "The S-curve as a recipe, for a third of TRELLIS's triangles", "loft-cabriole-leg")]},
+    {"title": "The carving shed: recipe furniture, a TRELLIS ornament", "cards": [
+        card(n0 + 10, "Chair, recipe seat and TRELLIS back", "the carved back cut off TRELLIS's chair and set on a recipe seat", "The carving where it shows, boards for the rest", "chair-hybrid"),
+        card(n0 + 11, "Arbor, recipe posts and TRELLIS top", "the scrolled board cut off TRELLIS's arbor and set on recipe posts with pixel-card lattice", "The scrolls, with a lattice you can see through", "arbor-hybrid")]},
+]
+level["labels"]["rows"] = HALL_ROWS + level["labels"]["rows"]
+level["labels"]["about"] += " The four halls north of the workshop are round two: each asks one question."
+level["about"] += " Round two's four halls (north of the workshop): swap by zoom, flat cards, lofted recipes, carved ornaments."
+
 with open(OUT, "w") as f:
     json.dump(level, f, indent=1)
     f.write("\n")

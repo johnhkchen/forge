@@ -13,6 +13,10 @@ each view, mid-afternoon, ground floor cut away, toons left out. Per piece kind,
                 2x2 quads, so a triangle under about 4 pixels wastes most of what it costs
   texel_px      texture texels held per covered pixel (all pieces of the kind share one tile), and bytes_px: the geometry of
                 every piece of the kind and its tile, per covered pixel
+  pairs         for two builds of one piece the level names (`efficiency.pairs`: a swap's near and far, a mesh and its
+                card, TRELLIS and a recipe), each drawn on its own, and the share of their pixels that differ by more than
+                dE 15 (the best of nine one-pixel offsets, as the two stand at different places). pairs.png shows them
+  drawn         tri/px counts only what is drawn at that zoom: of a piece swapped by zoom (an item's `lod`), one half
   earned        the share of the piece's pixels (with its outline) that differ by more than dE 15 (CIE Lab) from a 12-triangle
                 box standing in the same place, painted with the piece's own top and side colours. earned_bands: against
                 a box in three bands by height, each its own colour (36 triangles). Low means the triangles do not earn
@@ -147,7 +151,7 @@ def median_lab(samples):
 
 
 # ---------- the page ----------
-def measure(level, port, views, zooms, earned, look=None):
+def measure(level, port, views, zooms, earned, look=None, pairs=None):
     page = Page("http://localhost:%s/" % port, gpu=True)
     try:
         page.size(*PHONE)
@@ -156,7 +160,7 @@ def measure(level, port, views, zooms, earned, look=None):
         presets = said.get("presets") or []
         if zooms:
             presets = [p for p in presets if p["id"] in zooms]
-        options = {"views": views, "presets": presets, "earned": earned, "look": look}
+        options = {"views": views, "presets": presets, "earned": earned, "look": look, "pairs": pairs or []}
         page.value("window.__efficiency = null; import('/cottage-efficiency.js').then((m) => m.measureLevel(document.querySelector('.cottage-page').cottage, %s))"
                    ".then((r) => { window.__efficiency = JSON.stringify(r); }, (e) => { window.__efficiency = JSON.stringify({ error: String(e.stack || e) }); }); 1" % json.dumps(options))
         got = json.loads(page.until("window.__efficiency", 3600))
@@ -223,16 +227,27 @@ def analyse(raw, wood, ramps):
                 "mesh": first["mesh"], "authored": first["authored"], "texels": texels, "geometry_bytes": geo_bytes, "tile_bytes": tile_bytes,
             }
         piece_tri = sum(spans[k]["triangles"] for k in range(len(spans)))
+        # a piece swapped by zoom (gallery/cottage.js, an item's `lod`): only one half is drawn at a zoom; the other is
+        # held and put away by the vertex shader, but never rasterised
+        lod_from = raw.get("lod_from", 24)
+        hidden = lambda s: (s.get("group") == 60 and z["ppm"] < lod_from) or (s.get("group") == 61 and z["ppm"] >= lod_from)
+        drawn_tri = sum(s["triangles"] for s in spans if not hidden(s))
+        pairs = {}
+        for v in z["views"]:
+            for key, got in (v.get("pairs") or {}).items():
+                pairs.setdefault(key, []).append(got)
+        pairs = {k: {"differ": round(sum(g["share"] for g in gs) / len(gs), 3), "shape": round(sum(g.get("shape", 0) for g in gs) / len(gs), 3), "a_px": round(sum(g["a_px"] for g in gs) / len(gs), 1), "b_px": round(sum(g["b_px"] for g in gs) / len(gs), 1)}
+                 for k, gs in pairs.items()}
         piece_px = sum(r["px_all"] for r in rows.values())
         earned_px = sum(r["px_all"] * (r["earned"] if r["earned"] is not None else 1) for r in rows.values())
         all_bytes = sum(r["geometry_bytes"] + r["tile_bytes"] for r in rows.values())
         world_px = sum(v["world_px"] for v in z["views"]) / nviews
         zooms.append({
-            "id": z["id"], "label": z["label"], "ppm": z["ppm"], "kinds": rows,
+            "id": z["id"], "label": z["label"], "ppm": z["ppm"], "kinds": rows, "pairs": pairs,
             "level": {
-                "piece_triangles": piece_tri, "piece_px": round(piece_px), "earned_px": round(earned_px),
-                "tri_per_px": round(piece_tri / piece_px, 3) if piece_px else None,
-                "tri_per_earned_px": round(piece_tri / earned_px, 3) if earned_px else None,
+                "piece_triangles": piece_tri, "piece_triangles_drawn": drawn_tri, "piece_px": round(piece_px), "earned_px": round(earned_px),
+                "tri_per_px": round(drawn_tri / piece_px, 3) if piece_px else None,
+                "tri_per_earned_px": round(drawn_tri / earned_px, 3) if earned_px else None,
                 "bytes_per_px": round(all_bytes / piece_px, 1) if piece_px else None,
                 "bytes_per_earned_px": round(all_bytes / earned_px, 1) if earned_px else None,
                 "world_triangles": world_tri, "world_px": round(world_px),
@@ -334,6 +349,13 @@ def table(out):
             lines.append("| %s%s | %d | %s | %s | %s | %s | %s | %s (%s) | %s | %s | %d | %s / %s | %s |" % (
                 kind, "" if r["mesh"] else " (%s)" % (r["authored"] or "authored"), r["count"], "{:,}".format(r["triangles"]), r["px"], r["tri_px"], r["texel_px"], r["bytes_px"],
                 pct(r["earned"]), pct(r["earned_shape"]), pct(r["earned_bands"]), r["px_per_tri_earned"], r["colours"], r["contrast_top2"], r["contrast_top3"], " ".join(r["top"])))
+    if any(z.get("pairs") for z in out["zooms"]):
+        keys = list(next(z["pairs"] for z in out["zooms"] if z.get("pairs")))
+        lines += ["", "## Pairs: two builds of one piece, the share of pixels that differ visibly (dE 15); in brackets, the part that is silhouette (one covers, the other does not)", "",
+                  "| First | Second | " + " | ".join("%s (%s)" % (z["label"], z["ppm"]) for z in out["zooms"]) + " |", "|---|---|" + "---|" * len(out["zooms"])]
+        for k in keys:
+            a, b = k.split("|")
+            lines.append("| %s | %s | %s |" % (a, b, " | ".join("%d%% (%d%%)" % (round(z["pairs"][k]["differ"] * 100), round(z["pairs"][k]["shape"] * 100)) if k in z.get("pairs", {}) else "-" for z in out["zooms"])))
     co = out.get("coherence")
     for name, c in (co or {}).get("groups", {}).items():
         lines += ["", "## Wood coherence: %s (at %s)" % (name, co["zoom"]), "",
@@ -390,11 +412,14 @@ def main():
     if look:
         out_dir = out_dir + "-" + look
         os.makedirs(out_dir, exist_ok=True)
-    raw = measure(level, port, views, zooms, "--no-earned" not in args, look)
+    raw = measure(level, port, views, zooms, "--no-earned" not in args, look, (level_doc.get("efficiency") or {}).get("pairs"))
     for zid, pics in raw.pop("pictures", {}).items():
         save_png(os.path.join(out_dir, "%s-lit.png" % zid), pics["lit"])
         save_png(os.path.join(out_dir, "%s-heat.png" % zid), pics["heat"])
     sheet = raw.pop("sheet", None)
+    pairs_sheet = raw.pop("pairs_sheet", None)
+    if pairs_sheet:
+        save_png(os.path.join(out_dir, "pairs.png"), pairs_sheet)
     if sheet:
         save_png(os.path.join(out_dir, "earned.png"), sheet)
     out = analyse(raw, groups, ramps)

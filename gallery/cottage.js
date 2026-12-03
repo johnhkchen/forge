@@ -22,6 +22,7 @@ import { SIZES, Sim, Walker } from "./cottage-sprites.js";
 import { CameraRig, PEEL_NAMES, ICONS, layoutConsole, pixelScale, viewerChrome, wireCamera } from "./cottage-controls.js";
 import { DISPLAYS, Display, rememberDisplay, rememberedDisplay } from "./cottage-display.js";
 import { LOOKS, WoodGeo, joineryPiece, loadWood, remapToSpecies, woodMesh } from "./cottage-wood.js";
+import { CardSet } from "./cottage-cards.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
 const TICK = 1 / 12;        // the idle loops move twelve times a second
@@ -341,11 +342,13 @@ class Cottage {
 
     const still = new Geo({ uv: true }), moving = new Geo({ uv: true, anim: true }), shadows = [];
     const woodGeo = this.woodLib ? new WoodGeo(this.woodLib) : null;
+    const cards = [];
     this.counts = { meshes: 0, greybox: 0, authored: 0, kinds: {} };
     this.costs = {};
     this.spans = [];   // where each piece is in its batch (vertices and triangles), for gallery/cottage-efficiency.js
     standing.forEach((piece, n) => {
       const { kind, place } = piece, source = loaded[kind.mesh];
+      if (piece.item.lod === "near" || piece.item.lod === "far") place.group = piece.item.lod === "near" ? GROUP.near : GROUP.far;   // swapped by zoom
       const light = this.lighting.lights.find((l) => l.item === place.index);
       const moves = (kind.loops || []).length > 0;
       const g = moves ? moving : still;
@@ -354,7 +357,11 @@ class Cottage {
       const first = g.count, firstIndex = g.i.length;
       const joined = !!(kind.joinery && woodGeo), woodFirst = woodGeo?.count, woodFirstIndex = woodGeo?.i.length;
       let fit = null;
-      if (joined) {
+      if (kind.card) {
+        // a flat picture card baked from a piece (gallery/cottage-cards.js): no triangles of its own here, one quad drawn where it stands
+        fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
+        cards.push({ piece, place, fit, n });
+      } else if (joined) {
         // a recipe by name is the level's own (`joinery`: the shared recipes it uses, cottage/joinery.json), or written into the kind
         const recipe = typeof kind.joinery === "string" ? this.level.joinery?.[kind.joinery] : kind.joinery;
         if (!recipe) throw new Error(`no joinery recipe ${kind.joinery} for ${piece.id}`);
@@ -411,6 +418,7 @@ class Cottage {
         fit = { w: kind.w, d: kind.d, h: kind.h || 0.5 };
       }
       this.counts.kinds[piece.id] = (this.counts.kinds[piece.id] || 0) + 1;
+      if (!kind.card)   // (a card's span is the card set's, made below)
       this.spans.push({ id: piece.id, n, group: place.group, ...(joined ? { batch: "wood", v0: woodFirst, v1: woodGeo.count, i0: woodFirstIndex, i1: woodGeo.i.length } : { batch: moves ? "moving" : "still", v0: first, v1: g.count, i0: firstIndex, i1: g.i.length }),
         mesh: source ? kind.mesh : null, tile: source && sheet.rects[piece.tile] ? [sheet.rects[piece.tile].w, sheet.rects[piece.tile].h] : [0, 0], authored: kind.authored || (source ? null : "greybox") });
       if (source) {
@@ -438,7 +446,7 @@ class Cottage {
         }
       }
       // a soft dark patch under whatever stands on a floor or on the ground
-      if (!kind.flat && !kind.mount && !piece.item.on) {
+      if (!kind.flat && !kind.mount && !piece.item.on && piece.item.lod !== "far") {   // (a far version shares its near one's patch)
         const w = fit.w / 2 + 0.06, d = fit.d / 2 + 0.06, y = place.y - (piece.item.h || 0) + SHADOW_UP;
         const corner = (x, z) => { const q = to([x, 0, z]); return [q[0], y, q[2]]; };
         shadows.push({ group: place.group, quad: [corner(-w, -d), corner(-w, d), corner(w, d), corner(w, -d)] });
@@ -446,6 +454,10 @@ class Cottage {
     });
     this.still = this.mesh(still, { USE_SHEET: "", BOTH_SIDES: "" });
     this.moving = this.mesh(moving, { USE_SHEET: "", USE_LOOPS: "", BOTH_SIDES: "" });
+    if (cards.length) {
+      this.cards = new CardSet(this, { glsl: LIGHT_GLSL, uniforms: this.uniforms });
+      for (const card of cards) await this.cards.add(card);
+    }
     if (woodGeo?.count) {
       this.wood = woodMesh(this.woodLib, woodGeo, { uniforms: this.uniforms, lightGlsl: LIGHT_GLSL, groupCount: GROUP.count, glowCount: LIGHTS + 2 });
       const ppm = this.wood.material.uniforms.uPpm;
@@ -759,6 +771,10 @@ class Cottage {
     this.frame();
     this.showWalkers();
     this.uniforms.uShow.value = showFor(this.level, (((Math.round(this.cam.angle ?? this.state.view)) % 4) + 4) % 4, this.state.peel);   // turning, the walls put away are the nearest corner's
+    // a piece swapped by zoom: its full version from Room in, its light one further out (or both, when the efficiency harness asks: lodForce)
+    const show = this.uniforms.uShow.value, near = this.lodForce ? this.lodForce[0] : this.ppm >= (this.level.site?.lod_from ?? 24) ? 1 : 0;
+    show[GROUP.near] = near; show[GROUP.far] = this.lodForce ? this.lodForce[1] : 1 - near;
+    this.cards?.show();
     this.uniforms.uTime.value = this.clock;
     this.light(this.clock);
     for (const { walker, sim } of this.walkers || []) if (!walker.lit) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
@@ -816,7 +832,7 @@ class Cottage {
     const [w, h] = this.size;
     const geometry = [this.world, this.still, this.moving, this.wood, this.shadows, this.dots].reduce((sum, m) => sum + (m?.userData.bytes || 0), 0);
     const woodPicture = this.wood?.userData.atlasBytes || 0;   // the textured look's grain tiles
-    const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared)
+    const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0) + (this.cards?.bytes() || 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared), and any cards
     const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0)         // and the picture drawn aside, when everything has a line
       + this.display.bytes(w * this.zoom, h * this.zoom);                               // and a display's targets and its bigger canvas, when there is one
     return { geometry: geometry / 1e6, sheet: (this.sheet.bytes + woodPicture) / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + woodPicture + sprites + picture) / 1e6 };
@@ -885,6 +901,7 @@ class Cottage {
     this.observer.disconnect(); this.seen.disconnect();
     for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
     for (const entry of this.walkers || []) { entry.lit.dispose(); entry.flat?.dispose(); }
+    this.cards?.dispose();
     this.aside?.dispose(); this.liner?.quad.material.dispose(); this.display.dispose();
     this.sheet?.texture.dispose();
     this.wood?.userData.dispose();

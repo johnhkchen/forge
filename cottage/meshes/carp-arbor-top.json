@@ -1,0 +1,18 @@
+{
+  "cut_from": "carp-arbor-scroll.glb",
+  "above": 0.68,
+  "below": 1.0,
+  "triangles": 262,
+  "vertices": 218,
+  "picture": [
+    128,
+    128
+  ],
+  "colours": 16,
+  "size": [
+    0.1733,
+    0.9872,
+    0.3
+  ],
+  "bytes": 18904
+}

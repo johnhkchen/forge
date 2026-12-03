@@ -196,6 +196,46 @@ for way in ("boxes", "card", "decal"):
     R["net-" + way] = net(way)
 
 
+# ---------- round two: the halls (carpentry/STUDIO.md) ----------
+# The carving shed: recipe furniture that takes a TRELLIS ornament (cut from the carved chair and the scrolled arbor)
+R["chair-seat"] = {"name": "Chair, seat and legs (for a carved back)", "species": "walnut", "w": 0.45, "d": 0.45, "h": 0.46, "parts":
+    planks(-0.225, 0.225, 0.44, -0.225, 0.225, 3, 0.03, along="z") + [B([sx * 0.19, 0.215, sz * 0.19], [0.04, 0.43, 0.04], grain="y") for sx in (-1, 1) for sz in (-1, 1)]}
+R["arbor-posts"] = {"name": "Arbor posts and lattice (for a carved top)", "species": "weathered", "w": 1.75, "d": 1.15, "h": 2.3, "parts":
+    [B([sx * 0.75, 1.15, sz * 0.45], [0.1, 2.3, 0.1], grain="y") for sx in (-1, 1) for sz in (-1, 1)]
+    + [B([0, 2.25, sz * 0.45], [1.6, 0.1, 0.1], grain="x") for sz in (-1, 1)]
+    + [{"part": "lattice", "c": [sx * 0.75, 1.1, 0], "s": [0.8, 1.6], "facing": "x", "spacing": 0.2, "slat": 0.03, "diamond": True, "way": "card"} for sx in (-1, 1)]}
+# The mould loft: a hand-written turned leg, against TRELLIS's cabriole and the one lofted from it
+R["turned-leg"] = {"name": "Turned leg (hand recipe)", "species": "walnut", "w": 0.1, "d": 0.1, "h": 0.71, "parts": [T([0, 0.355, 0], 0.71, TURNED_LEG, sides=6)]}
+# The mould loft: recipes lofted from TRELLIS's shapes (carpentry/loft.py writes carpentry/lofted.json)
+LOFTED = os.path.join(HERE, "lofted.json")
+if os.path.exists(LOFTED):
+    for name, got in json.load(open(LOFTED))["pieces"].items():
+        R[name] = got["recipe"]
+
+
+def far(recipe, name):
+    """A piece's far version, for Board and Plan (the joinery hall): every turned part a plain post as wide as its widest
+    ring, every bent board in two straight pieces, every lattice of boxes a card. Boards stay boards."""
+    parts = []
+    for p in recipe["parts"]:
+        kind = p["part"]
+        if kind == "turned":
+            r = max(ring[0] for ring in p["profile"])
+            size = {"y": [2 * r, p["length"], 2 * r], "x": [p["length"], 2 * r, 2 * r], "z": [2 * r, 2 * r, p["length"]]}[p.get("axis", "y")]
+            parts.append({**{k: v for k, v in p.items() if k not in ("profile", "length", "sides", "caps", "axis")}, "part": "board", "s": [round(v, 4) for v in size], "grain": p.get("axis", "y")})
+        elif kind == "bent":
+            parts.append({**p, "segments": 2})
+        elif kind == "lattice" and p.get("way") == "boxes":
+            parts.append({**p, "way": "card"})
+        else:
+            parts.append(p)
+    return {**recipe, "name": recipe["name"] + " (far: posts for turnings, cards for lattices)", "parts": parts, "far_of": name}
+
+
+for name in ("turned-table", "barrel", "spindle", "trellis-boxes"):
+    R[name + "-far"] = far(R[name], name)
+
+
 def triangles(recipe):
     """What a recipe costs: 12 a board, the turned and bent parts by their facets, 2 a card."""
     n = 0

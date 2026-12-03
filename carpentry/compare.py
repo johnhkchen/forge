@@ -50,6 +50,72 @@ def kinds_table(doc, title, rows, note=""):
     return out
 
 
+HALL_ZOOMS = ["board", "plan", "room", "close"]
+
+
+def cell(doc, zid, kind):
+    r = zoom(doc, zid)["kinds"].get(kind) if zoom(doc, zid) else None
+    if not r or not r["px"]:
+        return "-"
+    return "%s px; %s; %s; %s B" % (round(r["px"]), r["tri_px"], pct(r["earned"]), round(r["bytes_px"]))
+
+
+def pair(doc, zid, a, b):
+    z = zoom(doc, zid)
+    got = (z or {}).get("pairs", {}).get("%s|%s" % (a, b))
+    return "-" if not got else "%s (%s)" % (pct(got["differ"]), pct(got["shape"]))
+
+
+def halls(doc):
+    """Round two: one table per hall, and its pairs."""
+    out = ["", "# Round two: the halls", "",
+           "Each cell: pixels one piece covers; triangles per pixel; the share a 12-triangle box gets wrong; bytes held per pixel. "
+           "Pairs: the share of the two builds' pixels that differ visibly (dE 15), the silhouette part in brackets. Mean of the four views."]
+    head = lambda: ["| Piece | triangles | " + " | ".join("%s (%s)" % (z.capitalize(), zoom(doc, z)["ppm"]) for z in HALL_ZOOMS) + " |", "|---|---|" + "---|" * len(HALL_ZOOMS)]
+    tri = lambda kind: "{:,}".format(next((zz["kinds"][kind]["triangles"] for zz in doc["zooms"] if kind in zz["kinds"]), 0))
+    def table(title, rows, pairs, note=""):
+        lines = ["", "## " + title, ""] + ([note, ""] if note else []) + head()
+        lines += ["| %s | %s | %s |" % (label, tri(kind), " | ".join(cell(doc, z, kind) for z in HALL_ZOOMS)) for label, kind in rows]
+        if pairs:
+            lines += ["", "| Pair | " + " | ".join(z.capitalize() for z in HALL_ZOOMS) + " |", "|---|" + "---|" * len(HALL_ZOOMS)]
+            lines += ["| %s | %s |" % (label, " | ".join(pair(doc, z, a, b) for z in HALL_ZOOMS)) for label, a, b in pairs]
+        return lines
+    out += table("The joinery hall: swap by zoom", [
+        ("Turned table, always full", "kit-turned-table"), ("Turned table, far half (posts)", "lod-turned-table-far"), ("Turned table, near half", "lod-turned-table"),
+        ("Barrel, always full", "kit-barrel"), ("Barrel, far half (a post)", "lod-barrel-far"), ("Barrel, near half", "lod-barrel"),
+        ("Figurehead, always full", "carp-figurehead"), ("Figurehead, far half (TRELLIS at 200)", "lod-figurehead-far"), ("Figurehead, near half", "lod-figurehead"),
+        ("Ship's wheel, always full", "carp-ships-wheel"), ("Ship's wheel, far half (TRELLIS at 240, lumps)", "lod-ships-wheel-far"), ("Ship's wheel, near half", "lod-ships-wheel")],
+        [("Turned table: near against far (the pop)", "lod-turned-table", "lod-turned-table-far"), ("Barrel: near against far", "lod-barrel", "lod-barrel-far"),
+         ("Figurehead: near against far", "lod-figurehead", "lod-figurehead-far"), ("Ship's wheel: near against far", "lod-ships-wheel", "lod-ships-wheel-far")],
+        "The far half is drawn at Board and Plan, the near half from Room in (the swap at 24 px a metre). The pop is the near-against-far difference at the zoom the swap happens.")
+    out += table("The paint shop: flat cards from 3D pieces", [
+        ("Ship's wheel, mesh", "hall-ships-wheel"), ("Ship's wheel, card, four views", "card-ships-wheel"), ("Ship's wheel, card, two views and mirrors", "card-ships-wheel-2"),
+        ("Figurehead, mesh", "hall-figurehead"), ("Figurehead, card, four views", "card-figurehead")],
+        [("Ship's wheel: mesh against card", "hall-ships-wheel", "card-ships-wheel"), ("Ship's wheel: mesh against the two-view card", "hall-ships-wheel", "card-ships-wheel-2"),
+         ("Figurehead: mesh against card", "hall-figurehead", "card-figurehead")],
+        "A card is one quad (2 triangles) and its sheet: every size the toons use (48, 32, 24, 16, 12, 8 px a metre), each corner; lit by the room from its baked facing, as the toons are.")
+    out += table("The mould loft: TRELLIS for the shape, a recipe for the build", [
+        ("Barrel, TRELLIS", "carp-barrel"), ("Barrel, lofted from it", "loft-barrel"), ("Barrel, hand recipe", "kit-barrel"),
+        ("Capstan, TRELLIS", "carp-capstan"), ("Capstan, lofted from it", "loft-capstan"), ("Capstan, hand recipe", "kit-capstan"),
+        ("Cabriole leg, TRELLIS", "carp-cabriole-leg"), ("Cabriole leg, lofted from it", "loft-cabriole-leg"), ("Turned leg, hand recipe", "kit-turned-leg")],
+        [("Barrel: TRELLIS against lofted", "carp-barrel", "loft-barrel"), ("Barrel: TRELLIS against hand", "carp-barrel", "kit-barrel"),
+         ("Capstan: TRELLIS against lofted", "carp-capstan", "loft-capstan"), ("Capstan: TRELLIS against hand", "carp-capstan", "kit-capstan"),
+         ("Leg: TRELLIS against lofted", "carp-cabriole-leg", "loft-cabriole-leg"), ("Leg: TRELLIS against the hand-turned leg", "carp-cabriole-leg", "kit-turned-leg")],
+        "The lofted recipe is made by carpentry/loft.py from the cleaned TRELLIS mesh with no hand tuning: rings by height, bars where the shape stands out, iron where it is painted dark.")
+    out += table("The carving shed: recipe furniture, a TRELLIS ornament", [
+        ("Chair, recipe", "kit-chair"), ("Chair, TRELLIS carved", "carp-chair-carved"), ("Chair, recipe seat (the hybrid)", "kit-chair-seat"), ("Chair, TRELLIS back cut off (the hybrid)", "carp-chair-back"),
+        ("Arbor, recipe with pixel cards", "kit-arbor-card"), ("Arbor, TRELLIS scrolled", "carp-arbor-scroll"), ("Arbor, recipe posts (the hybrid)", "kit-arbor-posts"), ("Arbor, TRELLIS top cut off, one of two (the hybrid)", "carp-arbor-top")],
+        [], "A hybrid is two kinds: its recipe part and its TRELLIS ornament (the arbor has two tops).")
+    old = load("carpentry-round1")
+    if old:
+        out += ["", "## The level, round one against round two (the halls added)", "", "| | piece triangles | drawn at Plan | Plan tri/px | Room tri/px | page triangles | memory | draws |", "|---|---|---|---|---|---|---|---|"]
+        for label, d in (("round one (boathouse and yard)", old), ("round two (and the four halls)", doc)):
+            pz, rz, page = zoom(d, "plan")["level"], zoom(d, "room")["level"], (d.get("budget") or {}).get("page") or {}
+            out.append("| %s | %s | %s | %s | %s | %s | %.1f MB | %s |" % (label, "{:,}".format(pz["piece_triangles"]), "{:,}".format(pz.get("piece_triangles_drawn", pz["piece_triangles"])), pz["tri_per_px"], rz["tri_per_px"],
+                                                                     "{:,}".format(page.get("triangles") or 0), (page.get("memory") or {}).get("total", 0), page.get("calls")))
+    return out
+
+
 def main():
     base = load("carpentry")
     if not base:
@@ -79,6 +145,7 @@ def main():
         ("Ship's wheel, TRELLIS (oak): thin spokes", "carp-ships-wheel"), ("Figurehead, TRELLIS (cream paint)", "carp-figurehead"),
         ("Cabriole leg, TRELLIS (walnut), one of four", "carp-cabriole-leg"), ("Table top for the legs, kit", "kit-table-top"), ("Table on turned legs, kit", "kit-turned-table")],
         "Each TRELLIS piece is form only: its own wood colours re-mapped by brightness onto the species named. The hybrid table is the kit top plus four instances of one TRELLIS leg.")
+    lines += halls(base)
     old = load("carpentry-greybox")
     if old:
         lines += ["", "## Old against new: the seven TRELLIS pieces, greybox then mesh", "",
@@ -172,6 +239,34 @@ def main():
                       ("arbor-trellis", "carp-arbor-scroll"), ("ships-wheel", "carp-ships-wheel")):
         if os.path.exists(os.path.join(REPO, "cottage", "meshes", kind + ".glb")):
             res[cid] = said(kind)
+    def k(zid, kind, key):
+        r = zoom(base, zid)["kinds"].get(kind)
+        return r.get(key) if r else None
+
+    def pr(zid, a, b):
+        got = zoom(base, zid).get("pairs", {}).get("%s|%s" % (a, b))
+        return pct(got["differ"]) if got else "-"
+    for name, full, near, far in (("turned-table", "kit-turned-table", "lod-turned-table", "lod-turned-table-far"), ("barrel", "kit-barrel", "lod-barrel", "lod-barrel-far"),
+                                  ("figurehead", "carp-figurehead", "lod-figurehead", "lod-figurehead-far"), ("ships-wheel", "carp-ships-wheel", "lod-ships-wheel", "lod-ships-wheel-far")):
+        if k("plan", far, "tri_px"):
+            res["lod-" + name] = "At Plan %s tri/px swapped, %s always full. The swap at Room changes %s of its pixels visibly (%s at Plan)." % (
+                k("plan", far, "tri_px"), k("plan", full, "tri_px"), pr("room", near, far), pr("plan", near, far))
+    for cid, mesh, card_ in (("card-ships-wheel", "hall-ships-wheel", "card-ships-wheel"), ("card-figurehead", "hall-figurehead", "card-figurehead"), ("card-ships-wheel-2", "hall-ships-wheel", "card-ships-wheel-2")):
+        if k("plan", card_, "px"):
+            res[cid] = "2 triangles against %s. Differs from the mesh in %s of its pixels at Plan, %s at Room, %s at Close; holds %s bytes a pixel at Plan (the mesh %s)." % (
+                k("plan", mesh, "triangles"), pr("plan", mesh, card_), pr("room", mesh, card_), pr("close", mesh, card_), round(k("plan", card_, "bytes_px") or 0), round(k("plan", mesh, "bytes_px") or 0))
+    for cid, trellis, hand in (("loft-barrel", "carp-barrel", "kit-barrel"), ("loft-capstan", "carp-capstan", "kit-capstan"), ("loft-cabriole-leg", "carp-cabriole-leg", "kit-turned-leg")):
+        if k("plan", cid, "px"):
+            res[cid] = "%s triangles (TRELLIS %s, hand %s). Against TRELLIS it differs in %s of pixels at Room (the hand recipe %s); at Plan %s tri/px (TRELLIS %s)." % (
+                k("plan", cid, "triangles"), k("plan", trellis, "triangles"), k("plan", hand, "triangles"), pr("room", trellis, cid), pr("room", trellis, hand), k("plan", cid, "tri_px"), k("plan", trellis, "tri_px"))
+    for cid, parts, whole in (("chair-hybrid", [("kit-chair-seat", 1), ("carp-chair-back", 1)], "carp-chair-carved"), ("arbor-hybrid", [("kit-arbor-posts", 1), ("carp-arbor-top", 2)], "carp-arbor-scroll")):
+        if all(k("plan", p, "px") for p, _ in parts):
+            tris = sum(k("plan", p, "triangles") * n for p, n in parts)
+            out_ = []
+            for zid in ("plan", "room"):
+                px = sum(k(zid, p, "px") * n for p, n in parts)
+                out_.append("%s px, %s tri/px" % (round(px), round(tris / px, 2)))
+            res[cid] = "%s triangles (TRELLIS whole %s). At Plan %s; at Room %s (TRELLIS whole: %s and %s tri/px)." % (tris, k("plan", whole, "triangles"), out_[0], out_[1], k("plan", whole, "tri_px"), k("room", whole, "tri_px"))
     for sp in ("pine", "oak", "walnut", "weathered", "painted"):
         g = co.get(sp)
         if g:

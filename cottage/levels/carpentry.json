@@ -3,16 +3,17 @@
  "id": "carpentry",
  "name": "The pirate's carpentry studio",
  "lede": "A red boathouse workshop and its yard, and our lab for building wooden things cheaply and in one style. Every board, post and lattice is drawn from one wood library; the yard shows the same pieces built several ways, with their cards. Try the Look chips.",
- "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The seven non-boxy pieces are TRELLIS meshes, form only, re-mapped to a species; the pirate is the deckhand sprite.",
+ "about": "Made by carpentry/make_level.py from cottage/joinery.json (carpentry/joinery.py); the wood is gallery/cottage-wood.js with cottage/wood.json. See carpentry/STUDIO.md. The seven non-boxy pieces are TRELLIS meshes, form only, re-mapped to a species; the pirate is the deckhand sprite. Round two's four halls (north of the workshop): swap by zoom, flat cards, lofted recipes, carved ornaments.",
  "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
  "grid": 0.125,
  "catalogue": "../catalogue.json",
  "site": {
-  "w": 22,
-  "d": 19,
+  "w": 24,
+  "d": 26,
   "season": "summer",
   "fireflies": true,
-  "top": 3.3
+  "top": 3.3,
+  "lod_from": 24
  },
  "time": {
   "hour": 16.5,
@@ -766,6 +767,408 @@
    "h": 1.7,
    "figure": true,
    "proxy": "#1f2c4d"
+  },
+  "lod-turned-table": {
+   "name": "Table on turned legs",
+   "group": "Carpentry",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "turned-table",
+   "new": true,
+   "triangles": 252,
+   "wood": true
+  },
+  "lod-barrel": {
+   "name": "Barrel",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "barrel",
+   "new": true,
+   "triangles": 180,
+   "wood": true
+  },
+  "kit-arbor-posts": {
+   "name": "Arbor posts and lattice (for a carved top)",
+   "group": "Carpentry",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 2.3,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "arbor-posts",
+   "new": true,
+   "triangles": 76,
+   "wood": true
+  },
+  "kit-chair-seat": {
+   "name": "Chair, seat and legs (for a carved back)",
+   "group": "Carpentry",
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.46,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "chair-seat",
+   "new": true,
+   "triangles": 84,
+   "wood": true
+  },
+  "kit-turned-leg": {
+   "name": "Turned leg (hand recipe)",
+   "group": "Carpentry",
+   "w": 0.1,
+   "d": 0.1,
+   "h": 0.71,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "turned-leg",
+   "new": true,
+   "triangles": 60,
+   "wood": true
+  },
+  "loft-barrel": {
+   "name": "Lofted from TRELLIS's barrel",
+   "group": "Carpentry",
+   "w": 0.778,
+   "d": 0.762,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "loft-barrel",
+   "new": true,
+   "triangles": 140,
+   "wood": true
+  },
+  "loft-capstan": {
+   "name": "Lofted from TRELLIS's capstan",
+   "group": "Carpentry",
+   "w": 1.0,
+   "d": 0.949,
+   "h": 0.761,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "loft-capstan",
+   "new": true,
+   "triangles": 204,
+   "wood": true
+  },
+  "loft-cabriole-leg": {
+   "name": "Lofted from TRELLIS's cabriole leg",
+   "group": "Carpentry",
+   "w": 0.213,
+   "d": 0.22,
+   "h": 0.658,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "loft-cabriole-leg",
+   "new": true,
+   "triangles": 120,
+   "wood": true
+  },
+  "lod-turned-table-far": {
+   "name": "Table on turned legs (far: posts for turnings, cards for lattices)",
+   "group": "Carpentry",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "turned-table-far",
+   "new": true,
+   "triangles": 108,
+   "wood": true
+  },
+  "lod-barrel-far": {
+   "name": "Barrel (far: posts for turnings, cards for lattices)",
+   "group": "Carpentry",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "price": 20,
+   "vis": 0.5,
+   "joinery": "barrel-far",
+   "new": true,
+   "triangles": 60,
+   "wood": true
+  },
+  "lod-figurehead": {
+   "name": "Figurehead (full, from Room in)",
+   "group": "Carpentry",
+   "w": 0.691,
+   "d": 0.7,
+   "h": 1.312,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-figurehead",
+   "species": "painted:cream",
+   "vessel": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.4,
+     0.72
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.24,
+     1.0
+    ]
+   ],
+   "proxy": "#d4c8a4",
+   "wood": true,
+   "new": true
+  },
+  "lod-figurehead-far": {
+   "name": "Figurehead (far: a lighter clean-up)",
+   "group": "Carpentry",
+   "w": 0.691,
+   "d": 0.7,
+   "h": 1.312,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-figurehead-far",
+   "species": "painted:cream",
+   "vessel": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.4,
+     0.72
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.24,
+     1.0
+    ]
+   ],
+   "proxy": "#d4c8a4",
+   "wood": true,
+   "new": true
+  },
+  "hall-figurehead": {
+   "name": "Figurehead (the mesh, beside its card)",
+   "group": "Carpentry",
+   "w": 0.691,
+   "d": 0.7,
+   "h": 1.312,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-figurehead",
+   "species": "painted:cream",
+   "vessel": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.4,
+     0.72
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.24,
+     1.0
+    ]
+   ],
+   "proxy": "#d4c8a4",
+   "wood": true,
+   "new": true
+  },
+  "lod-ships-wheel": {
+   "name": "Ship's wheel on its stand (tests thin spokes) (full, from Room in)",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.334,
+   "h": 0.992,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-ships-wheel",
+   "species": "oak",
+   "vessel": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     1.0,
+     0.45
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "lod-ships-wheel-far": {
+   "name": "Ship's wheel on its stand (tests thin spokes) (far: a lighter clean-up)",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.334,
+   "h": 0.992,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-ships-wheel-far",
+   "species": "oak",
+   "vessel": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     1.0,
+     0.45
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "hall-ships-wheel": {
+   "name": "Ship's wheel on its stand (tests thin spokes) (the mesh, beside its card)",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.334,
+   "h": 0.992,
+   "price": 30,
+   "vis": 0.5,
+   "mesh": "carp-ships-wheel",
+   "species": "oak",
+   "vessel": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     1.0,
+     0.45
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true
+  },
+  "card-ships-wheel": {
+   "name": "Ship's wheel on its stand (tests thin spokes) as a card, four views",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.334,
+   "h": 0.992,
+   "price": 30,
+   "vis": 0.5,
+   "species": "oak",
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true,
+   "card": "card-ships-wheel"
+  },
+  "card-ships-wheel-2": {
+   "name": "Ship's wheel on its stand (tests thin spokes) as a card, two views",
+   "group": "Carpentry",
+   "w": 0.9,
+   "d": 0.334,
+   "h": 0.992,
+   "price": 30,
+   "vis": 0.5,
+   "species": "oak",
+   "proxy": "#7b5331",
+   "wood": true,
+   "new": true,
+   "card": "card-ships-wheel-2"
+  },
+  "card-figurehead": {
+   "name": "Figurehead as a card, four views",
+   "group": "Carpentry",
+   "w": 0.691,
+   "d": 0.7,
+   "h": 1.312,
+   "price": 30,
+   "vis": 0.5,
+   "species": "painted:cream",
+   "proxy": "#d4c8a4",
+   "wood": true,
+   "new": true,
+   "card": "card-figurehead"
+  },
+  "carp-chair-back": {
+   "name": "Carved chair back, cut from TRELLIS's chair",
+   "group": "Carpentry",
+   "price": 20,
+   "vis": 0.5,
+   "mesh": "carp-chair-back",
+   "species": "walnut",
+   "wood": true,
+   "vessel": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#62402c",
+   "w": 0.45,
+   "d": 0.163,
+   "h": 0.387
+  },
+  "carp-arbor-top": {
+   "name": "Scrolled arbor top, cut from TRELLIS's arbor",
+   "group": "Carpentry",
+   "price": 20,
+   "vis": 0.5,
+   "mesh": "carp-arbor-top",
+   "species": "weathered",
+   "wood": true,
+   "vessel": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "proxy": "#87827a",
+   "w": 0.316,
+   "d": 1.8,
+   "h": 0.547
   }
  },
  "joinery": {
@@ -1465,6 +1868,134 @@
    ],
    "triangles": 276
   },
+  "arbor-posts": {
+   "name": "Arbor posts and lattice (for a carved top)",
+   "species": "weathered",
+   "w": 1.75,
+   "d": 1.15,
+   "h": 2.3,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      -0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.75,
+      1.15,
+      0.45
+     ],
+     "s": [
+      0.1,
+      2.3,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      2.25,
+      -0.45
+     ],
+     "s": [
+      1.6,
+      0.1,
+      0.1
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      2.25,
+      0.45
+     ],
+     "s": [
+      1.6,
+      0.1,
+      0.1
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      -0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "card"
+    },
+    {
+     "part": "lattice",
+     "c": [
+      0.75,
+      1.1,
+      0
+     ],
+     "s": [
+      0.8,
+      1.6
+     ],
+     "facing": "x",
+     "spacing": 0.2,
+     "slat": 0.03,
+     "diamond": true,
+     "way": "card"
+    }
+   ],
+   "triangles": 76
+  },
   "barrel": {
    "name": "Barrel",
    "species": "oak",
@@ -1594,6 +2125,91 @@
     }
    ],
    "triangles": 180
+  },
+  "barrel-far": {
+   "name": "Barrel (far: posts for turnings, cards for lattices)",
+   "species": "oak",
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.45,
+      0
+     ],
+     "s": [
+      0.59,
+      0.9,
+      0.59
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.12,
+      0
+     ],
+     "species": "iron",
+     "s": [
+      0.54,
+      0.05,
+      0.54
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.32,
+      0
+     ],
+     "species": "iron",
+     "s": [
+      0.594,
+      0.05,
+      0.594
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.58,
+      0
+     ],
+     "species": "iron",
+     "s": [
+      0.594,
+      0.05,
+      0.594
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.78,
+      0
+     ],
+     "species": "iron",
+     "s": [
+      0.54,
+      0.05,
+      0.54
+     ],
+     "grain": "y"
+    }
+   ],
+   "far_of": "barrel",
+   "triangles": 60
   },
   "bench": {
    "name": "Bench",
@@ -2495,6 +3111,114 @@
    ],
    "triangles": 120
   },
+  "chair-seat": {
+   "name": "Chair, seat and legs (for a carved back)",
+   "species": "walnut",
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.46,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      -0.15,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.0,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.15,
+      0.44,
+      0.0
+     ],
+     "s": [
+      0.146,
+      0.03,
+      0.45
+     ],
+     "grain": "z"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.19,
+      0.215,
+      -0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.19,
+      0.215,
+      0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.19,
+      0.215,
+      -0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.19,
+      0.215,
+      0.19
+     ],
+     "s": [
+      0.04,
+      0.43,
+      0.04
+     ],
+     "grain": "y"
+    }
+   ],
+   "triangles": 84
+  },
   "lathe": {
    "name": "Treadle lathe",
    "species": "oak",
@@ -2681,6 +3405,310 @@
     }
    ],
    "triangles": 180
+  },
+  "loft-barrel": {
+   "name": "Lofted from TRELLIS's barrel",
+   "species": "oak",
+   "w": 0.778,
+   "d": 0.762,
+   "h": 0.9,
+   "lofted_from": "carp-barrel",
+   "rings": 5,
+   "bars": false,
+   "bands": 2,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.4498,
+      0
+     ],
+     "length": 0.8995,
+     "profile": [
+      [
+       0.2614,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.3802,
+       0.2917,
+       0.0,
+       0.0
+      ],
+      [
+       0.3164,
+       0.875,
+       0.0,
+       0.0
+      ],
+      [
+       0.2437,
+       0.9583,
+       0.0,
+       0.0
+      ],
+      [
+       0.2437,
+       1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "sides": 10
+    },
+    {
+     "part": "turned",
+     "c": [
+      -0.0004,
+      0.2624,
+      -0.0016
+     ],
+     "length": 0.045,
+     "profile": [
+      [
+       0.3954,
+       0
+      ],
+      [
+       0.3954,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    },
+    {
+     "part": "turned",
+     "c": [
+      0.0012,
+      0.5622,
+      -0.0034
+     ],
+     "length": 0.045,
+     "profile": [
+      [
+       0.3833,
+       0
+      ],
+      [
+       0.3833,
+       1
+      ]
+     ],
+     "sides": 10,
+     "caps": false,
+     "species": "iron"
+    }
+   ],
+   "triangles": 140
+  },
+  "loft-cabriole-leg": {
+   "name": "Lofted from TRELLIS's cabriole leg",
+   "species": "walnut",
+   "w": 0.213,
+   "d": 0.22,
+   "h": 0.658,
+   "lofted_from": "carp-cabriole-leg",
+   "rings": 10,
+   "bars": false,
+   "bands": 0,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.3289,
+      0
+     ],
+     "length": 0.6578,
+     "profile": [
+      [
+       0.0605,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0605,
+       0.0417,
+       0.0,
+       0.0
+      ],
+      [
+       0.0886,
+       0.125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0882,
+       0.2083,
+       0.0,
+       0.0
+      ],
+      [
+       0.0467,
+       0.2917,
+       0.0,
+       0.0
+      ],
+      [
+       0.0382,
+       0.375,
+       0.0,
+       0.0219
+      ],
+      [
+       0.0714,
+       0.625,
+       0.0,
+       -0.0258
+      ],
+      [
+       0.0948,
+       0.7083,
+       0.0,
+       0.0
+      ],
+      [
+       0.1053,
+       0.7917,
+       0.0,
+       0.0
+      ],
+      [
+       0.0743,
+       1.0,
+       0.0,
+       0.0131
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "triangles": 120
+  },
+  "loft-capstan": {
+   "name": "Lofted from TRELLIS's capstan",
+   "species": "oak",
+   "w": 1.0,
+   "d": 0.949,
+   "h": 0.761,
+   "lofted_from": "carp-capstan",
+   "rings": 9,
+   "bars": true,
+   "bands": 0,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.3804,
+      0
+     ],
+     "length": 0.7608,
+     "profile": [
+      [
+       0.2532,
+       0.0,
+       0.0,
+       0.0307
+      ],
+      [
+       0.2532,
+       0.0417,
+       0.0,
+       0.0307
+      ],
+      [
+       0.3159,
+       0.125,
+       0.0,
+       0.0323
+      ],
+      [
+       0.211,
+       0.5417,
+       0.0,
+       0.034
+      ],
+      [
+       0.2543,
+       0.7083,
+       -0.0119,
+       0.035
+      ],
+      [
+       0.3264,
+       0.7917,
+       0.0,
+       0.0
+      ],
+      [
+       0.3458,
+       0.875,
+       0.0,
+       0.0
+      ],
+      [
+       0.2436,
+       0.9583,
+       0.0,
+       0.0
+      ],
+      [
+       0.2436,
+       1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "sides": 10
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.7291,
+      0
+     ],
+     "s": [
+      0.914,
+      0.063,
+      0.063
+     ],
+     "r": [
+      0,
+      -0.1,
+      0
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.7291,
+      0
+     ],
+     "s": [
+      0.914,
+      0.063,
+      0.063
+     ],
+     "r": [
+      0,
+      -90.1,
+      0
+     ],
+     "grain": "x"
+    }
+   ],
+   "triangles": 204
   },
   "lumber-rack": {
    "name": "Lumber rack, by species",
@@ -4520,6 +5548,48 @@
    ],
    "triangles": 52
   },
+  "turned-leg": {
+   "name": "Turned leg (hand recipe)",
+   "species": "walnut",
+   "w": 0.1,
+   "d": 0.1,
+   "h": 0.71,
+   "parts": [
+    {
+     "part": "turned",
+     "c": [
+      0,
+      0.355,
+      0
+     ],
+     "length": 0.71,
+     "profile": [
+      [
+       0.03,
+       0
+      ],
+      [
+       0.045,
+       0.25
+      ],
+      [
+       0.03,
+       0.5
+      ],
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "triangles": 60
+  },
   "turned-table": {
    "name": "Table on turned legs",
    "species": "walnut",
@@ -4729,6 +5799,141 @@
     }
    ],
    "triangles": 252
+  },
+  "turned-table-far": {
+   "name": "Table on turned legs (far: posts for turnings, cards for lattices)",
+   "species": "walnut",
+   "w": 1.2,
+   "d": 0.7,
+   "h": 0.75,
+   "parts": [
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      -0.0
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.0,
+      0.73,
+      0.2333
+     ],
+     "s": [
+      1.2,
+      0.04,
+      0.2293
+     ],
+     "grain": "x"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.5,
+      0.355,
+      -0.27
+     ],
+     "s": [
+      0.1,
+      0.71,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      -0.5,
+      0.355,
+      0.27
+     ],
+     "s": [
+      0.1,
+      0.71,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.5,
+      0.355,
+      -0.27
+     ],
+     "s": [
+      0.1,
+      0.71,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0.5,
+      0.355,
+      0.27
+     ],
+     "s": [
+      0.1,
+      0.71,
+      0.1
+     ],
+     "grain": "y"
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      -0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    },
+    {
+     "part": "board",
+     "c": [
+      0,
+      0.66,
+      0.27
+     ],
+     "s": [
+      0.94,
+      0.08,
+      0.025
+     ]
+    }
+   ],
+   "far_of": "turned-table",
+   "triangles": 108
   },
   "workbench": {
    "name": "Workbench",
@@ -4981,7 +6186,7 @@
    ],
    "focus": [
     7.75,
-    5.25
+    11.375
    ],
    "roofs": [
     {
@@ -4989,9 +6194,9 @@
      "ridge": "EW",
      "over": [
       2,
-      2,
+      8.125,
       13.5,
-      8.5
+      14.625
      ],
      "eaves": 3.2,
      "rise": 1.7,
@@ -5001,7 +6206,7 @@
    "chimneys": [
     {
      "x": 12.6,
-     "y": 2.4,
+     "y": 8.525,
      "w": 0.35,
      "d": 0.35,
      "from": 3.2,
@@ -5009,9 +6214,266 @@
      "smoke": true
     }
    ]
+  },
+  {
+   "id": "halls",
+   "name": "The halls",
+   "rooms": [
+    "joinery-hall",
+    "paint-shop",
+    "mould-loft",
+    "carving-shed"
+   ],
+   "focus": [
+    12.1,
+    4.75
+   ],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "EW",
+     "over": [
+      1.0,
+      1.5,
+      23.175,
+      8.0
+     ],
+     "eaves": 3.3,
+     "rise": 1.3,
+     "overhang": 0.3
+    }
+   ],
+   "chimneys": []
   }
  ],
  "rooms": [
+  {
+   "id": "joinery-hall",
+   "name": "The joinery hall",
+   "kind": "workshop",
+   "floor": 0,
+   "at": [
+    1.0,
+    1.5
+   ],
+   "w": 5.4,
+   "d": 6.5,
+   "ceiling": 3.0,
+   "finish": {
+    "floor": "boards-camp",
+    "wall": "plank-brown",
+    "outside": "plank-red"
+   },
+   "door": {
+    "wall": "S",
+    "at": 2.0,
+    "width": 1.1,
+    "height": 2.2,
+    "to": "workshop"
+   },
+   "windows": [
+    {
+     "wall": "N",
+     "at": 1.9,
+     "width": 1.6,
+     "sill": 1.8,
+     "head": 2.6,
+     "looksAt": "the north sky",
+     "view": 0.5,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 4,
+    "links": [
+     "workshop"
+    ],
+    "seclusion": 0.5,
+    "about": "Swap by zoom: each piece two ways, the full one from Room in and a light one further out"
+   },
+   "traits": [
+    "The back row always full",
+    "The front row swaps at Room zoom"
+   ],
+   "doors": [
+    {
+     "wall": "E",
+     "at": 2.6,
+     "width": 1.0,
+     "height": 2.1,
+     "to": "paint-shop"
+    }
+   ]
+  },
+  {
+   "id": "paint-shop",
+   "name": "The paint shop",
+   "kind": "workshop",
+   "floor": 0,
+   "at": [
+    6.525,
+    1.5
+   ],
+   "w": 4.4,
+   "d": 6.5,
+   "ceiling": 3.0,
+   "finish": {
+    "floor": "concrete",
+    "wall": "limewash",
+    "outside": "plank-red"
+   },
+   "door": {
+    "wall": "S",
+    "at": 1.7,
+    "width": 1.1,
+    "height": 2.2,
+    "to": "workshop"
+   },
+   "windows": [
+    {
+     "wall": "N",
+     "at": 1.4,
+     "width": 1.6,
+     "sill": 1.8,
+     "head": 2.6,
+     "looksAt": "the north sky",
+     "view": 0.5,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 4,
+    "links": [
+     "workshop"
+    ],
+    "seclusion": 0.5,
+    "about": "Flat cards from 3D pieces: each mesh beside its picture card"
+   },
+   "traits": [
+    "Pale walls for judging paint",
+    "Two meshes and their cards"
+   ],
+   "shared": [
+    "W"
+   ],
+   "doors": [
+    {
+     "wall": "E",
+     "at": 2.6,
+     "width": 1.0,
+     "height": 2.1,
+     "to": "mould-loft"
+    }
+   ]
+  },
+  {
+   "id": "mould-loft",
+   "name": "The mould loft",
+   "kind": "workshop",
+   "floor": 0,
+   "at": [
+    11.05,
+    1.5
+   ],
+   "w": 5.4,
+   "d": 6.5,
+   "ceiling": 3.0,
+   "finish": {
+    "floor": "boards-pale",
+    "wall": "limewash",
+    "outside": "plank-red"
+   },
+   "door": {
+    "wall": "S",
+    "at": 3.8,
+    "width": 1.1,
+    "height": 2.2,
+    "front": true
+   },
+   "windows": [
+    {
+     "wall": "N",
+     "at": 1.9,
+     "width": 1.6,
+     "sill": 1.8,
+     "head": 2.6,
+     "looksAt": "the north sky",
+     "view": 0.5,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 4,
+    "links": [],
+    "seclusion": 0.5,
+    "about": "TRELLIS for the shape, a recipe for the build: each TRELLIS piece, the recipe lofted from it, and the hand-written one"
+   },
+   "traits": [
+    "A pale floor to draw the lines on",
+    "Three pieces, three ways"
+   ],
+   "shared": [
+    "W"
+   ],
+   "doors": [
+    {
+     "wall": "E",
+     "at": 2.6,
+     "width": 1.0,
+     "height": 2.1,
+     "to": "carving-shed"
+    }
+   ]
+  },
+  {
+   "id": "carving-shed",
+   "name": "The carving shed",
+   "kind": "workshop",
+   "floor": 0,
+   "at": [
+    16.575,
+    1.5
+   ],
+   "w": 6.6,
+   "d": 6.5,
+   "ceiling": 3.3,
+   "finish": {
+    "floor": "boards-camp",
+    "wall": "plank-brown",
+    "outside": "plank-red"
+   },
+   "door": {
+    "wall": "S",
+    "at": 2.5,
+    "width": 1.1,
+    "height": 2.2,
+    "front": true
+   },
+   "windows": [
+    {
+     "wall": "N",
+     "at": 2.5,
+     "width": 1.6,
+     "sill": 1.8,
+     "head": 2.6,
+     "looksAt": "the north sky",
+     "view": 0.5,
+     "glow": 0.05
+    }
+   ],
+   "site": {
+    "walk": 4,
+    "links": [],
+    "seclusion": 0.5,
+    "about": "Recipe furniture with a TRELLIS ornament: the carving only where it shows"
+   },
+   "traits": [
+    "Arbors and chairs, three ways each"
+   ],
+   "shared": [
+    "W"
+   ]
+  },
   {
    "id": "workshop",
    "name": "The workshop",
@@ -5019,7 +6481,7 @@
    "floor": 0,
    "at": [
     2,
-    2
+    8.125
    ],
    "w": 11.5,
    "d": 6.5,
@@ -5066,16 +6528,6 @@
      "looksAt": "the nets",
      "view": 0.7,
      "glow": 0.3
-    },
-    {
-     "wall": "N",
-     "at": 9.0,
-     "width": 1.4,
-     "sill": 1.8,
-     "head": 2.5,
-     "looksAt": "the north sky",
-     "view": 0.5,
-     "glow": 0.05
     }
    ],
    "site": {
@@ -5088,6 +6540,9 @@
     "Doors wide enough for a boat",
     "A lumber rack sorted by species",
     "A boat on stocks, half planked"
+   ],
+   "shared": [
+    "N"
    ]
   }
  ],
@@ -5258,6 +6713,304 @@
     "rot": 90,
     "room": "workshop",
     "floor": 0
+   },
+   {
+    "kind": "kit-turned-table",
+    "x": 0.9,
+    "y": 1.4,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 2.2,
+    "y": 1.4,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "carp-figurehead",
+    "x": 3.4,
+    "y": 1.4,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "carp-ships-wheel",
+    "x": 4.6,
+    "y": 1.4,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-turned-table",
+    "x": 0.9,
+    "y": 4.4,
+    "lod": "near",
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-turned-table-far",
+    "x": 0.9,
+    "y": 4.4,
+    "lod": "far",
+    "h": 0,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-barrel",
+    "x": 2.2,
+    "y": 4.4,
+    "lod": "near",
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-barrel-far",
+    "x": 2.2,
+    "y": 4.4,
+    "lod": "far",
+    "h": 0,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-figurehead",
+    "x": 3.4,
+    "y": 4.4,
+    "lod": "near",
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-figurehead-far",
+    "x": 3.4,
+    "y": 4.4,
+    "lod": "far",
+    "h": 0,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-ships-wheel",
+    "x": 4.6,
+    "y": 4.4,
+    "lod": "near",
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "lod-ships-wheel-far",
+    "x": 4.6,
+    "y": 4.4,
+    "lod": "far",
+    "h": 0,
+    "rot": 0,
+    "room": "joinery-hall",
+    "floor": 0
+   },
+   {
+    "kind": "hall-ships-wheel",
+    "x": 1.2,
+    "y": 1.3,
+    "rot": 0,
+    "room": "paint-shop",
+    "floor": 0
+   },
+   {
+    "kind": "card-ships-wheel",
+    "x": 3.2,
+    "y": 1.3,
+    "rot": 0,
+    "room": "paint-shop",
+    "floor": 0
+   },
+   {
+    "kind": "hall-figurehead",
+    "x": 1.2,
+    "y": 3.4,
+    "rot": 0,
+    "room": "paint-shop",
+    "floor": 0
+   },
+   {
+    "kind": "card-figurehead",
+    "x": 3.2,
+    "y": 3.4,
+    "rot": 0,
+    "room": "paint-shop",
+    "floor": 0
+   },
+   {
+    "kind": "card-ships-wheel-2",
+    "x": 2.2,
+    "y": 5.4,
+    "rot": 0,
+    "room": "paint-shop",
+    "floor": 0
+   },
+   {
+    "kind": "carp-barrel",
+    "x": 0.95,
+    "y": 1.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "loft-barrel",
+    "x": 2.7,
+    "y": 1.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "kit-barrel",
+    "x": 4.45,
+    "y": 1.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "carp-capstan",
+    "x": 0.95,
+    "y": 3.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "loft-capstan",
+    "x": 2.7,
+    "y": 3.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "kit-capstan",
+    "x": 4.45,
+    "y": 3.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "carp-cabriole-leg",
+    "x": 0.95,
+    "y": 5.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "loft-cabriole-leg",
+    "x": 2.7,
+    "y": 5.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "kit-turned-leg",
+    "x": 4.45,
+    "y": 5.3,
+    "rot": 0,
+    "room": "mould-loft",
+    "floor": 0
+   },
+   {
+    "kind": "kit-arbor-card",
+    "x": 1.1,
+    "y": 1.3,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "carp-arbor-scroll",
+    "x": 3.3,
+    "y": 1.3,
+    "rot": 90,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "kit-arbor-posts",
+    "x": 5.5,
+    "y": 1.3,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "carp-arbor-top",
+    "x": 5.5,
+    "y": 0.85,
+    "rot": 90,
+    "on": "kit-arbor-posts",
+    "h": 2.3,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "carp-arbor-top",
+    "x": 5.5,
+    "y": 1.75,
+    "rot": 90,
+    "on": "kit-arbor-posts",
+    "h": 2.3,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "kit-chair",
+    "x": 1.5,
+    "y": 4.6,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "carp-chair-carved",
+    "x": 3.3,
+    "y": 4.6,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "kit-chair-seat",
+    "x": 5.1,
+    "y": 4.6,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
+   },
+   {
+    "kind": "carp-chair-back",
+    "x": 5.1,
+    "y": 4.43,
+    "on": "kit-chair-seat",
+    "h": 0.46,
+    "rot": 0,
+    "room": "carving-shed",
+    "floor": 0
    }
   ]
  },
@@ -5278,35 +7031,11 @@
      0,
      0,
      0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
      0,
      0
     ],
     [
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    [
      0,
      0,
      0,
@@ -5330,35 +7059,11 @@
      0,
      0,
      0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
      0,
      0
     ],
     [
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    [
      0,
      0,
      0,
@@ -5382,9 +7087,109 @@
      0,
      0,
      0,
+     0,
      0
     ],
     [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
      0,
      0,
      0,
@@ -5407,19 +7212,19 @@
     "pts": [
      [
       17.4,
-      18.4
+      24.525
      ],
      [
       17.4,
-      9.7
+      15.825
      ],
      [
       7.6000000000000005,
-      9.7
+      15.825
      ],
      [
       7.6000000000000005,
-      8.65
+      14.775
      ]
     ]
    }
@@ -5430,18 +7235,18 @@
     "surface": "flag",
     "up": 0.04,
     "x0": 6.0,
-    "y0": 8.7,
+    "y0": 14.825,
     "x1": 9.200000000000001,
-    "y1": 9.3
+    "y1": 15.425
    },
    {
     "id": "salvage",
     "surface": "sand",
     "up": 0.03,
     "x0": 15.3,
-    "y0": 2.0,
+    "y0": 8.125,
     "x1": 18.9,
-    "y1": 7.6
+    "y1": 13.725
    }
   ],
   "fences": [
@@ -5452,11 +7257,11 @@
     "pts": [
      [
       0.5,
-      18.6
+      24.725
      ],
      [
-      21.5,
-      18.6
+      23.5,
+      24.725
      ]
     ],
     "gates": [
@@ -5475,11 +7280,11 @@
     "pts": [
      [
       0.4,
-      18.2
+      24.325
      ],
      [
       0.4,
-      9.0
+      15.125
      ]
     ]
    }
@@ -5489,18 +7294,18 @@
     "id": "sample-yard",
     "kind": "outdoor-room",
     "x0": 1.2,
-    "y0": 9.8,
+    "y0": 15.925,
     "x1": 17.0,
-    "y1": 18.0,
+    "y1": 24.125,
     "about": "the same pieces built several ways, with their cards"
    },
    {
     "id": "salvage",
     "kind": "outdoor-room",
     "x0": 15.3,
-    "y0": 2.0,
+    "y0": 8.125,
     "x1": 18.9,
-    "y1": 7.6,
+    "y1": 13.725,
     "about": "salvage: crates, weathered boards, a barrel and rope"
    }
   ],
@@ -5508,211 +7313,211 @@
    {
     "kind": "trellis-rose-arch-weathered",
     "x": 2.4,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 0
    },
    {
     "kind": "kit-arbor-boxes",
     "x": 4.75,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 0
    },
    {
     "kind": "kit-arbor-card",
     "x": 7.1,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 0
    },
    {
     "kind": "kit-arbor-decal",
     "x": 9.45,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 0
    },
    {
     "kind": "carp-arbor-scroll",
     "x": 11.8,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 90
    },
    {
     "kind": "kit-trellis-card",
     "x": 14.15,
-    "y": 11.4,
+    "y": 17.525,
     "rot": 0
    },
    {
     "kind": "workbench",
     "x": 2.4,
-    "y": 13.7,
+    "y": 19.825,
     "rot": 0
    },
    {
     "kind": "trellis-workbench-oak",
     "x": 4.8,
-    "y": 13.7,
+    "y": 19.825,
     "rot": 0
    },
    {
     "kind": "kit-workbench-flat",
     "x": 7.2,
-    "y": 13.7,
+    "y": 19.825,
     "rot": 0
    },
    {
     "kind": "kit-workbench-grain",
     "x": 9.6,
-    "y": 13.7,
+    "y": 19.825,
     "rot": 0
    },
    {
     "kind": "kit-workbench-textured",
     "x": 12.0,
-    "y": 13.7,
+    "y": 19.825,
     "rot": 0
    },
    {
     "kind": "kit-barrel",
     "x": 2.4,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "carp-barrel",
     "x": 4.1,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "kit-capstan",
     "x": 5.8,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "carp-capstan",
     "x": 7.5,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "kit-turned-table",
     "x": 9.2,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "kit-table-top",
     "x": 10.9,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "carp-cabriole-leg",
     "x": 10.43,
-    "y": 15.46,
+    "y": 21.585,
     "rot": 180
    },
    {
     "kind": "carp-cabriole-leg",
     "x": 10.43,
-    "y": 15.94,
+    "y": 22.064999999999998,
     "rot": 0
    },
    {
     "kind": "carp-cabriole-leg",
     "x": 11.37,
-    "y": 15.46,
+    "y": 21.585,
     "rot": 180
    },
    {
     "kind": "carp-cabriole-leg",
     "x": 11.37,
-    "y": 15.94,
+    "y": 22.064999999999998,
     "rot": 0
    },
    {
     "kind": "kit-chair",
     "x": 12.6,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "carp-chair-carved",
     "x": 14.3,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "carp-figurehead",
     "x": 16.0,
-    "y": 15.7,
+    "y": 21.825,
     "rot": 0
    },
    {
     "kind": "kit-plank-pine",
     "x": 2.4,
-    "y": 17.5,
+    "y": 23.625,
     "rot": 0
    },
    {
     "kind": "kit-plank-oak",
     "x": 3.8,
-    "y": 17.5,
+    "y": 23.625,
     "rot": 0
    },
    {
     "kind": "kit-plank-walnut",
     "x": 5.2,
-    "y": 17.5,
+    "y": 23.625,
     "rot": 0
    },
    {
     "kind": "kit-plank-weathered",
     "x": 6.6,
-    "y": 17.5,
+    "y": 23.625,
     "rot": 0
    },
    {
     "kind": "kit-plank-painted",
     "x": 8.0,
-    "y": 17.5,
+    "y": 23.625,
     "rot": 0
    },
    {
     "kind": "kit-net-boxes",
     "x": 19.6,
-    "y": 10.8,
+    "y": 16.925,
     "rot": 90
    },
    {
     "kind": "kit-net-card",
     "x": 19.6,
-    "y": 13.4,
+    "y": 19.525,
     "rot": 90
    },
    {
     "kind": "kit-net-decal",
     "x": 19.6,
-    "y": 16.0,
+    "y": 22.125,
     "rot": 90
    },
    {
     "kind": "kit-crate",
     "x": 17.0,
-    "y": 3.0,
+    "y": 9.125,
     "rot": 0
    },
    {
     "kind": "kit-crate",
     "x": 17.7,
-    "y": 3.2,
+    "y": 9.325,
     "rot": 90
    },
    {
     "kind": "kit-crate",
     "x": 17.3,
-    "y": 3.1,
+    "y": 9.225,
     "rot": 0,
     "on": "kit-crate",
     "h": 0.45
@@ -5720,103 +7525,103 @@
    {
     "kind": "kit-barrel",
     "x": 16.0,
-    "y": 3.4,
+    "y": 9.525,
     "rot": 0
    },
    {
     "kind": "kit-plank-weathered",
     "x": 16.4,
-    "y": 4.6,
+    "y": 10.725,
     "rot": 0
    },
    {
     "kind": "kit-plank-weathered",
     "x": 16.5,
-    "y": 4.9,
+    "y": 11.025,
     "rot": 0
    },
    {
     "kind": "kit-rope-coil",
     "x": 18.3,
-    "y": 4.4,
+    "y": 10.525,
     "rot": 0
    },
    {
     "kind": "kit-rope-coil",
     "x": 18.700000000000003,
-    "y": 16.0,
+    "y": 22.125,
     "rot": 0
    },
    {
     "kind": "kit-capstan",
     "x": 16.0,
-    "y": 6.6,
+    "y": 12.725,
     "rot": 0
    },
    {
     "kind": "kit-bench",
     "x": 14.4,
-    "y": 7.7,
+    "y": 13.825,
     "rot": 0
    },
    {
     "kind": "woodpile-summer",
     "x": 14.9,
-    "y": 2.4,
+    "y": 8.525,
     "rot": 0
    },
    {
     "kind": "lantern-post",
     "x": 16.4,
-    "y": 11.2,
+    "y": 17.325,
     "rot": 0
    },
    {
     "kind": "lantern-post",
     "x": 10.4,
-    "y": 8.95,
+    "y": 15.075,
     "rot": 0
    },
    {
     "kind": "tree-birch",
-    "x": 20.6,
-    "y": 2.0,
+    "x": 23.4,
+    "y": 13.6,
     "rot": 0
    },
    {
     "kind": "tree-fir",
-    "x": 0.9,
-    "y": 1.2,
+    "x": 23.2,
+    "y": 22.8,
     "rot": 0
    },
    {
     "kind": "shrub-round",
     "x": 1.0,
-    "y": 9.8,
+    "y": 15.925,
     "rot": 0
    },
    {
     "kind": "fern-clump",
     "x": 13.9,
-    "y": 6.6,
+    "y": 12.725,
     "rot": 0
    },
    {
     "kind": "log-bench",
     "x": 14.6,
-    "y": 17.6,
+    "y": 23.725,
     "rot": 0
    },
    {
     "kind": "trellis-log-bench-oak",
     "x": 10.6,
-    "y": 17.6,
+    "y": 23.725,
     "rot": 0
    },
    {
     "kind": "kit-bench",
     "x": 12.6,
-    "y": 17.6,
+    "y": 23.725,
     "rot": 0
    }
   ],
@@ -5851,18 +7656,110 @@
     "colour": "#ffd9a0",
     "range": 3.6,
     "on": "dusk"
+   },
+   {
+    "id": "hall-joinery-hall",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "joinery-hall",
+    "x": 2.7,
+    "y": 3.2,
+    "h": 2.7,
+    "colour": "#ffd9a0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "hall-paint-shop",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "paint-shop",
+    "x": 2.2,
+    "y": 3.2,
+    "h": 2.7,
+    "colour": "#ffd9a0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "hall-mould-loft",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "mould-loft",
+    "x": 2.7,
+    "y": 3.2,
+    "h": 2.7,
+    "colour": "#ffd9a0",
+    "range": 3.4,
+    "on": "dusk"
+   },
+   {
+    "id": "hall-carving-shed",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "carving-shed",
+    "x": 3.3,
+    "y": 3.2,
+    "h": 2.7,
+    "colour": "#ffd9a0",
+    "range": 3.4,
+    "on": "dusk"
    }
   ]
  },
  "spots": [
   {
+   "id": "joinery-hall",
+   "name": "Joinery hall",
+   "box": [
+    1.0,
+    1.5,
+    6.4,
+    8.0
+   ],
+   "top": 3.0
+  },
+  {
+   "id": "paint-shop",
+   "name": "Paint shop",
+   "box": [
+    6.525,
+    1.5,
+    10.925,
+    8.0
+   ],
+   "top": 3.0
+  },
+  {
+   "id": "mould-loft",
+   "name": "Mould loft",
+   "box": [
+    11.05,
+    1.5,
+    16.450000000000003,
+    8.0
+   ],
+   "top": 3.0
+  },
+  {
+   "id": "carving-shed",
+   "name": "Carving shed",
+   "box": [
+    16.575,
+    1.5,
+    23.174999999999997,
+    8.0
+   ],
+   "top": 3.0
+  },
+  {
    "id": "bench-and-rack",
    "name": "The bench and the rack",
    "box": [
     2,
-    2,
+    8.125,
     9,
-    4.4
+    10.525
    ],
    "top": 2.2
   },
@@ -5871,9 +7768,9 @@
    "name": "The boat on stocks",
    "box": [
     4.4,
-    4.0,
+    10.125,
     10.4,
-    7.2
+    13.325
    ],
    "top": 1.6
   },
@@ -5882,9 +7779,9 @@
    "name": "Lattice three ways",
    "box": [
     1.2,
-    10.3,
+    16.425,
     15.2,
-    12.5
+    18.625
    ],
    "top": 3.1
   },
@@ -5893,9 +7790,9 @@
    "name": "One workbench, five ways",
    "box": [
     1.2,
-    12.8,
+    18.925,
     13.0,
-    14.6
+    20.725
    ],
    "top": 1.1
   },
@@ -5904,9 +7801,9 @@
    "name": "Turned, bent and carved",
    "box": [
     1.2,
-    14.9,
+    21.025,
     16.4,
-    18.2
+    24.325
    ],
    "top": 1.1
   },
@@ -5915,17 +7812,121 @@
    "name": "Rope nets",
    "box": [
     18.4,
-    9.4,
+    15.525,
     21.4,
-    16.4
+    22.525
    ],
    "top": 2.3
   }
  ],
  "labels": {
   "title": "The cards",
-  "about": "The yard shows the same pieces built several ways. A kit piece is a joinery recipe: boards, turned and bent parts in the shared wood. A TRELLIS piece is a mesh, once as TRELLIS made it and once with its wood re-mapped to a species. Results are measured by `just efficiency carpentry` (evidence/efficiency/carpentry/).",
+  "about": "The yard shows the same pieces built several ways. A kit piece is a joinery recipe: boards, turned and bent parts in the shared wood. A TRELLIS piece is a mesh, once as TRELLIS made it and once with its wood re-mapped to a species. Results are measured by `just efficiency carpentry` (evidence/efficiency/carpentry/). The four halls north of the workshop are round two: each asks one question.",
   "rows": [
+   {
+    "title": "The joinery hall: swap by zoom",
+    "cards": [
+     {
+      "n": 35,
+      "title": "Turned table, swapped",
+      "variable": "turned legs as posts at Board and Plan (108 triangles), lathe legs from Room in (252)",
+      "hypothesis": "Half the triangles at Plan, and the swap is hard to see",
+      "result": "At Plan 0.585 tri/px swapped, 1.58 always full. The swap at Room changes 45% of its pixels visibly (32% at Plan)."
+     },
+     {
+      "n": 36,
+      "title": "Barrel, swapped",
+      "variable": "a post for the barrel at Board and Plan (60), the lathe barrel from Room in (180)",
+      "hypothesis": "A box barrel shows: a pop when zooming in",
+      "result": "At Plan 0.286 tri/px swapped, 1.416 always full. The swap at Room changes 56% of its pixels visibly (64% at Plan)."
+     },
+     {
+      "n": 37,
+      "title": "Figurehead, swapped",
+      "variable": "TRELLIS cleaned light (200 triangles) at Board and Plan, the full clean-up (806) from Room in",
+      "hypothesis": "Four times fewer triangles where she is 130 pixels",
+      "result": "At Plan 1.544 tri/px swapped, 5.855 always full. The swap at Room changes 21% of its pixels visibly (21% at Plan)."
+     },
+     {
+      "n": 38,
+      "title": "Ship's wheel, swapped",
+      "variable": "lumps at 240 triangles further out, 898 from Room in",
+      "hypothesis": "The worst piece per pixel becomes ordinary",
+      "result": "At Plan 2.494 tri/px swapped, 8.482 always full. The swap at Room changes 30% of its pixels visibly (31% at Plan)."
+     }
+    ]
+   },
+   {
+    "title": "The paint shop: flat cards from 3D pieces",
+    "cards": [
+     {
+      "n": 39,
+      "title": "Ship's wheel, as a card",
+      "variable": "baked from the mesh, four corners, every size the toons use: 2 triangles",
+      "hypothesis": "Every pixel of the mesh for 2 triangles and a small picture",
+      "result": "2 triangles against 898. Differs from the mesh in 34% of its pixels at Plan, 37% at Room, 24% at Close; holds 1489 bytes a pixel at Plan (the mesh 1034)."
+     },
+     {
+      "n": 40,
+      "title": "Figurehead, as a card",
+      "variable": "the same, four corners",
+      "hypothesis": "Her face reads as well as the mesh's",
+      "result": "2 triangles against 806. Differs from the mesh in 18% of its pixels at Plan, 9% at Room, 10% at Close; holds 1514 bytes a pixel at Plan (the mesh 650)."
+     },
+     {
+      "n": 41,
+      "title": "Ship's wheel, two views",
+      "variable": "front and back baked, the others drawn as mirrors: half the picture",
+      "hypothesis": "Right for a piece that is the same left and right",
+      "result": "2 triangles against 898. Differs from the mesh in 36% of its pixels at Plan, 37% at Room, 26% at Close; holds 970 bytes a pixel at Plan (the mesh 1034)."
+     }
+    ]
+   },
+   {
+    "title": "The mould loft: TRELLIS for the shape, a recipe for the build",
+    "cards": [
+     {
+      "n": 42,
+      "title": "Barrel, lofted",
+      "variable": "a lathe recipe read off TRELLIS's barrel: rings, and its dark hoops as iron",
+      "hypothesis": "As close to TRELLIS as the hand recipe, for fewer triangles",
+      "result": "136 triangles (TRELLIS 310, hand 176). Against TRELLIS it differs in 63% of pixels at Room (the hand recipe 58%); at Plan 0.859 tri/px (TRELLIS 1.773)."
+     },
+     {
+      "n": 43,
+      "title": "Capstan, lofted",
+      "variable": "the same, with bars found where the shape stands out",
+      "hypothesis": "Gets the drum; the bars are the test",
+      "result": "200 triangles (TRELLIS 428, hand 200). Against TRELLIS it differs in 40% of pixels at Room (the hand recipe 66%); at Plan 1.562 tri/px (TRELLIS 3.188)."
+     },
+     {
+      "n": 44,
+      "title": "Cabriole leg, lofted",
+      "variable": "rings that follow the leg's bends: a lathe cannot, a loft can",
+      "hypothesis": "The S-curve as a recipe, for a third of TRELLIS's triangles",
+      "result": "116 triangles (TRELLIS 300, hand 56). Against TRELLIS it differs in 44% of pixels at Room (the hand recipe 72%); at Plan 6.187 tri/px (TRELLIS 15.831)."
+     }
+    ]
+   },
+   {
+    "title": "The carving shed: recipe furniture, a TRELLIS ornament",
+    "cards": [
+     {
+      "n": 45,
+      "title": "Chair, recipe seat and TRELLIS back",
+      "variable": "the carved back cut off TRELLIS's chair and set on a recipe seat",
+      "hypothesis": "The carving where it shows, boards for the rest",
+      "result": "372 triangles (TRELLIS whole 576). At Plan 67 px, 5.57 tri/px; at Room 150 px, 2.49 tri/px (TRELLIS whole: 4.496 and 1.984 tri/px)."
+     },
+     {
+      "n": 46,
+      "title": "Arbor, recipe posts and TRELLIS top",
+      "variable": "the scrolled board cut off TRELLIS's arbor and set on recipe posts with pixel-card lattice",
+      "hypothesis": "The scrolls, with a lattice you can see through",
+      "result": "600 triangles (TRELLIS whole 900). At Plan 796 px, 0.75 tri/px; at Room 1689 px, 0.36 tri/px (TRELLIS whole: 1.364 and 0.607 tri/px)."
+     }
+    ]
+   },
    {
     "title": "Lattice three ways: arbors and a trellis panel",
     "cards": [
@@ -5934,42 +7935,42 @@
       "title": "TRELLIS's rose arch, its wood re-mapped to weathered (the catalogue mesh)",
       "variable": "the TRELLIS way: one mesh of about 1,100 triangles",
       "hypothesis": "Reads as an arch with roses; its thin lattice is lumps, as the pottery's thin-parts rule says",
-      "result": "1,144 triangles. At Plan 386 px, 2.96 tri/px, a box gets 90% wrong; at Room 863 px, 1.326 tri/px."
+      "result": "1,144 triangles. At Plan 384 px, 2.981 tri/px, a box gets 90% wrong; at Room 862 px, 1.327 tri/px."
      },
      {
       "n": 2,
       "title": "Arbor, lattice of thin boxes",
       "variable": "lattice as merged thin boxes: 12 triangles a slat",
       "hypothesis": "Crisp close up, but the most triangles for the fewest pixels: every slat is a box under a pixel thick at Plan",
-      "result": "652 triangles. At Plan 507 px, 1.286 tri/px, a box gets 90% wrong; at Room 1176 px, 0.554 tri/px."
+      "result": "652 triangles. At Plan 531 px, 1.227 tri/px, a box gets 85% wrong; at Room 1193 px, 0.547 tri/px."
      },
      {
       "n": 3,
       "title": "Arbor, lattice as a pixel card",
       "variable": "lattice as one alpha-cut card a side, drawn by the shader",
       "hypothesis": "The same picture as the boxes for 2 triangles a panel; slats never thinner than a pixel, a dither where the gaps get small",
-      "result": "272 triangles. At Plan 456 px, 0.596 tri/px, a box gets 90% wrong; at Room 1048 px, 0.26 tri/px."
+      "result": "272 triangles. At Plan 526 px, 0.517 tri/px, a box gets 88% wrong; at Room 1164 px, 0.234 tri/px."
      },
      {
       "n": 4,
       "title": "Arbor, lattice as a decal",
       "variable": "lattice painted on a solid panel, a creeper behind",
       "hypothesis": "Cheapest to read: no holes, so nothing behind shows through; right where a lattice stands against a wall or a hedge",
-      "result": "276 triangles. At Plan 667 px, 0.414 tri/px, a box gets 85% wrong; at Room 1438 px, 0.192 tri/px."
+      "result": "276 triangles. At Plan 648 px, 0.426 tri/px, a box gets 87% wrong; at Room 1443 px, 0.191 tri/px."
      },
      {
       "n": 5,
       "title": "Arbor with a scrolled top, TRELLIS",
       "variable": "TRELLIS for the curved, carved top; side panels solid",
       "hypothesis": "The scrolls read at Room zoom; at Plan it is the kit arbor's outline for four times the triangles",
-      "result": "900 triangles. At Plan 611 px, 1.474 tri/px, a box gets 69% wrong; at Room 1375 px, 0.654 tri/px."
+      "result": "900 triangles. At Plan 660 px, 1.364 tri/px, a box gets 67% wrong; at Room 1483 px, 0.607 tri/px."
      },
      {
       "n": 6,
       "title": "Trellis panel, as a pixel card",
       "variable": "a square lattice, free-standing",
       "hypothesis": "Never edge-on: the camera stands at a 45 degree corner, so a panel square to the site is always seen at 45 degrees",
-      "result": "50 triangles. At Plan 285 px, 0.175 tri/px, a box gets 68% wrong; at Room 469 px, 0.107 tri/px."
+      "result": "50 triangles. At Plan 258 px, 0.194 tri/px, a box gets 75% wrong; at Room 476 px, 0.105 tri/px."
      }
     ]
    },
@@ -5981,21 +7982,21 @@
       "title": "Rope net as boxes",
       "variable": "every strand a thin box",
       "hypothesis": "Strands under a pixel at Plan: shimmer and triangles",
-      "result": "312 triangles. At Plan 278 px, 1.124 tri/px, a box gets 88% wrong; at Room 633 px, 0.493 tri/px."
+      "result": "312 triangles. At Plan 262 px, 1.193 tri/px, a box gets 88% wrong; at Room 576 px, 0.542 tri/px."
      },
      {
       "n": 27,
       "title": "Rope net as card",
       "variable": "one alpha-cut card in hemp",
       "hypothesis": "A net at every zoom for 2 triangles; dithers where the mesh is fine",
-      "result": "26 triangles. At Plan 383 px, 0.068 tri/px, a box gets 90% wrong; at Room 692 px, 0.038 tri/px."
+      "result": "26 triangles. At Plan 380 px, 0.068 tri/px, a box gets 84% wrong; at Room 684 px, 0.038 tri/px."
      },
      {
       "n": 28,
       "title": "Rope net as decal",
       "variable": "painted on a solid panel",
       "hypothesis": "Reads as a net but blocks the view through it",
-      "result": "28 triangles. At Plan 624 px, 0.045 tri/px, a box gets 62% wrong; at Room 1397 px, 0.02 tri/px."
+      "result": "28 triangles. At Plan 624 px, 0.045 tri/px, a box gets 68% wrong; at Room 1397 px, 0.02 tri/px."
      }
     ]
    },
@@ -6007,35 +8008,35 @@
       "title": "TRELLIS, as made (the catalogue's workbench)",
       "variable": "TRELLIS's form and TRELLIS's colours",
       "hypothesis": "About 1,300 triangles and a 128-pixel picture; its brown is its own, not the yard's",
-      "result": "1,298 triangles. At Plan 259 px, 5.016 tri/px, a box gets 73% wrong; at Room 579 px, 2.241 tri/px."
+      "result": "1,298 triangles. At Plan 260 px, 4.992 tri/px, a box gets 70% wrong; at Room 579 px, 2.243 tri/px."
      },
      {
       "n": 8,
       "title": "TRELLIS, its wood re-mapped to oak",
       "variable": "the same mesh, its colours thrown away and re-mapped by brightness onto oak",
       "hypothesis": "Keeps TRELLIS's light and dark, takes the shared oak's colours: coherent without a new job",
-      "result": "1,298 triangles. At Plan 262 px, 4.959 tri/px, a box gets 70% wrong; at Room 582 px, 2.231 tri/px."
+      "result": "1,298 triangles. At Plan 260 px, 4.997 tri/px, a box gets 67% wrong; at Room 580 px, 2.238 tri/px."
      },
      {
       "n": 9,
       "title": "Kit, flat colour blocks",
       "variable": "the joinery recipe: 16 boards, about 190 triangles, no picture",
       "hypothesis": "At Plan it should earn as many pixels as the TRELLIS bench for a seventh of the triangles",
-      "result": "192 triangles. At Plan 300 px, 0.639 tri/px, a box gets 73% wrong; at Room 693 px, 0.277 tri/px."
+      "result": "192 triangles. At Plan 301 px, 0.638 tri/px, a box gets 68% wrong; at Room 691 px, 0.278 tri/px."
      },
      {
       "n": 10,
       "title": "Kit, pixel grain",
       "variable": "the same boards, grain drawn by the shader from Room zoom in",
       "hypothesis": "Wood that reads as wood close up, flat blocks at Plan; no texture memory",
-      "result": "192 triangles. At Plan 344 px, 0.559 tri/px, a box gets 77% wrong; at Room 768 px, 0.25 tri/px."
+      "result": "192 triangles. At Plan 341 px, 0.563 tri/px, a box gets 70% wrong; at Room 776 px, 0.248 tri/px."
      },
      {
       "n": 11,
       "title": "Kit, textured",
       "variable": "the same boards, grain from a small picture per species",
       "hypothesis": "Looks like the grain but swims at Plan (a texel per pixel or less), and costs texels",
-      "result": "192 triangles. At Plan 334 px, 0.574 tri/px, a box gets 73% wrong; at Room 768 px, 0.25 tri/px."
+      "result": "192 triangles. At Plan 341 px, 0.563 tri/px, a box gets 72% wrong; at Room 770 px, 0.25 tri/px."
      }
     ]
    },
@@ -6047,63 +8048,63 @@
       "title": "Barrel, turned",
       "variable": "a lathe profile of 10 staves, four iron hoops",
       "hypothesis": "Unmistakably a barrel at every zoom, for about 180 triangles",
-      "result": "176 triangles. At Plan 120 px, 1.469 tri/px, a box gets 61% wrong; at Room 270 px, 0.652 tri/px."
+      "result": "176 triangles. At Plan 124 px, 1.416 tri/px, a box gets 61% wrong; at Room 279 px, 0.631 tri/px."
      },
      {
       "n": 13,
       "title": "Barrel, TRELLIS",
       "variable": "the control: TRELLIS for what the lathe already does",
       "hypothesis": "The same barrel for six times the triangles and a picture",
-      "result": "310 triangles. At Plan 170 px, 1.821 tri/px, a box gets 70% wrong; at Room 386 px, 0.803 tri/px."
+      "result": "310 triangles. At Plan 175 px, 1.773 tri/px, a box gets 67% wrong; at Room 387 px, 0.801 tri/px."
      },
      {
       "n": 14,
       "title": "Capstan, turned",
       "variable": "a lathe-turned drum and four bars",
       "hypothesis": "Reads as a capstan from above (the bars make the star)",
-      "result": "200 triangles. At Plan 182 px, 1.096 tri/px, a box gets 96% wrong; at Room 403 px, 0.497 tri/px."
+      "result": "200 triangles. At Plan 186 px, 1.076 tri/px, a box gets 87% wrong; at Room 405 px, 0.493 tri/px."
      },
      {
       "n": 15,
       "title": "Capstan, TRELLIS",
       "variable": "TRELLIS for the same capstan",
       "hypothesis": "Compared with the turned one: does TRELLIS add anything a lathe profile lacks?",
-      "result": "428 triangles. At Plan 137 px, 3.124 tri/px, a box gets 79% wrong; at Room 302 px, 1.42 tri/px."
+      "result": "428 triangles. At Plan 134 px, 3.188 tri/px, a box gets 78% wrong; at Room 303 px, 1.413 tri/px."
      },
      {
       "n": 16,
       "title": "Table on turned legs",
       "variable": "four lathe-turned legs, a board top",
       "hypothesis": "The legs' beads show at Detail; at Plan, a dark top on four lines",
-      "result": "252 triangles. At Plan 161 px, 1.568 tri/px, a box gets 68% wrong; at Room 355 px, 0.71 tri/px."
+      "result": "252 triangles. At Plan 160 px, 1.58 tri/px, a box gets 56% wrong; at Room 355 px, 0.709 tri/px."
      },
      {
       "n": 17,
       "title": "Table, kit top on TRELLIS cabriole legs",
       "variable": "a hybrid: kit boards, one TRELLIS leg used four times",
       "hypothesis": "One small TRELLIS job buys a curved leg for every table in the world",
-      "result": "1,284 triangles (84 for the top, 4 legs of 300). At Plan 194 px, 6.62 tri/px; at Room 441 px, 2.91 tri/px."
+      "result": "1,284 triangles (84 for the top, 4 legs of 300). At Plan 200 px, 6.42 tri/px; at Room 450 px, 2.85 tri/px."
      },
      {
       "n": 18,
       "title": "Slat-back chair, kit",
       "variable": "boards only",
       "hypothesis": "A chair at Room zoom and closer; a dark L at Plan",
-      "result": "120 triangles. At Plan 60 px, 2.013 tri/px, a box gets 78% wrong; at Room 132 px, 0.908 tri/px."
+      "result": "120 triangles. At Plan 56 px, 2.146 tri/px, a box gets 70% wrong; at Room 128 px, 0.938 tri/px."
      },
      {
       "n": 19,
       "title": "Chair with a carved back",
       "variable": "TRELLIS for the carved splat, re-mapped to walnut",
       "hypothesis": "Carving smooths away in the clean-up (rule 1): expect the back to read as a solid panel",
-      "result": "576 triangles. At Plan 143 px, 4.028 tri/px, a box gets 56% wrong; at Room 323 px, 1.782 tri/px."
+      "result": "576 triangles. At Plan 128 px, 4.496 tri/px, a box gets 56% wrong; at Room 290 px, 1.984 tri/px."
      },
      {
       "n": 20,
       "title": "Figurehead",
       "variable": "TRELLIS for form only, re-mapped to the painted finish",
       "hypothesis": "The face must be the lightest thing on it (rule 3)",
-      "result": "806 triangles. At Plan 136 px, 5.921 tri/px, a box gets 77% wrong; at Room 305 px, 2.644 tri/px."
+      "result": "806 triangles. At Plan 138 px, 5.855 tri/px, a box gets 77% wrong; at Room 308 px, 2.615 tri/px."
      }
     ]
    },
@@ -6122,28 +8123,28 @@
       "title": "Oak",
       "variable": "one ramp of five colours in cottage/wood.json",
       "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
-      "result": "Its wood pixels sit a median dE2000 2.3 from the oak ramp, across 17 kinds in the studio."
+      "result": "Its wood pixels sit a median dE2000 1.8 from the oak ramp, across 24 kinds in the studio."
      },
      {
       "n": 23,
       "title": "Walnut",
       "variable": "one ramp of five colours in cottage/wood.json",
       "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
-      "result": "Its wood pixels sit a median dE2000 3.1 from the walnut ramp, across 7 kinds in the studio."
+      "result": "Its wood pixels sit a median dE2000 1.3 from the walnut ramp, across 12 kinds in the studio."
      },
      {
       "n": 24,
       "title": "Ship-weathered",
       "variable": "one ramp of five colours in cottage/wood.json",
       "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
-      "result": "Its wood pixels sit a median dE2000 2.8 from the weathered ramp, across 10 kinds in the studio."
+      "result": "Its wood pixels sit a median dE2000 2.8 from the weathered ramp, across 12 kinds in the studio."
      },
      {
       "n": 25,
       "title": "Painted navy (his colours)",
       "variable": "one ramp of five colours in cottage/wood.json",
       "hypothesis": "Every plank of this species anywhere in the world is these colours, whatever made it",
-      "result": "Its wood pixels sit a median dE2000 3.7 from the painted ramp, across 1 kinds in the studio."
+      "result": "Its wood pixels sit a median dE2000 3.3 from the painted ramp, across 1 kinds in the studio."
      }
     ]
    },
@@ -6155,21 +8156,21 @@
       "title": "Ship's wheel on its stand, TRELLIS",
       "variable": "thin spokes, on purpose: the one thin piece of the set",
       "hypothesis": "TRELLIS keeps the spokes; the lumps clean-up keeps them as one-pixel lines at Room zoom (rule 4)",
-      "result": "898 triangles. At Plan 106 px, 8.452 tri/px, a box gets 68% wrong; at Room 240 px, 3.742 tri/px."
+      "result": "898 triangles. At Plan 106 px, 8.482 tri/px, a box gets 71% wrong; at Room 240 px, 3.748 tri/px."
      },
      {
       "n": 33,
       "title": "The boat on stocks, kit",
       "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles",
       "hypothesis": "Reads as a hull being built from Plan in; the ribs are the picture",
-      "result": "500 triangles. At Plan 676 px, 0.74 tri/px, a box gets 67% wrong; at Room 1544 px, 0.324 tri/px."
+      "result": "500 triangles. At Plan 691 px, 0.723 tri/px, a box gets 66% wrong; at Room 1540 px, 0.325 tri/px."
      },
      {
       "n": 34,
       "title": "The lumber rack, by species",
       "variable": "pine, oak, walnut, ship-weathered, navy: the library on one rack",
       "hypothesis": "Five clear bands at Room zoom; at Plan the top (navy) wins, as the top colour always does",
-      "result": "432 triangles. At Plan 595 px, 0.726 tri/px, a box gets 73% wrong; at Room 1345 px, 0.321 tri/px."
+      "result": "432 triangles. At Plan 634 px, 0.681 tri/px, a box gets 73% wrong; at Room 1429 px, 0.302 tri/px."
      }
     ]
    },
@@ -6181,21 +8182,21 @@
       "title": "Log bench, TRELLIS, re-mapped to oak",
       "variable": "TRELLIS's log bench, its wood moved onto oak",
       "hypothesis": "Joins the oak family without a new job",
-      "result": "484 triangles. At Plan 130 px, 3.737 tri/px, a box gets 63% wrong; at Room 298 px, 1.626 tri/px."
+      "result": "484 triangles. At Plan 131 px, 3.688 tri/px, a box gets 58% wrong; at Room 296 px, 1.634 tri/px."
      },
      {
       "n": 30,
       "title": "Bench, kit",
       "variable": "two boards, two ends, a stretcher: 60 triangles",
       "hypothesis": "The bench, for an eighth of the triangles",
-      "result": "60 triangles. At Plan 105 px, 0.57 tri/px, a box gets 64% wrong; at Room 234 px, 0.257 tri/px."
+      "result": "60 triangles. At Plan 105 px, 0.573 tri/px, a box gets 54% wrong; at Room 240 px, 0.25 tri/px."
      },
      {
       "n": 31,
       "title": "Log bench, TRELLIS as made (the catalogue's)",
       "variable": "TRELLIS's own colours",
       "hypothesis": "Its own brown, beside the shared oak",
-      "result": "484 triangles. At Plan 91 px, 5.319 tri/px, a box gets 57% wrong; at Room 205 px, 2.361 tri/px."
+      "result": "484 triangles. At Plan 91 px, 5.304 tri/px, a box gets 57% wrong; at Room 206 px, 2.352 tri/px."
      }
     ]
    }
@@ -6422,7 +8423,7 @@
       "t1": 19.4,
       "at": {
        "x": 9.0,
-       "y": 14.4
+       "y": 20.525
       },
       "face": "N",
       "pose": "idle",
@@ -6440,7 +8441,7 @@
       "t1": 20.5,
       "at": {
        "x": 8.3,
-       "y": 12.6
+       "y": 18.725
       },
       "face": "N",
       "pose": "idle",
@@ -6462,5 +8463,61 @@
     "pose": "standing"
    }
   }
- ]
+ ],
+ "efficiency": {
+  "pairs": [
+   [
+    "lod-turned-table",
+    "lod-turned-table-far"
+   ],
+   [
+    "lod-barrel",
+    "lod-barrel-far"
+   ],
+   [
+    "lod-figurehead",
+    "lod-figurehead-far"
+   ],
+   [
+    "lod-ships-wheel",
+    "lod-ships-wheel-far"
+   ],
+   [
+    "hall-ships-wheel",
+    "card-ships-wheel"
+   ],
+   [
+    "hall-ships-wheel",
+    "card-ships-wheel-2"
+   ],
+   [
+    "hall-figurehead",
+    "card-figurehead"
+   ],
+   [
+    "carp-barrel",
+    "loft-barrel"
+   ],
+   [
+    "carp-barrel",
+    "kit-barrel"
+   ],
+   [
+    "carp-capstan",
+    "loft-capstan"
+   ],
+   [
+    "carp-capstan",
+    "kit-capstan"
+   ],
+   [
+    "carp-cabriole-leg",
+    "loft-cabriole-leg"
+   ],
+   [
+    "carp-cabriole-leg",
+    "kit-turned-leg"
+   ]
+  ]
+ }
 }
