@@ -131,6 +131,57 @@ def the_boat(doc):
     return out
 
 
+def the_street():
+    """Round four: the boardwalk street and the troll's tea shop (carpentry/street.py, make_street.py, street_measure.py)."""
+    walks, pieces, street = load("street-walks-pieces"), load("street-pieces"), load("street")
+    if not (walks and pieces and street):
+        return []
+    out = ["", "# Round four: the street", "",
+           "From `evidence/efficiency/street-walks-pieces/`, `street-pieces/`, `street-views/v0..3/`, `street-planks/` and `street/` (`just street 8075`). "
+           "Board is 8 px/m throughout (`--board 8`), as the street rests at on a phone. Cells: pixels one piece covers, triangles per pixel.", "",
+           "## 1. Plank scaling: the boardwalk at four lengths, four ways", "",
+           "Every deck stands on the same stumps (every 2 m) and bearers; only the deck changes. `boards`: a board a plank (0.15 m, 12 mm gaps); `seams`: one deck board planked in paint; "
+           "`naive`: one board, every seam painted at its true 12 mm; `flat`: one plain board.", "",
+           "| Deck | length | triangles | Board (8): px, tri/px | Plan (16): px, tri/px | Room (24): px, tri/px |", "|---|---|---|---|---|---|"]
+    for way in ("boards", "seams", "naive", "flat"):
+        for L in (5, 10, 20, 40):
+            k = "bw-%s-%d" % (way, L)
+            out.append("| %s | %d m | %s | %s |" % (way, L, "{:,}".format(zoom(walks, "board")["kinds"][k]["triangles"]),
+                                                  " | ".join("%s, %s" % ("{:,}".format(zoom(walks, z)["kinds"][k]["px"]), zoom(walks, z)["kinds"][k]["tri_px"]) for z in ("board", "plan", "room"))))
+    k = "bw-boards-wide-20"
+    out.append("| boards, planks 0.3 m | 20 m | %s | %s |" % ("{:,}".format(zoom(walks, "board")["kinds"][k]["triangles"]), " | ".join("%s, %s" % ("{:,}".format(zoom(walks, z)["kinds"][k]["px"]), zoom(walks, z)["kinds"][k]["tri_px"]) for z in ("board", "plan", "room"))))
+    planks = os.path.join(EV, "street-planks", "planks.md")
+    if os.path.exists(planks):
+        out += ["", "## 2. Moire and shimmer on long plank runs", ""] + open(planks).read().split("\n", 2)[2].strip().split("\n")
+    out += ["", "## 3. False fronts: boards against one painted card, by view", "",
+            "The share of pixels that differ (dE 15), the silhouette part in brackets, from each corner. 0 and 1 are the south corners (the front seen); 2 and 3 the north (its back).", "",
+            "| Pair | " + " | ".join("view %d: Plan, Room, Close" % v for v in range(4)) + " |", "|---|---|---|---|---|"]
+    views = [load(os.path.join("street-views", "v%d" % v, "street-pieces")) for v in range(4)]
+    for a, b in (("front-store-boards", "front-store-card"), ("front-hardware-boards", "front-hardware-card"), ("shop-store-boards", "shop-store-card"),
+                 ("cups-tray", "cups-tray-far"), ("cups-tray", "cups-tray-plain"), ("cups-tray", "cups-tray-card")):
+        key = "%s|%s" % (a, b)
+        out.append("| %s against %s | %s |" % (a, b, " | ".join(", ".join("%s (%s)" % (pct(zoom(v, z)["pairs"][key]["differ"]), pct(zoom(v, z)["pairs"][key]["shape"])) for z in ("plan", "room", "close")) if v else "-" for v in views)))
+    out += ["", "## 3 and 4. The pieces, one each", "", "| Piece | triangles | " + " | ".join("%s (%d): px, tri/px" % (z["label"], z["ppm"]) for z in pieces["zooms"]) + " |", "|---|---|" + "---|" * len(pieces["zooms"])]
+    for k in ("front-store-boards", "front-store-card", "front-hardware-boards", "front-hardware-card", "shop-store-boards", "shop-store-card", "teacup", "teapot",
+              "cups-tray", "cups-tray-plain", "cups-tray-far", "cups-tray-card", "cup-rack", "teapot-shelves"):
+        r = pieces["zooms"][0]["kinds"][k]
+        out.append("| %s | %s | %s |" % (k, "{:,}".format(r["triangles"]), " | ".join("%s, %s" % ("{:,}".format(z["kinds"][k]["px"]), z["kinds"][k]["tri_px"]) for z in pieces["zooms"])))
+    out += ["", "## 5. The whole street", "", "| Zoom | triangles drawn | piece px | tri/px | world triangles |", "|---|---|---|---|---|"]
+    for z in street["zooms"]:
+        L = z["level"]
+        out.append("| %s (%d) | %s | %s | %s | %s |" % (z["label"], z["ppm"], "{:,}".format(L["piece_triangles_drawn"]), "{:,}".format(L["piece_px"]), L["tri_per_px"], "{:,}".format(L["world_triangles"])))
+    b = street.get("budget", {}).get("page") or {}
+    if b:
+        out += ["", "The page on a phone: %s triangles, %.1f MB, %d draws (budget 200,000, 70 MB, 40)." % ("{:,}".format(b["triangles"]), b["memory"]["total"], b["calls"])]
+    out += ["", "### Part by part (Plan and Room; a swapped cluster's near half is drawn from 32 px/m)", "",
+            "| Piece | count | triangles each | Board: px, tri/px | Plan: px, tri/px | Room: px, tri/px | Close: px, tri/px |", "|---|---|---|---|---|---|---|"]
+    ks = zoom(street, "plan")["kinds"]
+    for k in sorted(ks, key=lambda k: -ks[k]["triangles"] * ks[k]["count"]):
+        out.append("| %s | %d | %s | %s |" % (k, ks[k]["count"], "{:,}".format(ks[k]["triangles"]),
+                                              " | ".join("%s, %s" % ("{:,}".format(zoom(street, z)["kinds"][k]["px"]), zoom(street, z)["kinds"][k]["tri_px"] if zoom(street, z)["kinds"][k]["tri_px"] is not None else "-") for z in ("board", "plan", "room", "close"))))
+    return out
+
+
 def cell(doc, zid, kind):
     r = zoom(doc, zid)["kinds"].get(kind) if zoom(doc, zid) else None
     if not r or not r["px"]:
@@ -282,6 +333,7 @@ def main():
         d = load(name)
         if d:
             lines.append("| %s | %s | %s |" % (name, "{:,}".format(d["zooms"][0]["level"]["piece_triangles"]), " | ".join(str(zoom(d, z)["level"]["tri_per_px"]) if zoom(d, z) else "-" for z in ["board"] + ZOOMS)))
+    lines += the_street()
     out = os.path.join(EV, "carpentry", "comparisons.md")
     open(out, "w").write("\n".join(lines) + "\n")
     print("COMPARE", os.path.relpath(out, REPO))

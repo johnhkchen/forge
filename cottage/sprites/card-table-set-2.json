@@ -1,0 +1,105 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-table-set-2",
+ "source": "recipe:On a small table: 3 cups",
+ "card": true,
+ "lit": true,
+ "height_m": 0.072,
+ "fit": [
+  0.524,
+  0.478,
+  0.072
+ ],
+ "elevation": 30,
+ "sheet": [
+  88,
+  44
+ ],
+ "views": 4,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 36,
+   "cell": [
+    10,
+    8
+   ],
+   "feet": [
+    5,
+    4
+   ]
+  },
+  "12": {
+   "y": 26,
+   "cell": [
+    14,
+    10
+   ],
+   "feet": [
+    7,
+    5
+   ]
+  },
+  "16": {
+   "y": 15,
+   "cell": [
+    16,
+    11
+   ],
+   "feet": [
+    8,
+    5
+   ]
+  },
+  "24": {
+   "y": 0,
+   "cell": [
+    22,
+    15
+   ],
+   "feet": [
+    11,
+    7
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": null,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 9,
+ "colours_before_merging": 9,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#62402c",
+  "#6e865f",
+  "#2c1b12",
+  "#4a72a8",
+  "#efeadf",
+  "#c99632",
+  "#ddb65c",
+  "#b7b0a0",
+  "#2f4f7f"
+ ],
+ "memory_mb": 0.015,
+ "by_size_mb": {
+  "8": 0.003,
+  "12": 0.004,
+  "16": 0.004,
+  "24": 0.005
+ },
+ "frames": 4,
+ "png_bytes": 1354
+}

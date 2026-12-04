@@ -1,0 +1,117 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-cup-rack",
+ "source": "recipe:Cup rack, sixteen cups on hooks",
+ "card": true,
+ "lit": true,
+ "height_m": 2.6,
+ "fit": [
+  2.4,
+  0.22,
+  2.6
+ ],
+ "elevation": 30,
+ "sheet": [
+  200,
+  211
+ ],
+ "views": 4,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 181,
+   "cell": [
+    20,
+    30
+   ],
+   "feet": [
+    10,
+    6
+   ]
+  },
+  "12": {
+   "y": 138,
+   "cell": [
+    28,
+    43
+   ],
+   "feet": [
+    14,
+    8
+   ]
+  },
+  "16": {
+   "y": 82,
+   "cell": [
+    34,
+    56
+   ],
+   "feet": [
+    17,
+    10
+   ]
+  },
+  "24": {
+   "y": 0,
+   "cell": [
+    50,
+    82
+   ],
+   "feet": [
+    25,
+    14
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": null,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 21,
+ "colours_before_merging": 21,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#e8dfc1",
+  "#d4c8a4",
+  "#46291b",
+  "#7a9cc8",
+  "#c0697a",
+  "#62402c",
+  "#93ab83",
+  "#ddb65c",
+  "#d996a3",
+  "#2c1b12",
+  "#9a4350",
+  "#b5c9a6",
+  "#c99632",
+  "#4a72a8",
+  "#9a6c1b",
+  "#825a40",
+  "#1f3557",
+  "#2f4f7f",
+  "#4f6343",
+  "#6e865f",
+  "#6e2b35"
+ ],
+ "memory_mb": 0.169,
+ "by_size_mb": {
+  "8": 0.024,
+  "12": 0.034,
+  "16": 0.045,
+  "24": 0.066
+ },
+ "frames": 4,
+ "png_bytes": 11632
+}

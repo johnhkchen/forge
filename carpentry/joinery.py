@@ -242,6 +242,10 @@ for name in ("barrel", "turned-table", "loft-capstan", "loft-barrel"):
     if name in R:
         R[name + "-far2"] = boat.keep_outline(R[name], name)
 
+# ---------- round four: the boardwalk street and the troll's tea shop (carpentry/street.py) ----------
+import street  # noqa: E402
+R.update(street.recipes())
+
 
 def triangles(recipe):
     """What a recipe costs: 12 a board, the turned and bent parts by their facets, 2 a card."""
@@ -259,6 +263,8 @@ def triangles(recipe):
             n += (len(p["rows"]) - 1) * (len(p["rows"][0]) - 1) * 2
         elif kind == "sweep":
             n += (len(p["path"]) - 1) * 8 + 4
+        elif kind == "picture":
+            n += 2   # (one quad: a painted card, carpentry/paint.py)
         elif kind == "line":
             n += 0   # (a line has no triangles: it is drawn as line segments)
         elif kind == "lattice" and p.get("corners"):

@@ -790,6 +790,308 @@ The Niantic, the campground and a market can all be built this way.
    (a swap).
 6. **Run the hull job** and set the lofted lines beside the code's, measured.
 
+## Round four: the street
+
+The user's brief: "let's do a boardwalk street, plus the troll's tea shop."
+
+**The page:** `http://localhost:8075/#/cottage/street`. **The level:** `cottage/levels/street.json`. **Made by:** `just street
+8075`. Two line-ups sit beside it in the sidebar's Pieces group: `street-walks-pieces` (the boardwalks) and `street-pieces`
+(the false fronts, the cups and pots).
+
+### What was built
+
+**The street.** It runs 40 m east to west.
+- Boardwalks on both sides, half a metre up on stumps, with a fascia board along the street edge.
+- A muddy street between them, with two wheel ruts.
+- Steps down at the tea shop's door, and a plank crossing over the mud to the far side.
+- The north side faces the camera's south corners. From west to east: the general store, the tea shop, a small gap with
+  the troll's woodpile, the hardware store and the boot shop. Each is a false front with a striped awning on posts.
+- Hitching rails and a water trough at the street's edge, a bench or two, barrels and crates, four street lamps.
+- The south side is the pirate's work. The walk is laid most of the way, but its last ten metres are only joists, with the
+  decking stacked beside them. Behind it, the next shop front is framed and not yet boarded. Its sign leans against the
+  sill: SQUARE DEAL CO.
+
+**The troll's tea shop** is a real room, so the cutaway takes its front wall and its false front away and the inside shows.
+Everything in it is in rows. He is fussy.
+- A counter at a troll's height, 1.05 m, with sage-painted boards and a walnut top. On it: the bread (a round loaf cut,
+  three slices, a knife, on its board), a basket of loaves, six tea caddies in a row, and a tray of twelve cups.
+- Teapot shelves behind him: twelve pots on three tiers, sorted by glaze.
+- A cup rack: sixteen cups on hooks in two rows, and a shelf of saucers.
+- An iron stove with its pipe, and on it the copper kettle. The stove's fire is a light, so the room glows at dusk.
+- A troll-sized table (a metre high) and bench, with his cup and two guests' and a pot.
+- Three small tables for small guests, a stool each side, and cups and pots set out on each.
+- A long window seat under the sunny south window, with a mustard cushion and two pillows. It is the lizardkin's.
+- Outside, the sunny end of the porch: the lizardkin's bench, and a menu board that says TEA and BREAD.
+- Two pendant lamps.
+
+**The cast.**
+- **The pirate** walks a day on the street with his own deckhand sprite. He carries planks from the stack, lays decking on
+  the south walk, frames the next shop front, mends a hitching rail, takes tea at the troll's counter and sits out on the
+  boardwalk at dusk.
+- **The troll and the lizardkin** are block stand-ins built from the recipe parts. Their sprites are a paid step (below).
+
+**How it is built.** Every piece is a recipe in the one wood batch, or a picture on one quad. No TRELLIS job was run.
+- **Signs and painted fronts** are a new `picture` part (`carpentry/paint.py`). A picture is not one image scaled. It is drawn
+  again at each size the camera rests at (8, 12, 16, 24, 32 and 48 px/m; 64 and 96 are 32 and 48 doubled). Each is drawn
+  at 0.707 of a texel a metre across and 0.866 up for each pixel a metre, because that is how a wall square to the site is
+  seen from the camera's corner. So one texel is one screen pixel, and the lettering stays whole.
+  - The lettering is a 5 by 7 font where the sign is 9 texels tall, 3 by 5 where it is 6, and a row of marks where it is
+    smaller. That is what a pixel artist draws for a sign too far off to read.
+  - All ten pictures are one sheet: 1024 by 443, 1.8 MB on the graphics card, 16 KB to fetch.
+- **Decks planked in paint.** A board can say `seams`. Its top is one long board, with the seams drawn across it by the
+  shader (see question 2).
+- **Cards for clusters.** The cups and pots are swapped by zoom. From 32 px/m in they are recipes. Further out they are cards
+  baked from the recipe itself (`bake_card.py --recipe`, new), at 24, 16, 12 and 8 px/m.
+- **Reused:** the barrel, crate, bench, sawhorse, plank and lumber stack recipes from rounds one and three; the catalogue's
+  trees, shrub, fern and woodpile; the pirate's sprite.
+- **New materials** in `cottage/wood.json` (not wood, so they stay out of the coherence score): copper, china in four
+  glazes, bread, water, cloth, and the stand-ins' colours.
+
+### Question 1: does a plank recipe's cost grow with plank count or with size?
+
+Both predictions hold. From `evidence/efficiency/street-walks-pieces/`. Every deck stands on the same stumps; only the deck
+changes.
+
+| Deck | 5 m | 10 m | 20 m | 40 m |
+|---|---|---|---|---|
+| A board a plank: triangles | 516 | 996 | 1,908 | 3,756 |
+| tri/px at Board (8) | 1.01 | 1.03 | 1.00 | 1.02 |
+| tri/px at Plan (16) | 0.255 | 0.255 | 0.250 | 0.249 |
+| tri/px at Room (24) | 0.113 | 0.113 | 0.111 | 0.111 |
+| One board planked in paint: triangles | 132 | 204 | 324 | 564 |
+| tri/px at Board (8) | 0.26 | 0.21 | 0.17 | 0.15 |
+| tri/px at Plan (16) | 0.065 | 0.052 | 0.042 | 0.037 |
+| tri/px at Room (24) | 0.029 | 0.023 | 0.019 | 0.017 |
+
+- **Real plank widths grow 1:1 with pixels.** A board a plank costs the same per pixel at every length: about 1 triangle a
+  pixel at Board, 0.25 at Plan, 0.11 at Room. Twice the length is twice the planks.
+- **One deck board gets cheaper per pixel the longer it runs.** The deck itself is 12 triangles at any length. What grows
+  is the stumps (a pair every 2 m), so a 40 m walk is 0.15 tri/px at Board and 0.037 at Plan.
+- Wider planks (0.3 m) halve the cost of separate boards, and it still grows with length.
+- **Is one board with painted plank lines enough?** Yes, at every zoom. The deck is flat, so separate boards add no shape.
+  They only add gaps, and at 8 to 16 px/m those gaps are the moire in question 2. Even at Close (48) the real gaps show
+  unevenly (spacing cv 0.71), where the painted seams are even (0.05). Separate boards are worth it only where the ends of
+  the planks show: a broken edge, an unfinished stretch. The street does that with real joists.
+
+### Question 2: shimmer and moire on long parallel plank runs
+
+From `carpentry/street_measure.py` (`evidence/efficiency/street-planks/`). The middle of a 20 m walk, every row read.
+- **shown:** of the seams that are really there (one every 0.15 m), the share that show as a dark run.
+- **cv:** how uneven the gaps between them are (0 is as even as a ruler).
+- **flicker:** while the zoom glides from 16 to 24 in half pixels, how far `shown` jumps from step to step.
+
+| Deck | Board 8: shown, cv | Plan 16: shown, cv | Room 24: shown, cv | Close 48: shown, cv | glide: mean jump, largest |
+|---|---|---|---|---|---|
+| A board a plank, real 12 mm gaps | 0.04 | 0.10 | 0.49, 0.71 | 0.87, 0.71 | 0.12, 0.48 |
+| One board, every seam painted true | 0.14 | 0.31, 0.43 | 0.36, 1.04 | 0.89, 0.34 | 0.12, 0.56 |
+| One board, seams by the round-four rule | 0.27, 0.07 | 0.54, 0.07 | 0.56, 0.14 | 1.05, 0.05 | **0.010, 0.04** |
+
+- **Panning one pixel:** no deck crawls at any zoom (0.000). The camera moves in whole pixels, so anything held by the piece
+  moves with it.
+- **The moire is real, and it is in the stills and the glides.** Real gaps at Plan show as one in ten, at random. At Room
+  they show one in two, unevenly (cv 0.71). While the zoom glides, the share that shows jumps by up to 0.48 from one half
+  pixel to the next: the deck shimmers. Painting each seam at its true width does the same.
+- **The fix (the rule).** A seam is drawn as a 2:1 line, two pixels a row, never closer than 6 pixels along a row. Where
+  they would be closer, only every second, third or fourth is drawn, and the planks between share one tone. A deck at Plan
+  shows every second seam, evenly (cv 0.07). The glide barely moves (0.01). From Close in, every seam shows.
+- Pictures: `carpentry/shots/street-planks-before-after.png` (real boards left, the rule right; Plan above, Room below) and
+  `evidence/efficiency/street-planks/moire.png` (all four decks at all six sizes).
+
+### Question 3: false fronts as cards
+
+The general store and the hardware store, each front built two ways (`street-pieces`).
+
+| | triangles | Plan px | Plan tri/px | memory |
+|---|---|---|---|---|
+| General store front, boards (weatherboards, trim, cornice, door, windows; the sign a picture) | 614 | 4,649 | 0.132 | about 0.07 MB of geometry |
+| The same, one painted card | **2** | 4,414 | 0.000 | about 0.4 MB of picture, all six sizes |
+| The whole shop, boards front | 734 | 11,109 | 0.066 | |
+| The whole shop, card front | 122 | 10,295 | 0.012 | |
+
+**What it saves.** About 600 triangles a front: a whole shop drops from 734 to 122. The street's three side shops are cards:
+1,800 triangles saved.
+
+**Where it breaks.** The share of pixels that differ from the boards front, silhouette part in brackets (Plan, Room, Close):
+
+| View | Store front | Hardware front | Whole store |
+|---|---|---|---|
+| 0, south-east | 39%, 39%, 37% (3-4%) | 39-40% (2-6%) | 26-28% (2%) |
+| 1, south-west | 36-38% (3-4%) | 41-42% (4-5%) | 26-28% (1-2%) |
+| 2, north-west | 72-74% (4-6%) | 95-98% (5-7%) | 9-12% (2-3%) |
+| 3, north-east | 73-74% (5-6%) | 96-97% (4-6%) | 9-11% (2-3%) |
+
+- **The corners don't break it.** The silhouette never moves more than 7%, from any corner. The camera stands at 45
+  degrees, so a front square to the site is never seen edge on.
+- **From the south, about 40% of its pixels differ, and it is the relief.** The boards front has a cornice that stands out
+  20 cm with a walnut cap, laps that catch the light, a sill, a door frame. The card paints them flat. You see it most at
+  Close and Macro, where the cornice's depth and its shadow are many pixels (`evidence/efficiency/street-pieces/pairs.png`).
+- **From the north, a lone card is its plain back** (72-98% differ). On a shop it hardly matters: the body hides the back
+  of the front, and only 9-12% differ.
+- **It costs memory, not triangles.** A painted front is about 0.4 MB on the graphics card at all six sizes. Its boards are
+  about a sixth of that. The whole sheet of ten pictures is 1.8 MB.
+- **Verdict:** cards for the fronts across the street and down it. Boards for a front the camera comes close to, like the
+  tea shop's.
+
+### Question 4: many small repeated things
+
+| One piece | triangles | Plan (16): px, tri/px | Room (24) | Close (48) | Macro (96) |
+|---|---|---|---|---|---|
+| A teacup on its saucer | 60 | 1, 48 | 3, 20 | 10, 6.2 | 46, 1.3 |
+| A teapot | 148 | 7, 21 | 15, 9.7 | 62, 2.4 | 249, 0.59 |
+| Tray of 12 cups, the recipe | 732 | 25, 29 | 54, 13.6 | 220, 3.3 | 872, 0.84 |
+| Tray of 12, 4 sides and no saucers | 492 | 25, 20 | 53, 9.3 | 215, 2.3 | 865, 0.57 |
+| Tray of 12, a block a cup (far recipe) | 156 | 25, 6.1 | 54, 2.9 | 217, 0.72 | 873, 0.18 |
+| **Tray of 12, a card baked from the recipe** | **2** | 23, 0.09 | 49, 0.04 | 234, 0.01 | |
+
+- **A cup costs 60 triangles for one pixel at Plan.** It is the worst piece in the round, and there are about 60 of them.
+  A cup is only worth its triangles from about Macro in.
+- **A cluster card wins by far at Board, Plan and Room.** Two triangles against 732, with the same pixels. Fewer facets do
+  little (492 is still 20 a pixel), and a block a cup is still 6 a pixel at Plan.
+- **The swap.** In the street every cluster (the teapot shelves, the cup rack, the tray, the four table sets) is its recipe
+  from 32 px/m in and its card further out. At Board, Plan and Room the street draws 11,096 triangles, not 15,794.
+- **What the card costs:** a draw each (seven, so 15 draws at Board to Room against 8 from Close in), and 0.01 to 0.2 MB of
+  picture each.
+- **The pair measure can't judge things this small.** Card against recipe differs 46-75% of pixels, but a cup is one to three
+  pixels, so a single pixel of placement is most of it. By eye they are the same (`evidence/efficiency/street/pairs.png`).
+
+### Question 5: the whole street against the phone's budget
+
+| | Board (8) | Plan (16) | Room (24) | Close (48) | Macro (96) |
+|---|---|---|---|---|---|
+| Triangles drawn (pieces) | 11,096 | 11,096 | 11,096 | 15,794 | 15,794 |
+| Piece pixels | 18,246 | 72,951 | 164,092 | 658,170 | 2,631,159 |
+| tri/px | 0.61 | **0.152** | 0.068 | 0.024 | 0.006 |
+
+The ground, walls and roofs are 6,320 more.
+
+**The page on a phone:** 22,532 triangles of 200,000, 12.3 MB of 70, 8 draws of 40 (15 at Board to Room, with the cards).
+It takes 1.2 ms a frame at the median and 3.3 ms at worst, here. It reads "Comfortable on a mid- to low-range phone."
+
+Against round three: the boat project was 4,362 triangles at Plan and 0.58 tri/px. The whole street, with sixty cups, is
+11,096 and 0.15. It is under the healthy 0.25 from Plan in, and the boat was not.
+
+**Part by part, at Plan** (the full table is in `evidence/efficiency/carpentry/comparisons.md`, round four):
+
+| Piece | triangles | Plan: px, tri/px |
+|---|---|---|
+| South boardwalk, 39 m, with its open stretch | 840 | 13,592, 0.062 |
+| North boardwalk, 39 m | 684 | 7,478, 0.091 |
+| Each shop, card front | 122 | 9,216 to 11,818, 0.01 |
+| Each awning | 168 to 192 | 1,165 to 1,370, 0.14 |
+| Tea shop's false front, boards | 196 | 1,924, 0.10 |
+| Counter | 312 | 639, 0.49 |
+| Framed shop front | 266 | 2,099, 0.13 |
+| Troll stand-in | 238 | 496, 0.48 |
+| Teapot shelves, cup rack (as cards) | 2 each | 464 and 426, 0.00 |
+| Catalogue trees (TRELLIS meshes) | 592 to 699 | 922 to 2,325, 0.27 to 0.76 |
+| Woodpile, fern, shrub (TRELLIS meshes) | 499 to 598 | 24 to 125, 4.5 to 25 |
+
+The worst pieces per pixel are the small TRELLIS meshes from the catalogue (the fern is 25 triangles a pixel at Plan) and
+the small recipes on the counter: the kettle (11), the bread (8.4) and the caddies (6). They are a few dozen pixels each.
+
+**The checks:**
+- `node scripts/cottage/test_level.mjs street` passes.
+- The layering sweep: 60 pictures of the street, 0.00% shimmer typically, 0.01% at worst. The pirate is seen at every stop
+  from both south corners: 54 to 100%. He is least seen framing the shop front, which is right: he is behind its studs.
+- `just cottage-check`, `viewer-check` and `variants-check` pass with the street and its two line-ups added.
+
+### Pictures
+
+All in `carpentry/shots/`:
+- `street-board.png`, `street-board-cutaway.png`, `street-plan.png`, `street-plan-cutaway.png`, `street-room.png`,
+  `street-room-cutaway.png`: the street at Board, Plan and Room, roofs on and cut away.
+- `street-tea-inside.png` (Close), `street-tea-counter.png`, `street-tea-tables.png` (Detail), `street-bread.png`,
+  `street-kettle.png` (Macro): the tea shop inside.
+- `street-porch.png`, `street-fronts.png`, `street-south-lot.png`.
+- `street-dusk.png` and `street-dusk-roof.png`: the lamps, the windows and the stove's glow.
+- `street-turn.png`: the four views.
+- `street-phone.png`, `street-phone-street.png`: the page on a phone. `street-reading.json`: its budget reading.
+- `street-planks-before-after.png`: the moire fix.
+
+### The figures
+
+**The free try.** The troll's and the lizardkin's runs already have rigged, walking low-poly profiles. They baked to sprites
+for free with `bake_sprites.py`. Both fail the what-translates rules:
+- each sheet is six muddy olive-browns within a few shades of each other (the troll `#2e2920` to `#433c24`);
+- neither face is lighter than the body: the troll is a dark lump with no face, the lizardkin a dark armoured warrior;
+- the armour, rocks and stitching never survive.
+
+They are kept as evidence in `evidence/street/sprites-from-runs/`, pictured beside the pirate in
+`evidence/street/figures-from-runs-close.png` and `-plan.png`. The block stand-ins read better than they do.
+
+**The pictures are drawn (free)** with `scripts/cottage/draw.py`, on a mid-grey ground, in the cast's clay finish:
+- `troll-sheet`: a soft sage troll with a small head sunk between huge shoulders. His face is a pale cream-green, the
+  lightest thing on him. He wears a deep teal bib apron with a cream pocket and brown shorts.
+- `lizardkin-sheet`: a bright leaf-green lizardkin with a butter-yellow face, throat and belly, a terracotta tunic, a
+  mustard belt and crest. No armour.
+
+The prompts are in `evidence/cottage/prompts/`. The pictures are `cottage/pictures/troll-sheet.png` and
+`lizardkin-sheet.png` (kept out of git as the others are), with small copies in `cottage/pictures/small/`.
+
+**The paid step: not run.** `meshes.py plan troll-sheet lizardkin-sheet`: 2 jobs, about 7 minutes of an RTX 4090, about
+$0.12. The cap is 171 with 170 used, so it must go up by 1, to 172. That is the user's call; this round did not change it.
+
+```
+cd /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-a55c8a16444c70783
+# first raise CAP in scripts/cottage/meshes.py from 171 to 172
+python3 scripts/cottage/meshes.py plan troll-sheet lizardkin-sheet
+python3 scripts/cottage/meshes.py trellis --env /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.env troll-sheet lizardkin-sheet
+just cottage-figure troll 2.5 1 8075
+just cottage-figure lizardkin 1.9 1 8075
+python3 carpentry/make_street.py
+```
+
+`make_street.py` has the hook. Once `cottage/sprites/troll.json` exists, the troll walks his own day: he pours tea at the
+counter, wipes the tables in order, minds the kettle, and sits at his own table at dusk. The lizardkin suns on the porch
+bench, carries the bread to the tables, and takes the window seat for the last of the sun. Their stand-ins leave the
+level. (Tested with a borrowed sheet.)
+
+### What failed
+
+1. **The tea shop's false front and porch roof were pulled inside the room.** A piece that hangs on a wall is flushed
+   against its inside face (`flushTo`). They now say `on` (stay where put) and `hangsOn: "S"` (go with the wall).
+2. **The roofs poked through the fronts.** The tea shop's roof overhang stood in front of its false front. The shops' roof
+   boards ran 15 cm past their painted fronts and drew a diagonal line across each sign. Both were shortened.
+3. **Two surfaces in one place.** A shop's back wall ended flush with the outside of its side walls. That was 0.05% shimmer
+   from the north-east, the sweep's limit. The back wall now stops between them.
+4. **Cards baked from recipes,** three tries: first all one colour (the bake swapped the recipe's colours for a plain
+   material), then stretched and moved (the bake fitted the cluster to its declared box, about its middle, not its origin).
+   Now a recipe is baked at its own size about its own origin. Then a flat card had its near half cut off by the floor or
+   the counter it stood on. A low card is now drawn half its depth nearer the camera (`card_ahead`).
+5. **The hardware store hid the stove** from the south-east, the camera's default. The shops east of the tea shop moved 1.5
+   to 2 m east, leaving a small yard with the troll's woodpile.
+6. **The figures from the runs** (above).
+7. **Small lettering.** At 8 and 12 px/m most signs are a row of marks. GENERAL STORE needs 52 texels across, so it reads
+   from Plan in. SQUARE DEAL CO reads only from 32.
+8. **The troll stand-in's face doesn't read from above.** From 30 degrees up, the top of his head block is what shows. The
+   top colour wins, as round two found.
+9. **The swap's halves are both in the batch.** The page's own triangle count (22,532) counts both, because the shader hides
+   one. The efficiency count (11,096 at Plan) is what is drawn.
+
+### What it means for dense places
+
+1. **Long flat runs (decks, floors, walks, piers) are one board with painted seams.** Their cost stops growing with length.
+   Separate planks only where their ends show.
+2. **Regular lines need a rule, not more pixels.** Never closer than 6 pixels along a row; drop to every second or fourth,
+   held by the piece. That stopped the shimmer on the glide (0.12 to 0.01).
+3. **Lettering is a picture drawn at each rest size, never a texture scaled.** At the camera's 0.707 and 0.866 a texel is a
+   pixel.
+4. **Flat faces far off are painted cards.** About 600 triangles saved a front, at the price of the relief up close and a
+   few hundred kilobytes of picture.
+5. **Clusters of small things are cards far off and recipes near.** A cup is a pixel at Plan. Twelve of them on a card are
+   two triangles.
+
+### Next-round candidates
+
+1. **Draw the card swaps in one batch.** Each card is its own draw. A level's far cards could share one sheet and one draw,
+   as the meshes do.
+2. **Paint relief into the card fronts:** a cornice shadow line and lap lines that catch the light. That should take the
+   south-view difference from about 40% under 20%.
+3. **Shrink the paint sheet:** bake the large fronts only at the sizes they are drawn at.
+4. **The catalogue's small meshes** (fern, shrub, woodpile) cost 4 to 25 triangles a pixel at Plan. Give them far cards.
+5. **Run the two figure jobs**, then a day for the troll and the lizardkin that crosses the street.
+6. **The lizardkin's sun house and the troll's stone den** (canon) on the street's back lots.
+
 ## Proposed canon (for the director's OK; `canon/CANON.md` is not edited)
 
 - **The Square Deal boathouse.** The pirate's carpentry studio is the Square Deal Construction Company's workshop: the
@@ -805,6 +1107,21 @@ The Niantic, the campground and a market can all be built this way.
   from old hulls and crates, and the navy boards are offcuts of his own paint.
 - **The sample yard** is where Square Deal clients choose how a thing is built ("one bench, five ways"). It is the
   natural home of a building mechanic.
+
+**Round four: the street** (all proposals; the canon is the user's call):
+- **The street is the settlement grown up.** The troll and the lizardkin's stall became a shop on a new street of false
+  fronts on boardwalks. In world terms it stands where the settlement is, north-east of the campground. Its name is a
+  proposal too: just "the boardwalk".
+- **The tea shop.** Its sign says TEA ROOM, and a painted teapot stands on its false front. The troll keeps it. The kettle of
+  tea is on his stove and the bread is on his counter, both as canon has them. He is fussy, so the cups are in rows and
+  the teapots are sorted by glaze. The menu board says TEA and BREAD, nothing else.
+- **The lizardkin's places** are the sunny end of the porch (the shop faces south) and the long window seat inside. Canon
+  calls the lizardkin "he", and so does this round.
+- **The pirate is the street's carpenter.** He laid the boardwalks and is framing the next shop front, for the Square Deal
+  Company: its sign, SQUARE DEAL CO, leans against the frame. He takes his tea at the troll's.
+- **Lettering.** Round one proposed that nothing in the yard is lettered. The street's signs are plain words, as the brief
+  asked: TEA ROOM, GENERAL STORE, HARDWARE, BOOTS. Who keeps the store, the hardware and the boot shop is left open.
+- **Their homes** (the troll's stone den, the lizardkin's sun house) are not built. The back lots have room for them.
 
 ## Open questions
 
