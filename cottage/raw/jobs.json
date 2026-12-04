@@ -3281,5 +3281,45 @@
       "decimation_target": 300000,
       "texture_size": 2048
     }
+  },
+  {
+    "name": "troll-sheet",
+    "queued": "2026-12-04T08:39:47",
+    "ok": true,
+    "wall_seconds": 417,
+    "job_id": "72f8af36-dc41-45e9-9f72-1d38070492fb-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10898708,
+    "seconds": {
+      "export": 21.3,
+      "generate": 35.0,
+      "load_at_boot": 148.5
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
+  },
+  {
+    "name": "lizardkin-sheet",
+    "queued": "2026-12-04T08:46:44",
+    "ok": true,
+    "wall_seconds": 56,
+    "job_id": "13aa25ea-e88e-4517-bd1a-d5b78d591be8-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10693124,
+    "seconds": {
+      "export": 19.7,
+      "generate": 22.1,
+      "load_at_boot": 148.5
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
   }
 ]

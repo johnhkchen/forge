@@ -1,0 +1,159 @@
+{
+ "format": "forge-sprite/2",
+ "id": "troll",
+ "source": "cottage/figures/troll/troll-walk.glb",
+ "lit": true,
+ "height_m": 2.5,
+ "cell_m": [
+  2.083,
+  2.917
+ ],
+ "feet_m": 0.35,
+ "elevation": 30,
+ "sheet": [
+  1900,
+  826
+ ],
+ "dirs": [
+  "front",
+  "back"
+ ],
+ "mirrored": true,
+ "anims": {
+  "walk": {
+   "column": 0,
+   "frames": 8,
+   "seconds": 1
+  },
+  "idle": {
+   "column": 8,
+   "frames": 2,
+   "seconds": 2.4
+  },
+  "reach": {
+   "column": 10,
+   "frames": 2,
+   "seconds": 1.2
+  },
+  "sit": {
+   "column": 12,
+   "frames": 1,
+   "seconds": 1
+  },
+  "doze": {
+   "column": 13,
+   "frames": 2,
+   "seconds": 4
+  },
+  "settle": {
+   "column": 15,
+   "frames": 4,
+   "seconds": 0.7
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 778,
+   "cell": [
+    18,
+    24
+   ],
+   "feet": [
+    9,
+    3
+   ]
+  },
+  "12": {
+   "y": 706,
+   "cell": [
+    26,
+    36
+   ],
+   "feet": [
+    13,
+    4
+   ]
+  },
+  "16": {
+   "y": 612,
+   "cell": [
+    34,
+    47
+   ],
+   "feet": [
+    17,
+    6
+   ]
+  },
+  "24": {
+   "y": 470,
+   "cell": [
+    50,
+    71
+   ],
+   "feet": [
+    25,
+    8
+   ]
+  },
+  "32": {
+   "y": 282,
+   "cell": [
+    68,
+    94
+   ],
+   "feet": [
+    34,
+    11
+   ]
+  },
+  "48": {
+   "y": 0,
+   "cell": [
+    100,
+    141
+   ],
+   "feet": [
+    50,
+    17
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "head": 1.2,
+ "limbs": 1.12,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 15,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for his line; A: there or not",
+ "palette": [
+  "#849159",
+  "#7f8b54",
+  "#164c4b",
+  "#1d5251",
+  "#c1c17c",
+  "#b6b974",
+  "#a1a66b",
+  "#fff5ef",
+  "#73885e",
+  "#1d4f46",
+  "#d7ca9d",
+  "#858f59",
+  "#dbcaa0",
+  "#6a4424",
+  "#e4dcca"
+ ],
+ "memory_mb": 6.278,
+ "by_size_mb": {
+  "8": 0.365,
+  "12": 0.547,
+  "16": 0.714,
+  "24": 1.079,
+  "32": 1.429,
+  "48": 2.143
+ },
+ "frames": 38,
+ "png_bytes": 1111959
+}

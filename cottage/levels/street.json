@@ -14268,14 +14268,6 @@
     "lod": "near"
    },
    {
-    "kind": "troll-standin",
-    "x": 3.0,
-    "y": 1.12,
-    "rot": 0,
-    "room": "tea-shop",
-    "floor": 0
-   },
-   {
     "kind": "big-table",
     "x": 7.6,
     "y": 3.95,
@@ -15003,13 +14995,6 @@
     "rot": 0
    },
    {
-    "kind": "lizardkin-standin",
-    "x": 16.75,
-    "y": 10.85,
-    "rot": 0,
-    "on": "sun-bench"
-   },
-   {
     "kind": "menu-board",
     "x": 15.1,
     "y": 11.85,
@@ -15470,6 +15455,326 @@
     "do": "deck",
     "x": 28.4,
     "y": 20.4,
+    "rot": 0,
+    "pose": "standing"
+   }
+  },
+  {
+   "id": "troll",
+   "name": "The troll",
+   "short": "The troll",
+   "colour": "#1f2c4d",
+   "figure": "troll-standin",
+   "who": "A huge, heavy cave troll, slow and gentle, his small head sunk between massive shoulders. Fussy: the cups in rows, the pots by glaze. He keeps the tea shop, the kettle and the bread.",
+   "brief": [
+    "Pours tea at the counter",
+    "Wipes the tables, in order",
+    "Minds the kettle",
+    "Sits at his own table"
+   ],
+   "like": "",
+   "pace_m_s": 0.8,
+   "budget": 0,
+   "radius": 0.36,
+   "height": 2.5,
+   "party": {
+    "adults": 1,
+    "child": 0
+   },
+   "sturdy": true,
+   "luggage": [],
+   "storage": {
+    "hang": 0,
+    "fold": 0,
+    "what": "his own workshop"
+   },
+   "comfortTemp": [
+    8,
+    26
+   ],
+   "noise": 0.8,
+   "sleepsLight": 0.4,
+   "walk": {
+    "enjoys": 0.6,
+    "burden": 0.0,
+    "stairs": 0.0
+   },
+   "wantsSeclusion": 0.3,
+   "weights": {
+    "sleep": 0,
+    "light": 1,
+    "quiet": 0.3,
+    "privacy": 0.5,
+    "luggage": 0,
+    "arrival": 1,
+    "ease": 1,
+    "calm": 1,
+    "comfort": 1,
+    "purpose": 3,
+    "character": 2
+   },
+   "delights": [],
+   "schedule": [
+    {
+     "do": "pour",
+     "label": "Pours tea at the counter",
+     "t0": 15.0,
+     "t1": 17.0
+    },
+    {
+     "do": "tidy",
+     "label": "Wipes the tables, in order",
+     "t0": 17.0,
+     "t1": 17.6
+    },
+    {
+     "do": "kettle",
+     "label": "Minds the kettle",
+     "t0": 17.6,
+     "t1": 19.4
+    },
+    {
+     "do": "sit",
+     "label": "Sits at his own table",
+     "t0": 19.4,
+     "t1": 20.5
+    }
+   ],
+   "sprite": "troll",
+   "day": {
+    "about": "His afternoon at the tea shop.",
+    "from": 15,
+    "to": 20.5,
+    "stops": [
+     {
+      "do": "pour",
+      "label": "Pours tea at the counter",
+      "t0": 15.0,
+      "t1": 17.0,
+      "at": {
+       "room": "tea-shop",
+       "x": 3.0,
+       "y": 1.2
+      },
+      "face": "S",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 1.0,
+       "title": "Never quite empty",
+       "why": "the kettle of tea, a cup for whoever comes in, the cups set back in their rows"
+      }
+     },
+     {
+      "do": "tidy",
+      "label": "Wipes the tables, in order",
+      "t0": 17.0,
+      "t1": 17.6,
+      "at": {
+       "room": "tea-shop",
+       "x": 1.9,
+       "y": 4.6
+      },
+      "face": "W",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.9,
+       "title": "Everything in its row",
+       "why": "three small tables, a stool each side, each cup on its saucer"
+      }
+     },
+     {
+      "do": "kettle",
+      "label": "Minds the kettle",
+      "t0": 17.6,
+      "t1": 19.4,
+      "at": {
+       "room": "tea-shop",
+       "x": 6.9,
+       "y": 1.4
+      },
+      "face": "N",
+      "pose": "reach",
+      "moodlet": {
+       "need": "comfort",
+       "score": 0.95,
+       "title": "The stove ticking",
+       "why": "the copper kettle on the iron stove, the teapots by glaze behind"
+      }
+     },
+     {
+      "do": "sit",
+      "label": "Sits at his own table",
+      "t0": 19.4,
+      "t1": 20.5,
+      "at": {
+       "room": "tea-shop",
+       "x": 6.3,
+       "y": 3.0
+      },
+      "face": "E",
+      "pose": "idle",
+      "moodlet": {
+       "need": "comfort",
+       "score": 1.0,
+       "title": "A very small teacup",
+       "why": "his own table, his own bench, the street's lamps coming on"
+      }
+     }
+    ]
+   },
+   "now": {
+    "do": "pour",
+    "room": "tea-shop",
+    "x": 3.0,
+    "y": 1.2,
+    "rot": 0,
+    "pose": "standing"
+   }
+  },
+  {
+   "id": "lizardkin",
+   "name": "The lizardkin",
+   "short": "The lizardkin",
+   "colour": "#1f2c4d",
+   "figure": "lizardkin-standin",
+   "who": "An upright lizard-folk, proud and literal-minded, who likes the sun. He shares the stall, now the shop, with the troll: the porch's sunny end and the window seat are his.",
+   "brief": [
+    "Suns on the porch bench",
+    "Carries the bread to the tables",
+    "The window seat, the last of the sun"
+   ],
+   "like": "",
+   "pace_m_s": 1.0,
+   "budget": 0,
+   "radius": 0.36,
+   "height": 1.9,
+   "party": {
+    "adults": 1,
+    "child": 0
+   },
+   "sturdy": true,
+   "luggage": [],
+   "storage": {
+    "hang": 0,
+    "fold": 0,
+    "what": "his own workshop"
+   },
+   "comfortTemp": [
+    8,
+    26
+   ],
+   "noise": 0.8,
+   "sleepsLight": 0.4,
+   "walk": {
+    "enjoys": 0.6,
+    "burden": 0.0,
+    "stairs": 0.0
+   },
+   "wantsSeclusion": 0.3,
+   "weights": {
+    "sleep": 0,
+    "light": 1,
+    "quiet": 0.3,
+    "privacy": 0.5,
+    "luggage": 0,
+    "arrival": 1,
+    "ease": 1,
+    "calm": 1,
+    "comfort": 1,
+    "purpose": 3,
+    "character": 2
+   },
+   "delights": [],
+   "schedule": [
+    {
+     "do": "sun",
+     "label": "Suns on the porch bench",
+     "t0": 15.0,
+     "t1": 18.0
+    },
+    {
+     "do": "bread",
+     "label": "Carries the bread to the tables",
+     "t0": 18.0,
+     "t1": 19.0
+    },
+    {
+     "do": "window",
+     "label": "The window seat, the last of the sun",
+     "t0": 19.0,
+     "t1": 20.5
+    }
+   ],
+   "sprite": "lizardkin",
+   "day": {
+    "about": "His afternoon at the tea shop.",
+    "from": 15,
+    "to": 20.5,
+    "stops": [
+     {
+      "do": "sun",
+      "label": "Suns on the porch bench",
+      "t0": 15.0,
+      "t1": 18.0,
+      "at": {
+       "x": 16.6,
+       "y": 11.3
+      },
+      "face": "S",
+      "pose": "idle",
+      "moodlet": {
+       "need": "comfort",
+       "score": 1.0,
+       "title": "Warm boards",
+       "why": "the sunny end of the porch, his bench, the street going by"
+      }
+     },
+     {
+      "do": "bread",
+      "label": "Carries the bread to the tables",
+      "t0": 18.0,
+      "t1": 19.0,
+      "at": {
+       "room": "tea-shop",
+       "x": 2.0,
+       "y": 4.8
+      },
+      "face": "W",
+      "pose": "reach",
+      "moodlet": {
+       "need": "purpose",
+       "score": 0.9,
+       "title": "A slice each",
+       "why": "the bread, cut neat, a slice meets a toon's need for a good meal"
+      }
+     },
+     {
+      "do": "window",
+      "label": "The window seat, the last of the sun",
+      "t0": 19.0,
+      "t1": 20.5,
+      "at": {
+       "room": "tea-shop",
+       "x": 6.9,
+       "y": 6.1
+      },
+      "face": "S",
+      "pose": "idle",
+      "moodlet": {
+       "need": "comfort",
+       "score": 1.0,
+       "title": "The last of the sun",
+       "why": "the long window seat under the south window"
+      }
+     }
+    ]
+   },
+   "now": {
+    "do": "sun",
+    "x": 16.6,
+    "y": 11.3,
     "rot": 0,
     "pose": "standing"
    }
