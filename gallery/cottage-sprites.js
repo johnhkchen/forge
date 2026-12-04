@@ -18,6 +18,8 @@ import { spotOf, standAt, tripBetween } from "./cottage-build.js";
 export const SIZES = [32, 24, 16, 12, 8];       // pixels to the metre: the camera only ever uses one of these
 const ELEVATION = 30 * Math.PI / 180;
 const CELL_M = [1.5, 2.1], FEET_M = 0.35;       // a frame holds 1.5 m across and 2.1 m up; the feet stand 0.35 m above its foot
+// a figure taller than 1.8 m gets a frame as much bigger (the 2.5 m troll's head and shoulder were cut off by the frame's top and side)
+const cellFor = (tall) => CELL_M.map((m) => +(m * Math.max(1, tall / 1.8)).toFixed(3));
 // What is pictured: [name, frames, seconds for the loop]
 // "settle" is the way down into a seat, from standing to dozing; played backwards it is getting up again
 export const ANIMS = [["walk", 8, 0], ["idle", 2, 2.4], ["reach", 2, 1.2], ["sit", 1, 1], ["doze", 2, 4.0], ["settle", 4, 0.7]];
@@ -110,10 +112,10 @@ export async function bake({ url, id, height = null, colours = 16, sizes = SIZES
   renderer.setPixelRatio(1);
   renderer.setClearColor(0x000000, 0);
   const columns = ANIMS.reduce((sum, a) => sum + a[1], 0);
-  const cells = (ppm) => [Math.ceil(CELL_M[0] * ppm / 2) * 2, Math.ceil(CELL_M[1] * ppm)];
+  const cellM = cellFor(tall), cells = (ppm) => [Math.ceil(cellM[0] * ppm / 2) * 2, Math.ceil(cellM[1] * ppm)];
   const sheetW = columns * cells(sizes[0])[0], sheetH = sizes.reduce((sum, ppm) => sum + cells(ppm)[1] * 2, 0);
   const sheet = new Uint8ClampedArray(sheetW * sheetH * 4);
-  const meta = { format: "forge-sprite/1", id, source: url, height_m: +tall.toFixed(3), cell_m: CELL_M, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
+  const meta = { format: "forge-sprite/1", id, source: url, height_m: +tall.toFixed(3), cell_m: cellM, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
     dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 } };
   let column = 0;
   for (const [name, frames, seconds] of ANIMS) { meta.anims[name] = { column, frames, seconds: name === "walk" ? meta.walk.seconds : seconds }; column += frames; }
@@ -265,12 +267,12 @@ export async function bakeLit({ url, id, height = null, sizes = LIT_SIZES, head 
   renderer.setPixelRatio(1);
   renderer.setClearColor(0x000000, 0);
   const columns = ANIMS.reduce((sum, a) => sum + a[1], 0);
-  const cells = (ppm) => [Math.ceil(CELL_M[0] * ppm / 2) * 2, Math.ceil(CELL_M[1] * ppm)];
+  const cellM = cellFor(tall), cells = (ppm) => [Math.ceil(cellM[0] * ppm / 2) * 2, Math.ceil(cellM[1] * ppm)];
   const sheetW = columns * cells(sizes[0])[0], sheetH = sizes.reduce((sum, ppm) => sum + cells(ppm)[1] * 2, 0);
   const sheet = new Uint8ClampedArray(sheetW * sheetH * 4);
   const palette = [], numberOf = new Map();   // his colours, in the order they are met
   const number = (c) => { if (!numberOf.has(c)) { numberOf.set(c, palette.length); palette.push(c); } return numberOf.get(c); };
-  const meta = { format: "forge-sprite/2", id, source: url, lit: true, height_m: +tall.toFixed(3), cell_m: CELL_M, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
+  const meta = { format: "forge-sprite/2", id, source: url, lit: true, height_m: +tall.toFixed(3), cell_m: cellM, feet_m: FEET_M, elevation: 30, sheet: [sheetW, sheetH],
     dirs: ["front", "back"], mirrored: true, anims: {}, sizes: {}, walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 }, sample, head, limbs, line: "one pixel, a darker shade of the paint beside it" };
   let column = 0;
   for (const [name, frames, seconds] of ANIMS) { meta.anims[name] = { column, frames, seconds: name === "walk" ? meta.walk.seconds : seconds }; column += frames; }

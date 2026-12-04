@@ -740,6 +740,7 @@ cottage-check port="8065":
     node scripts/cottage/test_level.mjs landscape-kit
     node scripts/cottage/test_level.mjs pottery
     node scripts/cottage/test_level.mjs carpentry
+    node scripts/cottage/test_level.mjs street
     node scripts/catalogue/test_catalogue.mjs
     python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
     python3 scripts/cottage/sweep.py --port {{port}} --check
@@ -748,6 +749,7 @@ cottage-check port="8065":
     python3 scripts/cottage/sweep.py --port {{port}} --level landscape-kit --check
     python3 scripts/cottage/sweep.py --port {{port}} --level pottery --check
     python3 scripts/cottage/sweep.py --port {{port}} --level carpentry --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level street --check
     python3 scripts/cottage/test_viewer.py --port {{port}} --gpu
     python3 scripts/cottage/test_display.py --port {{port}} --gpu
 
@@ -774,6 +776,20 @@ carpentry port="8074":
     python3 carpentry/compare.py
     python3 carpentry/make_level.py
     python3 carpentry/shots.py --port {{port}}
+
+# Free: round four of the carpentry studio, the boardwalk street and the troll's tea shop (carpentry/STUDIO.md): the recipes, the paint sheet (signs and painted false fronts), the cards baked from the cup and pot clusters, the street and its two line-ups, checked, measured (evidence/efficiency/street*), and pictured from the gallery on that port (carpentry/shots/street-*)
+street port="8075":
+    python3 carpentry/joinery.py
+    python3 carpentry/street.py
+    python3 carpentry/make_street.py
+    for r in teapot-shelves cup-rack table-set-0 table-set-1 table-set-2 troll-set cups-tray; do python3 scripts/cottage/bake_card.py card-$r $r --recipe --sizes 24,16,12,8 --port {{port}}; done
+    node scripts/cottage/test_level.mjs street
+    python3 scripts/cottage/efficiency.py street-walks-pieces --port {{port}} --zooms board,plan,room --board 8 --views 0,1
+    python3 scripts/cottage/efficiency.py street-pieces --port {{port}} --zooms board,plan,room,close,macro --board 8
+    for v in 0 1 2 3; do python3 scripts/cottage/efficiency.py street-pieces --port {{port}} --zooms plan,room,close --board 8 --views $v --no-earned --out evidence/efficiency/street-views/v$v; done
+    python3 carpentry/street_measure.py --port {{port}}
+    python3 scripts/cottage/efficiency.py street --port {{port}} --zooms board,plan,room,close,macro --board 8
+    python3 carpentry/street_shots.py --port {{port}}
 
 # Free: the carpentry halls' own makings (round two, carpentry/STUDIO.md): the lighter clean-ups and the ornaments cut from TRELLIS meshes (background Blender, one at a time), the recipes lofted from TRELLIS shapes, and the cards baked from meshes (the gallery on that port). Then `just carpentry`.
 carpentry-halls port="8074":
@@ -836,7 +852,16 @@ cottage-plan *names:
 
 # PAID: one TRELLIS.2 job for each named picture (the cap is in scripts/cottage/meshes.py). Then `just cottage-clean`.
 cottage-trellis +names:
-    python3 scripts/cottage/meshes.py trellis --env "{{justfile_directory()}}/.env" {{names}}
+    python3 scripts/cottage/meshes.py trellis {{names}}
+
+# PAID (2 TRELLIS jobs, about $0.12): the troll and the lizardkin made into walking sprites and put on the street in place of their stand-ins (safe to run again: made meshes are skipped).
+street-figures port="8075":
+    python3 scripts/cottage/meshes.py plan troll-sheet lizardkin-sheet
+    python3 scripts/cottage/meshes.py trellis troll-sheet lizardkin-sheet
+    just cottage-figure troll 2.5 1 {{port}}
+    just cottage-figure lizardkin 1.9 1 {{port}}
+    python3 carpentry/make_street.py
+    node scripts/cottage/test_level.mjs street
 
 # Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
 cottage-clean *names:

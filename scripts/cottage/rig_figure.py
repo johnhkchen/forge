@@ -73,8 +73,20 @@ thick = max(sleeve) - min(sleeve)
 bm = bmesh.new()
 bm.from_mesh(body.data)
 tree = BVHTree.FromBMesh(bm)
+# the crotch: the lowest height where a ray from the front, up the middle, meets the body in front of the chest's
+# middle. A tail hanging between the legs to the floor is met behind it, and is not a crotch (the lizardkin's tail
+# put his at 9.5 cm and his walk at 0.05 m/s; the pirate, Santa and the troll come out the same either way)
+chest = [p.y for p in pts if arm_z - 1.05 * thick < p.z < arm_z - 0.7 * thick and abs(p.x) < 0.25 * reach]
+chest_mid = (min(chest) + max(chest)) / 2 if chest else 0.0
+
+
+def meets_front(z):
+    hit = tree.ray_cast(Vector((0, -5, z)), Vector((0, 1, 0)))[0]
+    return hit is not None and hit.y < chest_mid
+
+
 crotch = 0.05 * tall
-while crotch < 0.6 * tall and tree.ray_cast(Vector((0, -5, crotch)), Vector((0, 1, 0)))[0] is None:
+while crotch < 0.6 * tall and not meets_front(crotch):
     crotch += 0.005 * tall
 # how wide the trunk is just under the arms (the armpit), not at its widest: a round belly or a long cardigan is
 # wider than the shoulders, and cutting there leaves the arms short

@@ -1,0 +1,306 @@
+{
+ "reading": {
+  "ready": true,
+  "error": null,
+  "display": {
+   "mode": "off",
+   "strength": 0.5
+  },
+  "figure": "lit",
+  "line": "all",
+  "pixel_size": "medium",
+  "level": "street",
+  "view": 0,
+  "peel": "ground",
+  "focus": "pirate",
+  "dusk": 0.002020202020202336,
+  "live": true,
+  "pixels": [
+   430,
+   481
+  ],
+  "zoom": 2,
+  "ppm": 48,
+  "calls": 8,
+  "triangles": 22532,
+  "draw_ms": 0.9980000019073486,
+  "measured": {
+   "median": 1.2000000476837158,
+   "slow": 3.299999952316284,
+   "count": 40
+  },
+  "drawn_last_second": 50,
+  "frames": 50,
+  "memory": {
+   "geometry": 1.791051,
+   "sheet": 2.625536,
+   "sprites": 3.723168,
+   "picture": 4.1366,
+   "total": 12.276355
+  },
+  "lights": 7,
+  "lamps_lit": 0,
+  "pieces": {
+   "meshes": 6,
+   "greybox": 0,
+   "authored": 60,
+   "kinds": {
+    "teapot-shelves": 1,
+    "cup-rack": 1,
+    "stove": 1,
+    "kettle": 1,
+    "counter": 1,
+    "bread-board": 1,
+    "loaf-basket": 1,
+    "tea-caddies": 1,
+    "cups-tray": 1,
+    "troll-standin": 1,
+    "big-table": 1,
+    "big-bench": 1,
+    "troll-set": 1,
+    "window-seat": 1,
+    "tea-front": 1,
+    "tea-awning": 1,
+    "small-table": 3,
+    "table-set-0": 1,
+    "stool": 6,
+    "table-set-1": 1,
+    "table-set-2": 1,
+    "teapot-shelves-card": 1,
+    "cup-rack-card": 1,
+    "cups-tray-card": 1,
+    "troll-set-card": 1,
+    "table-set-0-card": 1,
+    "table-set-1-card": 1,
+    "table-set-2-card": 1,
+    "walk-north": 1,
+    "walk-south": 1,
+    "crossing": 1,
+    "shop-store-card": 1,
+    "awning-store": 1,
+    "shop-hardware-card": 1,
+    "awning-hardware": 1,
+    "shop-boots-card": 1,
+    "awning-boots": 1,
+    "hitching-rail": 3,
+    "water-trough": 1,
+    "sun-bench": 1,
+    "lizardkin-standin": 1,
+    "menu-board": 1,
+    "barrel": 2,
+    "box": 3,
+    "bench": 2,
+    "woodpile-summer": 1,
+    "framed-front": 1,
+    "sawhorse": 2,
+    "plank": 1,
+    "lumber-stack": 1,
+    "lamp-post": 4,
+    "tree-birch": 1,
+    "tree-fir": 1,
+    "shrub-round": 1,
+    "fern-clump": 1,
+    "tree-broadleaf": 1
+   }
+  },
+  "sheet": {
+   "w": 256,
+   "h": 264,
+   "tiles": 6
+  },
+  "ways": {
+   "kinds": 6,
+   "pieces": 6,
+   "ppm": 32,
+   "mesh": {
+    "mb": 0.305368,
+    "geometry_mb": 0.150648,
+    "pictures_mb": 0.15472,
+    "triangles": 3622,
+    "draws": 2
+   },
+   "cards_fixed_light": {
+    "mb": 0.929064,
+    "triangles": 12,
+    "draws": 1
+   },
+   "cards_relit": {
+    "mb": 1.857192,
+    "triangles": 12,
+    "draws": 1
+   }
+  },
+  "sim": true,
+  "says": [
+   {
+    "who": "pirate",
+    "name": "The pirate",
+    "shown": true,
+    "x": 215.35238046649786,
+    "y": 201.86011111965894,
+    "going": false,
+    "title": "Good pine, and plenty",
+    "why": "the lumber stack at the end of the south lot, decking for the last ten metres",
+    "need": "purpose",
+    "score": 0.85,
+    "hour": 15.136111111111132,
+    "floor": 0,
+    "walking": false,
+    "anim": "reach"
+   }
+  ],
+  "camera": {
+   "view": 0,
+   "zoom": 48,
+   "ppm": 48,
+   "pan": [
+    0,
+    0
+   ],
+   "focus": "pirate",
+   "angle": 0,
+   "moving": false
+  },
+  "sprites": [
+   {
+    "who": "pirate",
+    "sheet": "pirate-deckhand",
+    "size": [
+     1368,
+     594
+    ],
+    "frames": 38,
+    "colours": 13,
+    "sizes": [
+     8,
+     12,
+     16,
+     24,
+     32,
+     48
+    ],
+    "by_size_mb": {
+     "8": 0.186,
+     "12": 0.285,
+     "16": 0.372,
+     "24": 0.558,
+     "32": 0.744,
+     "48": 1.105
+    },
+    "memory_mb": 3.250368,
+    "fetch_kb": 466.291
+   }
+  ],
+  "batches": {
+   "world": 6320,
+   "still": 3622,
+   "moving": 0,
+   "wood": 12172
+  },
+  "wood_look": "grain",
+  "verdict": {
+   "ok": true,
+   "tight": 5,
+   "rows": [
+    {
+     "what": "Memory on the graphics card",
+     "value": "12.3 MB",
+     "limit": "70 MB",
+     "ok": true,
+     "room": 5.702018229352279
+    },
+    {
+     "what": "Draws a picture",
+     "value": "8",
+     "limit": "40",
+     "ok": true,
+     "room": 5
+    },
+    {
+     "what": "Triangles a picture",
+     "value": "22,532",
+     "limit": "200,000",
+     "ok": true,
+     "room": 8.876264867743654
+    },
+    {
+     "what": "Time to draw a picture, here",
+     "value": "3.3 ms",
+     "limit": "33 ms",
+     "ok": true,
+     "room": 10.090909236718801
+    }
+   ],
+   "guessed": false,
+   "line": "Comfortable on a mid- to low-range phone"
+  },
+  "presets": [
+   {
+    "id": "board",
+    "label": "Board",
+    "ppm": 8
+   },
+   {
+    "id": "plan",
+    "label": "Plan",
+    "ppm": 16
+   },
+   {
+    "id": "room",
+    "label": "Room",
+    "ppm": 24
+   },
+   {
+    "id": "close",
+    "label": "Close",
+    "ppm": 48
+   },
+   {
+    "id": "detail",
+    "label": "Detail",
+    "ppm": 64
+   },
+   {
+    "id": "macro",
+    "label": "Macro",
+    "ppm": 96
+   }
+  ]
+ },
+ "verdict": {
+  "ok": true,
+  "tight": 5,
+  "rows": [
+   {
+    "what": "Memory on the graphics card",
+    "value": "12.3 MB",
+    "limit": "70 MB",
+    "ok": true,
+    "room": 5.702018229352279
+   },
+   {
+    "what": "Draws a picture",
+    "value": "8",
+    "limit": "40",
+    "ok": true,
+    "room": 5
+   },
+   {
+    "what": "Triangles a picture",
+    "value": "22,532",
+    "limit": "200,000",
+    "ok": true,
+    "room": 8.876264867743654
+   },
+   {
+    "what": "Time to draw a picture, here",
+    "value": "3.3 ms",
+    "limit": "33 ms",
+    "ok": true,
+    "room": 10.090909236718801
+   }
+  ],
+  "guessed": false,
+  "line": "Comfortable on a mid- to low-range phone"
+ }
+}

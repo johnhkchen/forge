@@ -20,10 +20,23 @@
 //              game pixel; where the gaps would be under four pixels it dithers to the right coverage instead of shimmering.
 //              The fixed camera stands at a 45 degree corner, so a panel square to the site is never seen edge on
 //   decal      the same pattern painted on a solid panel (the gaps in a backing colour), for a lattice against a wall
+//
+// Round four (the street, carpentry/STUDIO.md):
+//   seams      a board or a deck with `seams: w` is planked in paint: one long board, its planks' seams drawn across it
+//              every w metres, one iso line wide. Only where a plank shows: where the seams would be under SEAM_PX
+//              pixels apart along a row of the picture, only every second (or fourth) is drawn and the planks between
+//              share one tone, so a long run never beats into a moire. (`seams_naive`: every seam at its true width,
+//              the way real gaps between boards are drawn, kept to measure against)
+//   picture    a flat face carrying a pixel-art picture from the level's paint sheet (cottage/paint/<level>.png, written
+//              by carpentry/paint.py): signboards and painted false fronts. The sheet holds the picture drawn at each
+//              size the camera rests at, a game pixel a texel (a wall square to the site is seen at 45 degrees, so
+//              0.707 of a metre across and 0.866 up), so lettering is drawn in whole screen pixels at every rest zoom
 import * as THREE from "three";
 
 export const LOOKS = [["textured", "Textured"], ["flat", "Flat blocks"], ["grain", "Pixel grain"]];
 const GRAIN_FROM = 24;            // game pixels a metre from which the grain is drawn (Room and closer)
+const SEAM_PX = 6;                // a deck's plank seams no closer than this along a row of the picture (a 2:1 line is 2 px a row)
+const PAINT_LEVELS = 8;           // the most sizes a paint sheet holds
 const ATLAS = 64, TEXELS_PER_M = 32;   // the textured look: a 64-texel tile per species, 32 texels a metre (2 m repeat)
 
 const hex = (s) => [parseInt(s.slice(1, 3), 16) / 255, parseInt(s.slice(3, 5), 16) / 255, parseInt(s.slice(5, 7), 16) / 255];
@@ -48,7 +61,7 @@ export async function loadWood() {
 const WOOD_VERT = /* glsl */ `
   attribute vec4 color;
   attribute vec4 aData;       // cutaway group, the light it glows with, glass flag, haze
-  attribute vec4 aWood;       // species row, seed, look (0: the page's), what it is (0 board, 1 lattice card, 2 lattice decal)
+  attribute vec4 aWood;       // species row, seed, look (0: the page's), what it is (0 board, 1 lattice card, 2 lattice decal, 4 seamed deck, 5 picture)
   attribute vec3 aLocal;      // along the grain, across it (metres), and 1 on an end (end grain)
   attribute vec3 aLat;        // a lattice's spacing and slat width (metres), and 1 for a diamond lattice
   uniform float uShow[GROUP_COUNT];
@@ -68,8 +81,9 @@ function woodFrag(lightGlsl, rows) {
   uniform float uGlow[GLOW_COUNT];
   uniform vec3 uRamp[${rows * 5}];
   uniform vec4 uGrain[${rows}];     // spacing (m), wave, knots, strength
-  uniform float uLook, uPpm;
+  uniform float uLook, uPpm, uDitherScreen;
   uniform sampler2D uAtlas; uniform float uAtlasRows;
+  uniform sampler2D uPaint; uniform float uPaintLevels[${PAINT_LEVELS}]; uniform float uPaintCount; uniform float uPaintW;
   varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec3 vFx; varying vec4 vWood; varying vec3 vLocal; varying vec3 vLat;
   #ifdef OUT_ID
     varying vec3 vId;
@@ -92,16 +106,52 @@ function woodFrag(lightGlsl, rows) {
     int tone = 1 + int(floor(seed * 2.999));
     vec3 base = ramp(row, tone);
     bool slatPx = true;
-    if (what > 0.5) {
+    if (what > 4.5 && what < 5.5) {
+      // a picture from the paint sheet: the size the camera rests at (or a whole number of times it), else the largest under the zoom
+      if (gl_FrontFacing && uPaintCount > 0.5) {
+        int li = 0; float L = uPaintLevels[0]; bool exact = false;
+        for (int k = 0; k < ${PAINT_LEVELS}; k++) {
+          if (float(k) >= uPaintCount) break;
+          float s = uPaintLevels[k], m = uPpm / s;
+          if (abs(m - floor(m + 0.5)) < 0.01 && floor(m + 0.5) <= 4.0) { li = k; L = s; exact = true; }
+          else if (!exact && s <= uPpm + 0.01) { li = k; L = s; }
+        }
+        float du = L * 0.70710678, dv = vLocal.z > 0.5 ? du : L * 0.8660254;
+        float wpx = floor(vLat.y * du + 0.5), hpx = floor(vLat.z * dv + 0.5);
+        float col = clamp(floor(vLocal.x * du), 0.0, wpx - 1.0), rowp = clamp(floor(vLocal.y * dv), 0.0, hpx - 1.0);
+        // the header: two texels a picture and size, where it starts across and down (low byte, high byte; opaque, so the
+        // browser keeps them as written)
+        float hdr = (vLat.x * ${PAINT_LEVELS}.0 + float(li)) * 2.0;
+        vec4 hx = floor(texelFetch(uPaint, ivec2(int(mod(hdr, uPaintW)), int(floor(hdr / uPaintW))), 0) * 255.0 + 0.5);
+        vec4 hy = floor(texelFetch(uPaint, ivec2(int(mod(hdr + 1.0, uPaintW)), int(floor((hdr + 1.0) / uPaintW))), 0) * 255.0 + 0.5);
+        vec2 at = vec2(hx.r + hx.g * 256.0 + col, hy.r + hy.g * 256.0 + hpx - 1.0 - rowp);
+        vec4 t = texelFetch(uPaint, ivec2(at + 0.5), 0);
+        if (t.a < 0.5) discard;
+        base = t.rgb; slatPx = false;
+      }
+    } else if (what > 3.5 && what < 4.5) {
+      // a deck planked in paint: seams across it every vLat.x metres on its top, drawn only where they can show
+      if (vN.y > 0.7 && vLat.x > 0.0) {
+        float sp = vLat.x, k = vLat.y > 0.5 ? 1.0 : max(1.0, ceil(${SEAM_PX.toFixed(1)} / (sp * uPpm * 1.41421356)));
+        float span = sp * k, q = vLocal.y / span;
+        float d = abs(fract(q + 0.5) - 0.5) * span;
+        // the planks between two drawn seams share one tone (a plank of its own only where it is wide enough to show)
+        base = ramp(row, 1 + int(floor(h1(floor(q) + seed * 13.0) * 2.999)));
+        // a seam: a 2:1 line two pixels a row (half of 1.414 / ppm metres each side); naive, a true 12 mm gap
+        if (d < (vLat.y > 0.5 ? 0.006 : 0.70710678 / uPpm)) { base = ramp(row, 0); slatPx = false; }
+      }
+    } else if (what > 0.5) {
       // a lattice: slats along both ways (or both diagonals), never thinner than a game pixel
       vec2 q = vLocal.xy;
-      if (vLat.z > 0.5) q = vec2(q.x + q.y, q.x - q.y) * 0.70710678;
-      float sp = vLat.x, half_ = max(vLat.y * 0.5, 0.5 / uPpm);
-      vec2 d = abs(fract(q / sp + 0.5) - 0.5) * sp;
+      // vLat.z: 1 a diamond lattice; 2 + s: the second way's spacing is s (a shroud web's ratlines), not the first's
+      if (vLat.z > 0.5 && vLat.z < 1.5) q = vec2(q.x + q.y, q.x - q.y) * 0.70710678;
+      float sp = vLat.x, sp2 = vLat.z > 1.5 ? vLat.z - 2.0 : vLat.x, half_ = max(vLat.y * 0.5, 0.5 / uPpm);
+      vec2 d = abs(fract(q / vec2(sp, sp2) + 0.5) - 0.5) * vec2(sp, sp2);
       bool on = d.x < half_ || d.y < half_;
-      if (sp * uPpm < 4.0) {   // the gaps would be under four pixels: dither to the slats' coverage instead
-        float f = min(1.0, 2.0 * half_ / sp); float cover = 1.0 - (1.0 - f) * (1.0 - f);
-        on = bayer4(gl_FragCoord.xy) < cover;
+      if (min(sp, sp2) * uPpm < 4.0) {   // the gaps would be under four pixels: dither to the slats' coverage instead
+        float fx = min(1.0, 2.0 * half_ / sp), fy = min(1.0, 2.0 * half_ / sp2); float cover = 1.0 - (1.0 - fx) * (1.0 - fy);
+        // held by the piece, a game pixel a step, so it does not crawl when the camera pans (uDitherScreen: the old way, held by the screen, for the measurement)
+        on = bayer4(uDitherScreen > 0.5 ? gl_FragCoord.xy : floor(vLocal.xy * uPpm)) < cover;
       }
       if (!on) {
         if (what < 1.5) discard;
@@ -177,7 +227,13 @@ function atlasOf(lib) {
 
 // ---------- the batch ----------
 export class WoodGeo {
-  constructor(lib) { this.lib = lib; this.p = []; this.n = []; this.c = []; this.d = []; this.w = []; this.l = []; this.t = []; this.i = []; this.count = 0; }
+  constructor(lib) { this.lib = lib; this.p = []; this.n = []; this.c = []; this.d = []; this.w = []; this.l = []; this.t = []; this.i = []; this.count = 0; this.lines = { p: [], c: [], d: [], count: 0 }; }
+
+  /** A rope or a stay: one segment of a line drawn one screen pixel wide at every zoom (gl.LINES). */
+  line(a, b, colour, data) {
+    const L = this.lines;
+    for (const q of [a, b]) { L.p.push(...q); L.c.push(Math.round(colour[0] * 255), Math.round(colour[1] * 255), Math.round(colour[2] * 255), 255); L.d.push(data[0] || 0, data[1] || 0, data[2] || 0, Math.round((data[3] || 0) * 255)); L.count++; }
+  }
 
   vert(p, n, c, data, wood, local, lat) {
     this.p.push(...p); this.n.push(...n); this.c.push(Math.round(c[0] * 255), Math.round(c[1] * 255), Math.round(c[2] * 255), 255);
@@ -194,7 +250,7 @@ export class WoodGeo {
     n = n.map((x) => x / len);
     const flip = away && n[0] * (q[0][0] - away[0]) + n[1] * (q[0][1] - away[1]) + n[2] * (q[0][2] - away[2]) < 0;
     if (flip) n = n.map((x) => -x);
-    const k = q.map((p, j) => this.vert(p, n, ctx.colour || [1, 1, 1], ctx.data, ctx.wood, [uv[j][0], uv[j][1], end ? 1 : 0], ctx.lat || [0, 0, 0]));
+    const k = q.map((p, j) => this.vert(p, n, ctx.colour || [1, 1, 1], ctx.data, ctx.wood, [uv[j][0], uv[j][1], end ? 1 : uv[j][2] || 0], ctx.lat || [0, 0, 0]));
     if (flip) this.i.push(k[0], k[2], k[1], k[0], k[3], k[2]); else this.i.push(k[0], k[1], k[2], k[0], k[2], k[3]);
   }
 
@@ -222,11 +278,19 @@ export function joineryPiece(wg, recipe, { to, data, key, look, species: pinned 
     const sp = pinned || part.species || recipe.species || "oak", row = rowOf(sp, part.finish || recipe.finish);
     const seed = Math.floor(hash(`${key}|${n}`) * 255);
     const ctx = { data, wood: [row, seed, lookCode, 0], colour: part.backing ? hex(part.backing) : [1, 1, 1] };
+    if (part.seams) { ctx.wood[3] = 4; ctx.lat = [part.seams, part.seams_naive ? 1 : 0, 0]; }
     const kind = part.part || "board";
     if (kind === "board") board(wg, part, ctx, to);
     else if (kind === "turned") turned(wg, part, ctx, to);
     else if (kind === "bent") bent(wg, part, ctx, to);
     else if (kind === "lattice") lattice(wg, part, ctx, to, n, key);
+    else if (kind === "strip") strip(wg, part, ctx, to);
+    else if (kind === "sweep") sweep(wg, part, ctx, to);
+    else if (kind === "picture") picture(wg, part, ctx, to);
+    else if (kind === "line") {   // a rope: its colour the middle of its ramp
+      const ramp = lib.rows[row], path = part.path || [part.from, part.to];
+      for (let k = 0; k + 1 < path.length; k++) wg.line(to(path[k]), to(path[k + 1]), ramp[part.tone ?? 1], ctx.data);
+    }
   });
 }
 
@@ -366,9 +430,10 @@ function lattice(wg, part, ctx, to, n, key) {
     for (let b = -h / 2 + sp / 2; b < h / 2; b += sp) box(-w / 2, w / 2, b - slat / 2, b + slat / 2, across);
     return;
   }
-  const card = { ...ctx, wood: [ctx.wood[0], ctx.wood[1], ctx.wood[2], WHAT[way] ?? 1], lat: [sp, slat, part.diamond ? 1 : 0] };
+  const card = { ...ctx, wood: [ctx.wood[0], ctx.wood[1], ctx.wood[2], WHAT[way] ?? 1], lat: [sp, slat, part.diamond ? 1 : part.spacing2 ? 2 + part.spacing2 : 0] };
   if (way === "decal") card.colour = hex(part.backing || "#3a3328");
-  const corners = [P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)].map(to);
+  // any four corners may be given (a shroud web: two chainplates and the masthead), the pattern laid across them as across the panel
+  const corners = (part.corners || [P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)]).map(to);
   // the panel's own coordinates, offset so a slat runs down each edge
   const uv = [[0, 0], [w, 0], [w, h], [0, h]].map(([a, b]) => [a - sp / 2, b - sp / 2]);
   const away = to(P(0, 0, -1));
@@ -378,6 +443,95 @@ function lattice(wg, part, ctx, to, n, key) {
     const back = [P(-w / 2, -h / 2, -depth), P(w / 2, -h / 2, -depth), P(w / 2, h / 2, -depth), P(-w / 2, h / 2, -depth)].map(to);
     wg.quad(back, uv, false, card, to(P(0, 0, 1)));
   } else wg.quad(corners, uv, false, card, away);   // one quad, both sides lit (the material is two-sided)
+}
+
+/** A flat face carrying a picture from the level's paint sheet (a signboard, a false front painted on): `s` [w, h]
+ *  round `c`, facing z (south; or `facing: "x"`, east; or "y", lying face up), the picture's left edge to the left as
+ *  seen from in front. Its back is a plain board of the part's species. One quad, two triangles. */
+function picture(wg, part, ctx, to) {
+  to = turner(part, to);
+  const [cx, cy, cz] = part.c, [w, h] = part.s, facing = part.facing || "z";
+  const index = wg.lib.paint?.index?.[part.picture];
+  const P = (a, b) => (facing === "z" ? [cx + a, cy + b, cz] : facing === "x" ? [cx, cy + b, cz - a] : [cx + a, cy, cz - b]);
+  const corners = [P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)].map(to);
+  const behind = to(facing === "z" ? [cx, cy, cz - 1] : facing === "x" ? [cx - 1, cy, cz] : [cx, cy - 1, cz]);
+  if (index === undefined) { wg.quad(corners, [[0, 0], [w, 0], [w, h], [0, h]], false, ctx, behind); return; }   // (no sheet: a plain board face)
+  const card = { ...ctx, wood: [ctx.wood[0], ctx.wood[1], ctx.wood[2], 5], lat: [index, w, h] };
+  // its own metres from the bottom-left corner as seen from in front; z of the local coordinate: 1 lying flat
+  const flat = facing === "y" ? 1 : 0;
+  wg.quad(corners, [[0, 0, flat], [w, 0, flat], [w, h, flat], [0, h, flat]], false, card, behind);
+}
+
+/** A skin through rows of points (a boat's strake, a deck): quads between each row and the next, the grain along the rows.
+ *  `rows`: [[p0, p1, ...], [q0, q1, ...], ...] in the piece's space, every row the same length; `inside`: a point the
+ *  skin faces away from (the material is two-sided, so it is lit from whichever side is seen). */
+function strip(wg, part, ctx, to) {
+  const rows = part.rows, inside = to(part.inside || [0, 0, 0]);
+  const along = rows.map((row) => { let s = 0; return row.map((p, k) => (k ? (s += Math.hypot(p[0] - row[k - 1][0], p[1] - row[k - 1][1], p[2] - row[k - 1][2])) : 0)); });
+  for (let r = 0; r + 1 < rows.length; r++) {
+    const a = rows[r], b = rows[r + 1];
+    for (let k = 0; k + 1 < a.length; k++) {
+      const q = [a[k], a[k + 1], b[k + 1], b[k]];
+      const across = (p, s) => s * Math.hypot(b[k][0] - a[k][0], b[k][1] - a[k][1], b[k][2] - a[k][2]);
+      wg.quad(q.map(to), [[along[r][k], across(0, r)], [along[r][k + 1], across(0, r)], [along[r + 1][k + 1], across(0, r + 1)], [along[r + 1][k], across(0, r + 1)]], false, ctx, inside);
+    }
+  }
+}
+
+/** A board swept along a path (a rib following a hull's section, a keel rising to the stem): a square section `s`
+ *  [thickness, width], its width along `side` (a direction in the piece's space), the grain along the path. */
+function sweep(wg, part, ctx, to) {
+  const path = part.path, [thick, wide] = part.s, side = part.side || [1, 0, 0];
+  const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const rings = path.map((p, k) => {
+    const t = norm(k === 0 ? path[1].map((v, i) => v - p[i]) : k === path.length - 1 ? p.map((v, i) => v - path[k - 1][i]) : path[k + 1].map((v, i) => v - path[k - 1][i]));
+    const u = norm(cross(t, side)), w = norm(cross(u, t));   // u: through the board (thickness), w: across it (width)
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => p.map((v, i) => v + u[i] * a * thick / 2 + w[i] * b * wide / 2));
+  });
+  let s0 = 0;
+  for (let k = 0; k + 1 < path.length; k++) {
+    const len = Math.hypot(...path[k + 1].map((v, i) => v - path[k][i])), mid = to(path[k].map((v, i) => (v + path[k + 1][i]) / 2));
+    for (let e = 0; e < 4; e++) {
+      const f = (e + 1) % 4, w0 = e % 2 ? wide : thick;
+      wg.quad([rings[k][e], rings[k][f], rings[k + 1][f], rings[k + 1][e]].map(to), [[s0, 0], [s0, w0], [s0 + len, w0], [s0 + len, 0]], false, ctx, mid);
+    }
+    s0 += len;
+  }
+  for (const [k, out] of [[0, -1], [path.length - 1, 1]]) {   // the two ends: end grain
+    const behind = to(path[k].map((v, i) => v - out * 0.01 * (path[Math.min(path.length - 1, k + 1)][i] - path[Math.max(0, k - 1)][i])));
+    wg.quad(rings[k].map(to), [[0, 0], [thick, 0], [thick, wide], [0, wide]], true, ctx, behind);
+  }
+}
+
+/** The ropes of a level as one batch of lines: one screen pixel wide at every zoom, never lost and never thicker (gl.LINES). */
+export function woodLines(wg, { uniforms, lightGlsl, groupCount }) {
+  const L = wg.lines, g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(L.p), 3));
+  g.setAttribute("color", new THREE.BufferAttribute(new Uint8Array(L.c), 4, true));
+  g.setAttribute("aData", new THREE.BufferAttribute(new Uint8Array(L.d), 4, false));
+  const material = new THREE.ShaderMaterial({
+    vertexShader: /* glsl */ `
+      attribute vec4 color; attribute vec4 aData; uniform float uShow[${groupCount}];
+      varying vec3 vCol; varying vec3 vW; varying vec3 vN;
+      void main() {
+        vCol = color.rgb; vW = position; vN = vec3(0.0, 1.0, 0.0);
+        gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
+        if (uShow[int(aData.x + 0.5)] < 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `
+      precision highp float;
+      varying vec3 vCol; varying vec3 vW; varying vec3 vN;
+      ${lightGlsl}
+      void main() { vec3 col = vCol * (lightOn(vec3(0.0, 0.6, 0.8), vW) * 0.85 + 0.1); gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0); }`,
+    uniforms: { ...uniforms },
+  });
+  const lines = new THREE.LineSegments(g, material);
+  lines.frustumCulled = false;
+  lines.userData.bytes = L.p.length * 4 + L.c.length + L.d.length;
+  lines.userData.segments = L.count / 2;
+  lines.userData.triangles = 0;
+  return lines;
 }
 
 /** The batch as a mesh with its material: one draw for every wooden thing in the level. */
@@ -395,7 +549,8 @@ export function woodMesh(lib, wg, { uniforms, lightGlsl, groupCount, glowCount }
   const own = {
     uRamp: { value: lib.rows.flat().map((c) => new THREE.Vector3(...c)) },
     uGrain: { value: lib.grain.map((gr) => new THREE.Vector4(gr.spacing, gr.wave, gr.knots, gr.strength)) },
-    uLook: { value: 2 }, uPpm: { value: 16 }, uAtlas: { value: atlas.texture }, uAtlasRows: { value: lib.rows.length },
+    uLook: { value: 2 }, uPpm: { value: 16 }, uDitherScreen: { value: 0 }, uAtlas: { value: atlas.texture }, uAtlasRows: { value: lib.rows.length },
+    ...paintUniforms(lib.paint),
   };
   const material = new THREE.ShaderMaterial({
     vertexShader: WOOD_VERT.replace("GROUP_COUNT", String(groupCount)), fragmentShader: woodFrag(lightGlsl, lib.rows.length).replace("GLOW_COUNT", String(glowCount)),
@@ -405,12 +560,32 @@ export function woodMesh(lib, wg, { uniforms, lightGlsl, groupCount, glowCount }
   const mesh = new THREE.Mesh(g, material);
   mesh.frustumCulled = false;
   mesh.userData.bytes = Object.values(a).reduce((s, arr) => s + arr.byteLength, 0);
-  mesh.userData.atlasBytes = atlas.bytes;
+  mesh.userData.atlasBytes = atlas.bytes + (lib.paint?.bytes || 0);   // the textured look's tiles, and the paint sheet
   mesh.userData.triangles = a.index.length / 3;
   mesh.userData.setLook = (look) => { own.uLook.value = { textured: 0, flat: 1, grain: 2 }[look] ?? 2; };
   mesh.userData.look = () => ["textured", "flat", "grain"][own.uLook.value];
-  mesh.userData.dispose = () => { g.dispose(); material.dispose(); atlas.texture.dispose(); };
+  mesh.userData.dispose = () => { g.dispose(); material.dispose(); atlas.texture.dispose(); own.uPaint.value?.dispose?.(); };
   return mesh;
+}
+
+// ---------- the paint sheet (round four: signboards and painted false fronts) ----------
+/** A level's paint sheet (cottage/paint/<name>.json and .png, carpentry/paint.py): the pictures by name, the sizes each
+ *  is drawn at, and the sheet. Its first rows say where each picture at each size starts (two bytes across, two down). */
+export async function loadPaint(name) {
+  const meta = await fetch(`cottage/paint/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!meta) return null;
+  const image = await new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = `cottage/paint/${name}.png`; });
+  if (!image) return null;
+  const texture = new THREE.Texture(image);
+  texture.magFilter = texture.minFilter = THREE.NearestFilter; texture.generateMipmaps = false; texture.flipY = false; texture.colorSpace = THREE.NoColorSpace;
+  texture.premultiplyAlpha = false; texture.needsUpdate = true;
+  return { meta, texture, index: Object.fromEntries(Object.entries(meta.pictures).map(([k, v]) => [k, v.index])), levels: meta.levels, bytes: meta.sheet[0] * meta.sheet[1] * 4 };
+}
+
+function paintUniforms(paint) {
+  const levels = new Array(PAINT_LEVELS).fill(1);
+  (paint?.levels || []).forEach((v, k) => { if (k < PAINT_LEVELS) levels[k] = v; });
+  return { uPaint: { value: paint?.texture || null }, uPaintLevels: { value: levels }, uPaintCount: { value: paint ? Math.min(PAINT_LEVELS, paint.levels.length) : 0 }, uPaintW: { value: paint ? paint.meta.sheet[0] : 1 } };
 }
 
 // ---------- TRELLIS's own wood, re-mapped to a species ----------

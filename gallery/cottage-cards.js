@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { Walker, LIT_SIZES } from "./cottage-sprites.js";
-import { loadWood, remapToSpecies } from "./cottage-wood.js";
+import { WoodGeo, joineryPiece, loadWood, remapToSpecies } from "./cottage-wood.js";
 
 const ELEVATION = 30 * Math.PI / 180;
 
@@ -27,9 +27,11 @@ function corner(k) {
  * south-east and south-west only, the others drawn from them); sizes: pixels a metre; sample: render this many times
  * bigger each way and keep the colour most of each patch has.
  */
-export async function bakeCard({ url, id, fit, species = null, views = 4, sizes = LIT_SIZES, sample = 4 }) {
-  const gltf = await new GLTFLoader().loadAsync(url);
-  const root = gltf.scene, scene = new THREE.Scene();
+export async function bakeCard({ url, recipe = null, id, fit, species = null, views = 4, sizes = LIT_SIZES, sample = 4 }) {
+  // a joinery recipe may be baked instead of a mesh (round four: a tray of cups as one card far off): its boards in their
+  // flat tones, as the wood batch draws them at Plan
+  const root = recipe ? await recipeObject(recipe) : (await new GLTFLoader().loadAsync(url)).scene, scene = new THREE.Scene();
+  if (recipe) url = `recipe:${recipe.name}`;
   scene.add(root);
   root.updateMatrixWorld(true);
   const meshes = [];
@@ -40,18 +42,21 @@ export async function bakeCard({ url, id, fit, species = null, views = 4, sizes 
     let map = mesh.material.map || null;
     if (map && ramp) { const t = new THREE.CanvasTexture(remapToSpecies(map.image, ramp)); t.flipY = map.flipY; t.colorSpace = map.colorSpace; map = t; }
     if (map) { map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false; }
-    mesh.userData.paint = new THREE.MeshBasicMaterial({ map, color: map ? 0xffffff : mesh.material.color || 0xffffff, side: THREE.DoubleSide });
+    mesh.userData.paint = new THREE.MeshBasicMaterial({ map, color: map ? 0xffffff : mesh.material.color || 0xffffff, vertexColors: !!mesh.material.vertexColors, side: THREE.DoubleSide });
     mesh.userData.facing = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
     mesh.frustumCulled = false;
   }
   // fitted as the page fits it: its two biggest measures to the kind's, standing on the floor, its middle at 0
   const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
   const ratios = [[fit[0], fit[0] / size.x], [fit[1], fit[1] / size.z], [fit[2], fit[2] / size.y]].sort((a, b) => b[0] - a[0]);
-  const f = Math.min(ratios[0][1], ratios[1][1]);
+  // a recipe is baked at its own size, about its own origin (where its piece stands), so its card lands where its boards
+  // would: not fitted to a box, which moves and stretches a cluster whose parts are not centred (the troll's table set)
+  const f = recipe ? 1 : Math.min(ratios[0][1], ratios[1][1]);
   root.scale.setScalar(f);
-  root.position.set(-(box.min.x + box.max.x) / 2 * f, -box.min.y * f, -(box.min.z + box.max.z) / 2 * f);
+  if (recipe) root.position.set(0, 0, 0);
+  else root.position.set(-(box.min.x + box.max.x) / 2 * f, -box.min.y * f, -(box.min.z + box.max.z) / 2 * f);
   root.updateMatrixWorld(true);
-  const W = size.x * f, D = size.z * f, H = size.y * f;
+  const W = recipe ? 2 * Math.max(-box.min.x, box.max.x) : size.x * f, D = recipe ? 2 * Math.max(-box.min.z, box.max.z) : size.z * f, H = recipe ? box.max.y : size.y * f;
   const reach = (W + D) * Math.SQRT1_2;   // across the picture, from any corner
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
@@ -131,6 +136,29 @@ export async function bakeCard({ url, id, fit, species = null, views = 4, sizes 
   return { png: canvas.toDataURL("image/png"), meta };
 }
 
+/** A joinery recipe as a plain mesh: each part in its flat tone from its species' ramp (the end grain a step darker),
+ *  the colours as seen turned to linear light, so the bake's sRGB output gives them back. */
+async function recipeObject(recipe) {
+  const lib = await loadWood(), wg = new WoodGeo(lib);
+  joineryPiece(wg, recipe, { to: (q) => q, data: [0, 0, 0, 0], key: recipe.name });
+  const a = wg.arrays(), n = wg.count, col = new Float32Array(n * 3);
+  const linear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  for (let i = 0; i < n; i++) {
+    const row = a.wood[i * 4], seed = a.wood[i * 4 + 1] / 255, end = a.local[i * 3 + 2] > 0.5 && a.wood[i * 4 + 3] !== 5;
+    const tone = Math.max(0, 1 + Math.floor(seed * 2.999) - (end ? 1 : 0));
+    const c = lib.rows[row][tone];
+    for (let k = 0; k < 3; k++) col[i * 3 + k] = linear(c[k]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(a.position, 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(Array.from(a.normal, (v) => v / 127)), 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(a.index, 1));
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true }));
+  const root = new THREE.Group(); root.add(mesh);
+  return root;
+}
+
 /** The level's cards: one Walker each, shown where its piece stands. */
 export class CardSet {
   constructor(cottage, room) { this.c = cottage; this.room = room; this.list = []; this.sheets = new Map(); }
@@ -153,7 +181,9 @@ export class CardSet {
     const box = [place.x - hw, place.y, place.z - hd, place.x + hw, place.y + fit.h * place.scale, place.z + hd];
     const span = { id: piece.id, n, group: place.group, batch: "card", card: id, v0: 0, v1: 0, i0: 0, i1: 0, mesh: null, tile: sheet.meta.sheet, authored: "card", box, sheet: id };
     this.c.spans.push(span);
-    this.list.push({ walker, place, quarter, span, sheet: id, views: sheet.meta.views || 4 });
+    // a low, wide piece (a tray of cups) is drawn its own half-depth nearer the camera, so the floor or the counter it stands
+    // on never cuts its near half away (round four); upright cards stand at their feet, as before
+    this.list.push({ walker, place, quarter, span, sheet: id, views: sheet.meta.views || 4, ahead: piece.kind.card_ahead || 0 });
   }
 
   /** Each card at the size nearest the zoom (a whole number of picture pixels to each of its pixels past its largest), from the corner the camera stands at. */
@@ -165,7 +195,7 @@ export class CardSet {
       if (!size) { const s = sizes.find((z) => ppm > z && ppm % z === 0 && ppm / z <= 4); if (s) { size = s; scale = ppm / s; } else size = sizes.find((z) => z <= ppm) || sizes[sizes.length - 1]; }
       let k = (view + card.quarter + 4) % 4, flip = false;
       if (card.views === 2) { flip = k % 2 === 1; k = k < 2 ? 0 : 1; }   // two corners baked (front, back): the other two drawn as their mirrors
-      card.walker.show({ pos: [card.place.x, card.place.y, card.place.z], anim: "idle", frame: k, front: true, flip, tint: [1, 1, 1], ppm: size, scale, res: c.size, view: c.view, line: false, ahead: 0 });   // the page's line pass draws its outline, as it does a mesh's (its own baked line would add a ring of pixels outside)
+      card.walker.show({ pos: [card.place.x, card.place.y, card.place.z], anim: "idle", frame: k, front: true, flip, tint: [1, 1, 1], ppm: size, scale, res: c.size, view: c.view, line: false, ahead: card.ahead ? (2 * card.ahead) / (c.camera.far - c.camera.near) : 0 });   // the page's line pass draws its outline, as it does a mesh's (its own baked line would add a ring of pixels outside)
       card.walker.mesh.visible = !card.hidden && c.uniforms.uShow.value[card.place.group] !== 0;
     }
   }

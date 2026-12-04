@@ -193,6 +193,42 @@ FIGURES.update({
           "matte, like a well-loved nursery toy. His arms are long, as long as his legs. Nothing thin anywhere, nothing held. " + GREY),
 })
 
+# The troll and the lizardkin, drawn for the street (round four of the carpentry studio, carpentry/STUDIO.md, 2026-12-03).
+# Their run sheets (runs/2026-11-20T06-16-35-cave-troll, runs/2026-11-20T13-52-54-lizardkin-warrior) baked to sprites for
+# free, but broke the measured rules (memory: what-translates-rules): six muddy olive-browns within a few shades of each
+# other, no face lighter than the body, armour and stitched leather that never survive. Redrawn in the cast's clay finish,
+# each face the lightest block, a few big blocks of clearly different value, the top colour chosen (it wins from above),
+# on a mid-grey ground. The troll is fussy and gentle, so a neat apron; the lizardkin likes sun, so warm light colours.
+RUNS = os.path.join(os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude"), "runs")
+TROLL_REF = os.path.join(RUNS, "2026-11-20T06-16-35-cave-troll", "image.png")
+LIZARD_REF = os.path.join(RUNS, "2026-11-20T13-52-54-lizardkin-warrior", "image.png")
+CAST_CLAY = ("Finish: smooth matte modelling clay, soft and rounded like a claymorphism toy, with no texture at all: no warts, no rocks, "
+             "no scales drawn, no stitching, no fabric weave; every surface plain and smooth, clothing sculpted as simple solid shapes "
+             "with clean seams where one part meets the next. Only five or six flat matte colours. Each part is its own clearly "
+             "different VALUE, light, mid or dark, so the figure reads as a few big contrasting blocks from far away; no two "
+             "neighbouring parts are close in brightness. Nothing thin anywhere, no loose strands, nothing held. ")
+FIGURES.update({
+    "troll-sheet": (TROLL_REF, SHEET.replace("mittens", "hands")
+        + "A huge, heavy, gentle cave troll as a toy figure, the creature in the reference picture made friendly and tidy: slow and "
+          "kind, a little fussy, the proprietor of a tea shop. Massive rounded shoulders with a SMALL head sunk low between them, a big "
+          "round belly, short thick legs, long thick arms with big rounded hands. His skin is a soft mid sage green, smooth and even, "
+          "with no rocks or lumps on it. His FACE is a big, clear, pale cream-green, the lightest and brightest area on the whole "
+          "figure, lighter than anything he wears: two small kind dot eyes, a broad flat nose, a gentle closed smile, two tiny rounded "
+          "cream tusks. He wears a clean, neat bib apron in a clear deep teal that covers his belly from chest to knee, with one fat "
+          "cream pocket and cream ties, and under it plain warm-brown short trousers; bare big feet in the same sage as his skin, with "
+          "darker toenails. From above, his head and shoulders read sage and pale, the apron a strong dark teal block. " + CAST_CLAY
+          + "He is about 4 heads tall: the head is small for his body on purpose, but still clearly a face. " + GREY),
+    "lizardkin-sheet": (LIZARD_REF, SHEET.replace("mittens", "hands")
+        + "An upright lizard-folk toy figure, the character in the reference picture made gentle and sunny: proud and literal-minded, "
+          "fond of warm sun. A clear bright leaf-green body (a light, warm green, never olive, never dark), a long thick tail that "
+          "rests on the ground behind, a short rounded snout. The FACE, throat and belly are one big pale butter-yellow block, the "
+          "lightest and brightest area on the whole figure: two round dark eyes, a small closed smile. No armour: a plain short "
+          "sleeveless tunic in a warm terracotta orange with one fat mustard-yellow belt, sculpted smooth; bare green arms and legs, "
+          "rounded three-toed feet. A fat, low, rounded crest of three soft bumps on the head in mustard yellow. From above the figure "
+          "reads green and yellow, the tunic a strong warm block. " + CAST_CLAY + "About 4.5 heads tall, legs not stubby, the tail as "
+          "long as the legs and as thick as a leg at the root. " + GREY),
+})
+
 
 # Round three: the resort's own furnishings, one shared catalogue for inn rooms, bungalows and the cottage. Named by the
 # needs engine's catalogue ids (gallery/rooms-data.js on the rooms branch). All in the house palette (sage, cream,

@@ -28,8 +28,8 @@ SHOTS = [
     ("whole-cutaway-sw", "c.set({ focus: 'all', peel: 'ground', view: 1, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
     ("whole-dusk", "c.set({ focus: 'all', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.85;"),
     ("bench-and-rack", "c.set({ focus: 'bench-and-rack', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
-    ("boat", "c.set({ focus: 'boat', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
-    ("boat-nw", "c.set({ focus: 'boat', peel: 'ground', view: 2, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
+    ("workshop-floor", "c.set({ focus: 'workshop-floor', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
+    ("workshop-floor-nw", "c.set({ focus: 'workshop-floor', peel: 'ground', view: 2, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
     ("arbors", "c.set({ focus: 'arbors', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
     ("arbors-sw", "c.set({ focus: 'arbors', peel: 'ground', view: 1, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
     ("workbenches", "c.set({ focus: 'workbenches', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;"),
@@ -41,6 +41,10 @@ SHOTS = [
 LOOKS = ["textured", "flat", "grain"]
 # round two: the four halls, each at a phone's size (the page, as it is held) and close (the canvas at Close, 48 px a metre)
 HALLS = ["joinery-hall", "paint-shop", "mould-loft", "carving-shed"]
+# round three: the boat at every zoom, close up (the open stern, the bow, the masthead), at dusk, and turned four ways
+BOAT_AT = (29.0, 17.0)
+BOAT_ZOOMS = [("plan", 16), ("room", 24), ("close", 48), ("detail", 64), ("macro", 96)]
+BOAT_CLOSE = [("stern", (26.6, 1.4, 17.0), 64), ("bow", (32.6, 1.6, 17.0), 64), ("masthead", (30.4, 8.6, 17.0), 64), ("ribs", (27.2, 1.3, 17.0), 96)]
 ZOOMS = [("plan", 16), ("room", 24), ("close", 48), ("macro", 96)]
 
 
@@ -74,6 +78,10 @@ def main():
             time.sleep(0.3)
             page.picture(os.path.join(out, "halls-%s-phone.png" % hall))
             print("SHOT carpentry/shots/halls-%s-phone.png" % hall)
+        cottage(page, "c.set({ focus: 'slipway', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;" + STILL)
+        time.sleep(0.3)
+        page.picture(os.path.join(out, "boat-phone.png"))
+        print("SHOT carpentry/shots/boat-phone.png")
         cottage(page, "c.set({ focus: 'all', zoom: null });")
         page.value("document.querySelector('.cottage-labels').scrollIntoView(), 1")
         time.sleep(0.3)
@@ -88,6 +96,23 @@ def main():
             grab(page, out, name)
         cottage(page, "c.set({ focus: 'all', peel: 'ground', view: 0, sim: false, keepClock: true }); c.state.dusk = 0.2;" + STILL)
         grab(page, out, "halls-whole")
+        grab(page, out, "boat-board")   # Board: the whole place, the boat on its slipway to the east
+        for zid, ppm in BOAT_ZOOMS:
+            cottage(page, "c.set({ focus: 'free', free: [%s, 1.6, %s], peel: 'ground', view: 0, zoom: %d, sim: false, keepClock: true }); c.state.dusk = 0.2;" % (BOAT_AT[0], BOAT_AT[1], ppm) + STILL)
+            grab(page, out, "boat-%s" % zid, 4 if ppm <= 16 else 2 if ppm <= 48 else 1)
+        for name, (x, y, z), ppm in BOAT_CLOSE:
+            cottage(page, "c.set({ focus: 'free', free: [%s, %s, %s], peel: 'ground', view: 0, zoom: %d, sim: false, keepClock: true }); c.state.dusk = 0.2;" % (x, y, z, ppm) + STILL)
+            grab(page, out, "boat-close-%s" % name, 1)
+        cottage(page, "c.set({ focus: 'free', free: [%s, 1.6, %s], peel: 'ground', view: 0, zoom: 24, sim: false, keepClock: true }); c.state.dusk = 0.86;" % BOAT_AT + STILL)
+        grab(page, out, "boat-dusk")
+        for view in range(4):
+            cottage(page, "c.set({ focus: 'free', free: [%s, 2.6, %s], peel: 'ground', view: %d, zoom: 16, sim: false, keepClock: true }); c.state.dusk = 0.2;" % (BOAT_AT[0], BOAT_AT[1], view) + STILL)
+            grab(page, out, "boat-turn-%d" % view, 2)
+        turn = [os.path.join(out, "boat-turn-%d.png" % v) for v in range(4)]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + [a for t in turn for a in ("-i", t)] + ["-filter_complex", "[0][1]hstack[top];[2][3]hstack[bottom];[top][bottom]vstack", os.path.join(out, "boat-turn.png")], check=True)
+        for t in turn:
+            os.remove(t)
+        print("SHOT carpentry/shots/boat-turn.png")
         for hall in HALLS:
             cottage(page, "c.set({ focus: '%s', peel: 'ground', view: 0, zoom: 48, sim: false, keepClock: true }); c.state.dusk = 0.2;" % hall + STILL)
             grab(page, out, "halls-%s" % hall)

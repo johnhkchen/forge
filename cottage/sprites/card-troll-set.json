@@ -1,0 +1,108 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-troll-set",
+ "source": "recipe:On the troll's table: his cup and two guests'",
+ "card": true,
+ "lit": true,
+ "height_m": 0.2,
+ "fit": [
+  1.124,
+  0.403,
+  0.2
+ ],
+ "elevation": 30,
+ "sheet": [
+  120,
+  64
+ ],
+ "views": 4,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 53,
+   "cell": [
+    14,
+    11
+   ],
+   "feet": [
+    7,
+    5
+   ]
+  },
+  "12": {
+   "y": 39,
+   "cell": [
+    18,
+    14
+   ],
+   "feet": [
+    9,
+    6
+   ]
+  },
+  "16": {
+   "y": 22,
+   "cell": [
+    22,
+    17
+   ],
+   "feet": [
+    11,
+    7
+   ]
+  },
+  "24": {
+   "y": 0,
+   "cell": [
+    30,
+    22
+   ],
+   "feet": [
+    15,
+    9
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": null,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 12,
+ "colours_before_merging": 12,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#2c1b12",
+  "#ddb65c",
+  "#c99632",
+  "#b7b0a0",
+  "#d996a3",
+  "#9a6c1b",
+  "#2f4f7f",
+  "#46291b",
+  "#6e865f",
+  "#6e4c12",
+  "#ddd6c6",
+  "#b5c9a6"
+ ],
+ "memory_mb": 0.031,
+ "by_size_mb": {
+  "8": 0.005,
+  "12": 0.007,
+  "16": 0.008,
+  "24": 0.011
+ },
+ "frames": 4,
+ "png_bytes": 2935
+}

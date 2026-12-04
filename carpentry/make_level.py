@@ -16,8 +16,10 @@ Measures: metres, x east, y south; a room's items from its own north-west inside
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(REPO, "cottage", "levels", "carpentry.json")
 RECIPES = json.load(open(os.path.join(REPO, "cottage", "joinery.json")))["recipes"]
@@ -213,7 +215,7 @@ ITEMS += [
 LABEL_ROWS.append({"title": "In the workshop", "cards": [
     {"n": n + 3, "title": "Ship's wheel on its stand, TRELLIS", "variable": "thin spokes, on purpose: the one thin piece of the set",
      "hypothesis": "TRELLIS keeps the spokes; the lumps clean-up keeps them as one-pixel lines at Room zoom (rule 4)", "result": RESULTS.get("ships-wheel")},
-    {"n": n + 4, "title": "The boat on stocks, kit", "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles",
+    {"n": n + 4, "title": "The boat on stocks, kit (round one: now the boat on the slipway)", "variable": "a keel, seven bent ribs, four strakes, the transom in his navy: about 500 triangles; in round three it gave way to the boat built in full outside",
      "hypothesis": "Reads as a hull being built from Plan in; the ribs are the picture", "result": RESULTS.get("boat")},
     {"n": n + 5, "title": "The lumber rack, by species", "variable": "pine, oak, walnut, ship-weathered, navy: the library on one rack",
      "hypothesis": "Five clear bands at Room zoom; at Plan the top (navy) wins, as the top colour always does", "result": RESULTS.get("rack")}]})
@@ -231,7 +233,7 @@ FENCES = [{"id": "front-picket", "kind": "picket", "h": 0.9, "pts": [[0.5, 18.6]
           {"id": "west-hedge", "kind": "hedge", "h": 1.0, "thick": 0.7, "pts": [[0.4, 18.2], [0.4, 9.0]]}]
 SPOTS = [
     {"id": "bench-and-rack", "name": "The bench and the rack", "box": [SHOP_AT[0], SHOP_AT[1], SHOP_AT[0] + 7, SHOP_AT[1] + 2.4], "top": 2.2},
-    {"id": "boat", "name": "The boat on stocks", "box": [SHOP_AT[0] + 2.4, SHOP_AT[1] + 2.0, SHOP_AT[0] + 8.4, SHOP_AT[1] + 5.2], "top": 1.6},
+    {"id": "workshop-floor", "name": "The workshop floor", "box": [SHOP_AT[0] + 2.4, SHOP_AT[1] + 2.0, SHOP_AT[0] + 8.4, SHOP_AT[1] + 5.2], "top": 1.6},
     {"id": "arbors", "name": "Lattice three ways", "box": [1.2, 10.3, 15.2, 12.5], "top": 3.1},
     {"id": "workbenches", "name": "One workbench, five ways", "box": [1.2, 12.8, 13.0, 14.6], "top": 1.1},
     {"id": "turned", "name": "Turned, bent and carved", "box": [1.2, 14.9, 16.4, 18.2], "top": 1.1},
@@ -371,7 +373,7 @@ for f in level["landscape"]["fences"]:
         f["pts"][-1][0] = W - 0.5
 for it in level["landscape"]["items"]:
     if it["kind"] == "tree-birch" and it["x"] > 20:
-        it.update({"x": 23.4, "y": 13.6})   # (it stood at the carving shed's door)
+        it.update({"x": 35.3, "y": 11.2})   # (it stood at the carving shed's door, then at the boat's stern)
     if it["kind"] == "tree-fir":
         it.update({"x": 23.2, "y": 22.8})   # (the south-east corner: by the halls it hid the carving shed)
 
@@ -488,6 +490,120 @@ HALL_ROWS = [
 level["labels"]["rows"] = HALL_ROWS + level["labels"]["rows"]
 level["labels"]["about"] += " The four halls north of the workshop are round two: each asks one question."
 level["about"] += " Round two's four halls (north of the workshop): swap by zoom, flat cards, lofted recipes, carved ornaments."
+
+# ---------- round three: the boat on the slipway (carpentry/STUDIO.md, "Round three: the boat") ----------
+# The workshop's greybox boat-on-stocks is gone; the boat is built in full on a slipway east of the yard: hull, frames,
+# deck, mast and rigging as recipes (carpentry/boat.py), its fittings swapped by zoom (meshes or lathes near, cards or
+# outline-keeping lathes far), staging, a steam box and a lumber stack round it.
+import boat as BOAT  # noqa: E402
+
+W = 36
+level["site"].update({"w": W, "top": 10.6})
+level["landscape"]["terrain"]["heights"] = [[0] * (W // 2) for _ in range(-(-D // 2))]
+for f in level["landscape"]["fences"]:
+    if f["id"] == "front-picket":
+        f["pts"][-1][0] = W - 0.5
+level["layout"]["items"] = [it for it in level["layout"]["items"] if not (it.get("room") == "workshop" and it["kind"] in ("kit-boat-on-stocks", "carp-figurehead", "carp-ships-wheel"))]
+level["layout"]["items"] += [   # the workshop's middle, with the boat outside: rib stock on two more sawhorses
+    {"kind": "kit-sawhorse", "x": 4.6, "y": 3.6, "rot": 0, "room": "workshop", "floor": 0}, {"kind": "kit-sawhorse", "x": 6.6, "y": 3.6, "rot": 0, "room": "workshop", "floor": 0},
+    {"kind": "kit-plank-oak", "x": 5.6, "y": 3.55, "rot": 0, "on": "kit-sawhorse", "h": 0.62, "room": "workshop", "floor": 0},
+    {"kind": "kit-plank-oak", "x": 5.6, "y": 3.75, "rot": 0, "on": "kit-sawhorse", "h": 0.65, "room": "workshop", "floor": 0}]
+
+for kind, recipe in [("boat-hull", "boat-hull"), ("boat-frames", "boat-frames"), ("boat-frames-far", "boat-frames-far"), ("boat-deck", "boat-deck"), ("boat-mast", "boat-mast"), ("boat-mast-far", "boat-mast-far"),
+                     ("boat-shrouds", "boat-shrouds"), ("boat-stays", "boat-stays"), ("boat-cradle", "boat-cradle"), ("boat-staging", "boat-staging"),
+                     ("steam-box", "steam-box"), ("lumber-stack", "lumber-stack"), ("rig-test-boxes", "rig-test-boxes"), ("rig-test-cards", "rig-test-cards"), ("rig-test-lines", "rig-test-lines"),
+                     ("boat-barrel", "loft-barrel"), ("boat-barrel-far", "loft-barrel-far2"), ("boat-capstan", "loft-capstan"), ("boat-capstan-far", "loft-capstan-far2")]:
+    kit(kind, recipe, name=RECIPES[recipe]["name"])
+for far, near in (("boat-mast-far", "boat-mast"), ("boat-barrel-far", "boat-barrel"), ("boat-capstan-far", "boat-capstan"), ("boat-frames-far", "boat-frames")):
+    KINDS[far].update({k: KINDS[near][k] for k in ("w", "d", "h")})
+    KINDS[far]["seed_as"] = KINDS[near]["seed_as"] = near   # the two halves of a swap keep the same board tones
+for name, mesh, card_ in (("figurehead", "carp-figurehead", "card-figurehead-far"), ("wheel", "carp-ships-wheel", "card-ships-wheel-far")):
+    base = KINDS[mesh]
+    KINDS["boat-" + name] = {**base, "name": base["name"] + " (on the boat: the mesh, from Room in)"}
+    KINDS["boat-%s-far" % name] = {k: v for k, v in base.items() if k not in ("mesh", "vessel")} | {"name": base["name"] + " (on the boat: a card baked only at the far sizes)", "card": card_}
+
+BX, BZ = 29.0, 17.0    # the boat's middle on the site (x east, y south); its bow to the east
+deck_h = lambda x: round(BOAT.sheer_y(x) + 0.02, 3)
+on_boat = lambda kind, x=0.0, z=0.0, h=0.0, rot=0, **kw: {"kind": kind, "x": round(BX + x, 3), "y": round(BZ + z, 3), "rot": rot, "on": "boat-hull", "h": h, **kw}
+SLIPWAY = [
+    {"kind": "boat-cradle", "x": BX, "y": BZ, "rot": 0},
+    # (the frames are not swapped: a far version, every rib at three points a side, moved 37% of their see-through outline at
+    # the swap, measured in evidence/efficiency/carpentry-frames-far/; they are drawn whole at every zoom)
+    on_boat("boat-hull"), on_boat("boat-frames"), on_boat("boat-deck"),
+    on_boat("boat-mast", lod="near"), on_boat("boat-mast-far", lod="far"),
+    on_boat("boat-shrouds"), on_boat("boat-stays"),
+    {"kind": "boat-staging", "x": BX + 0.45, "y": BZ, "rot": 0},
+    # on deck: the lofted capstan forward, two barrels by the mast, a coil of rope (each swapped by zoom where it has a far version)
+    on_boat("boat-capstan", 3.0, 0.0, deck_h(3.0), lod="near"), on_boat("boat-capstan-far", 3.0, 0.0, deck_h(3.0), lod="far"),
+    on_boat("boat-barrel", 2.1, 0.55, deck_h(2.1), lod="near"), on_boat("boat-barrel-far", 2.1, 0.55, deck_h(2.1), lod="far"),
+    on_boat("boat-barrel", 2.1, -0.55, deck_h(2.1), lod="near"), on_boat("boat-barrel-far", 2.1, -0.55, deck_h(2.1), lod="far"),
+    on_boat("kit-rope-coil", 0.6, 0.6, deck_h(0.6)),
+    # the figurehead under the bowsprit, facing forward (east: towards the camera's south-east corner)
+    on_boat("boat-figurehead", 4.15, 0.0, 0.95, rot=270, lod="near"), on_boat("boat-figurehead-far", 4.15, 0.0, 0.95, rot=270, lod="far"),
+    # the ship's wheel, waiting on the slipway by the open stern
+    # (a quarter turn: a card has four corners baked, and at 300 degrees it stood 30 degrees off its nearest: its silhouette 37% off the mesh's)
+    {"kind": "boat-wheel", "x": BX - 4.6, "y": BZ - 1.4, "rot": 270, "lod": "near"}, {"kind": "boat-wheel-far", "x": BX - 4.6, "y": BZ - 1.4, "rot": 270, "lod": "far", "h": 0},
+    # round it: the steam box, the lumber stack, sawhorses with a plank, crates and rope, two lamps
+    {"kind": "steam-box", "x": 26.4, "y": 21.6, "rot": 0}, {"kind": "lumber-stack", "x": 31.8, "y": 21.6, "rot": 0},
+    {"kind": "kit-sawhorse", "x": 34.2, "y": 21.0, "rot": 90}, {"kind": "kit-sawhorse", "x": 34.2, "y": 22.4, "rot": 90},
+    {"kind": "kit-plank-oak", "x": 34.2, "y": 21.7, "rot": 90, "on": "kit-sawhorse", "h": 0.62},
+    {"kind": "kit-crate", "x": 24.9, "y": 19.6, "rot": 0}, {"kind": "kit-crate", "x": 24.9, "y": 20.3, "rot": 90}, {"kind": "kit-rope-coil-tall", "x": 25.6, "y": 14.2, "rot": 0},
+    {"kind": "lantern-post", "x": 24.6, "y": 16.4, "rot": 0}, {"kind": "lantern-post", "x": 35.2, "y": 19.0, "rot": 0},
+    # the rigging, three ways, on test stands along the slipway's north edge
+    {"kind": "rig-test-boxes", "x": 27.0, "y": 11.8, "rot": 0}, {"kind": "rig-test-cards", "x": 29.4, "y": 11.8, "rot": 0}, {"kind": "rig-test-lines", "x": 31.8, "y": 11.8, "rot": 0},
+]
+level["landscape"]["items"] += SLIPWAY
+level["landscape"]["patios"].append({"id": "slipway", "surface": "flag", "up": 0.03, "x0": 24.2, "y0": 10.8, "x1": 35.7, "y1": 23.4})
+level["landscape"]["paths"].append({"id": "to-the-slipway", "surface": "gravel", "width": 1.2, "pts": [[GATE_X, 15.6], [24.2, 15.6]]})
+level["landscape"]["zones"].append({"id": "slipway", "kind": "outdoor-room", "x0": 24.2, "y0": 10.8, "x1": 35.7, "y1": 23.4, "about": "the pirate's boat, built in full: one end finished, the other open framing"})
+level["spots"].insert(0, {"id": "slipway", "name": "The boat", "box": [24.2, 13.4, 35.6, 20.6], "top": 10.4})
+level["buildings"][0]["focus"] = level["buildings"][0]["focus"]   # (the boathouse as it was)
+level["landscape"]["about"] += " The slipway east of the yard, with the boat."
+level["lights"]["about"] += " The slipway's two lamps from the catalogue."
+
+# the pirate's day at the boat: the steam box, then planking from beside the staging
+p = level["occupants"][0]
+p["schedule"] = [s for s in p["schedule"] if s["do"] != "boat"]
+p["day"]["stops"] = [s for s in p["day"]["stops"] if s["do"] != "boat"]
+# (the yard before the boat: from the lathe straight to the steam box was 36 m, longer than its stop; measured with the deckhand's 1.08 m/s)
+# (and the day ends at the boat: from the slipway back to the arbors was 31 m round the nets)
+times = {"arrive": (15.0, 15.3), "rack": (15.3, 15.9), "bench": (15.9, 16.4), "lathe": (16.4, 16.9), "yard": (16.9, 17.4), "steam": (17.4, 18.5), "boat": (18.5, 19.4), "dusk": (19.4, 20.5)}
+new = [
+    {"do": "steam", "label": "Steams a plank in the steam box", "at": {"x": 26.4, "y": 22.6}, "face": "N", "pose": "reach",
+     "moodlet": {"need": "purpose", "score": 0.85, "title": "Twenty minutes an inch", "why": "the boiler ticking, a strake of oak in the box going soft enough to bend"}},
+    {"do": "boat", "label": "Hangs a strake on the hull", "at": {"x": 30.2, "y": 19.6}, "face": "N", "pose": "reach",
+     "moodlet": {"need": "character", "score": 1.0, "title": "She has a shape now", "why": "the bow planked and painted his navy, the stern still open ribs; one more strake, and the mast already stepped"}},
+]
+new.append({"do": "dusk", "label": "Sits by his boat at dusk", "at": {"x": 27.6, "y": 19.9}, "face": "N", "pose": "idle",
+            "moodlet": {"need": "comfort", "score": 0.95, "title": "Her lines against the sky", "why": "the lamps on along the slipway, the shrouds and stays drawn against the dusk, the open ribs aft"}})
+p["day"]["stops"] = [x for x in p["day"]["stops"] if x["do"] != "arbor"]
+stops = {s["do"]: s for s in p["day"]["stops"] + new}
+p["day"]["stops"] = [dict(stops[k], t0=t[0], t1=t[1]) for k, t in times.items()]
+p["schedule"] = [{"do": k, "label": stops[k]["label"], "t0": t[0], "t1": t[1]} for k, t in times.items()]
+p["now"] = {"do": "boat", "x": 30.2, "y": 19.6, "rot": 0, "pose": "standing"}
+p["brief"] = [b for b in p["brief"] if "rib" not in b and "arbor" not in b] + ["Steam a plank and hang it on the hull", "Sit by the boat at dusk"]
+
+level["efficiency"]["pairs"] += [["boat-mast", "boat-mast-far"], ["boat-figurehead", "boat-figurehead-far"], ["boat-wheel", "boat-wheel-far"],
+                                 ["boat-capstan", "boat-capstan-far"], ["boat-barrel", "boat-barrel-far"]]
+level["efficiency"]["crawl"] = ["boat-shrouds", "boat-stays", "rig-test-boxes", "rig-test-cards", "rig-test-cards:lines", "rig-test-lines", "kit-net-card", "kit-arbor-card"]
+
+nb = max(c["n"] for row in level["labels"]["rows"] for c in row["cards"]) + 1
+BOAT_ROW = {"title": "Round three: the boat on the slipway", "cards": [
+    card(nb, "Hull", "strakes as strips through the lines plan, the keel and stem a sweep, the transom a strip: painted forward, raw aft", "A clear hull outline at Board and Plan for about 500 triangles", "boat-hull"),
+    card(nb + 1, "Frames", "ribs swept along the sections, inwales, deck beams: the open half", "Ribs read from Room in; at Plan the open half is a lighter, ribbed shape", "boat-frames"),
+    card(nb + 2, "Deck", "strip planks between the sheer lines, a hatch, a toerail", "Its planking shows from Room in", "boat-deck"),
+    card(nb + 3, "Mast, boom and bowsprit", "turned; far: 5 sides and only the rings of its outline", "The same line at Plan for half the triangles; no pop", "boat-mast"),
+    card(nb + 4, "Shrouds and ratlines", "one lattice card a side (2 triangles): ratlines never under a pixel, dithered where they would be, the dither held by the piece", "Present at Board and Plan, not shimmering when the camera pans", "boat-shrouds"),
+    card(nb + 5, "Stays and halyards", "lines: one screen pixel at every zoom, no triangles", "Never lost, never thick, never crawling", "boat-stays"),
+    card(nb + 6, "Figurehead", "the mesh from Room in, a card baked only at the far sizes further out", "Two triangles where she is a dozen pixels, a few kilobytes of picture", "boat-figurehead"),
+    card(nb + 7, "Ship's wheel", "the same: mesh near, card far", "The worst piece per pixel, made cheap where it is small", "boat-wheel"),
+    card(nb + 8, "Capstan and barrels", "the lofted capstan and the lathe barrel; far: fewer facets, the same outline (not posts)", "A far version that does not pop", "boat-capstan"),
+    card(nb + 9, "Rigging test: thin boxes", "shrouds, ratlines and a stay as 12-triangle boxes", "Broken and flickering at Board and Plan", "rig-test-boxes"),
+    card(nb + 10, "Rigging test: a card and a line", "the shroud web a card, the stay a line", "The boat's way: present, cheap, still", "rig-test-cards"),
+    card(nb + 11, "Rigging test: lines", "everything a line", "Present at every zoom, but a line is a pixel even at Macro", "rig-test-lines")]}
+level["labels"]["rows"] = [BOAT_ROW] + level["labels"]["rows"]
+level["joinery"] = {k: RECIPES[k] for k in sorted(USED)}
+level["about"] += " Round three: the boat on the slipway east of the yard."
 
 with open(OUT, "w") as f:
     json.dump(level, f, indent=1)

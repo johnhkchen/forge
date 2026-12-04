@@ -9,6 +9,27 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 export async function profileOf({ url, fit, slices = 12, samples = 30000 }) {
+  const { pts, size, f, H, tris } = await sample({ url, fit, samples });
+  return slicesOf(pts, size, f, H, tris, slices, samples);
+}
+
+/** A hull's stations: the mesh sliced across its long axis; at each, its half-breadth (the 95th percentile of how far
+ *  its surface stands out from the middle line), its keel (lowest) and its sheer (highest). For carpentry/boat.py. */
+export async function sectionsOf({ url, fit, stations = 17, samples = 40000 }) {
+  const { pts, size, f } = await sample({ url, fit, samples });
+  const long = size.x >= size.z ? 0 : 2, across = long === 0 ? 2 : 0, L = (long === 0 ? size.x : size.z) * f;
+  const out = [];
+  for (let k = 0; k < stations; k++) {
+    const a = -L / 2 + (L * k) / (stations - 1), half = L / (2 * (stations - 1));
+    const mine = pts.filter((p) => Math.abs(p[long] - a) <= half);
+    if (!mine.length) { out.push({ at: a, n: 0 }); continue; }
+    const zs = mine.map((p) => Math.abs(p[across])).sort((x, y) => x - y), ys = mine.map((p) => p[1]);
+    out.push({ at: a, n: mine.length, half_breadth: zs[Math.floor(0.95 * (zs.length - 1))], keel: Math.min(...ys), sheer: Math.max(...ys) });
+  }
+  return { length: L, stations: out };
+}
+
+async function sample({ url, fit, samples }) {
   const gltf = await new GLTFLoader().loadAsync(url);
   gltf.scene.updateMatrixWorld(true);
   const parts = [];
@@ -52,6 +73,10 @@ export async function profileOf({ url, fit, slices = 12, samples = 30000 }) {
     }
     pts.push([p.x, p.y, p.z, lum]);
   }
+  return { pts, size, f, H, tris: tris.length };
+}
+
+function slicesOf(pts, size, f, H, triangles, slices, samples) {
   const out = [];
   for (let k = 0; k < slices; k++) {
     const y0 = (H * k) / slices, y1 = (H * (k + 1)) / slices, mine = pts.filter((p) => p[1] >= y0 && p[1] < y1 + (k === slices - 1 ? 1e-6 : 0));
@@ -68,5 +93,5 @@ export async function profileOf({ url, fit, slices = 12, samples = 30000 }) {
     out.push({ t: (k + 0.5) / slices, y0, y1, n: mine.length, cx, cz, r50: q(0.5), r90: q(0.9), r98: q(0.98), bars_deg: (Math.atan2(sz, sx) / 4) * 180 / Math.PI,
       lum: mine.reduce((s, p) => s + p[3], 0) / mine.length });
   }
-  return { fit: [size.x * f, size.z * f, H], slices: out, samples, triangles: tris.length };
+  return { fit: [size.x * f, size.z * f, H], slices: out, samples, triangles };
 }

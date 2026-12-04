@@ -85,6 +85,15 @@ PIECES = {
                 "board carved with two big rolled scrolls at its ends, like a ship's carved name board without any words. Between "
                 "each pair of posts, a solid side panel painted darker with a simple big diamond pattern instead of open lattice." + SOLID,
     },
+    "carp-hull": {
+        "title": "Sailing-boat hull, as a shape reference (round three, optional)", "species": "oak", "w": 8.2, "d": 2.6, "h": 1.7, "proxy": "#7b5331",
+        "shape": [[0.3, 0.3], [1.0, 1.0]],
+        "why": "round three's optional paid job: a hull's lines for carpentry/boat.py to loft its strakes from (loft.py --hull); the boat is built without it",
+        "what": "A solid carved wooden model of a small sailing boat's hull, about three times as long as it is wide, carved from one block and decked "
+                "over smooth: a fine, sharp bow that rises a little, full rounded bilges amidships, a broad flat transom at the stern, a gently curving "
+                "sheer line, and a deep keel along the bottom. No mast, no rigging, no railings, no fittings: only the hull's shape, seen from the side "
+                "and a little above so its whole length and the curve of its bilge read." + SOLID,
+    },
     "carp-barrel": {
         "title": "Barrel (TRELLIS)", "species": "oak", "w": 0.78, "d": 0.78, "h": 0.9, "proxy": "#7b5331",
         "shape": [[0.82, 0.05], [1.0, 0.5], [0.82, 1.0]],

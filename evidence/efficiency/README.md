@@ -37,6 +37,12 @@ Then each kind's most-seen piece is drawn on its own, against a box standing in 
 - **cards:** measured like meshes, at 2 triangles and their sheet.
 - **drawn:** triangles per pixel counts only what a zoom draws. Of a piece swapped by zoom, one half is drawn.
 
+**Round three (the boat) added:**
+- **lines:** ropes drawn as one-pixel line segments, measured at no triangles.
+- **crawl:** the camera moved one game pixel, and the share of a piece's pixels that change beyond moving with it.
+  Only a screen-held pattern crawls: lattice dithers were held by the screen until this round.
+- **`--dusk`** and **`--dither-screen`** runs, into `<level>-dusk/` and `<level>-screen-dither/`.
+
 **Per level and zoom:** the pieces' triangles over their covered pixels and over their earned pixels, the bytes per
 pixel, and the authored world's triangles per pixel. The phone budget is the page's own: 200,000 triangles, 70 MB and
 40 draws.

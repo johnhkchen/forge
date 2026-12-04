@@ -173,6 +173,26 @@
    "why": "a curved top with scrollwork: the non-boxy part of an arbor, against the bent-board arch of the kit",
    "prompt": "carpentry/prompts/carp-arbor-scroll.txt"
   },
+  "carp-hull": {
+   "title": "Sailing-boat hull, as a shape reference (round three, optional)",
+   "species": "oak",
+   "w": 8.2,
+   "d": 2.6,
+   "h": 1.7,
+   "proxy": "#7b5331",
+   "shape": [
+    [
+     0.3,
+     0.3
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "why": "round three's optional paid job: a hull's lines for carpentry/boat.py to loft its strakes from (loft.py --hull); the boat is built without it",
+   "prompt": "carpentry/prompts/carp-hull.txt"
+  },
   "carp-barrel": {
    "title": "Barrel (TRELLIS)",
    "species": "oak",
