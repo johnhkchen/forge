@@ -1,7 +1,8 @@
 """The cottage's meshes: pictures to TRELLIS.2 (PAID), raw meshes to small game pieces (free), and the list the page reads.
 
     python3 scripts/cottage/meshes.py plan [names]                    # what sending would cost; sends nothing
-    python3 scripts/cottage/meshes.py trellis --env /path/.env names  # PAID: one TRELLIS.2 job a picture, never more than the cap
+    python3 scripts/cottage/meshes.py trellis [--env /path/.env] names  # PAID: one TRELLIS.2 job a picture, never more than the cap
+                                                                      # (--env: this checkout's .env, else the main checkout's)
     python3 scripts/cottage/meshes.py clean [names] [--profile visit] # free: cottage/raw/<name>/mesh.glb -> cottage/meshes/<name>.glb (visit: meshes/visit/)
     python3 scripts/cottage/meshes.py stand-ins                       # free: a few meshes from runs/ cleaned the same way, to stand in
     python3 scripts/cottage/meshes.py list                            # rewrite cottage/meshes/manifest.json from what is there
@@ -31,7 +32,7 @@ LEDGER = os.path.join(RAW, "jobs.json")
 PIPELINE = os.path.join(COTTAGE, "pipeline.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 MAIN = os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude")
-CAP = 171  # jobs, counting every send: the carpentry boat's optional hull shape reference (carp-hull, round three; not run when the cap was raised), the pirate redrawn as the deckhand (pirate-deckhand-sheet, 1), the carpentry studio's 7 non-boxy pieces (carpentry/pieces.py; 162 used before them), the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), the Landscape kit's 17 (14 kinds with retries), the detail retry's 8 (6 kinds, 2 spare), and the pottery's 26 (24 exhibits and the wheel and kiln, first tries only: in a lab a failure is a result), and the pottery's second wing: 13 first tries and the 2 retries, and 3 retries on a grey ground (the pale-faced Toby jug, the glass, the plate) (a job is about 3 cents)
+CAP = 172  # jobs, counting every send: the troll and the lizardkin redrawn for the street (troll-sheet, lizardkin-sheet, 2; round four; 170 used before them), the carpentry boat's optional hull shape reference (carp-hull, round three; not run when the cap was raised), the pirate redrawn as the deckhand (pirate-deckhand-sheet, 1), the carpentry studio's 7 non-boxy pieces (carpentry/pieces.py; 162 used before them), the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), the Landscape kit's 17 (14 kinds with retries), the detail retry's 8 (6 kinds, 2 spare), and the pottery's 26 (24 exhibits and the wheel and kiln, first tries only: in a lab a failure is a result), and the pottery's second wing: 13 first tries and the 2 retries, and 3 retries on a grey ground (the pale-faced Toby jug, the glass, the plate) (a job is about 3 cents)
 USD_PER_S = 0.00031      # an RTX 4090 on RunPod serverless, a second: the same assumption as scripts/casting/casting.py
 WARM_S, COLD_S = 95, 300  # what a job took on 2026-11-29 (evidence/course-trellis/jobs.json): warm, and from a cold start
 
@@ -197,14 +198,16 @@ def main() -> None:
     if not args:
         raise SystemExit(__doc__)
     step, rest = args[0], args[1:]
-    env_path = rest[rest.index("--env") + 1] if "--env" in rest else None
+    if "--env" in rest and rest.index("--env") + 1 >= len(rest):
+        raise SystemExit("--env needs a file after it (or leave it out: this checkout's .env is used, else the main checkout's)")
+    env_path = rest[rest.index("--env") + 1] if "--env" in rest else next((p for p in (os.path.join(REPO, ".env"), os.path.join(MAIN, ".env")) if os.path.exists(p)), None)
     names = [a for i, a in enumerate(rest) if not a.startswith("--") and (i == 0 or rest[i - 1] != "--env")]
     every = sorted(f[:-4] for f in os.listdir(PICTURES) if f.endswith(".png") and "sheet" not in f and "-v1-" not in f) if os.path.isdir(PICTURES) else []
     if step == "plan":
         plan(names or every)
     elif step == "trellis":
         if not env_path or not names:
-            raise SystemExit("trellis needs --env FILE and the names to send (it is PAID; `plan` says what it would cost)")
+            raise SystemExit("trellis needs the names to send and a .env with the keys (none found here or in the main checkout; or pass --env FILE). It is PAID; `plan` says what it would cost")
         trellis(names, env_path)
     elif step == "clean":
         profile = rest[rest.index("--profile") + 1] if "--profile" in rest else "plan"

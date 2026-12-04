@@ -852,7 +852,16 @@ cottage-plan *names:
 
 # PAID: one TRELLIS.2 job for each named picture (the cap is in scripts/cottage/meshes.py). Then `just cottage-clean`.
 cottage-trellis +names:
-    python3 scripts/cottage/meshes.py trellis --env "{{justfile_directory()}}/.env" {{names}}
+    python3 scripts/cottage/meshes.py trellis {{names}}
+
+# PAID (2 TRELLIS jobs, about $0.12): the troll and the lizardkin made into walking sprites and put on the street in place of their stand-ins (safe to run again: made meshes are skipped).
+street-figures port="8075":
+    python3 scripts/cottage/meshes.py plan troll-sheet lizardkin-sheet
+    python3 scripts/cottage/meshes.py trellis troll-sheet lizardkin-sheet
+    just cottage-figure troll 2.5 1 {{port}}
+    just cottage-figure lizardkin 1.9 1 {{port}}
+    python3 carpentry/make_street.py
+    node scripts/cottage/test_level.mjs street
 
 # Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
 cottage-clean *names:
