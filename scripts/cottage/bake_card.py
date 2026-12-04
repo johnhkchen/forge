@@ -1,6 +1,7 @@
 """Bakes a cleaned piece into a flat picture card the room lights, as the toons are. Free: a headless Chrome and the page's own code.
 
     python3 scripts/cottage/bake_card.py ID MESH --fit W,D,H [--species oak] [--views 4|2] [--sizes 48,32,24,16,12,8] [--port 8074]
+    python3 scripts/cottage/bake_card.py ID RECIPE --recipe [--sizes 24,16,12,8] [--port 8075]      # a joinery recipe, not a mesh
 
 MESH is a name in cottage/meshes/ (cottage/meshes/MESH.glb). --fit is the kind's size in metres, as the level fits the
 mesh. The picturing is gallery/cottage-cards.js `bakeCard`: the game's fixed camera from four corners (or two, front
@@ -24,6 +25,11 @@ def main():
     name, mesh = args[0], args[1]
     ask = {"url": "cottage/meshes/%s.glb" % mesh, "id": name, "fit": [float(v) for v in opt("--fit", "1,1,1").split(",")],
            "species": opt("--species", None), "views": int(opt("--views", "4"))}
+    if "--recipe" in args:   # MESH names a joinery recipe (cottage/joinery.json) to bake instead of a mesh (round four)
+        recipe = json.load(open(os.path.join(REPO, "cottage", "joinery.json")))["recipes"][mesh]
+        ask.update({"url": None, "recipe": recipe})
+        if "--fit" not in args:
+            ask["fit"] = [recipe["w"], recipe["d"], recipe["h"]]
     if "--sizes" in args:
         ask["sizes"] = [int(v) for v in opt("--sizes", "").split(",")]
     page = Page("http://localhost:%s/" % opt("--port", "8074"), gpu=True)

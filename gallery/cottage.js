@@ -21,7 +21,7 @@ import { Geo, GROUP, SHADOW_UP, authoredPiece, buildWorld, lightsOf, loopAt, pie
 import { SIZES, Sim, Walker } from "./cottage-sprites.js";
 import { CameraRig, PEEL_NAMES, ICONS, layoutConsole, pixelScale, viewerChrome, wireCamera } from "./cottage-controls.js";
 import { DISPLAYS, Display, rememberDisplay, rememberedDisplay } from "./cottage-display.js";
-import { LOOKS, WoodGeo, joineryPiece, loadWood, remapToSpecies, woodLines, woodMesh } from "./cottage-wood.js";
+import { LOOKS, WoodGeo, joineryPiece, loadPaint, loadWood, remapToSpecies, woodLines, woodMesh } from "./cottage-wood.js";
 import { CardSet } from "./cottage-cards.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
@@ -306,6 +306,8 @@ class Cottage {
     // wood (gallery/cottage-wood.js): pieces built from a joinery recipe go into one batch of their own, and a mesh whose
     // kind (or item) names a species has its own wood colours moved onto that species' ramp: one more tile each
     this.woodLib = standing.some((p) => p.kind.joinery || p.kind.species || p.item.species) ? await loadWood() : null;
+    // a level's paint sheet: its signboards and painted false fronts, a picture at each size the camera rests at (round four)
+    if (this.woodLib && level.paint) this.woodLib.paint = await loadPaint(level.paint);
     for (const p of standing) {
       if (!p.kind.mesh || !this.manifest.meshes[p.kind.mesh] || p.kind.joinery) continue;
       p.way = wayOf(p.item, p.kind);

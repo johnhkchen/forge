@@ -54,6 +54,8 @@ const WALLS = {
 const PATIOS = {
   deck: null, pale: ["#e9e2d2"], mown: ["#c6e0a4", "#b3d38e"], sand: ["#e8d3a2", "#dfc893"], flag: ["#b9b2a6", "#a9a296", "#c4bdb0"],
   felt: ["#d9c38e", "#cfb883"],
+  // the street's (round four): a muddy street, laid as the sand is, and its wheel ruts a shade darker
+  mud: ["#8a6b4e", "#83654a"], ruts: ["#6f5440", "#6a503d"],
 };
 
 /** A batch of triangles: position, normal, colour, and four numbers a point carries (its cutaway group, which
@@ -247,6 +249,7 @@ export function buildWorld(level, kinds, lighting) {
     for (let k = 0; k < n; k++) {
       const x0 = patio.x0 + (k * (patio.x1 - patio.x0)) / n, x1 = patio.x0 + ((k + 1) * (patio.x1 - patio.x0)) / n;
       if (patio.surface === "pond" || patio.surface === "bed") { if (k === 0) gardenTile(g, level, patio); continue; }
+      if (patio.surface === "none") continue;   // a level to stand on and nothing drawn: a boardwalk built of joinery stands over it
       const felt = PATIOS[patio.surface];
       if (felt && patio.surface !== "pale") {
         // a felt tile: the same strips, alternating like a mown lawn (or a sand pit, or flagstones), its top only a touch proud

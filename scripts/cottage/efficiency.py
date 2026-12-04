@@ -19,6 +19,7 @@ each view, mid-afternoon, ground floor cut away, toons left out. Per piece kind,
   segments      a rope's line segments (gallery/cottage-wood.js `woodLines`: one screen pixel wide at every zoom, no triangles)
   crawl         for the kinds a level names (`efficiency.crawl`): the camera moved one game pixel, and the share of the piece's
                 pixels that change beyond moving with it (a screen-anchored dither crawls; a piece that holds still does not)
+  --board PPM   Board at this size, not the level's own fit (to compare line-ups with a level)
   --dusk T      measure at another hour (0 mid-afternoon, 1 night), into evidence/efficiency/<level>-dusk/
   drawn         tri/px counts only what is drawn at that zoom: of a piece swapped by zoom (an item's `lod`), one half
   earned        the share of the piece's pixels (with its outline) that differ by more than dE 15 (CIE Lab) from a 12-triangle
@@ -164,6 +165,9 @@ def measure(level, port, views, zooms, earned, look=None, pairs=None, dusk=None,
         presets = said.get("presets") or []
         if zooms:
             presets = [p for p in presets if p["id"] in zooms]
+        if "--board" in sys.argv:   # Board at a given size (round four: the street's 8 px a metre, on a line-up that would fit another)
+            board = int(sys.argv[sys.argv.index("--board") + 1])
+            presets = [dict(p, ppm=board) if p["id"] == "board" else p for p in presets]
         options = {"views": views, "presets": presets, "earned": earned, "look": look, "pairs": pairs or [], "crawl": crawl or [], "ditherScreen": "--dither-screen" in sys.argv}
         if dusk is not None:
             options["dusk"] = dusk
