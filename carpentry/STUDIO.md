@@ -1092,6 +1092,257 @@ level. (Tested with a borrowed sheet.)
 5. **Run the two figure jobs**, then a day for the troll and the lizardkin that crosses the street.
 6. **The lizardkin's sun house and the troll's stone den** (canon) on the street's back lots.
 
+## Round five: dollhouse impostors
+
+The user's brief: "let's experiment with something: dollhouse angle imposters. Might we cut things down by rendering
+sprites that are pre-baked?"
+
+**The page:** `http://localhost:8076/#/cottage/street`. The sidebar's new **Drawn as** group flips between the ways:
+- **Meshes** (`#/cottage/street`): the baseline, as before.
+- **Meshes, small toon sheets** (`~compact`): C on its own.
+- **Pieces as pictures** (`~pieces`): A.
+- **One picture** (`~backdrop`): B.
+- **Picture far, meshes near** (`~hybrid`): B out to Room, the meshes from Close in.
+
+Every impostor way also draws the toons from the compact sheets (C).
+
+**Made by:** `just street-impostors 8076`. It is free: about five minutes of headless Chrome, no Blender, nothing paid.
+The numbers are in `evidence/efficiency/impostors/` (`results.json`, `tables.md`) and in
+`evidence/efficiency/carpentry/comparisons.md` ("Round five").
+
+### The camera decides what an impostor may do
+
+`gallery/cottage-controls.js` moves the camera in short tweens between rests:
+- a turn takes 320 ms, with a 4% overshoot;
+- a zoom takes 220 ms;
+- a glide to a new focus takes 340 ms;
+- a two-finger pinch or twist moves it freely for as long as the fingers stay down.
+
+At rest it is always one of the four corners and a whole number of pixels a metre. In between, `cam.angle` and `cam.ppm`
+take any value, and `cam.moving` is set.
+
+A picture is only right at rest. So every impostor here stands down mid-glide and the meshes are drawn instead. That means
+the meshes stay loaded. The landing is not a pop: at rest the impostors differ from the meshes on well under half a
+percent of the pixels, and the eye can't find it.
+
+### How it works (`gallery/cottage-impostors.js`)
+
+**The bake uses the page's own shaders.** A `GBUF` switch tells every shader to say what a pixel is made of, not how it is
+lit. That covers the ground and walls, the meshes, the wood and its painted signs, the ropes and the cards. Four passes
+give, for each pixel:
+- its paint, and the lamp it glows with;
+- which way it faces (24 bits);
+- how far away it is (24 bits);
+- how many ground shadows lie on it.
+
+The pictures sit on the camera's own pixel grid. At rest one picture pixel is exactly one screen pixel. When an impostor
+way is on, the camera puts the screen's edge, not its middle, on a whole pixel. That is the same as before whenever the
+picture is an even number of pixels across.
+
+**A texel is 4 bytes:**
+- a colour from one palette for the level (987 of 1,023 places used). A palette entry carries its paint, its glow lamp,
+  glass, rope, haze, shadow count, and a baked outline;
+- a facing from a palette of 1,024. The most used are kept exactly, which covers every flat face. The rest come from an
+  even spread over the sphere;
+- the distance in 12 bits, across each tile's or piece's own depth range.
+
+**At runtime the picture is lit again every frame,** by the same light code as everything else: the hour, the sun bands,
+every lamp, glass by day and by night, the haze and the ground shadows. The distance goes back into the depth buffer, so:
+- a toon walks behind the counter and the posts;
+- the outline pass finds edges as before;
+- the shadows land right.
+
+**A. Pieces as pictures.** Every still piece is baked on its own: the wood recipes, the catalogue meshes, the ropes and
+the card clusters. They are packed onto one atlas for each view and zoom, and drawn as one batch of quads. The ground,
+walls and roofs stay meshes, so the cutaway still works live.
+
+**B. One picture.** The whole still level is one picture for each view, zoom and cutaway. It is cut into 256-pixel tiles.
+Only the tiles under the screen are on the graphics card, in one shared cache (3 by 3 tiles on a phone, 2.4 MB). It is
+one draw, and the same size at every zoom.
+- The street has two cutaways that differ: roofs on, and roofs off (the loft and the ground floor are the same picture).
+  Both are baked.
+- The outline is baked in, from the full depth. The line pass uses it wherever a pixel and its four neighbours are all
+  backdrop. Where a toon meets the backdrop, the line pass finds the edge live as before.
+
+**C. The toons' sheets.** Each sheet becomes one picture per size, only as wide as its frames. Each texel is 2 bytes: the
+colour (with its line bit) and one of 512 facings, found by k-means over the sheet's own facings. Only the size being
+drawn and the sizes either side of it are on the card. The page loads the next size as the zoom moves.
+
+### The numbers
+
+From `evidence/efficiency/impostors/tables.md`. View 0, a 390 by 844 phone at DPR 3 (the picture is 390 by 436). The
+difference is the worst of the four views.
+- **Differs visibly:** the share of pixels more than dE 15 apart in CIE Lab, the efficiency harness's measure.
+- **At all:** the share of pixels with any change.
+- **If the meshes went:** the memory with the still meshes, sheets, paint and cards dropped. In this build they are kept
+  for the glides, so this is a what-if.
+
+| Zoom | Way | draws | triangles | memory MB | if the meshes went | differs visibly (at all) |
+|---|---|---|---|---|---|---|
+| Board 8 | meshes | 17 | 22,150 | 21.0 | | |
+| | C | 17 | 22,150 | 8.5 | | |
+| | A | 9 | 6,866 | 9.4 | 4.9 | 0.03% (0.1%) |
+| | B, hybrid | **7** | **340** | 10.8 | 6.0 | 0.03% (1.5%) |
+| Plan 16 | meshes | 17 | 22,150 | 21.0 | | |
+| | C | 17 | 22,150 | 9.2 | | |
+| | A | 9 | 6,868 | 11.7 | 7.2 | 0.37% (0.5%) |
+| | B, hybrid | **7** | **346** | 11.6 | 6.7 | 0.06% (1.8%) |
+| Room 24 | meshes | 17 | 22,150 | 21.0 | | |
+| | A | 9 | 6,868 | 14.6 | 10.0 | 0.06% (0.6%) |
+| | B, hybrid | **7** | **346** | 12.4 | 7.6 | 0.06% (2.2%) |
+| Close 48 | meshes | 10 | 22,136 | 21.0 | | |
+| | C, hybrid | 10 | 22,136 | 11.4, 13.8 | | 0 |
+| | A | 10 | 6,868 | **28.7** | 24.2 | 0.06% (0.3%) |
+| | B | **7** | **340** | 13.8 | 9.0 | 0.05% (3.5%) |
+| Detail 64 | A | 10 | 6,868 | **38.4** | 33.9 | 0.03% (0.5%) |
+| | B | 7 | 340 | 14.3 | 9.5 | 0.01% (4.1%) |
+| Macro 96 | A | 12 | 6,868 | **68.4** | 63.9 | 0.29% (0.5%) |
+| | B | 7 | 346 | 13.8 | 9.0 | 0.25% (4.6%) |
+
+**Frame time.** Each way was measured against its own meshes in the same page, in turns: five rounds of 40 pictures,
+the median of the round medians. The load average was 5 to 7 on 10 cores, because other work was running. Read the
+times as a guide, not a measurement: each pair shared the same load, so the ratio holds better than the milliseconds.
+
+| | Board | Plan | Room | Close | Detail | Macro |
+|---|---|---|---|---|---|---|
+| meshes | 1.0-1.1 | 1.2 | 1.3 | 1.4-1.5 | 1.3-1.4 | 1.4-1.5 |
+| A | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 |
+| B | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+
+**C, the toons.** The three sheets were 12.8 MB on the card at every zoom. Compact, they are:
+- 0.2 MB at Board;
+- 0.9 MB at Plan;
+- 1.8 MB at Room;
+- 3.2 MB from Close in.
+
+The troll's sheet drops from 6.28 MB to 2.05 MB for every size, and to 0.03-1.07 MB for one size. To fetch, the three
+sheets drop from 2.1 MB to 1.0 MB, and only the sizes used are fetched.
+
+The price is the facings. Of the toons' own pixels, 3-4% differ visibly in daylight and 2% at night, where the 512
+facings move a pixel across a light band (`carpentry/shots/impostor-figures-compact.png`: the troll's shoulders).
+
+**The bake.** All of it took 304 s: 84 jobs, 25,380 renders, 4 views, 7 zooms (8, 12, 16, 24, 48, 64, 96) and 2 cutaways.
+Counting the colours took 43 s; picturing and writing took 260 s. On disk, A is 13.8 MB and B is 48.3 MB. Out to Room
+(8 to 24 px/m), A is 1.9 MB and B is 5.2 MB; git keeps those. The closer zooms are ignored by git and made again by the
+`just` recipe.
+
+| Zoom | A's atlas: MB on the card for one view, KB to fetch | B, every tile of one view: MB if all were held, KB to fetch |
+|---|---|---|
+| 8 | 0.9, 42 | 2.9, 61 |
+| 16 | 2.5, 107 | 7.1, 159 |
+| 24 | 4.5, 242 | 13.0, 314 |
+| 48 | **17.3**, 615 | 42.9, 965 |
+| 96 | **56.9**, 1,476 | 152.9, 2,874 |
+
+B never holds them all. It holds 2.4 MB of tiles, whatever the zoom.
+
+**Bytes fetched.** Each way opened, then visited every zoom and view (counts include fetches served from the browser's
+cache):
+- the meshes way: 2.3 MB, nearly all of it the three full toon sheets;
+- B: 1.4 MB at open, 4.9 MB after everything, 2.6 MB of it tiles;
+- A: 1.9 MB at open and 24.8 MB after everything, 19 MB of it atlases.
+
+**Mid-glide.** Mid-turn (half a corner) and mid-zoom (Plan × 1.25), every impostor way stands down. The picture is the
+meshes', at 10 to 17 draws. `carpentry/shots/impostor-midglide.png` shows a rest beside a mid-turn.
+
+**Shimmer on a one-pixel pan.**
+- The meshes change 0.004% of the picture at Plan and 0.02% at Close.
+- A and B change 0.000%. A picture moves exactly one pixel, and its light does not depend on where the screen is.
+
+**Dusk and the cutaway.** B at night (dusk 0.9) differs visibly on 0.11% of the pixels; with the roofs on, 0.05%. The
+lamps, the lit window and the stove's glow are all relit live (`impostor-backdrop-dusk.png`). The differences sit at the
+edges of the lamp pools, where an indoor lamp's room box meets a pixel's rebuilt position.
+
+### What each piece buys (A, one view)
+
+Triangles saved per kilobyte of picture, at the first zoom the piece is drawn:
+
+| Piece | triangles | Plan KB | Close KB | triangles per KB |
+|---|---|---|---|---|
+| fern-clump (TRELLIS) | 596 | 1.5 | 9.6 | 1,026 |
+| shrub-round (TRELLIS) | 499 | 1.7 | 10.7 | 783 |
+| kettle | 152 | 0.4 | 1.6 | 701 |
+| woodpile (TRELLIS) | 598 | 3.0 | 20.0 | 585 |
+| bread, loaves, caddies, barrels | 144-176 | 0.6-1.2 | 3-7 | 360-450 |
+| the three trees (TRELLIS) | 592-699 | 8-16 | 61-128 | 137-243 |
+| counter | 312 | 12.3 | 98 | 25 |
+| awnings, false fronts | 168-266 | 27-49 | 227-416 | 4-9 |
+| boardwalks | 684-840 | 466 | **4,100** | 1.5-1.8 |
+| shop shells (card fronts) | 122 | 70-88 | 600-750 | 1.4-1.7 |
+
+The prediction holds piece by piece. The small, busy pieces buy hundreds of triangles a kilobyte. The long flat ones buy
+one or two. A boardwalk's picture at Close is 4 MB for one view, for 840 triangles.
+
+### The verdict
+
+1. **C becomes the engine's way for every toon.** The sheets were the biggest thing on the card, 12.8 of 21 MB. Compact
+   and loaded by size, they are 0.2 to 3.2 MB. The page drops from 21 MB to 8.5-11.4 MB with nothing else changed. The
+   price is 3-4% of a toon's pixels moving one light band. Next: give the facing more bits, or bake the toons' facings
+   to the three light bands they are lit in.
+2. **B becomes the engine's way for the still level, out to Room, as the hybrid.** At Board, Plan and Room it is 7 draws
+   instead of 17. It is the same to the eye (0.03-0.06% visibly), about half the frame time, no shimmer, and 2.4 MB of
+   tiles. It keeps the meshes for the glides and for Close in, where the meshes are already 10 draws. It needs 5 MB of
+   pictures in git.
+3. **B everywhere works too,** at 7 draws and 13.8-14.3 MB from Close to Macro. It costs 48 MB of pictures for one
+   street, and a five-minute bake after every edit to the level. Use it for a level that is finished.
+4. **A is not the engine's way.** Its memory grows with the zoom: 17 MB of atlas at Close, 57 MB at Macro, for one view.
+   It is right only for small, busy pieces (a TRELLIS fern, shrub or woodpile, a kettle, a tray of cups) in a level that
+   has no backdrop. B covers those anyway.
+
+**The prediction, checked.**
+- Triangles do have the most room, but trading them away was not what paid. Draws paid: 17 to 7.
+- Memory was the risk, and the tile cache answers it for B: the backdrop costs a screenful, not a level.
+- Memory sinks A, because A holds whole pieces, hidden parts and all.
+- The compact format paid most on the toons, which were not impostors at all.
+
+### What breaks, and what does not
+
+- **Mid-glide:** the meshes are drawn. A picture can't turn.
+- **The cutaway:** B is baked once for each cutaway that differs (two on the street). A uses the live cutaway.
+- **The light:** dusk, the lamps, glass and the stove's glow are all relit live. Only the edges of a few lamp pools move,
+  by a pixel.
+- **What needs a new bake:** a different wood look (textured, flat or grain), a season, or moving a piece. Pieces that
+  move with the idle loops stay meshes; the street has none.
+- **Pinch and twist:** the meshes are drawn until the fingers lift.
+- **A tile not fetched yet:** the meshes are drawn until it arrives. You can't see the swap.
+
+### What failed
+
+1. **The browser's picture decoder changed the data.** A texel's alpha holds distance, and Chrome premultiplied it, which
+   changed the colour and facing bytes. The page now reads its own PNGs: about 40 lines, using `DecompressionStream`.
+2. **The far ground's haze needed hundreds of colours.** Its haze runs smoothly, and each step was a colour. The colour
+   index grew to 10 bits (1,023 places), and the street needs 987 of them.
+3. **8-bit facings flipped flat roofs into the next light band.** Facings are now read back at 24 bits, as an octahedron,
+   and the palette's facings are kept as floats.
+4. **Outlines flickered on two roofs.** Their depth steps from pixel to pixel sit right at the line pass's 0.3 m
+   threshold. 12 bits of depth moved some rows across it. The outline is now baked from the full depth.
+5. **The bake drew the page's own impostors into itself,** when it ran on an impostor page. They are hidden for the bake.
+6. **A's atlas** (above). An early run also kept the last two zooms' atlases and reached 95 MB at Macro. Now only the
+   current zoom's atlas is kept.
+7. **256 facings were too few for the toons:** 4-5.6% of their pixels moved a band. 512 facings take it to 3.3-4.3%.
+8. **Facings can't be exact at all.** The street holds 256,539 distinct facings up to Close: TRELLIS's smooth trees. 0.74%
+   of the pixels take a near facing, which shows as a few flecks on the broadleaf tree.
+
+### Pictures
+
+All in `carpentry/shots/`:
+- `impostor-backdrop-board.png`, `-plan.png`, `-room.png`, `-close.png`: the meshes, B, and where they differ (magenta:
+  visibly; pink: a step of the same colour).
+- `impostor-pieces-board.png`, `-plan.png`, `-room.png`, `-close.png`: the same for A.
+- `impostor-backdrop-dusk.png`: B at night.
+- `impostor-midglide.png`: a rest, and the meshes mid-turn.
+- `impostor-figures-compact.png`: the toons from their full sheets and from compact ones, at Close.
+
+### Next-round candidates
+
+1. **Make the hybrid the default way to draw a finished level,** and make C the default for every toon.
+2. **Give the toons' facings their light bands.** The toons are lit in three sun bands. A facing palette chosen per band
+   edge, rather than by k-means, should remove most of C's 3-4%.
+3. **Drop the meshes from Board to Room** where B is drawn. Glide on the backdrop itself: scale it whole pixels for a
+   zoom, and cut to the next corner halfway through a turn. Memory would fall to 6-8 MB.
+4. **Bake on the device.** The bake is the page's own shaders. A phone could make its own backdrop tiles at rest, and keep
+   them, with nothing fetched.
+
 ## Proposed canon (for the director's OK; `canon/CANON.md` is not edited)
 
 - **The Square Deal boathouse.** The pirate's carpentry studio is the Square Deal Construction Company's workshop: the
