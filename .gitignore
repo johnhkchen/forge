@@ -56,3 +56,12 @@ evidence/concepts/**/*.png
 
 # The detail retry's intermediate pictures (landscape/detail_ab.py, normal_test.py): the sheets are kept, these are not
 landscape/detail/.work/
+
+# Round five's impostors from Close in (48, 64 and 96 px/m): about 66 MB of pictures, made again in about five minutes,
+# free, by `just street-impostors` (carpentry/STUDIO.md). The far ones (8 to 24 px/m) are kept: the hybrid needs only those
+cottage/impostors/*/backdrop/*-48/
+cottage/impostors/*/backdrop/*-64/
+cottage/impostors/*/backdrop/*-96/
+cottage/impostors/*/pieces/*-48/
+cottage/impostors/*/pieces/*-64/
+cottage/impostors/*/pieces/*-96/

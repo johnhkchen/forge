@@ -236,7 +236,7 @@ def street():
         "lede": "A new street of false-front shops on raised boardwalks, and the troll's tea shop in the middle, its kettle on. Everything is built from the shared wood; the signs are painted pixel by pixel.",
         "about": "Made by carpentry/make_street.py from cottage/joinery.json (carpentry/joinery.py, carpentry/street.py); signs and painted fronts from cottage/paint/street.png (carpentry/paint.py). See carpentry/STUDIO.md, round four. The tea shop is proposed canon: the troll and the lizardkin's stall grown into a shop.",
         "measures": "metres; x east, y south; a room's north-west inside corner is its own 0,0",
-        "grid": 0.125, "catalogue": "../catalogue.json", "paint": "street",
+        "grid": 0.125, "catalogue": "../catalogue.json", "paint": "street", "impostors": "street",
         "site": {"w": W, "d": D, "season": "summer", "fireflies": True, "top": 6.9, "lod_from": 32},
         "time": {"hour": 16.5, "dusk": 0.3},
         "motif": {"name": "sage, cream and copper", "about": "the tea shop's sage and cream, copper for the kettle, the china in four glazes; the street's fronts in cream, navy and oxblood"},

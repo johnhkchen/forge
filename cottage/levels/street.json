@@ -8,6 +8,7 @@
  "grid": 0.125,
  "catalogue": "../catalogue.json",
  "paint": "street",
+ "impostors": "street",
  "site": {
   "w": 40,
   "d": 27,

@@ -863,6 +863,14 @@ street-figures port="8075":
     python3 carpentry/make_street.py
     node scripts/cottage/test_level.mjs street
 
+# Free: round five's dollhouse impostors for the street (carpentry/STUDIO.md): every still thing pictured at each rest
+# (about five minutes), the toons' sheets made compact, and the street measured each way against its meshes
+# (evidence/efficiency/impostors/, carpentry/shots/impostor-*.png). The gallery must be running on that port.
+street-impostors port="8076":
+    python3 -u scripts/cottage/bake_impostors.py street --port {{port}}
+    python3 scripts/cottage/compact_sprites.py pirate-deckhand troll lizardkin --port {{port}}
+    python3 -u carpentry/impostor_measure.py --port {{port}}
+
 # Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
 cottage-clean *names:
     python3 scripts/cottage/meshes.py clean {{names}}
