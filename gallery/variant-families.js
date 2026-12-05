@@ -35,23 +35,29 @@ const FAMILY_LABEL = { level: "Level", pieces: "Pieces", compare: "Compare" };
 async function cottage(wanted) {
   const levels = await get("api/cottage-levels");
   if (!Array.isArray(levels) || !levels.length) return null;
-  const [id, seasonWanted] = (wanted || "santa").split("@");
+  const drawn = ((wanted || "").match(/~(\w+)/) || [])[1] || null;   // how it is drawn (round five's impostors), kept across seasons
+  const [id, seasonWanted] = (wanted || "santa").replace(/~\w+/, "").split("@");
   const here = levels.find((l) => l.id === id);
   const seasonNow = here?.seasons?.includes(seasonWanted) ? seasonWanted : here?.season;
   // the season goes along to a level that has it (oak in winter against boulder in winter)
-  const at = (level, season = seasonNow) => {
+  const at = (level, season = seasonNow, mode = null) => {
     const home = level.home_season || "summer";
-    return `#/cottage/${enc(level.id)}${level.seasons?.includes(season) && season !== home ? `@${season}` : ""}`;
+    return `#/cottage/${enc(level.id)}${mode ? `~${mode}` : ""}${level.seasons?.includes(season) && season !== home ? `@${season}` : ""}`;
   };
   const families = ["level", "compare", "pieces"].map((family) => ({
     label: FAMILY_LABEL[family],
     main: here ? levelFamily(here.id) === family : family === "level",
     entries: levels.filter((l) => levelFamily(l.id) === family).map((l) => ({ label: levelLabel(l), title: l.name, hash: at(l), current: l.id === id })),
   }));
-  const seasons = here?.seasons ? [{ label: "Season", entries: here.seasons.map((s) => ({ label: title(s), swatch: SEASON_SWATCH[s], hash: at(here, s), current: s === seasonNow })) }] : [];
+  const seasons = here?.seasons ? [{ label: "Season", entries: here.seasons.map((s) => ({ label: title(s), swatch: SEASON_SWATCH[s], hash: at(here, s, drawn), current: s === seasonNow })) }] : [];
+  // a level with impostors baked (carpentry round five) can be drawn each way, to flip between
+  const DRAWN = [[null, "Meshes", "as before: the baseline"], ["compact", "Meshes, small toon sheets", "C: the toons' sheets compact, only the sizes near the zoom"],
+    ["pieces", "Pieces as pictures", "A: every still piece a picture, one atlas, one draw"], ["backdrop", "One picture", "B: the whole still level one picture a view, zoom and cutaway"],
+    ["hybrid", "Picture far, meshes near", "B out to Room, the meshes from Close in"]];
+  const ways = here?.impostors ? [{ label: "Drawn as", entries: DRAWN.map(([mode, label, note]) => ({ label, note, hash: at(here, seasonNow, mode), current: mode === drawn })) }] : [];
   // the level's own family first, then its seasons, then the rest
   const main = families.filter((g) => g.main);
-  return { title: "Cottage", groups: [...main, ...seasons, ...families.filter((g) => !g.main)] };
+  return { title: "Cottage", groups: [...main, ...ways, ...seasons, ...families.filter((g) => !g.main)] };
 }
 
 // ---------- the gallery's own pages ----------

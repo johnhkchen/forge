@@ -14,6 +14,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { spotOf, standAt, tripBetween } from "./cottage-build.js";
+import { loadPicture } from "./cottage-impostors.js";
 
 export const SIZES = [32, 24, 16, 12, 8];       // pixels to the metre: the camera only ever uses one of these
 const ELEVATION = 30 * Math.PI / 180;
@@ -400,6 +401,7 @@ const SPRITE_VERT = /* glsl */ `
 const spriteFrag = (light) => /* glsl */ `
   precision highp float;
   uniform sampler2D uSheet; uniform vec3 uTint, uRight, uUp, uTowards; uniform float uLit, uLine, uFlip, uOwn; uniform vec3 uPalette[32];      // few, so the shader's list of numbers stays inside what a modest phone allows
+  uniform float uCompact; uniform sampler2D uNorm;   // the compact sheet (round five): two bytes a pixel, its facings from a list of 512
   varying vec2 vUv; varying vec3 vAt;
   ${light}
   void main() {
@@ -409,14 +411,25 @@ const spriteFrag = (light) => /* glsl */ `
     if (uLit > 0.5) {
       // the packed sheet: red and green are which way the pixel faces, blue is which of his colours it is
       float which = floor(c.b * 255.0 + 0.5);
+      vec2 f = c.rg * 2.0 - 1.0;
+      if (uCompact > 0.5) {
+        // the compact one: red is the colour (0 nothing, 1 the first, 128 more for the line), green which facing of the list
+        vec2 e = floor(c.rg * 255.0 + 0.5);
+        if (e.x < 0.5) discard;
+        float hi = floor(e.x / 128.0), r = e.x - hi * 128.0 - 1.0;
+        which = r > 63.5 ? r + 64.0 : r;                            // (the line: 64 more here, 128 more below)
+        f = texture2D(uNorm, vec2((e.y + hi * 256.0 + 0.5) / 512.0, 0.5)).rg * 2.0 - 1.0;
+      }
       bool line = which > 127.5;
       if (line) { if (uLine < 0.5) discard; which -= 128.0; }       // a pixel of the line round him, when it is wanted
       vec3 paint = uPalette[int(which)];
       if (line) paint *= vec3(0.42, 0.36, 0.46);                  // a darker shade of the paint it is beside
-      vec2 f = c.rg * 2.0 - 1.0;
       if (uFlip > 0.5) f.x = -f.x;                                // a mirrored frame faces the other way across
       vec3 n = normalize(f.x * uRight + f.y * uUp + sqrt(max(0.0, 1.0 - dot(f, f))) * uTowards);   // what faces the camera is all there is to see
       col = paint * (lightOn(n, vAt) + vec3(uOwn));               // the room's light, and a little of his own (0.12), so he is never lost in a dark corner (a prop's card: none)
+      #ifdef GBUF
+        gl_FragColor = gbufOut(paint, n, 0.0, 0.0, 0.0, 0.0); return;   // a card, baked into an impostor (gallery/cottage-impostors.js)
+      #endif
     }
     gl_FragColor = vec4(floor(min(col, 1.0) * 28.0 + 0.5) / 28.0, 1.0);
   }`;
@@ -424,10 +437,12 @@ const spriteFrag = (light) => /* glsl */ `
 /** One sprite, drawn where its toon stands. */
 export class Walker {
   /** `room`: the page's lighting ({ glsl, uniforms }), for a sheet of the kind the room lights (meta.packed). */
-  constructor(image, meta, { room = null } = {}) {
+  // `compact` (round five): { base } where the sheet's sizes are, one compact picture each (scripts/cottage/compact_sprites.py):
+  // only the size drawn and the sizes either side of it are kept on the graphics card; `onLoad` when one arrives
+  constructor(image, meta, { room = null, compact = null, onLoad = null } = {}) {
     this.meta = meta;
-    const t = new THREE.Texture(image);
-    t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = false; t.needsUpdate = true;
+    const t = image ? new THREE.Texture(image) : null;
+    if (t) { t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = false; t.needsUpdate = true; }
     this.texture = t;
     this.lit = !!(room && meta.packed);
     const paints = Array.from({ length: 32 }, (_, i) => { const c = (meta.palette || [])[i]; return c ? new THREE.Vector3(parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255) : new THREE.Vector3(); });
@@ -436,13 +451,44 @@ export class Walker {
     g.setIndex([0, 1, 2, 0, 2, 3]);
     this.uniforms = { ...(room ? room.uniforms : {}), uSheet: { value: this.texture }, uPalette: { value: paints }, uPos: { value: new THREE.Vector3() }, uCell: { value: new THREE.Vector2() }, uFeet: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
       uUpPerPx: { value: 0.03 }, uAhead: { value: 0 }, uScale: { value: 1 }, uUv: { value: new THREE.Vector4() }, uFlip: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
-      uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uOwn: { value: 0.12 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) } };
+      uLit: { value: this.lit ? 1 : 0 }, uLine: { value: 1 }, uOwn: { value: 0.12 }, uRight: { value: new THREE.Vector3(1, 0, 0) }, uUp: { value: new THREE.Vector3(0, 1, 0) }, uTowards: { value: new THREE.Vector3(0, 0, 1) },
+      uCompact: { value: compact ? 1 : 0 }, uNorm: { value: null } };
+    if (compact) {
+      const nb = new Uint8Array(512 * 4);
+      meta.compact.normals.forEach(([x, y], i) => nb.set([Math.round((x + 1) * 127.5), Math.round((y + 1) * 127.5), 0, 255], i * 4));
+      const nt = new THREE.DataTexture(nb, 512, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+      nt.magFilter = nt.minFilter = THREE.NearestFilter; nt.generateMipmaps = false; nt.colorSpace = THREE.NoColorSpace; nt.needsUpdate = true;
+      this.uniforms.uNorm.value = nt;
+      this.compact = { base: compact.base, sizes: new Map(), loading: new Set(), fetched: 0, onLoad };
+    }
     const light = room ? room.glsl : "vec3 lightOn(vec3 n, vec3 at) { return vec3(1.0); }";
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: spriteFrag(light), uniforms: this.uniforms }));
     this.mesh.frustumCulled = false;
     this.mesh.userData.bytes = 4 * 12 + 12;
-    this.bytes = meta.sheet[0] * meta.sheet[1] * 4;
+    this._bytes = meta.sheet[0] * meta.sheet[1] * 4;
     this.sizes = Object.keys(meta.sizes).map(Number).sort((p, q) => q - p);
+  }
+
+  /** On the graphics card: the whole sheet, or (compact) the sizes loaded now. */
+  get bytes() { return this.compact ? [...this.compact.sizes.values()].reduce((s, x) => s + x.w * x.h * 2, 0) : this._bytes; }
+
+  /** (compact) Keep `ppm` and the sizes either side of it; let the rest go. */
+  want(ppm) {
+    const C = this.compact, k = this.sizes.indexOf(ppm), keep = new Set([ppm, this.sizes[k - 1], this.sizes[k + 1]].filter(Boolean));
+    for (const s of keep) {
+      if (C.sizes.has(s) || C.loading.has(s)) continue;
+      const info = this.meta.compact.sizes[s];
+      if (!info) continue;
+      C.loading.add(s);
+      loadPicture(`${C.base}/${s}.png`).then(({ data, w, h, fetched }) => {
+        C.loading.delete(s); C.fetched += fetched;
+        const t = new THREE.DataTexture(data, w, h, THREE.RGFormat, THREE.UnsignedByteType);
+        t.internalFormat = "RG8"; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.unpackAlignment = 1; t.needsUpdate = true;
+        C.sizes.set(s, { texture: t, w, h });
+        C.onLoad?.();
+      }).catch(() => C.loading.delete(s));
+    }
+    for (const [s, x] of C.sizes) if (!keep.has(s)) { x.texture.dispose(); C.sizes.delete(s); }
   }
 
   /** `ppm` must be one of the sheet's sizes. `scale`: a whole number to draw each sprite pixel as scale × scale picture pixels
@@ -451,6 +497,20 @@ export class Walker {
   show({ pos, anim, frame, front, flip, tint, ppm, scale = 1, res, view = null, line = true, ahead = 0 }) {
     const m = this.meta, size = m.sizes[ppm], a = m.anims[anim] || m.anims.idle, u = this.uniforms;
     const [w, h] = size.cell, col = a.column + (frame % a.frames);
+    if (this.compact) {
+      // its own picture for this size, frames across, front then back down; not here yet: nothing drawn this time
+      this.want(ppm);
+      const got = this.compact.sizes.get(ppm);
+      u.uSheet.value = got ? got.texture : null;
+      u.uCell.value.set(got ? w : 0, got ? h : 0); u.uFeet.value.set(size.feet[0], size.feet[1]); u.uRes.value.set(res[0], res[1]);
+      u.uPos.value.set(pos[0], pos[1], pos[2]);
+      u.uUpPerPx.value = 1 / (ppm * scale * Math.cos(ELEVATION)); u.uScale.value = scale;
+      if (got) u.uUv.value.set((col * w) / got.w, (front ? 0 : h) / got.h, w / got.w, h / got.h);
+      u.uFlip.value = flip ? 1 : 0; u.uTint.value.set(tint[0], tint[1], tint[2]);
+      u.uLine.value = line ? 1 : 0; u.uAhead.value = ahead;
+      if (view) { u.uRight.value.copy(view.right); u.uUp.value.copy(view.up); u.uTowards.value.copy(view.from); }
+      return;
+    }
     u.uPos.value.set(pos[0], pos[1], pos[2]);
     u.uCell.value.set(w, h); u.uFeet.value.set(size.feet[0], size.feet[1]); u.uRes.value.set(res[0], res[1]);
     u.uUpPerPx.value = 1 / (ppm * scale * Math.cos(ELEVATION)); u.uScale.value = scale;
@@ -461,7 +521,7 @@ export class Walker {
     if (view) { u.uRight.value.copy(view.right); u.uUp.value.copy(view.up); u.uTowards.value.copy(view.from); }
   }
 
-  dispose() { this.texture.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+  dispose() { this.texture?.dispose(); for (const [, x] of this.compact?.sizes || []) x.texture.dispose(); this.uniforms.uNorm.value?.dispose(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
 }
 
 const FACE = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };

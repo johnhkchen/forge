@@ -507,7 +507,8 @@ def cottage_levels():
         seasons = level.get("seasons")
         found.append({"id": name[:-len(".json")], "name": level.get("name") or name[:-len(".json")],
                       "seasons": seasons if isinstance(seasons, list) else None,
-                      "home_season": level.get("home_season"), "season": site.get("season")})
+                      "home_season": level.get("home_season"), "season": site.get("season"),
+                      "impostors": bool(level.get("impostors"))})
     return found
 
 
