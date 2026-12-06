@@ -76,6 +76,18 @@
           "at": "2026-11-29 22:27"
         }
       }
+    },
+    "3": {
+      "options": {
+        "g-press": {
+          "verdict": "keep",
+          "at": "2026-11-29 22:58"
+        },
+        "g-flight": {
+          "verdict": "maybe",
+          "at": "2026-11-29 22:58"
+        }
+      }
     }
   },
   "history": [
@@ -192,6 +204,18 @@
       "at": "2026-11-29 22:27",
       "round": 1,
       "option": "p-stall"
+    },
+    {
+      "verdict": "keep",
+      "at": "2026-11-29 22:58",
+      "round": 3,
+      "option": "g-press"
+    },
+    {
+      "verdict": "maybe",
+      "at": "2026-11-29 22:58",
+      "round": 3,
+      "option": "g-flight"
     }
   ]
 }
