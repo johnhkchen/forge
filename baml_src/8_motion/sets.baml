@@ -30,7 +30,7 @@ const SET_BACKDROP_WIDTH_PX = 1024;
 
 /// A named spot on a set (the part of it that blocking needs to know).
 class SetMark {
-    kind: "stand" | "sit" | "touch" | "lean",
+    kind: "stand" | "sit" | "touch" | "lean" | "door",   // door: a way through to another set (its leads_to is read by scripts/sets)
     about: string?,
     offstage: bool?,
 }
@@ -74,6 +74,7 @@ class StandingSet {
                     "sit" => "a seat",
                     "touch" => "a spot to stand on, with a spot for a hand",
                     "lean" => "a spot to stand at, with something to lean a hand on",
+                    "door" => "a door through to another set (walk to it to leave)",
                 };
                 `- ${name}: ${what}. ${mark.about ?? ""}`
             })
