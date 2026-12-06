@@ -23,6 +23,7 @@ import { CameraRig, PEEL_NAMES, ICONS, layoutConsole, pixelScale, viewerChrome, 
 import { DISPLAYS, Display, rememberDisplay, rememberedDisplay } from "./cottage-display.js";
 import { LOOKS, WoodGeo, joineryPiece, loadPaint, loadWood, remapToSpecies, woodLines, woodMesh } from "./cottage-wood.js";
 import { CardSet } from "./cottage-cards.js";
+import { Impostors } from "./cottage-impostors.js";
 
 const LIGHTS = 28;          // the most lamps and fires a level may have (the shader's list is this long)
 const TICK = 1 / 12;        // the idle loops move twelve times a second
@@ -91,7 +92,23 @@ export const LIGHT_GLSL = /* glsl */ `
       light += uLCol[i].rgb * floor(reach * sqrt(reach) * facing * 5.0 + 0.5) / 5.0 * where;
     }
     return light;
-  }`;
+  }
+  #ifdef GBUF
+    // the impostor bake (gallery/cottage-impostors.js): what a pixel is made of, not how it is lit. Pass 1: its paint, and
+    // the light it glows with, glass and rope as flags; pass 2: which way it faces, and its haze; pass 3: how far away it is
+    uniform float uGbuf;
+    vec4 gbufOut(vec3 base, vec3 n, float glowWith, float glass, float rope, float haze) {
+      if (uGbuf < 1.5) return vec4(base, (floor(glowWith + 0.5) + glass * 32.0 + rope * 64.0) / 255.0);
+      if (uGbuf < 2.5) {   // the facing as an octahedron, 12 bits a side
+        vec2 o = n.xy / (abs(n.x) + abs(n.y) + abs(n.z));
+        if (n.z < 0.0) o = (1.0 - abs(o.yx)) * vec2(o.x >= 0.0 ? 1.0 : -1.0, o.y >= 0.0 ? 1.0 : -1.0);
+        vec2 q = floor((o * 0.5 + 0.5) * 4095.0 + 0.5), hi = floor(q / 16.0);
+        return vec4(hi.x, (q.x - hi.x * 16.0) * 16.0 + floor(q.y / 256.0), q.y - floor(q.y / 256.0) * 256.0, floor(haze * 255.0 + 0.5)) / 255.0;
+      }
+      float v = floor(gl_FragCoord.z * 16777215.0), r = floor(v / 65536.0), g = floor((v - r * 65536.0) / 256.0);
+      return vec4(r, g, v - r * 65536.0 - g * 256.0, 255.0) / 255.0;
+    }
+  #endif`;
 
 const FRAG = /* glsl */ `
   precision highp float;             // places are in metres across a 30 m site: a phone's medium precision would band the lamplight
@@ -107,12 +124,15 @@ const FRAG = /* glsl */ `
     #ifdef USE_SHEET
       base *= texture2D(uSheet, vUv).rgb;
     #endif
-    float glow = uGlow[int(vFx.x + 0.5)];
-    if (vFx.y > 0.5) base = mix(vec3(0.42, 0.52, 0.66), base, glow);               // window glass: sky by day, lamplight by night
     vec3 n = normalize(vN);
     #ifdef BOTH_SIDES
       if (!gl_FrontFacing) n = -n;      // a thin piece's skin can face either way: light whichever side is seen
     #endif
+    #ifdef GBUF
+      gl_FragColor = gbufOut(base, n, vFx.x, step(0.5, vFx.y), 0.0, vFx.z); return;
+    #endif
+    float glow = uGlow[int(vFx.x + 0.5)];
+    if (vFx.y > 0.5) base = mix(vec3(0.42, 0.52, 0.66), base, glow);               // window glass: sky by day, lamplight by night
     vec3 col = base * lightOn(n, vW) + base * glow * (vFx.x > 0.5 ? 1.0 : 0.0) * (vFx.y > 0.5 ? 0.9 : 0.75);
     col = mix(col, uHazeCol, vFx.z);
     gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0);                      // a few levels a colour, like a palette
@@ -128,6 +148,12 @@ const LINE_FRAG = /* glsl */ `
     float d = texture2D(tDepth, vUv).r;
     float behind = max(max(texture2D(tDepth, vUv + vec2(uPx.x, 0.0)).r, texture2D(tDepth, vUv - vec2(uPx.x, 0.0)).r), max(texture2D(tDepth, vUv + vec2(0.0, uPx.y)).r, texture2D(tDepth, vUv - vec2(0.0, uPx.y)).r));
     float edge = step(uStep, (behind - d) * uSpan) * step(behind, 0.99999) ;   // a step back to something: where the land ends there is nothing behind, and no line
+    #ifdef BAKED_LINES
+      // a backdrop's pixel (gallery/cottage-impostors.js) brings its outline baked from the full depth: used where it and
+      // the four beside it are all backdrop (alpha under 0.75); where a toon meets it, the line is found here as ever
+      float a4 = max(max(texture2D(tColour, vUv + vec2(uPx.x, 0.0)).a, texture2D(tColour, vUv - vec2(uPx.x, 0.0)).a), max(texture2D(tColour, vUv + vec2(0.0, uPx.y)).a, texture2D(tColour, vUv - vec2(0.0, uPx.y)).a));
+      if (c.a < 0.75 && a4 < 0.75) edge = c.a < 0.375 ? 1.0 : 0.0;
+    #endif
     gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(0.50, 0.44, 0.56), edge), 1.0);
   }`;
 
@@ -196,7 +222,7 @@ class Cottage {
     if (this.lighting.lights.length > LIGHTS) this.error = `this level has ${this.lighting.lights.length} lights and the shader takes ${LIGHTS}`;
     const n = LIGHTS;
     this.uniforms = {
-      uShow: { value: new Float32Array(GROUP.count).fill(1) }, uTime: { value: 0 }, uSheet: { value: null }, uCount: { value: Math.min(n, this.lighting.lights.length) },
+      uShow: { value: new Float32Array(GROUP.count).fill(1) }, uTime: { value: 0 }, uGbuf: { value: 0 }, uSheet: { value: null }, uCount: { value: Math.min(n, this.lighting.lights.length) },
       uSunDir: { value: new THREE.Vector3(0.4, 0.6, 0.5) }, uSunCol: { value: new THREE.Vector3() }, uSkyCol: { value: new THREE.Vector3() }, uGroundCol: { value: new THREE.Vector3() }, uHazeCol: { value: new THREE.Vector3() },
       uLPos: { value: Array.from({ length: n }, () => new THREE.Vector4()) }, uLCol: { value: Array.from({ length: n }, () => new THREE.Vector4()) },
       uLBox: { value: Array.from({ length: n }, () => new THREE.Vector4()) }, uLY: { value: Array.from({ length: n }, () => new THREE.Vector2()) }, uGlow: { value: new Float32Array(n + 2) },
@@ -272,6 +298,9 @@ class Cottage {
       let sheet = null;
       const picture = (file) => new Promise((done) => { const im = new Image(); im.onload = () => done(im); im.onerror = () => done(null); im.src = `cottage/sprites/${file}`; });
       for (const name of [who.sprite, "stand-in"]) {
+        // drawn with impostors (round five), a toon's compact sheet: a picture a size, only the ones near the zoom loaded
+        const small = this.compactFigures ? await fetch(`cottage/sprites/compact/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+        if (small) { sheet = { name, meta: small, image: null, compact: { base: `cottage/sprites/compact/${name}` } }; break; }
         const meta = await fetch(`cottage/sprites/${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!meta) continue;
         const image = await picture(`${name}.png`);
@@ -280,7 +309,7 @@ class Cottage {
       if (!sheet) continue;
       this.grid = this.grid || walkGrid(level, kinds);
       const room = { glsl: LIGHT_GLSL, uniforms: this.uniforms };
-      const walker = new Walker(sheet.image, sheet.meta, { room });
+      const walker = new Walker(sheet.image, sheet.meta, { room, compact: sheet.compact || null, onLoad: () => this.invalidate() });
       this.scene.add(walker.mesh);
       const entry = { who, walker, lit: walker, sheet: sheet.name, sim: new Sim(level, who, this.grid, sheet.meta, who.pace_m_s ? { speed: who.pace_m_s } : {}) }   // (a toon may walk at their own sheet's pace);
       // the sheet he had before (lit once in the bake, tinted as a whole, a flat line), kept to set beside the new one
@@ -614,7 +643,10 @@ class Cottage {
     this.target = target.clone();
     // the camera stands on whole picture pixels, so the place moves a whole pixel at a time and never crawls
     const a = target.dot(right), b = target.dot(up);
-    const centre = target.clone().addScaledVector(right, Math.round(a * ppm) / ppm - a).addScaledVector(up, Math.round(b * ppm) / ppm - b);
+    // (with impostors the screen's edge, not its middle, is put on a whole pixel: the pictures were made on that grid; the
+    // same as before when the picture is an even number of pixels across)
+    const ha = this.impostors ? (w / 2) % 1 : 0, hb = this.impostors ? (h / 2) % 1 : 0;
+    const centre = target.clone().addScaledVector(right, (Math.round(a * ppm - ha) + ha) / ppm - a).addScaledVector(up, (Math.round(b * ppm - hb) + hb) / ppm - b);
     this.camera.left = -w / (2 * ppm); this.camera.right = w / (2 * ppm); this.camera.top = h / (2 * ppm); this.camera.bottom = -h / (2 * ppm);
     // the camera's depth is the place and no more: every bit of it goes on telling near from far
     const reach = this.reach || (this.reach = this.world.geometry.boundingSphere || (this.world.geometry.computeBoundingSphere(), this.world.geometry.boundingSphere));
@@ -708,7 +740,7 @@ class Cottage {
       this.aside.depthTexture = new THREE.DepthTexture(w, h);
       this.aside.texture.colorSpace = THREE.NoColorSpace;
       if (!this.liner) {
-        const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: LINE_FRAG, depthTest: false, depthWrite: false,
+        const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: LINE_FRAG, depthTest: false, depthWrite: false, defines: this.impostors && this.impostors.mode !== "pieces" ? { BAKED_LINES: "" } : {},
           uniforms: { tColour: { value: null }, tDepth: { value: null }, uPx: { value: new THREE.Vector2() }, uSpan: { value: 1 }, uStep: { value: 0.3 } } }));
         quad.frustumCulled = false;
         this.liner = { scene: new THREE.Scene(), camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad };
@@ -785,6 +817,7 @@ class Cottage {
     const show = this.uniforms.uShow.value, near = this.lodForce ? this.lodForce[0] : this.ppm >= (this.level.site?.lod_from ?? 24) ? 1 : 0;
     show[GROUP.near] = near; show[GROUP.far] = this.lodForce ? this.lodForce[1] : 1 - near;
     this.cards?.show();
+    this.impostors?.prepare();   // at rest, the pictures in place of the meshes (gallery/cottage-impostors.js)
     this.uniforms.uTime.value = this.clock;
     this.light(this.clock);
     for (const { walker, sim } of this.walkers || []) if (!walker.lit) walker.uniforms.uTint.value.set(...this.lightAt(sim.state().pos));
@@ -845,7 +878,9 @@ class Cottage {
     const sprites = (this.walkers || []).reduce((sum, x) => sum + x.walker.bytes, 0) + (this.cards?.bytes() || 0);   // the sheet being drawn (the other, if it was asked for, is only there to be compared), and any cards
     const picture = w * h * 4 * 3 + (this.state.line === "all" ? w * h * 8 : 0)         // and the picture drawn aside, when everything has a line
       + this.display.bytes(w * this.zoom, h * this.zoom);                               // and a display's targets and its bigger canvas, when there is one
-    return { geometry: geometry / 1e6, sheet: (this.sheet.bytes + woodPicture) / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, total: (geometry + this.sheet.bytes + woodPicture + sprites + picture) / 1e6 };
+    const imp = this.impostors ? this.impostors.bytes() : { textures: 0, geometry: 0 };    // the impostors' atlases, tile cache and quads, when they are on
+    return { geometry: geometry / 1e6, sheet: (this.sheet.bytes + woodPicture) / 1e6, sprites: sprites / 1e6, picture: picture / 1e6, impostors: (imp.textures + imp.geometry) / 1e6,
+      total: (geometry + this.sheet.bytes + woodPicture + sprites + picture + imp.textures + imp.geometry) / 1e6 };
   }
 
   // Meshes or cards? What the pieces that have a mesh cost as they are drawn now, and what the same pieces would
@@ -882,7 +917,8 @@ class Cottage {
       pieces: this.counts, sheet: { w: this.sheet.w, h: this.sheet.h, tiles: this.sheet.tiles }, ways: this.ways(),
       sim: !!this.state.sim, says: this.says || [],
       camera: { view: this.state.view, zoom: this.state.zoom, ppm: this.ppm, pan: this.state.pan, focus: this.state.focus, angle: this.cam.angle ?? this.state.view, moving: !!this.cam.moving },
-      sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), by_size_mb: x.walker.meta.by_size_mb || null, memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
+      sprites: (this.walkers || []).map((x) => ({ who: x.who.id, sheet: x.sheet, size: x.walker.meta.sheet, compact: !!x.walker.compact, loaded: x.walker.compact ? [...x.walker.compact.sizes.keys()] : null, fetched_kb: x.walker.compact ? x.walker.compact.fetched / 1e3 : (x.walker.meta.png_bytes || 0) / 1e3, frames: x.walker.meta.frames, colours: x.walker.meta.colours, sizes: Object.keys(x.walker.meta.sizes).map(Number), by_size_mb: x.walker.meta.by_size_mb || null, memory_mb: x.walker.bytes / 1e6, fetch_kb: (x.walker.meta.png_bytes || 0) / 1e3 })),
+      impostors: this.impostors ? { mode: this.impostors.mode, active: this.impostors.active, fetched_kb: this.impostors.fetched / 1e3, loads: this.impostors.loads } : null,
       batches: { world: this.world.userData.triangles, still: this.still.userData.triangles, moving: this.moving.userData.triangles, ...(this.wood ? { wood: this.wood.userData.triangles } : {}), ...(this.ropes ? { rope_segments: this.ropes.userData.segments } : {}) },
       ...(this.wood ? { wood_look: this.wood.userData.look() } : {}),
     };
@@ -912,6 +948,7 @@ class Cottage {
     for (const m of [this.world, this.still, this.moving, this.shadows, this.dots]) { m?.geometry.dispose(); m?.material.dispose(); }
     for (const entry of this.walkers || []) { entry.lit.dispose(); entry.flat?.dispose(); }
     this.cards?.dispose();
+    this.impostors?.dispose();
     this.aside?.dispose(); this.liner?.quad.material.dispose(); this.display.dispose();
     this.sheet?.texture.dispose();
     this.wood?.userData.dispose();
@@ -935,7 +972,9 @@ export function verdict(r, onPhone) {
 }
 
 export function cottagePage({ h, wanted, made = null }) {   // `made`: a level made on the spot (the catalogue page's), in place of a file
-  const [id, seasonWanted] = (wanted || "santa").split("@");
+  // `~pieces`, `~backdrop` or `~hybrid` after the level: drawn with impostors (round five), where the level has them baked
+  const drawMode = ((wanted || "").match(/~(\w+)/) || [])[1] || null;
+  const [id, seasonWanted] = (wanted || "santa").replace(/~\w+/, "").split("@");
   const pane = h("div", { class: "pane cottage-pane" }, h("div", { class: "status" }, "Setting the cottage out…"));
   const stage = h("div", { class: `stage cottage-stage${made ? " clay-surface" : ""}` }, pane);
   const facts = h("div", { class: "facts cottage-facts" });
@@ -1089,6 +1128,7 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         sel.season.querySelector("span").textContent = now[0].toUpperCase() + now.slice(1);
       }
       cottage = new Cottage(pane, level, catalogue, manifest);
+      cottage.compactFigures = !!drawMode;   // every impostor way (and `~compact` on its own) draws the toons from compact sheets
       page.cottage = cottage;
       cottage.setDisplay(display.mode, display.strength);
       dusk.value = String(cottage.state.dusk);
@@ -1109,6 +1149,14 @@ export function cottagePage({ h, wanted, made = null }) {   // `made`: a level m
         h("p", {}, `${level.floors.length} floors, ${level.buildings.length} buildings, ${level.rooms.length} rooms (${level.rooms.map((r) => r.name).join("; ")}), ${level.layout.items.length} furnishings from the catalogue, ${level.landscape.items.length} things in the landscape, ${cottage.lighting.lights.length} lights, ${level.occupants.length} occupants.`),
       );
       await cottage.load();
+      if (["pieces", "backdrop", "hybrid"].includes(drawMode) && level.impostors) {
+        const base = `cottage/impostors/${level.impostors}`;
+        const manifest = await fetch(`${base}/manifest.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (manifest) {
+          cottage.impostors = new Impostors(cottage, manifest, drawMode, { base, glsl: LIGHT_GLSL, glowCount: LIGHTS + 2 });
+          cottage.aside?.dispose(); cottage.aside = null; cottage.liner = null;   // the line pass again, reading a backdrop's baked outline
+        }
+      }
       if (cottage.wood) {
         woodRow.append(...pick(LOOKS, cottage.wood.userData.look(), (look) => { cottage.wood.userData.setLook(look); cottage.invalidate(); }));
         woodSection.hidden = false;

@@ -188,6 +188,9 @@ function woodFrag(lightGlsl, rows) {
     }
     vec3 n = normalize(vN);
     if (!gl_FrontFacing) n = -n;
+    #ifdef GBUF
+      gl_FragColor = gbufOut(base, n, vFx.x, 0.0, 0.0, vFx.z); return;
+    #endif
     float glow = uGlow[int(vFx.x + 0.5)];
     vec3 col = base * lightOn(n, vW) + base * glow * (vFx.x > 0.5 ? 0.75 : 0.0);
     col = mix(col, uHazeCol, vFx.z);
@@ -523,7 +526,11 @@ export function woodLines(wg, { uniforms, lightGlsl, groupCount }) {
       precision highp float;
       varying vec3 vCol; varying vec3 vW; varying vec3 vN;
       ${lightGlsl}
-      void main() { vec3 col = vCol * (lightOn(vec3(0.0, 0.6, 0.8), vW) * 0.85 + 0.1); gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0); }`,
+      void main() {
+        #ifdef GBUF
+          gl_FragColor = gbufOut(vCol, vec3(0.0, 0.6, 0.8), 0.0, 0.0, 1.0, 0.0); return;
+        #endif
+        vec3 col = vCol * (lightOn(vec3(0.0, 0.6, 0.8), vW) * 0.85 + 0.1); gl_FragColor = vec4(floor(col * 28.0 + 0.5) / 28.0, 1.0); }`,
     uniforms: { ...uniforms },
   });
   const lines = new THREE.LineSegments(g, material);
