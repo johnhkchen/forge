@@ -457,8 +457,11 @@ function show() {
   html += `</div>`;
 
   // 3. the grid
-  html += `<h2>Stage 1 × stage 2</h2><p class="about">Each row is one way of cutting the triangles; each column one way of giving it colour. The left column's numbers are the shape's own.</p>`;
-  html += `<div class="matrix"><div class="mhead"></div>${STAGE2.map((s) => `<div class="mhead"><b>Stage 2: ${esc(s.label)}</b><p class="about">${esc(s.about)}</p></div>`).join("")}`;
+  html += `<h2>Stage 1 × stage 2</h2><p class="about">Each row is one way of cutting the triangles; each column one way of giving it colour. The left column's numbers are the shape's own. The comparison is finished: an empty cell is a combination that wasn't run (the high-quality and tighter-layout bakes were run at 5,000 triangles only), and a column with nothing at this budget is left out.</p>`;
+  const ranHere = new Set(manifest.results.filter((r) => r.target === current.target && (showRetired || !retired(r))).map((r) => stagesOf(r)[1]));
+  if (ranHere.has("picture")) ranHere.add("shape");
+  const cols = STAGE2.filter((s) => ranHere.has(s.id));
+  html += `<div class="matrix" style="grid-template-columns: minmax(170px, 0.6fr) repeat(${cols.length}, minmax(190px, 1fr))"><div class="mhead"></div>${cols.map((s) => `<div class="mhead"><b>Stage 2: ${esc(s.label)}</b><p class="about">${esc(s.about)}</p></div>`).join("")}`;
   let family = null;
   for (const s1 of STAGE1) {
     if (s1.family !== family) {
@@ -471,12 +474,12 @@ function show() {
     const shapeR = cell[s1.id + "|shape"] || cell[s1.id + "|painted"] || cell[s1.id + "|picture"];
     const peers = STAGE1.map((s) => cell[s.id + "|shape"]).filter((r) => r && !r.failed);
     html += `<div class="mrow"><b>${esc(s1.label)}</b><p class="about">${esc(s1.about)}</p>${shapeR && !shapeR.failed ? `<table>${rowsFor(shapeR, SHAPE_MEASURES, peers)}</table>` : ""}</div>`;
-    for (const s2 of STAGE2) {
+    for (const s2 of cols) {
       const r = cell[s1.id + "|" + s2.id];
       const id = "v" + views.length;
       const possible = !(s2.id === "picture" && s1.family !== "raw");
       if (!possible) { html += `<div class="panel na"><p class="about">Not possible: the skin has no picture of its own. Its colour can only come from a rebake.</p></div>`; continue; }
-      if (!r) { html += panelHTML(label2(s2.id), null, `<p class="about">Still to come.</p>`, id); views.push({ id, url: null, note: "Still to come" }); continue; }
+      if (!r) { html += `<div class="panel na"><p class="about">${esc(label2(s2.id))}: not run for this combination.</p></div>`; continue; }
       if (r.failed || !r.glb) { html += panelHTML(label2(s2.id), null, `<p class="failed">Failed: ${esc(r.failed || "no model written")}</p>`, id); views.push({ id, url: null, note: "Failed" }); continue; }
       const colPeers = STAGE1.map((s) => cell[s.id + "|" + s2.id]).filter((x) => x && !x.failed && x.glb);
       views.push({ id, url: "/data/" + r.glb, clay: s2.id === "shape" });

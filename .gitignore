@@ -65,3 +65,6 @@ evidence/simplify/work/
 evidence/simplify/models/ship/
 # the comparison page's GLBs (about 480 MB, remade by scripts/simplify_compare)
 evidence/simplify/models/
+
+# macOS folder files
+.DS_Store
