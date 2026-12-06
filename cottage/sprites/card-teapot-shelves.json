@@ -1,0 +1,115 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-teapot-shelves",
+ "source": "recipe:Teapot shelves, twelve pots by glaze",
+ "card": true,
+ "lit": true,
+ "height_m": 2.2,
+ "fit": [
+  3,
+  0.32,
+  2.2
+ ],
+ "elevation": 30,
+ "sheet": [
+  248,
+  204
+ ],
+ "views": 4,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 175,
+   "cell": [
+    24,
+    29
+   ],
+   "feet": [
+    12,
+    7
+   ]
+  },
+  "12": {
+   "y": 133,
+   "cell": [
+    34,
+    42
+   ],
+   "feet": [
+    17,
+    10
+   ]
+  },
+  "16": {
+   "y": 79,
+   "cell": [
+    42,
+    54
+   ],
+   "feet": [
+    21,
+    12
+   ]
+  },
+  "24": {
+   "y": 0,
+   "cell": [
+    62,
+    79
+   ],
+   "feet": [
+    31,
+    17
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": null,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 19,
+ "colours_before_merging": 19,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#46291b",
+  "#62402c",
+  "#93ab83",
+  "#b7b0a0",
+  "#b5c9a6",
+  "#6e865f",
+  "#efeadf",
+  "#9a4350",
+  "#825a40",
+  "#c99632",
+  "#ddb65c",
+  "#d996a3",
+  "#9a6c1b",
+  "#ddd6c6",
+  "#2f4f7f",
+  "#4a72a8",
+  "#2c1b12",
+  "#7a9cc8",
+  "#c0697a"
+ ],
+ "memory_mb": 0.202,
+ "by_size_mb": {
+  "8": 0.029,
+  "12": 0.042,
+  "16": 0.054,
+  "24": 0.078
+ },
+ "frames": 4,
+ "png_bytes": 25924
+}

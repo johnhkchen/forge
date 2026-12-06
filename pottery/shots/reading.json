@@ -1,0 +1,308 @@
+{
+ "reading": {
+  "ready": true,
+  "error": null,
+  "display": {
+   "mode": "off",
+   "strength": 0.5
+  },
+  "figure": "lit",
+  "line": "all",
+  "pixel_size": "medium",
+  "level": "pottery",
+  "view": 0,
+  "peel": "ground",
+  "focus": "roosevelt",
+  "dusk": 0.002020202020202336,
+  "live": true,
+  "pixels": [
+   430,
+   481
+  ],
+  "zoom": 2,
+  "ppm": 32,
+  "calls": 7,
+  "triangles": 98142,
+  "draw_ms": 0.8939999914169312,
+  "measured": {
+   "median": 2,
+   "slow": 3.700000047683716,
+   "count": 40
+  },
+  "drawn_last_second": 50,
+  "frames": 50,
+  "memory": {
+   "geometry": 3.929147,
+   "sheet": 4.25984,
+   "sprites": 1.12896,
+   "picture": 4.1366,
+   "total": 13.454547
+  },
+  "lights": 12,
+  "lamps_lit": 0,
+  "pieces": {
+   "meshes": 80,
+   "greybox": 3,
+   "authored": 43,
+   "kinds": {
+    "plinth": 25,
+    "pot-vase-deep": 2,
+    "pot-vase-medium": 1,
+    "pot-vase-shallow": 1,
+    "pot-vase-painted": 2,
+    "pot-vase-carved-painted": 1,
+    "pot-jar-plain": 2,
+    "pot-jar-wonky": 1,
+    "pot-jar-glossy": 1,
+    "pot-jar-drips": 2,
+    "pot-jar-crackle": 1,
+    "pot-jar-speckle": 1,
+    "pot-jar-blocks": 2,
+    "pot-jug-thick": 2,
+    "pot-jug-thin": 2,
+    "pot-crock-lettered": 1,
+    "plinth-low": 5,
+    "pot-bowl-open": 1,
+    "pot-tea-tray": 1,
+    "shelf-board": 5,
+    "daybed": 1,
+    "lamp-floor": 1,
+    "plant": 1,
+    "potters-wheel": 1,
+    "workbench": 1,
+    "kettle": 1,
+    "washstand": 1,
+    "camp-trunk": 1,
+    "chair-desk": 2,
+    "pot-urn-two": 2,
+    "pot-urn-three": 2,
+    "pot-urn-low": 1,
+    "pot-jar-scales": 2,
+    "pot-gourd-painted": 1,
+    "plinth-garden": 7,
+    "fig-roosevelt-camp-v2": 1,
+    "fig-toby-pirate-v2": 1,
+    "pot-mug-thin": 2,
+    "pot-mug-thin-quads": 1,
+    "pot-teapot": 2,
+    "pot-jar-open": 1,
+    "pot-plate-painted": 1,
+    "pot-jar-sgraffito": 1,
+    "pot-bottle-glass": 1,
+    "pot-still-three": 1,
+    "plinth-wide": 1,
+    "pot-still-six": 1,
+    "desk": 1,
+    "lizardkin-standing": 1,
+    "fig-roosevelt-camp": 1,
+    "fig-roosevelt-singlet": 1,
+    "fig-santa": 1,
+    "fig-toby-pirate": 1,
+    "fig-haniwa-ninja": 1,
+    "bottle-kiln": 1,
+    "woodpile-summer": 1,
+    "tree-stump": 1,
+    "lantern-post": 3,
+    "log-bench": 1,
+    "flower-bed": 2,
+    "shrub-flowering": 1,
+    "shrub-round": 2,
+    "tree-apple": 1,
+    "tree-birch": 3,
+    "tree-fir": 1,
+    "boulder": 2,
+    "way-post": 1,
+    "fern-clump": 1
+   }
+  },
+  "sheet": {
+   "w": 1024,
+   "h": 1040,
+   "tiles": 60
+  },
+  "ways": {
+   "kinds": 60,
+   "pieces": 80,
+   "ppm": 32,
+   "mesh": {
+    "mb": 6.47229,
+    "geometry_mb": 2.867874,
+    "pictures_mb": 3.604416,
+    "triangles": 81013,
+    "draws": 2
+   },
+   "cards_fixed_light": {
+    "mb": 2.011552,
+    "triangles": 160,
+    "draws": 1
+   },
+   "cards_relit": {
+    "mb": 4.010624,
+    "triangles": 160,
+    "draws": 1
+   }
+  },
+  "sim": true,
+  "says": [
+   {
+    "who": "roosevelt",
+    "name": "Roosevelt",
+    "shown": true,
+    "x": 214.6935356988077,
+    "y": 214.78443241846068,
+    "going": false,
+    "title": "A pottery!",
+    "why": "a brick walk to a door, figures along the way, smoke from a kiln",
+    "need": "character",
+    "score": 0.9,
+    "hour": 15.136111111111132,
+    "floor": 0,
+    "walking": false,
+    "anim": "idle"
+   }
+  ],
+  "camera": {
+   "view": 0,
+   "zoom": 32,
+   "ppm": 32,
+   "pan": [
+    0,
+    0
+   ],
+   "focus": "roosevelt",
+   "angle": 0,
+   "moving": false
+  },
+  "sprites": [
+   {
+    "who": "roosevelt",
+    "sheet": "stand-in",
+    "size": [
+     720,
+     392
+    ],
+    "frames": 30,
+    "colours": 17,
+    "sizes": [
+     8,
+     12,
+     16,
+     24,
+     32
+    ],
+    "by_size_mb": null,
+    "memory_mb": 1.12896,
+    "fetch_kb": 54.68
+   }
+  ],
+  "batches": {
+   "world": 15630,
+   "still": 82043,
+   "moving": 0
+  },
+  "verdict": {
+   "ok": true,
+   "tight": 2.037863503902509,
+   "rows": [
+    {
+     "what": "Memory on the graphics card",
+     "value": "13.5 MB",
+     "limit": "70 MB",
+     "ok": true,
+     "room": 5.202702105095028
+    },
+    {
+     "what": "Draws a picture",
+     "value": "7",
+     "limit": "40",
+     "ok": true,
+     "room": 5.714285714285714
+    },
+    {
+     "what": "Triangles a picture",
+     "value": "98,142",
+     "limit": "200,000",
+     "ok": true,
+     "room": 2.037863503902509
+    },
+    {
+     "what": "Time to draw a picture, here",
+     "value": "3.7 ms",
+     "limit": "33 ms",
+     "ok": true,
+     "room": 8.999999884012583
+    }
+   ],
+   "guessed": false,
+   "line": "Fits a mid- to low-range phone, without much to spare"
+  },
+  "presets": [
+   {
+    "id": "board",
+    "label": "Board",
+    "ppm": 12
+   },
+   {
+    "id": "plan",
+    "label": "Plan",
+    "ppm": 16
+   },
+   {
+    "id": "room",
+    "label": "Room",
+    "ppm": 24
+   },
+   {
+    "id": "close",
+    "label": "Close",
+    "ppm": 32
+   },
+   {
+    "id": "detail",
+    "label": "Detail",
+    "ppm": 64
+   },
+   {
+    "id": "macro",
+    "label": "Macro",
+    "ppm": 96
+   }
+  ]
+ },
+ "verdict": {
+  "ok": true,
+  "tight": 2.037863503902509,
+  "rows": [
+   {
+    "what": "Memory on the graphics card",
+    "value": "13.5 MB",
+    "limit": "70 MB",
+    "ok": true,
+    "room": 5.202702105095028
+   },
+   {
+    "what": "Draws a picture",
+    "value": "7",
+    "limit": "40",
+    "ok": true,
+    "room": 5.714285714285714
+   },
+   {
+    "what": "Triangles a picture",
+    "value": "98,142",
+    "limit": "200,000",
+    "ok": true,
+    "room": 2.037863503902509
+   },
+   {
+    "what": "Time to draw a picture, here",
+    "value": "3.7 ms",
+    "limit": "33 ms",
+    "ok": true,
+    "room": 8.999999884012583
+   }
+  ],
+  "guessed": false,
+  "line": "Fits a mid- to low-range phone, without much to spare"
+ }
+}

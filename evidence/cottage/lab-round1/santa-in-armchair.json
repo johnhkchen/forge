@@ -1,0 +1,148 @@
+{
+ "piece": "santa-in-armchair",
+ "picture_camera": {
+  "azimuth": 20,
+  "elevation": 20
+ },
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 25.03,
+   "speckle_pct": 7.03,
+   "edge_step": 9.4,
+   "edge_share_pct": 7.79,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.939
+  },
+  "current": {
+   "from_raw": 6.76,
+   "from_picture": 26.11,
+   "speckle_pct": 8.65,
+   "edge_step": 10.6,
+   "edge_share_pct": 8.82,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.934
+  },
+  "A-big": {
+   "from_raw": 4.08,
+   "from_picture": 24.67,
+   "speckle_pct": 5.68,
+   "edge_step": 10.9,
+   "edge_share_pct": 7.95,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.934,
+   "islands": 289,
+   "colours": 16,
+   "projected": null,
+   "glb_kb": 144
+  },
+  "B-shift": {
+   "from_raw": 19.35,
+   "from_picture": 22.06,
+   "speckle_pct": 7.41,
+   "edge_step": 11.7,
+   "edge_share_pct": 9.66,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.934,
+   "islands": 289,
+   "colours": 16,
+   "projected": null,
+   "glb_kb": 143
+  },
+  "C-palette": {
+   "from_raw": 14.42,
+   "from_picture": 14.51,
+   "speckle_pct": 4.74,
+   "edge_step": 10.6,
+   "edge_share_pct": 7.52,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.934,
+   "islands": 289,
+   "colours": 16,
+   "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.232,
+    "used": true
+   },
+   "glb_kb": 144
+  },
+  "D-fills": {
+   "from_raw": 14.45,
+   "from_picture": 14.55,
+   "speckle_pct": 4.4,
+   "edge_step": 10.6,
+   "edge_share_pct": 7.17,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.934,
+   "islands": 302,
+   "colours": 16,
+   "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.231,
+    "used": true
+   },
+   "glb_kb": 143
+  },
+  "E-picture": {
+   "from_raw": 14.0,
+   "from_picture": 9.87,
+   "speckle_pct": 10.82,
+   "edge_step": 10.3,
+   "edge_share_pct": 10.53,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.934,
+   "islands": 302,
+   "colours": 16,
+   "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.231,
+    "used": true
+   },
+   "glb_kb": 146
+  },
+  "F-plan": {
+   "from_raw": 14.91,
+   "from_picture": 14.58,
+   "speckle_pct": 5.48,
+   "edge_step": 10.9,
+   "edge_share_pct": 7.49,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.934,
+   "islands": 302,
+   "colours": 16,
+   "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.231,
+    "used": true
+   },
+   "glb_kb": 128
+  },
+  "G-plan-pic": {
+   "from_raw": 14.1,
+   "from_picture": 12.03,
+   "speckle_pct": 10.03,
+   "edge_step": 10.3,
+   "edge_share_pct": 9.24,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.934,
+   "islands": 302,
+   "colours": 16,
+   "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.231,
+    "used": true
+   },
+   "glb_kb": 130
+  }
+ }
+}

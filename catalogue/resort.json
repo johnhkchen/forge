@@ -1,0 +1,1959 @@
+{
+ "format": "forge-catalogue/1",
+ "id": "resort",
+ "name": "Resort furnishings",
+ "about": "One catalogue for the inn rooms, the bungalows and the cottages. A kind is the needs engine's kind (gallery/rooms-data.js CATALOGUE: w across and d front to back in metres on a 0.125 grid, front to the south at rot 0, price in credits, and the effect fields the engine scores) with how it is drawn added: h (height), art (mesh, authored, or none for a fitting with nothing to see), mesh (cottage/meshes/<mesh>.glb), hang (how high a wall piece hangs), drawn (the size it is drawn at where that differs from its footprint), glow (the part that lights, in its own 0..1 box), colourways (which it comes in) and swaps (which of its colours a colourway changes). `from` says whose it is: engine (copied word for word from the rooms branch) or resort (new here, in the engine's shape). Made by scripts/catalogue/build.mjs; do not edit by hand.",
+ "engine": {
+  "ref": "HEAD",
+  "commit": "abf2c5c",
+  "kinds": 34
+ },
+ "motif": {
+  "name": "kettle-sprig stripe",
+  "about": "pale sage stripes, a small copper kettle and a sprig of mint"
+ },
+ "house": "kettle-sprig",
+ "colourways": {
+  "kettle-sprig": {
+   "name": "Kettle-sprig",
+   "house": true,
+   "about": "the house palette: pale sage stripes on cream, copper-brown wood",
+   "accent": "#a5b27a",
+   "wood": "#ad4f1b"
+  },
+  "harbour": {
+   "name": "Harbour",
+   "about": "dusty blue stripes on cream, pale birch",
+   "accent": "#8fb2d0",
+   "wood": "#d2a56e"
+  },
+  "berry": {
+   "name": "Winter berry",
+   "about": "soft cranberry stripes on cream, dark walnut",
+   "accent": "#cf7f86",
+   "wood": "#7c4a30"
+  }
+ },
+ "swap": {
+  "accent": {
+   "hue": [
+    50,
+    165
+   ],
+   "sat": [
+    0.18,
+    0.6
+   ],
+   "val": [
+    0.38,
+    1
+   ]
+  },
+  "wood": {
+   "hue": [
+    9,
+    33
+   ],
+   "sat": [
+    0.45,
+    1
+   ],
+   "val": [
+    0.2,
+    0.83
+   ]
+  },
+  "leaf": {
+   "hue": [
+    62,
+    165
+   ],
+   "sat": [
+    0.28,
+    1
+   ],
+   "val": [
+    0.15,
+    1
+   ]
+  }
+ },
+ "seasons": {
+  "spring": {
+   "name": "Spring",
+   "leaf": "#9ccc4c",
+   "about": "fresh yellow-green"
+  },
+  "summer": {
+   "name": "Summer",
+   "leaf": "#5e9a3c",
+   "about": "the pictures' own mid green",
+   "house": true
+  },
+  "autumn": {
+   "name": "Autumn",
+   "leaf": "#d4782e",
+   "about": "orange and rust"
+  },
+  "winter": {
+   "name": "Winter",
+   "leaf": "#e6edf2",
+   "about": "frost and snow on every leaf"
+  }
+ },
+ "landscape": {
+  "runs": {
+   "hedge": {
+    "name": "Clipped hedge",
+    "h": 1,
+    "thick": 0.7,
+    "price_m": 18,
+    "seasons": true
+   },
+   "picket": {
+    "name": "Picket fence",
+    "h": 0.9,
+    "price_m": 12,
+    "gates": true
+   },
+   "rail-fence": {
+    "name": "Rail fence",
+    "h": 1,
+    "price_m": 8,
+    "gates": true
+   },
+   "stone-wall": {
+    "name": "Dry-stone wall",
+    "h": 0.7,
+    "thick": 0.45,
+    "price_m": 25,
+    "gates": true
+   }
+  },
+  "surfaces": {
+   "paths": {
+    "cleared-stone": "Stone slabs",
+    "gravel": "Gravel",
+    "brick": "Brick",
+    "flag": "Flagstones",
+    "stepping": "Stepping stones"
+   },
+   "tiles": {
+    "mown": "Mown lawn",
+    "sand": "Sand",
+    "flag": "Flagstones",
+    "felt": "Felt",
+    "deck": "Decking",
+    "pale": "Pale boards",
+    "bed": "Planted bed (flowers in season)",
+    "pond": "Pond with a stone rim"
+   }
+  }
+ },
+ "groups": [
+  "Beds",
+  "Light",
+  "Sit and work",
+  "Luggage and clothes",
+  "Windows and walls",
+  "Comforts",
+  "Patio"
+ ],
+ "kinds": {
+  "bed-single": {
+   "name": "Single bed",
+   "group": "Beds",
+   "w": 1,
+   "d": 2,
+   "price": 149,
+   "vis": 1.2,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.95,
+    "comfort": 0.8
+   },
+   "h": 0.85,
+   "mesh": "bed-single",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-double": {
+   "name": "Double bed",
+   "group": "Beds",
+   "w": 1.5,
+   "d": 2,
+   "price": 249,
+   "vis": 1.5,
+   "soft": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 1.95,
+    "comfort": 0.9
+   },
+   "h": 0.9,
+   "mesh": "bed-double",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-long": {
+   "name": "Long sturdy bed",
+   "group": "Beds",
+   "w": 1.75,
+   "d": 2.25,
+   "price": 379,
+   "vis": 1.7,
+   "soft": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 2.2,
+    "comfort": 1,
+    "sturdy": true
+   },
+   "h": 0.95,
+   "mesh": "bed-double",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bed-child": {
+   "name": "Child's bed",
+   "group": "Beds",
+   "w": 0.75,
+   "d": 1.5,
+   "price": 89,
+   "vis": 1,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.45,
+    "comfort": 0.8,
+    "child": true
+   },
+   "h": 0.65,
+   "mesh": "bed-child",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bedside": {
+   "name": "Bedside table",
+   "group": "Beds",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.5,
+   "surface": {
+    "h": 0.55
+   },
+   "storage": {
+    "fold": 1
+   },
+   "h": 0.55,
+   "mesh": "bedside-table",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-bedside": {
+   "name": "Bedside lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 19,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "lamp": {
+    "lux": 180,
+    "range": 1.4,
+    "small": true
+   },
+   "h": 0.4,
+   "mesh": "lamp-bedside",
+   "drawn": {
+    "w": 0.3,
+    "h": 0.4
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-desk": {
+   "name": "Desk lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 25,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "lamp": {
+    "lux": 420,
+    "range": 0.9,
+    "task": true
+   },
+   "h": 0.42,
+   "mesh": "lamp-desk",
+   "drawn": {
+    "w": 0.3,
+    "h": 0.42
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-floor": {
+   "name": "Floor lamp",
+   "group": "Light",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 45,
+   "vis": 0.7,
+   "power": true,
+   "tippy": true,
+   "lamp": {
+    "lux": 260,
+    "range": 2.2
+   },
+   "h": 1.2,
+   "mesh": "resort-floor-lamp",
+   "drawn": {
+    "w": 0.5,
+    "h": 1.3
+   },
+   "glow": {
+    "box": [
+     0.05,
+     0.05,
+     0.68,
+     0.95,
+     0.95,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "lamp-wall": {
+   "name": "Wall lamp",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.125,
+   "price": 29,
+   "vis": 0.4,
+   "mount": "wall",
+   "power": true,
+   "lamp": {
+    "lux": 200,
+    "range": 1.5,
+    "small": true
+   },
+   "h": 0.3,
+   "mesh": "lamp-wall",
+   "hang": 1.5,
+   "drawn": {
+    "w": 0.3,
+    "h": 0.32
+   },
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.5,
+     0.9,
+     0.9,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "night-light": {
+   "name": "Night light",
+   "group": "Light",
+   "w": 0.125,
+   "d": 0.125,
+   "price": 9,
+   "vis": 0.1,
+   "mount": "wall",
+   "power": true,
+   "cord": 0.45,
+   "lamp": {
+    "lux": 8,
+    "range": 2.5,
+    "night": true,
+    "small": true
+   },
+   "h": 0.16,
+   "mesh": "night-light",
+   "hang": 0.3,
+   "drawn": {
+    "w": 0.14,
+    "h": 0.16
+   },
+   "glow": {
+    "box": [
+     0,
+     0,
+     0.3,
+     1,
+     1,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "desk": {
+   "name": "Desk",
+   "group": "Sit and work",
+   "w": 1.25,
+   "d": 0.625,
+   "price": 89,
+   "vis": 1,
+   "surface": {
+    "h": 0.75,
+    "work": true
+   },
+   "h": 0.75,
+   "mesh": "desk",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "chair-desk": {
+   "name": "Desk chair",
+   "group": "Sit and work",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 55,
+   "vis": 0.6,
+   "seat": {
+    "comfort": 0.5
+   },
+   "h": 0.85,
+   "mesh": "chair-desk",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "armchair": {
+   "name": "Armchair",
+   "group": "Sit and work",
+   "w": 0.875,
+   "d": 0.875,
+   "price": 139,
+   "vis": 1,
+   "soft": true,
+   "motifable": true,
+   "seat": {
+    "comfort": 1,
+    "arms": true
+   },
+   "h": 1,
+   "mesh": "armchair",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "rack": {
+   "name": "Luggage rack",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.6,
+   "luggage": {
+    "cases": 1
+   },
+   "h": 0.8,
+   "mesh": "luggage-rack",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bench": {
+   "name": "End-of-bed bench",
+   "group": "Luggage and clothes",
+   "w": 1.25,
+   "d": 0.5,
+   "price": 69,
+   "vis": 0.7,
+   "luggage": {
+    "cases": 1,
+    "trunk": true
+   },
+   "seat": {
+    "comfort": 0.45
+   },
+   "h": 0.5,
+   "mesh": "bench",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "wardrobe": {
+   "name": "Wardrobe",
+   "group": "Luggage and clothes",
+   "w": 1,
+   "d": 0.625,
+   "price": 199,
+   "vis": 1.4,
+   "mass": true,
+   "tall": true,
+   "storage": {
+    "hang": 10,
+    "long": true,
+    "fold": 2
+   },
+   "h": 1.9,
+   "mesh": "wardrobe",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "dresser": {
+   "name": "Chest of drawers",
+   "group": "Luggage and clothes",
+   "w": 1,
+   "d": 0.5,
+   "price": 119,
+   "vis": 1,
+   "mass": true,
+   "surface": {
+    "h": 0.85
+   },
+   "storage": {
+    "fold": 6
+   },
+   "h": 0.95,
+   "mesh": "resort-dresser",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "hooks": {
+   "name": "Coat hooks",
+   "group": "Luggage and clothes",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 12,
+   "vis": 0.3,
+   "mount": "wall",
+   "storage": {
+    "hang": 3
+   },
+   "h": 0.55,
+   "mesh": "coat-hooks",
+   "hang": 1.25,
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "blackout": {
+   "name": "Blackout curtains",
+   "group": "Windows and walls",
+   "price": 39,
+   "vis": 0.6,
+   "mount": "window",
+   "curtain": "blackout",
+   "motifable": true,
+   "authored": "curtain",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "sheer": {
+   "name": "Sheer curtains",
+   "group": "Windows and walls",
+   "price": 19,
+   "vis": 0.3,
+   "mount": "window",
+   "curtain": "sheer",
+   "motifable": true,
+   "authored": "curtain",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "rug": {
+   "name": "Rug",
+   "group": "Windows and walls",
+   "w": 2,
+   "d": 1.5,
+   "price": 59,
+   "vis": 0.8,
+   "flat": true,
+   "motifable": true,
+   "h": 0.03,
+   "authored": "rug",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "mirror": {
+   "name": "Tall mirror",
+   "group": "Windows and walls",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 35,
+   "vis": 0.4,
+   "mount": "wall",
+   "mirror": true,
+   "h": 1.5,
+   "mesh": "mirror",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "screen": {
+   "name": "Folding screen",
+   "group": "Windows and walls",
+   "w": 1.25,
+   "d": 0.25,
+   "price": 75,
+   "vis": 1,
+   "tall": true,
+   "outdoor": "both",
+   "motifable": true,
+   "h": 1.7,
+   "authored": "screen",
+   "art": "authored",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "picture": {
+   "name": "Framed print",
+   "group": "Windows and walls",
+   "w": 0.5,
+   "d": 0.125,
+   "price": 15,
+   "vis": 0.4,
+   "mount": "wall",
+   "touch": "picture",
+   "motifable": true,
+   "h": 0.45,
+   "mesh": "framed-print",
+   "hang": 1.35,
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "door-seal": {
+   "name": "Door draught seal",
+   "group": "Windows and walls",
+   "price": 15,
+   "vis": 0,
+   "mount": "fitted",
+   "seal": true,
+   "art": "none",
+   "from": "engine"
+  },
+  "outlet-covers": {
+   "name": "Outlet covers",
+   "group": "Windows and walls",
+   "price": 6,
+   "vis": 0,
+   "mount": "fitted",
+   "covers": true,
+   "art": "none",
+   "from": "engine"
+  },
+  "plant": {
+   "name": "Potted fern",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 25,
+   "vis": 0.5,
+   "touch": "plant",
+   "outdoor": "both",
+   "h": 0.6,
+   "mesh": "plant",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "flowers": {
+   "name": "Jar of flowers",
+   "group": "Comforts",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 8,
+   "vis": 0.3,
+   "mount": "top",
+   "touch": "flowers",
+   "h": 0.3,
+   "mesh": "flowers",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "fan": {
+   "name": "Standing fan",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 35,
+   "vis": 0.6,
+   "power": true,
+   "fan": true,
+   "tippy": true,
+   "h": 1.1,
+   "mesh": "fan",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "blanket": {
+   "name": "Extra blanket",
+   "group": "Comforts",
+   "w": 0.5,
+   "d": 0.375,
+   "price": 25,
+   "vis": 0.3,
+   "mount": "top",
+   "tops": "soft",
+   "blanket": true,
+   "motifable": true,
+   "h": 0.14,
+   "mesh": "blanket",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "kettle": {
+   "name": "Kettle and tea tray",
+   "group": "Comforts",
+   "w": 0.375,
+   "d": 0.25,
+   "price": 29,
+   "vis": 0.4,
+   "mount": "top",
+   "power": true,
+   "kettle": true,
+   "h": 0.22,
+   "mesh": "tea-tray",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "clock": {
+   "name": "Alarm clock",
+   "group": "Comforts",
+   "w": 0.125,
+   "d": 0.125,
+   "price": 12,
+   "vis": 0.2,
+   "mount": "top",
+   "clock": true,
+   "h": 0.16,
+   "mesh": "clock",
+   "drawn": {
+    "w": 0.16,
+    "h": 0.16
+   },
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-chair": {
+   "name": "Garden chair",
+   "group": "Patio",
+   "w": 0.625,
+   "d": 0.625,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "soft": true,
+   "seat": {
+    "comfort": 0.8,
+    "arms": true
+   },
+   "h": 0.85,
+   "mesh": "patio-chair",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-table": {
+   "name": "Garden table",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 39,
+   "vis": 0.6,
+   "outdoor": "only",
+   "surface": {
+    "h": 0.7
+   },
+   "h": 0.55,
+   "mesh": "patio-table",
+   "art": "mesh",
+   "from": "engine",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "sofa": {
+   "name": "Two-seat sofa",
+   "group": "Sit and work",
+   "w": 1.5,
+   "d": 0.875,
+   "price": 189,
+   "vis": 1.3,
+   "soft": true,
+   "seat": {
+    "comfort": 0.9,
+    "arms": true
+   },
+   "motifable": true,
+   "h": 0.85,
+   "mesh": "sofa",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "daybed": {
+   "name": "Daybed",
+   "group": "Beds",
+   "w": 2,
+   "d": 0.875,
+   "price": 219,
+   "vis": 1.3,
+   "soft": true,
+   "bed": {
+    "sleeps": 1,
+    "len": 1.9,
+    "comfort": 0.7
+   },
+   "seat": {
+    "comfort": 0.85
+   },
+   "motifable": true,
+   "h": 0.75,
+   "mesh": "resort-daybed",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "towel-rack": {
+   "name": "Towel rack",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.375,
+   "price": 29,
+   "vis": 0.5,
+   "outdoor": "both",
+   "h": 0.9,
+   "mesh": "towel-rack",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "patio-lounger": {
+   "name": "Sun lounger",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 1.875,
+   "price": 85,
+   "vis": 1,
+   "outdoor": "only",
+   "soft": true,
+   "seat": {
+    "comfort": 0.95
+   },
+   "motifable": true,
+   "h": 0.7,
+   "mesh": "patio-lounger",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "bistro-set": {
+   "name": "Bistro table and two chairs",
+   "group": "Patio",
+   "w": 1.375,
+   "d": 0.75,
+   "price": 95,
+   "vis": 1,
+   "outdoor": "only",
+   "surface": true,
+   "seat": {
+    "comfort": 0.6
+   },
+   "h": 0.8,
+   "mesh": "bistro-set",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "planter-tall": {
+   "name": "Tall hedge planter",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 0.375,
+   "price": 65,
+   "vis": 1,
+   "outdoor": "only",
+   "tall": true,
+   "h": 1.4,
+   "mesh": "planter-tall",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "lantern": {
+   "name": "Patio lantern",
+   "group": "Patio",
+   "w": 0.375,
+   "d": 0.375,
+   "price": 22,
+   "vis": 0.5,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 60,
+    "range": 2,
+    "small": true
+   },
+   "h": 0.5,
+   "mesh": "lantern",
+   "glow": {
+    "box": [
+     0.1,
+     0.1,
+     0.2,
+     0.9,
+     0.9,
+     0.65
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "campfire": {
+   "name": "Campfire in a ring of stones",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 40,
+   "vis": 0.8,
+   "outdoor": "only",
+   "fire": {
+    "warmth": 6,
+    "range": 5.5,
+    "colour": "#ff9a3c",
+    "at": [
+     0.5,
+     0.5,
+     0.6
+    ]
+   },
+   "smoke": true,
+   "h": 0.55,
+   "mesh": "campfire",
+   "glow": {
+    "kind": "fire",
+    "box": [
+     0.2,
+     0.2,
+     0.25,
+     0.8,
+     0.8,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "log-bench": {
+   "name": "Log bench",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 0.5,
+   "price": 35,
+   "vis": 0.6,
+   "outdoor": "only",
+   "seat": {
+    "comfort": 0.5
+   },
+   "h": 0.45,
+   "mesh": "log-bench",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "camp-lantern": {
+   "name": "Camp lantern",
+   "group": "Light",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 18,
+   "vis": 0.2,
+   "mount": "top",
+   "outdoor": "both",
+   "lamp": {
+    "lux": 140,
+    "range": 2.6,
+    "colour": "#ffc76a",
+    "small": true,
+    "at": [
+     0.5,
+     0.5,
+     0.6
+    ]
+   },
+   "h": 0.35,
+   "mesh": "camp-lantern",
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0.1,
+     0.1,
+     0.2,
+     0.9,
+     0.9,
+     0.8
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "camp-trunk": {
+   "name": "Explorer's trunk",
+   "group": "Luggage and clothes",
+   "w": 0.875,
+   "d": 0.5,
+   "price": 60,
+   "vis": 0.5,
+   "luggage": {
+    "cases": 1,
+    "trunk": true
+   },
+   "storage": {
+    "fold": 4
+   },
+   "h": 0.5,
+   "mesh": "camp-trunk",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "bunk-bed": {
+   "name": "Bunk bed",
+   "group": "Beds",
+   "w": 1,
+   "d": 2,
+   "price": 160,
+   "vis": 1.3,
+   "tall": true,
+   "bed": {
+    "sleeps": 2,
+    "len": 1.95,
+    "comfort": 0.6
+   },
+   "motifable": true,
+   "h": 1.6,
+   "mesh": "bunk-bed",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "accent",
+    "wood"
+   ]
+  },
+  "washstand": {
+   "name": "Washstand with a basin and jug",
+   "group": "Luggage and clothes",
+   "w": 0.75,
+   "d": 0.5,
+   "price": 40,
+   "vis": 0.6,
+   "outdoor": "both",
+   "surface": {
+    "h": 0.8
+   },
+   "h": 0.95,
+   "mesh": "washstand",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "lantern-post": {
+   "name": "Lantern on a post",
+   "group": "Patio",
+   "w": 0.5,
+   "d": 0.5,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 120,
+    "range": 3.4,
+    "colour": "#ffc45e",
+    "at": [
+     0.5,
+     0.5,
+     0.85
+    ]
+   },
+   "h": 1.9,
+   "mesh": "lantern-post",
+   "drawn": {
+    "w": 1.2,
+    "d": 0.5,
+    "h": 1.9
+   },
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0.15,
+     0.15,
+     0.62,
+     0.85,
+     0.85,
+     0.9
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "string-post": {
+   "name": "Post with a string of bulbs",
+   "group": "Patio",
+   "w": 0.25,
+   "d": 0.25,
+   "price": 30,
+   "vis": 0.5,
+   "outdoor": "only",
+   "lamp": {
+    "lux": 60,
+    "range": 2.8,
+    "colour": "#ffd08a",
+    "at": [
+     0.5,
+     0.5,
+     0.95
+    ]
+   },
+   "h": 1.3,
+   "mesh": "string-post",
+   "drawn": {
+    "w": 1,
+    "d": 0.375,
+    "h": 1.3
+   },
+   "glow": {
+    "kind": "lamp",
+    "box": [
+     0,
+     0,
+     0.8,
+     1,
+     1,
+     1
+    ]
+   },
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "oak": {
+   "name": "Round oak",
+   "group": "Patio",
+   "w": 3,
+   "d": 3,
+   "price": 40,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 3.6,
+   "mesh": "oak",
+   "crown": "round",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "boulder": {
+   "name": "Grey boulder",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.75,
+   "price": 5,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.45,
+   "mesh": "boulder",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "tree-broadleaf": {
+   "name": "Tall broadleaf tree",
+   "group": "Patio",
+   "w": 3,
+   "d": 3,
+   "price": 60,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4.5,
+   "mesh": "tree-broadleaf",
+   "crown": "round",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-fir": {
+   "name": "Fir tree",
+   "group": "Patio",
+   "w": 2.25,
+   "d": 2.25,
+   "price": 55,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4.5,
+   "mesh": "tree-fir",
+   "crown": "cone",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-apple": {
+   "name": "Apple tree",
+   "group": "Patio",
+   "w": 2.5,
+   "d": 2.5,
+   "price": 70,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "touch": "fruit",
+   "h": 3,
+   "mesh": "tree-apple",
+   "crown": "round",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-birch": {
+   "name": "Birch tree",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 1.75,
+   "price": 50,
+   "vis": 0.9,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4,
+   "mesh": "tree-birch",
+   "crown": "column",
+   "bark": "#efeae0",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-palm": {
+   "name": "Palm tree",
+   "group": "Patio",
+   "w": 2.5,
+   "d": 2.5,
+   "price": 80,
+   "vis": 1,
+   "outdoor": "only",
+   "planting": true,
+   "h": 4,
+   "mesh": "tree-palm",
+   "crown": "palm",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "shrub-round": {
+   "name": "Round shrub",
+   "group": "Patio",
+   "w": 1,
+   "d": 1,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.875,
+   "mesh": "shrub-round",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "shrub-flowering": {
+   "name": "Flowering shrub",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 1.25,
+   "price": 30,
+   "vis": 0.7,
+   "outdoor": "only",
+   "planting": true,
+   "touch": "flowers",
+   "h": 1,
+   "mesh": "shrub-flowering",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "flower-bed": {
+   "name": "Raised flower bed",
+   "group": "Patio",
+   "w": 1.5,
+   "d": 0.75,
+   "price": 35,
+   "vis": 0.7,
+   "outdoor": "only",
+   "touch": "flowers",
+   "h": 0.5,
+   "mesh": "flower-bed",
+   "proxy": "#b5683a",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "grass-tuft": {
+   "name": "Tall grass",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 8,
+   "vis": 0.3,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.75,
+   "mesh": "grass-tuft",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "fern-clump": {
+   "name": "Ferns",
+   "group": "Patio",
+   "w": 0.875,
+   "d": 0.875,
+   "price": 10,
+   "vis": 0.3,
+   "outdoor": "only",
+   "planting": true,
+   "h": 0.5,
+   "mesh": "fern-clump",
+   "crown": "mound",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "rock-cluster": {
+   "name": "Three rocks",
+   "group": "Patio",
+   "w": 1.25,
+   "d": 1,
+   "price": 8,
+   "vis": 0.3,
+   "outdoor": "only",
+   "h": 0.5,
+   "mesh": "rock-cluster",
+   "proxy": "#a9a296",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "bird-bath": {
+   "name": "Bird bath",
+   "group": "Patio",
+   "w": 0.625,
+   "d": 0.625,
+   "price": 45,
+   "vis": 0.6,
+   "outdoor": "only",
+   "touch": "birds",
+   "h": 0.875,
+   "mesh": "bird-bath",
+   "proxy": "#c9c6bf",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": []
+  },
+  "rose-arch": {
+   "name": "Rose arch",
+   "group": "Patio",
+   "w": 1.75,
+   "d": 0.625,
+   "price": 90,
+   "vis": 1,
+   "outdoor": "only",
+   "touch": "flowers",
+   "h": 2.25,
+   "mesh": "rose-arch",
+   "crown": "arch",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "swaps": [
+    "leaf"
+   ],
+   "seasons": true
+  },
+  "tree-stump": {
+   "name": "Tree stump seat",
+   "group": "Patio",
+   "w": 0.75,
+   "d": 0.75,
+   "price": 12,
+   "vis": 0.4,
+   "outdoor": "only",
+   "seat": {
+    "comfort": 0.35
+   },
+   "h": 0.5,
+   "mesh": "tree-stump",
+   "proxy": "#8f6240",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  },
+  "woodpile-summer": {
+   "name": "Woodpile",
+   "group": "Patio",
+   "w": 1.625,
+   "d": 0.625,
+   "price": 20,
+   "vis": 0.5,
+   "outdoor": "only",
+   "h": 0.95,
+   "mesh": "woodpile-summer",
+   "art": "mesh",
+   "from": "resort",
+   "colourways": [
+    "kettle-sprig",
+    "harbour",
+    "berry"
+   ],
+   "swaps": [
+    "wood"
+   ]
+  }
+ }
+}

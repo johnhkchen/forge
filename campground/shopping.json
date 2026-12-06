@@ -1,0 +1,160 @@
+{
+ "about": "The campground's paid step: TRELLIS.2 jobs, budgeted with retries. Nothing here has been sent.",
+ "usd_a_job": 0.03,
+ "jobs": 27,
+ "usd_total": 0.87,
+ "kinds": [
+  {
+   "name": "campfire",
+   "tries": 3,
+   "usd": 0.09,
+   "tris": 600,
+   "tex": 128,
+   "why": "flames are the risk: asked for as one carved solid, fat and opaque; the glow is the engine's, not the mesh's"
+  },
+  {
+   "name": "log-bench",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 600,
+   "tex": 128,
+   "why": "one block, low and long"
+  },
+  {
+   "name": "field-desk",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 1200,
+   "tex": 128,
+   "why": "folding X-legs would be thin: asked for as solid slab ends"
+  },
+  {
+   "name": "camp-lantern",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 400,
+   "tex": 64,
+   "why": "small and round; the handle laid flat so it does not tear"
+  },
+  {
+   "name": "camp-trunk",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 600,
+   "tex": 128,
+   "why": "a box: the easiest kind there is"
+  },
+  {
+   "name": "specimen-shelf",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 800,
+   "tex": 128,
+   "why": "a wall piece (an open shell: voxels 0); small things fused to the board, as the figurine shelf taught"
+  },
+  {
+   "name": "glove-peg",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 400,
+   "tex": 64,
+   "why": "a wall piece; the laces left out"
+  },
+  {
+   "name": "bunk-bed",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 1500,
+   "tex": 128,
+   "why": "a ladder would be thin: painted onto a solid end panel; the gap between the tiers is the risk"
+  },
+  {
+   "name": "chuck-box",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 1200,
+   "tex": 128,
+   "why": "a box with a flap that is thick and joined; the shelves only a hand deep"
+  },
+  {
+   "name": "lantern-post",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 500,
+   "tex": 64,
+   "why": "a post: the lantern hung close, no chain"
+  },
+  {
+   "name": "string-post",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 500,
+   "tex": 64,
+   "why": "the bulbs are beads on the bar; the string between posts would be drawn by the engine, not made"
+  },
+  {
+   "name": "nest-box-post",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 500,
+   "tex": 64,
+   "why": "a post and a box; the bird fused to the roof"
+  },
+  {
+   "name": "ring-stake",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 300,
+   "tex": 64,
+   "why": "could also be drawn by the engine from simple shapes (authored): then it costs nothing"
+  },
+  {
+   "name": "washstand",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 800,
+   "tex": 128,
+   "why": "low and solid; the jug handle fat and joined"
+  },
+  {
+   "name": "oak",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 500,
+   "tex": 64,
+   "why": "the snowy pine's sister for summer; lumps, not leaves, so no thin parts"
+  },
+  {
+   "name": "boulder",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 300,
+   "tex": 64,
+   "why": "could also be authored: then it costs nothing"
+  },
+  {
+   "name": "way-post",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 500,
+   "tex": 64,
+   "why": "the arrows are thick boards"
+  },
+  {
+   "name": "woodpile-summer",
+   "tries": 1,
+   "usd": 0.03,
+   "tris": 600,
+   "tex": 128,
+   "why": "the winter woodpile without its snow: a palette swap cannot take snow off"
+  },
+  {
+   "name": "pup-tent",
+   "tries": 2,
+   "usd": 0.06,
+   "tris": 800,
+   "tex": 128,
+   "why": "a tent you do not go into, for new arrivals' first night: a solid block; the guy ropes left out"
+  }
+ ]
+}

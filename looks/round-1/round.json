@@ -1,0 +1,674 @@
+{
+  "round": 1,
+  "title": "What are toons made of?",
+  "short": "Looks",
+  "made": "2026-11-29",
+  "cover": "img/d-cloisonne-closeup.jpg",
+  "intro": "We start from how the finished game should look and work backwards to shapes and materials the pipeline can really make. This first round is wide on purpose: materials the toons could be made of, frames of the finished game in the three strongest, real toy renders beside the dreams drawn from them, where the game is today, and a first draft of the material's rules. Nothing here has been built. Every picture is Codex's, and each keeps the words that made it.",
+  "next": "The look is now the vehicle, not the subject: round 2 is about what you do in the game. Votes and notes here still count, and decide which look the vignettes are drawn in.",
+  "sections": [
+    {
+      "id": "matter",
+      "title": "Toon matter candidates",
+      "short": "Materials",
+      "lede": "The same villager each time, as a turnaround of one physical toy, with only the material changed. A material word brings a whole set of design rules with it, so each one lists the rules it brought and what each rule does for the pipeline.",
+      "options": [
+        {
+          "id": "m-cloisonne-painted",
+          "name": "Painted cloisonné",
+          "line": "Your favourite, with the raised wire taken out: flat enamel fills, and a dark line painted flush on the surface wherever two colours meet.",
+          "came": "Clean and very readable, and the pieces end at painted lines as asked. But Codex drew it as a flat cartoon, not a photographed toy: there is almost no roundness for TRELLIS to build from.",
+          "pictures": [
+            {
+              "file": "img/m-cloisonne-painted.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-cloisonne-painted.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "The line is paint on the surface, not raised wire.",
+              "why": "Nothing thin for TRELLIS to model, and nothing for the cards to light. The line is just colour in the baked picture, so it can't flicker the way lines worked out live did."
+            },
+            {
+              "rule": "A line runs along every change of colour.",
+              "why": "The cards never have to find an edge themselves. Where two colours meet, the ink is already there."
+            },
+            {
+              "rule": "Pieces meet at a collar, belt, cuffs and boot tops.",
+              "why": "Those are the places the cards join, so the join sits under a line that was going to be there anyway."
+            },
+            {
+              "rule": "No gloss, no texture.",
+              "why": "Flat colour bakes small and survives a short palette."
+            }
+          ]
+        },
+        {
+          "id": "m-cloisonne-shade",
+          "name": "Cloisonné with one painted shadow",
+          "line": "The same, plus one darker shade of each colour painted on as a hard-edged shadow, the way a cel has one shadow tone.",
+          "came": "Warmer and more finished than the plain version, with a little more sense of form. Also drawn as a flat cartoon. The shadows fall as if lit from one side, so they would be wrong from behind unless the renderer adds them live.",
+          "pictures": [
+            {
+              "file": "img/m-cloisonne-shade.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-cloisonne-shade.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "At most one darker shade per colour, with a hard edge.",
+              "why": "Two tones are cheap in a short palette, and a hard edge stays crisp as pixels where a soft one turns to dither."
+            },
+            {
+              "rule": "The shadow is a shape, like the line.",
+              "why": "It can be baked into the cards, or left off and added by the renderer from the light. Which of the two is an open question."
+            }
+          ]
+        },
+        {
+          "id": "m-cloisonne-colourline",
+          "name": "Cloisonné with coloured lines",
+          "line": "No black anywhere: each line is a much darker shade of the colour it goes round, as ink-and-paint cels sometimes did.",
+          "came": "Softer and friendlier, a little like a sticker. The lines came out mostly one russet brown, not truly a shade of each fill. Flat cartoon again.",
+          "pictures": [
+            {
+              "file": "img/m-cloisonne-colourline.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-cloisonne-colourline.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "The line is a dark shade of its own fill.",
+              "why": "It costs no extra palette entry that the fill's shadow tone wouldn't already use, and a toon stands out less harshly against grass."
+            },
+            {
+              "rule": "Still one even width.",
+              "why": "One pixel at the gameplay camera, whatever its colour."
+            }
+          ]
+        },
+        {
+          "id": "m-cloisonne-bold",
+          "name": "Bold cloisonné, built for 40 pixels",
+          "line": "Designed from the small end: six colours at most, very large areas, a very thick line, a face of two dots and a smile.",
+          "came": "The only cloisonné turnaround that came back as a solid, rounded toy. The thick line reads as a soft bead, and that seems to be what told Codex this is an object. Simplest to draw ten thousand times, and the least detailed.",
+          "pictures": [
+            {
+              "file": "img/m-cloisonne-bold.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-cloisonne-bold.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "Six colours for the whole toon.",
+              "why": "The pixel sheet's palette is short. Fewer colours on each toon leaves room for more toons."
+            },
+            {
+              "rule": "A very thick line.",
+              "why": "It is still a whole pixel when the toon is tiny, and it gives TRELLIS a ridge to feel at every colour change."
+            },
+            {
+              "rule": "A face of dots.",
+              "why": "A face five or six pixels wide has room for nothing else, and dots don't drift from one card to the next."
+            }
+          ]
+        },
+        {
+          "id": "m-cloisonne-floating",
+          "name": "Floating cloisonné pieces",
+          "line": "The pieces don't touch: head, chest, hips, arms, legs and boots hang in place with a little air between them, each rimmed with its own line.",
+          "came": "A real solid toy, and the gaps are clear at the elbows, knees and neck. The chest and hips stayed one piece. The lines came out thinner and softer than asked.",
+          "pictures": [
+            {
+              "file": "img/m-cloisonne-floating.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-cloisonne-floating.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "Every piece is separate, with air between.",
+              "why": "Each lump is one bone. There is no skin to stretch over a joint, so nothing can tear there, and the rig doesn't have to guess which bone a bit of mesh belongs to."
+            },
+            {
+              "rule": "Each piece is lined all the way round its rim.",
+              "why": "A card's own outline is the look, not a mistake to be hidden."
+            },
+            {
+              "rule": "The gaps stay open when the toon bends.",
+              "why": "Two cards never have to overlap neatly. They just mustn't touch."
+            }
+          ]
+        },
+        {
+          "id": "m-wood-outlined",
+          "name": "Smooth wood with painted outlines",
+          "line": "A sanded wooden figure with peg joints, flat paint, and an ink line painted along every change of colour.",
+          "came": "The most convincing object of the set: it looks like something you could pick up. Pegs at every joint without being asked twice, bare wood for skin, and the outline stayed thin. Its proportions are the closest to a person's.",
+          "pictures": [
+            {
+              "file": "img/m-wood-outlined.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-wood-outlined.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "A peg at every joint.",
+              "why": "A round peg looks right at any bend, so it covers the place where two cards meet whatever the pose."
+            },
+            {
+              "rule": "Sanded smooth, no grain.",
+              "why": "Grain is fine texture, and fine texture turns to speckle when baked small."
+            },
+            {
+              "rule": "Limbs are plain rods, clear of the body.",
+              "why": "The motion models want a person's limb lengths, and the rig can tell the parts apart."
+            }
+          ]
+        },
+        {
+          "id": "m-turned-wood",
+          "name": "Turned wood",
+          "line": "Every piece is turned on a lathe: a ball, a cylinder, a cone, a dome. Each one has the same outline from every side.",
+          "came": "Charming and very toy-like, and it passes the hand-animation test easily. But Codex made it squat, about three heads tall, and the stubby legs are a poor fit for motion made for people.",
+          "pictures": [
+            {
+              "file": "img/m-turned-wood.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-turned-wood.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "Every piece is round about its own length.",
+              "why": "A card of it looks the same from any side, so one baked view could stand in for all of them. That could cut the sheet's size a great deal."
+            },
+            {
+              "rule": "Hair is one smooth cap.",
+              "why": "Nothing to guess at from behind."
+            },
+            {
+              "rule": "Bead joints.",
+              "why": "The same job as pegs: a ball covers the join at any bend."
+            }
+          ]
+        },
+        {
+          "id": "m-woodblock",
+          "name": "Woodblock colour",
+          "line": "Flat colour and a dark key line, as in a woodblock print, with one soft fade down each piece.",
+          "came": "The richest surface here, and a solid toy. The fades are lovely at this size. They are also the one thing a short palette can't keep: at 34 pixels a fade is two or three bands at best.",
+          "pictures": [
+            {
+              "file": "img/m-woodblock.jpg",
+              "caption": "Turnaround",
+              "prompt": "img/m-woodblock.prompt"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "One fade per piece, top to bottom.",
+              "why": "It gives form without a light, and it is the same from every side. It costs palette entries, so it may belong only in close-ups and portraits."
+            },
+            {
+              "rule": "A dark key line under the colour.",
+              "why": "The same job as the cloisonné line."
+            }
+          ]
+        },
+        {
+          "id": "c-troll-cloisonne",
+          "name": "The troll, recast",
+          "line": "Not a new character: Codex was shown the troll's own render and asked for the same troll as a painted-cloisonné toy.",
+          "came": "Clearly him: the rocks, the bracer, the rope belt and the belly spots all carried over. He became simpler and friendlier. The lines came out faint and he kept his soft shading, so this is closer to matte vinyl than to cloisonné.",
+          "pictures": [
+            {
+              "file": "img/toy-troll.jpg",
+              "caption": "His render today",
+              "kind": "toy"
+            },
+            {
+              "file": "img/c-troll-cloisonne.jpg",
+              "caption": "Recast as a turnaround",
+              "kind": "dream",
+              "prompt": "img/c-troll-cloisonne.prompt",
+              "shown": "the troll's render (runs/2026-11-20T06-16-35-cave-troll/render.png)"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "Start from the toon we have.",
+              "why": "The cast keeps its faces and its story. Only the material changes, and the picture is ready to be the next input for TRELLIS if you say so."
+            }
+          ]
+        },
+        {
+          "id": "c-ninja-cloisonne",
+          "name": "The ninja, recast",
+          "line": "The same, for the shadow ninja: his render in, a painted-cloisonné toy out.",
+          "came": "Him exactly, down to the forearm guards and split-toe boots, with the hood as one smooth shell. A dark suit leaves a dark line nothing to show against, so on him the material is nearly invisible. Dark toons may need a lighter line.",
+          "pictures": [
+            {
+              "file": "img/toy-ninja.jpg",
+              "caption": "His render today",
+              "kind": "toy"
+            },
+            {
+              "file": "img/c-ninja-cloisonne.jpg",
+              "caption": "Recast as a turnaround",
+              "kind": "dream",
+              "prompt": "img/c-ninja-cloisonne.prompt",
+              "shown": "the ninja's render (runs/2026-11-20T13-52-48-shadow-ninja/render.png)"
+            }
+          ],
+          "rules": [
+            {
+              "rule": "Hood and mask are one shell.",
+              "why": "No loose cloth for TRELLIS to fuse or the cards to tear."
+            }
+          ]
+        },
+        {
+          "id": "m0-first-tries",
+          "name": "The first tries, for comparison",
+          "line": "The three sheets from earlier today that this round grew from: cloisonné with raised wire, floating pieces, and smooth wood without outlines.",
+          "verdict": false,
+          "ask": "Anything from these that round 1 lost?",
+          "pictures": [
+            {
+              "file": "img/r0-cloisonne-wire.jpg",
+              "caption": "Cloisonné with raised wire",
+              "prompt": "img/r0-cloisonne-wire.prompt"
+            },
+            {
+              "file": "img/r0-floating.jpg",
+              "caption": "Floating pieces",
+              "prompt": "img/r0-floating.prompt"
+            },
+            {
+              "file": "img/r0-wood-smooth.jpg",
+              "caption": "Smooth wood, no outlines",
+              "prompt": "img/r0-wood-smooth.prompt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "title": "Destination frames",
+      "short": "Frames",
+      "layout": "frames",
+      "lede": "What the finished game might look like in the three strongest materials. Each has five frames: the gameplay camera (a game of tag from high up), that same frame as crisp pixel art, a nearer shot and its pixel version, and a close-up at the tea stall. These are candidate answer keys: the one you keep is what card and render work gets judged against. The cast was described in words here, not shown, so they drift from the toys: the troll grows pointed ears and loses his rocks, and the dancer's dotted skirt turns plain. The next section shows what happens when Codex is shown the toy instead.",
+      "options": [
+        {
+          "id": "d-cloisonne",
+          "name": "Painted cloisonné",
+          "line": "The whole world in flat enamel and painted line: toons, hall, blocks and grass.",
+          "came": "The most settled of the three. The line holds at every distance, and the close-up, where the lines break the stall and the cave wall into cells like a stained-glass window, is the picture I'd point at for what makes this look its own.",
+          "pictures": [
+            {
+              "file": "img/d-cloisonne-gameplay.jpg",
+              "caption": "Gameplay camera",
+              "prompt": "img/d-cloisonne-gameplay.prompt"
+            },
+            {
+              "file": "img/d-cloisonne-pixel.jpg",
+              "caption": "The same frame as pixel art",
+              "prompt": "img/d-cloisonne-pixel.prompt",
+              "shown": "the gameplay frame beside it"
+            },
+            {
+              "file": "img/d-cloisonne-mid.jpg",
+              "caption": "A nearer shot",
+              "prompt": "img/d-cloisonne-mid.prompt"
+            },
+            {
+              "file": "img/d-cloisonne-mid-pixel.jpg",
+              "caption": "The nearer shot as pixel art",
+              "prompt": "img/d-cloisonne-mid-pixel.prompt",
+              "shown": "the nearer shot beside it"
+            },
+            {
+              "file": "img/d-cloisonne-closeup.jpg",
+              "caption": "Close-up at the tea stall",
+              "prompt": "img/d-cloisonne-closeup.prompt"
+            }
+          ]
+        },
+        {
+          "id": "d-floating",
+          "name": "Floating cloisonné",
+          "line": "The same world, with every toon in separate floating pieces.",
+          "came": "At the gameplay camera the gaps read as a lively, slightly robotic sparkle and each toon is still easy to tell apart. In the close-up the gaps turn into open sockets at the neck and elbows, which is a bit eerie on the troll. This may be a look for the far camera only.",
+          "pictures": [
+            {
+              "file": "img/d-floating-gameplay.jpg",
+              "caption": "Gameplay camera",
+              "prompt": "img/d-floating-gameplay.prompt"
+            },
+            {
+              "file": "img/d-floating-pixel.jpg",
+              "caption": "The same frame as pixel art",
+              "prompt": "img/d-floating-pixel.prompt",
+              "shown": "the gameplay frame beside it"
+            },
+            {
+              "file": "img/d-floating-mid.jpg",
+              "caption": "A nearer shot",
+              "prompt": "img/d-floating-mid.prompt"
+            },
+            {
+              "file": "img/d-floating-mid-pixel.jpg",
+              "caption": "The nearer shot as pixel art",
+              "prompt": "img/d-floating-mid-pixel.prompt",
+              "shown": "the nearer shot beside it"
+            },
+            {
+              "file": "img/d-floating-closeup.jpg",
+              "caption": "Close-up at the tea stall",
+              "prompt": "img/d-floating-closeup.prompt"
+            }
+          ]
+        },
+        {
+          "id": "d-wood",
+          "name": "Smooth wood with outlines",
+          "line": "A toy-box world: painted wooden toons with pegs, and buildings of painted blocks.",
+          "came": "The close-up is the strongest single frame of the round: it looks like a real toy set, and the pegs make every joint look meant. At the gameplay camera the pegs shrink to dots, and the look is close to plain cartoon.",
+          "pictures": [
+            {
+              "file": "img/d-wood-gameplay.jpg",
+              "caption": "Gameplay camera",
+              "prompt": "img/d-wood-gameplay.prompt"
+            },
+            {
+              "file": "img/d-wood-pixel.jpg",
+              "caption": "The same frame as pixel art",
+              "prompt": "img/d-wood-pixel.prompt",
+              "shown": "the gameplay frame beside it"
+            },
+            {
+              "file": "img/d-wood-mid.jpg",
+              "caption": "A nearer shot",
+              "prompt": "img/d-wood-mid.prompt"
+            },
+            {
+              "file": "img/d-wood-mid-pixel.jpg",
+              "caption": "The nearer shot as pixel art",
+              "prompt": "img/d-wood-mid-pixel.prompt",
+              "shown": "the nearer shot beside it"
+            },
+            {
+              "file": "img/d-wood-closeup.jpg",
+              "caption": "Close-up at the tea stall",
+              "prompt": "img/d-wood-closeup.prompt"
+            }
+          ]
+        },
+        {
+          "id": "d0-cloisonne-wire",
+          "name": "The first target frames, for comparison",
+          "line": "The four frames from earlier today, in cloisonné with raised wire and a slightly different cast.",
+          "verdict": false,
+          "ask": "Anything these had that the new frames lost?",
+          "pictures": [
+            {
+              "file": "img/r0-target-gameplay.jpg",
+              "caption": "Gameplay camera",
+              "prompt": "img/r0-target-gameplay.prompt"
+            },
+            {
+              "file": "img/r0-target-pixel.jpg",
+              "caption": "Pixel art",
+              "prompt": "img/r0-target-pixel.prompt"
+            },
+            {
+              "file": "img/r0-target-street.jpg",
+              "caption": "A street",
+              "prompt": "img/r0-target-street.prompt"
+            },
+            {
+              "file": "img/r0-target-closeup.jpg",
+              "caption": "Close-up",
+              "prompt": "img/r0-target-closeup.prompt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imagining",
+      "title": "Phased imagining: the toy and the dream",
+      "short": "Toy and dream",
+      "lede": "Your idea, tried on the cast. First we dream (the frames above). Then we build the toy, the simple thing you can actually play with. Then we dream again, from the toy: Codex is shown the toy's own render and asked for the same toon as the world imagines them. On the left is a real render from runs/. On the right is the dream made from it. Look for two things: does the dream go further than the toy, and is it still plainly the same toon?",
+      "options": [
+        {
+          "id": "p-troll",
+          "name": "The troll at his stall",
+          "line": "A portrait in painted cloisonné: late afternoon, the kettle steaming, a teacup in his big hand.",
+          "came": "Everything he's made of came across: the rocks, the brow, the bracer, the belly spots, the rope knot. He wasn't asked to pose, but he is prouder here than the toy can be. The clearest proof in the round that a dream drawn from the toy stays the toy.",
+          "pictures": [
+            {
+              "file": "img/toy-troll.jpg",
+              "caption": "His render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-troll-dream.jpg",
+              "caption": "Portrait, painted cloisonné",
+              "kind": "dream",
+              "prompt": "img/p-troll-dream.prompt",
+              "shown": "the troll's render"
+            }
+          ]
+        },
+        {
+          "id": "p-ninja",
+          "name": "The ninja on the roof",
+          "line": "A wordless comic panel in painted cloisonné: before dawn on the boxing house roof, with his pinhole camera.",
+          "came": "He is the same ninja, plate and guards and sash, and the low film-like angle is his taste. The camera with its teapot spout came from the words alone. Against a pink sky the dark suit finally shows its lines.",
+          "pictures": [
+            {
+              "file": "img/toy-ninja.jpg",
+              "caption": "His render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-ninja-dream.jpg",
+              "caption": "Comic panel, painted cloisonné",
+              "kind": "dream",
+              "prompt": "img/p-ninja-dream.prompt",
+              "shown": "the ninja's render"
+            }
+          ]
+        },
+        {
+          "id": "p-villager",
+          "name": "The villager arrives",
+          "line": "Box art in outlined wood: just out of the gachapon, looking up at a half-built town.",
+          "came": "His face, apron, patched trousers and boots are all the toy's. Codex added pegs at the shoulders, elbows and knees to make him wooden, which is the material leaking into the dream. The unfinished town of toy blocks behind him came out better than I asked for.",
+          "pictures": [
+            {
+              "file": "img/toy-villager.jpg",
+              "caption": "Their render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-villager-dream.jpg",
+              "caption": "Box art, outlined wood",
+              "kind": "dream",
+              "prompt": "img/p-villager-dream.prompt",
+              "shown": "the villager's render"
+            }
+          ]
+        },
+        {
+          "id": "p-lizardkin",
+          "name": "The lizardkin on his doorstep",
+          "line": "A portrait in floating cloisonné: morning light, flowers by the step, standing like the last warrior of his people.",
+          "came": "The proud stance is right, and the laced vest, shoulder guards, ring buckle and strap skirt are all his. The floating pieces mostly closed up again: there are thin pale seams where the gaps should be. Codex seems to drop the gaps as soon as there is a scene to draw.",
+          "pictures": [
+            {
+              "file": "img/toy-lizardkin.jpg",
+              "caption": "His render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-lizardkin-dream.jpg",
+              "caption": "Portrait, floating cloisonné",
+              "kind": "dream",
+              "prompt": "img/p-lizardkin-dream.prompt",
+              "shown": "the lizardkin's render"
+            }
+          ]
+        },
+        {
+          "id": "p-pirate",
+          "name": "The pirate in the beer garden",
+          "line": "A wide establishing shot in painted cloisonné: dusk, string lights, one boot on a bench, pointing at the horizon like a captain.",
+          "came": "This is the dream doing its job: the toy is a deckhand in a T-pose, and the dream is who he believes he is. Coat, hat, bandana, eyepatch, beard and striped trousers are the toy's. The line is thin here, nearer a storybook than cloisonné.",
+          "pictures": [
+            {
+              "file": "img/toy-pirate.jpg",
+              "caption": "His render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-pirate-dream.jpg",
+              "caption": "Establishing shot, painted cloisonné",
+              "kind": "dream",
+              "prompt": "img/p-pirate-dream.prompt",
+              "shown": "the pirate's render"
+            }
+          ]
+        },
+        {
+          "id": "p-dancer",
+          "name": "The dancer at Casa de la Rosa",
+          "line": "A poster in outlined wood: mid-dance on her own stage, her microphone beside her, chairs waiting.",
+          "came": "Grand, as she'd want it, and faithful: the black top, the red skirt with white dots and three ruffles, the rose and the shoes are all the toy's. The pegs at her shoulders, elbows and knee make her an artist's lay figure, which is a matter of taste.",
+          "pictures": [
+            {
+              "file": "img/toy-dancer.jpg",
+              "caption": "Her render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-dancer-dream.jpg",
+              "caption": "Poster, outlined wood",
+              "kind": "dream",
+              "prompt": "img/p-dancer-dream.prompt",
+              "shown": "the dancer's render"
+            }
+          ]
+        },
+        {
+          "id": "p-stall",
+          "name": "Setting up the stall",
+          "line": "Two toys in, one strip out: the troll and the lizardkin build their stall, in three wordless panels of painted cloisonné.",
+          "came": "Both stay themselves through three panels and three angles, back view included. That is the thing a comic needs and the hardest thing to get from words alone. The kettle and the loaf are the first two things ever made in this world.",
+          "pictures": [
+            {
+              "file": "img/toy-troll.jpg",
+              "caption": "The troll's render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/toy-lizardkin.jpg",
+              "caption": "The lizardkin's render",
+              "kind": "toy"
+            },
+            {
+              "file": "img/p-stall-dream.jpg",
+              "caption": "Three panels, painted cloisonné",
+              "kind": "dream",
+              "prompt": "img/p-stall-dream.prompt",
+              "shown": "both renders"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "title": "Where we are today",
+      "short": "Today",
+      "layout": "today",
+      "lede": "For the gap. These are real pictures from the game as it runs now, with no Codex in them.",
+      "options": [
+        {
+          "id": "t-today",
+          "name": "The game as it runs now",
+          "line": "Roosevelt as flat cards in the tag game, in the two looks we have worked on most, and the six toons' renders that the dreams above were drawn from.",
+          "came": "Set the pixel crowd beside any gameplay frame above. Today's toons are a scan's worth of soft detail squeezed into a few pixels: muddy, speckled, ragged at the edge. The target frames have less in them, and every pixel of it was put there on purpose.",
+          "verdict": false,
+          "ask": "Which part of the gap bothers you most?",
+          "pictures": [
+            {
+              "file": "img/today-pixel-crowd.jpg",
+              "caption": "Tag, gameplay camera, \"Pixels, both\""
+            },
+            {
+              "file": "img/today-pixel-close.jpg",
+              "caption": "Tag, close, \"Pixels, both\""
+            },
+            {
+              "file": "img/today-comic-crowd.jpg",
+              "caption": "Tag, gameplay camera, \"Comic\""
+            },
+            {
+              "file": "img/today-comic-close.jpg",
+              "caption": "Tag, close, \"Comic\""
+            },
+            {
+              "file": "img/toy-troll.jpg",
+              "caption": "The troll's render"
+            },
+            {
+              "file": "img/toy-ninja.jpg",
+              "caption": "The ninja's render"
+            },
+            {
+              "file": "img/toy-villager.jpg",
+              "caption": "The villager's render"
+            },
+            {
+              "file": "img/toy-lizardkin.jpg",
+              "caption": "The lizardkin's render"
+            },
+            {
+              "file": "img/toy-pirate.jpg",
+              "caption": "The pirate's render"
+            },
+            {
+              "file": "img/toy-dancer.jpg",
+              "caption": "The dancer's render"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "title": "Toon matter: a draft material spec",
+      "short": "The spec",
+      "lede": "One page of rules for the material, each paired with the pipeline reason for it, and where the idea comes from. It is a first draft to argue with.",
+      "options": [
+        {
+          "id": "spec-toon-matter",
+          "name": "Toon matter, draft 0.1",
+          "line": "If a rule here is wrong, or one is missing, say so below and the next draft changes.",
+          "verdict": false,
+          "ask": "Which rules are wrong, too strict, or missing?",
+          "spec": true
+        }
+      ]
+    }
+  ]
+}

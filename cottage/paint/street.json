@@ -1,0 +1,511 @@
+{
+ "about": "(imported by carpentry/street.py, which says what each picture is; `python3 carpentry/street.py` writes the sheet)",
+ "levels": [
+  8,
+  12,
+  16,
+  24,
+  32,
+  48
+ ],
+ "across": 0.70710678,
+ "up": 0.8660254,
+ "pictures": {
+  "sign-tea": {
+   "index": 0,
+   "w": 4.0,
+   "h": 0.8,
+   "sizes": {
+    "8": {
+     "texels": [
+      23,
+      6
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      34,
+      8
+     ],
+     "lettering": "3x5"
+    },
+    "16": {
+     "texels": [
+      45,
+      11
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      68,
+      17
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      91,
+      22
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      136,
+      33
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "sign-store": {
+   "index": 1,
+   "w": 5.2,
+   "h": 0.8,
+   "sizes": {
+    "8": {
+     "texels": [
+      29,
+      6
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      44,
+      8
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      59,
+      11
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      88,
+      17
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      118,
+      22
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      176,
+      33
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "sign-hardware": {
+   "index": 2,
+   "w": 3.4,
+   "h": 0.7,
+   "sizes": {
+    "8": {
+     "texels": [
+      19,
+      5
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      29,
+      7
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      38,
+      10
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      58,
+      15
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      77,
+      19
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      115,
+      29
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "sign-boots": {
+   "index": 3,
+   "w": 2.4,
+   "h": 0.7,
+   "sizes": {
+    "8": {
+     "texels": [
+      14,
+      5
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      20,
+      7
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      27,
+      10
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      41,
+      15
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      54,
+      19
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      81,
+      29
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "sign-square-deal": {
+   "index": 4,
+   "w": 2.6,
+   "h": 0.6,
+   "sizes": {
+    "8": {
+     "texels": [
+      15,
+      4
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      22,
+      6
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      29,
+      8
+     ],
+     "lettering": "marks"
+    },
+    "24": {
+     "texels": [
+      44,
+      12
+     ],
+     "lettering": "marks"
+    },
+    "32": {
+     "texels": [
+      59,
+      17
+     ],
+     "lettering": "3x5"
+    },
+    "48": {
+     "texels": [
+      88,
+      25
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "menu": {
+   "index": 5,
+   "w": 0.8,
+   "h": 1.0,
+   "sizes": {
+    "8": {
+     "texels": [
+      5,
+      7
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      7,
+      10
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      9,
+      14
+     ],
+     "lettering": "marks"
+    },
+    "24": {
+     "texels": [
+      14,
+      21
+     ],
+     "lettering": "3x5"
+    },
+    "32": {
+     "texels": [
+      18,
+      28
+     ],
+     "lettering": "3x5"
+    },
+    "48": {
+     "texels": [
+      27,
+      42
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "teapot-sign": {
+   "index": 6,
+   "w": 0.9,
+   "h": 0.7,
+   "sizes": {
+    "8": {
+     "texels": [
+      5,
+      5
+     ],
+     "lettering": "shape"
+    },
+    "12": {
+     "texels": [
+      8,
+      7
+     ],
+     "lettering": "shape"
+    },
+    "16": {
+     "texels": [
+      10,
+      10
+     ],
+     "lettering": "shape"
+    },
+    "24": {
+     "texels": [
+      15,
+      15
+     ],
+     "lettering": "shape"
+    },
+    "32": {
+     "texels": [
+      20,
+      19
+     ],
+     "lettering": "shape"
+    },
+    "48": {
+     "texels": [
+      31,
+      29
+     ],
+     "lettering": "shape"
+    }
+   }
+  },
+  "front-store": {
+   "index": 7,
+   "w": 6.0,
+   "h": 6.2,
+   "sizes": {
+    "8": {
+     "texels": [
+      34,
+      43
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      51,
+      64
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      68,
+      86
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      102,
+      129
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      136,
+      172
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      204,
+      258
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "front-hardware": {
+   "index": 8,
+   "w": 6.0,
+   "h": 5.8,
+   "sizes": {
+    "8": {
+     "texels": [
+      34,
+      40
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      51,
+      60
+     ],
+     "lettering": "marks"
+    },
+    "16": {
+     "texels": [
+      68,
+      80
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      102,
+      121
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      136,
+      161
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      204,
+      241
+     ],
+     "lettering": "5x7"
+    }
+   }
+  },
+  "front-boots": {
+   "index": 9,
+   "w": 5.0,
+   "h": 5.6,
+   "sizes": {
+    "8": {
+     "texels": [
+      28,
+      39
+     ],
+     "lettering": "marks"
+    },
+    "12": {
+     "texels": [
+      42,
+      58
+     ],
+     "lettering": "3x5"
+    },
+    "16": {
+     "texels": [
+      57,
+      78
+     ],
+     "lettering": "3x5"
+    },
+    "24": {
+     "texels": [
+      85,
+      116
+     ],
+     "lettering": "5x7"
+    },
+    "32": {
+     "texels": [
+      113,
+      155
+     ],
+     "lettering": "5x7"
+    },
+    "48": {
+     "texels": [
+      170,
+      233
+     ],
+     "lettering": "5x7"
+    }
+   }
+  }
+ },
+ "sheet": [
+  1024,
+  443
+ ],
+ "memory_mb": 1.815,
+ "png_bytes": 15932
+}

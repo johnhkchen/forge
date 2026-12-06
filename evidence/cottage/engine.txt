@@ -1,0 +1,21 @@
+ENGINE Santa in the loft bedroom of Santa's vacation cottage: 2.5 stars, mood 0.47, cost 689 of 1400
+    0.23  Comfort      Perched on the bed
+    0.45  Arrival      A climb with the bags
+    0.61  Feels like the inn A little bare
+    0.69  Privacy      On show from the door
+    0.84  Getting about Room to move
+    0.94  Quiet        Peace and quiet
+    0.97  Sleep        A comfortable night
+    1.00  Light        Reading in bed
+    1.00  Calm         Room to breathe
+    adapted: the stair head stands in for the door; a bathroom door is assumed; bedside-set set down as bedside and lamp-bedside
+ENGINE Mrs. Claus in the mrs. claus's chart room of Santa's vacation cottage: 2 stars, mood 0.43, cost 834 of 1100
+    0.21  Their own thing No garden to watch
+    0.53  Feels like the inn A little bare
+    0.67  Privacy      On show from the door
+    0.80  Getting about Room to move
+    0.96  Comfort      A good chair
+    1.00  Light        Good light
+    1.00  Quiet        Peace and quiet
+    1.00  Calm         Room to breathe
+    adapted: a bathroom door is assumed

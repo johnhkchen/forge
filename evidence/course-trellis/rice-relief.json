@@ -1,0 +1,245 @@
+{
+ "scan": {
+  "triangles": 286087,
+  "vertices": 139835,
+  "bytes": 11510852,
+  "texture": [
+   2048,
+   2048
+  ],
+  "size": [
+   1.0012054443359375,
+   0.5563628375530243,
+   0.25097592175006866
+  ],
+  "leaned_degrees": 0.19,
+  "share_of_area_facing_up": 0.208,
+  "pieces": 126,
+  "triangles_outside_biggest_piece": 33982,
+  "biggest_loose_pieces": [
+   2278,
+   1908,
+   1687,
+   1328,
+   1270
+  ],
+  "open_edges": 1454,
+  "edges_with_three_faces_or_more": 4426
+ },
+ "play": {
+  "scale": {
+   "hole_m": 8.0,
+   "metres_per_mesh_unit": 7.982,
+   "cell_cm": 1.3
+  },
+  "tee_world": [
+   -0.43292324157595025,
+   0.005582660384933824,
+   0.007490992546081543
+  ],
+  "cup_world": [
+   0.4042028036350156,
+   -0.1260872350082165,
+   0.12557578086853027
+  ],
+  "tee_cell": [
+   316.0318799812471,
+   53.514533520862635
+  ],
+  "cup_cell": [
+   396.9619512195122,
+   568.0487804878048
+  ],
+  "tee_to_cup_m": 6.76,
+  "climb_m": 0.44,
+  "cup": {
+   "found": true,
+   "by": "a dark patch",
+   "radius_m": 0.235,
+   "depth_in_mesh_m": 0.016
+  },
+  "green": {
+   "area_m2": 1.98,
+   "tilt_degrees": 1.35,
+   "bumps_rms_mm": 4.3,
+   "bumps_p95_mm": 7.6,
+   "share_under_3_degrees": 0.8,
+   "share_under_8_degrees": 1.0
+  },
+  "pools": [
+   {
+    "area_m2": 2.03,
+    "height_m": 0.477,
+    "bumps_rms_mm": 19.6,
+    "median_slope_degrees": 4.4
+   },
+   {
+    "area_m2": 1.95,
+    "height_m": 0.698,
+    "bumps_rms_mm": 22.6,
+    "median_slope_degrees": 3.8
+   },
+   {
+    "area_m2": 2.42,
+    "height_m": 0.72,
+    "bumps_rms_mm": 27.7,
+    "median_slope_degrees": 4.9
+   }
+  ],
+  "levels_m": [
+   0.35,
+   0.49,
+   0.71,
+   0.99
+  ],
+  "ground_m2": {
+   "water": 7.22,
+   "fairway": 8.02,
+   "green": 1.98,
+   "tee": 0.72,
+   "mud / sand": 15.89,
+   "other grass": 0.94,
+   "prop": 0.45,
+   "cup": 0.17
+  },
+  "putt": {
+   "ground_joins_tee_to_cup": true,
+   "strokes_to_hole_out": 4,
+   "strokes_played": 4,
+   "left_to_walk_m": null,
+   "putts_tried": 1586,
+   "holed": 0,
+   "water": 815,
+   "out": 22,
+   "at rest": 749,
+   "closest_m": 3.455,
+   "best": {
+    "angle_degrees": 36.0,
+    "speed_m_s": 5.999999999999999
+   }
+  },
+  "walk": {
+   "standable_m2": 17.85,
+   "walked_from_tee_m2": 16.06,
+   "with_jumps_m2": 17.28,
+   "dead_spots_m2": 0.58,
+   "share_of_top_walked": 0.45,
+   "share_of_top_with_jumps": 0.49,
+   "edge_m2": 5.07,
+   "walking_gets_within_m_of_cup": 0.25,
+   "jumps_to_the_green": 0,
+   "jumping_gets_within_m_of_cup": 0.25,
+   "most_jumps_needed": 1,
+   "jump": {
+    "up_or_down_m": 0.35,
+    "across_m": 0.3
+   }
+  },
+  "goals": [
+   {
+    "n": 1,
+    "kind": "the putt",
+    "what": "tee to cup; a toon stands 0.33 m from the cup",
+    "cell": [
+     403,
+     543
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     396.9619512195122,
+     568.0487804878048
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "high point",
+    "what": "the highest ground a toon gets to, 0.54 m above the tee",
+    "cell": [
+     467,
+     555
+    ],
+    "jumps": 0,
+    "ok": true
+   },
+   {
+    "n": 3,
+    "kind": "hidden thing",
+    "what": "the far corner, 7.4 m from the tee",
+    "cell": [
+     177,
+     604
+    ],
+    "jumps": 1,
+    "ok": true
+   },
+   {
+    "n": 4,
+    "kind": "photograph",
+    "what": "the biggest pale prop (an egret, a stone), from 0.60 m",
+    "cell": [
+     389,
+     149
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     424.3288256227758,
+     178.77153024911033
+    ]
+   },
+   {
+    "n": 5,
+    "kind": "talk to a toon",
+    "what": "beside the biggest prop (the hut, the stones, the canoe), 0.70 m from its middle",
+    "cell": [
+     406,
+     533
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     428.1369431528424,
+     582.0137993100345
+    ]
+   },
+   {
+    "n": 6,
+    "kind": "carry",
+    "what": "from the lowest water to the highest, climbing 0.33 m, a 5.1 m walk",
+    "cell": [
+     368,
+     377
+    ],
+    "jumps": 0,
+    "ok": true,
+    "from": [
+     265,
+     107
+    ]
+   }
+  ],
+  "notes": [
+   "the drawn ball is a lump 26 cm high on the tee: levelled before rolling and walking"
+  ]
+ },
+ "mesh": {
+  "job_id": "b529f2b3-be9e-4498-92c8-a7a0655a203d-u2",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "bytes": 11510852,
+  "volume_path": "/runpod-volume/trellis2/outputs/b529f2b3-be9e-4498-92c8-a7a0655a203d-u2.glb",
+  "seconds": {
+   "export": 22.4,
+   "generate": 18.6,
+   "load_at_boot": 150.2
+  },
+  "wall_seconds": 54,
+  "settings": {
+   "seed": 42,
+   "pipeline_type": "1024_cascade",
+   "decimation_target": 300000,
+   "texture_size": 2048
+  }
+ },
+ "usd": 0.0167
+}

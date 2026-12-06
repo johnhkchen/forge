@@ -1,0 +1,52 @@
+{
+ "piece": "fig-roosevelt-singlet",
+ "size_m": 1.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 24.68,
+   "speckle_pct": 5.1,
+   "edge_step": 12.5,
+   "edge_share_pct": 5.04,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.856,
+   "triangles": 299657
+  },
+  "visit": {
+   "from_raw": 5.09,
+   "from_picture": 24.68,
+   "speckle_pct": 2.83,
+   "edge_step": 13.6,
+   "edge_share_pct": 5.09,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.853,
+   "triangles": 1258,
+   "colours": 16,
+   "bytes": 53308
+  },
+  "plan": {
+   "from_raw": 5.53,
+   "from_picture": 24.44,
+   "speckle_pct": 3.32,
+   "edge_step": 14.3,
+   "edge_share_pct": 5.01,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.853,
+   "triangles": 1258,
+   "colours": 15,
+   "bytes": 45484
+  },
+  "character": {
+   "from_raw": 4.3,
+   "from_picture": 24.56,
+   "speckle_pct": 2.84,
+   "edge_step": 13.7,
+   "edge_share_pct": 4.83,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.856,
+   "triangles": 1902,
+   "colours": 16,
+   "bytes": 71492
+  }
+ }
+}

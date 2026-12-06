@@ -1,0 +1,11 @@
+{
+  "name": "simplify-compare",
+  "private": true,
+  "type": "module",
+  "description": "meshoptimizer vs QuadriFlow vs Blender Decimate on TRELLIS.2 meshes (evidence/simplify/)",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "meshoptimizer": "1.3.0"
+  }
+}

@@ -1,0 +1,5 @@
+Use your built-in image_gen tool to generate exactly one square image, then reply with the single word: done. Do not run shell commands and do not edit files.
+
+Image: A photo of ONE handmade glass bottle vase for a cozy toy world: chunky, sturdy, with a clear, simple silhouette. A round bottle vase of clear, see-through pale-green glass, with a fat round body and a short neck, half full of clear water: the water line and the far side of the bottle show through the glass. Glossy, with a few bright highlights. Nothing thin anywhere: handles, knobs, rims and feet are fat and rounded. No text, letters, numbers or logos.
+
+Rules for the whole picture: ONE object, alone, whole and centred, with an empty margin on every side, filling about 75% of the square image, seen from a three-quarter view from above (about 30 degrees down), so its top and its depth read. Plain, flat, even mid-grey background, the same neutral grey everywhere, clearly darker than the object's palest parts. Soft, even, shadowless studio light: no cast shadows, no dark side, no ground plane. No stray small items beside it. Sharp focus.

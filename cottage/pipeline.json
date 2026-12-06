@@ -1,0 +1,460 @@
+{
+ "about": "How each piece is made by scripts/cottage/clean.py. `tris`: triangles. `tex`: the side of its square picture in pixels, brought down by majority from a `bake` that many pixels a side. `colours`: its palette. `unwrap`: faces within that many degrees of one direction share a piece of the unwrap. `mode`: passes of the clean-fill filter. `match_picture`: each colour region takes the colour the Codex picture has where that region shows (the recipe the texture lab chose: evidence/cottage/lab/). `project`: also lay the picture's own pixels onto the faces that look at its camera (off: it speckles where the picture and the mesh disagree). `voxels`: how fine the skin is (the longest side over that many; 0 for an open shell with no back, which is welded and collapsed as it is). `yaw`: a quarter or half turn by eye. `margin`: texels between the unwrap's pieces. `shape`: smooth (the default since 2026-12-06: the skin collapsed to the count, the most accurate shape in evidence/simplify), quad (re-drawn as an even grid of quads: the neatest, a little less accurate, and it can fall short of the count) or lumps (collapsed as it comes; all an open shell can have). `paint`: texture (a small picture) or patches (no picture: the colour regions cut into the mesh, each face one flat colour; about twice the triangles).",
+ "default": {
+  "tris": 1200,
+  "colours": 16,
+  "yaw": 0,
+  "unwrap": 89,
+  "margin": 1.5,
+  "mode": 2,
+  "match_picture": true,
+  "project": false,
+  "shape": "smooth",
+  "paint": "texture"
+ },
+ "profiles": {
+  "about": "plan: the dollhouse view, where a metre is at most 32 pixels, so 128 pixels is already several texels to a screen pixel. visit: for stepping inside later, and for anything seen close. A piece may set its own under \"profiles\".",
+  "plan": {
+   "tex": 128,
+   "bake": 1024
+  },
+  "visit": {
+   "tex": 256,
+   "bake": 1024
+  },
+  "character": {
+   "about": "a character's budget, as Mrs. Claus has it: 2,000 triangles and 256 pixels at the dollhouse view. The pottery's figurines are baked this way as well as the pots' default, to see whether the costume rules or the budget decide (pottery/GALLERY.md).",
+   "tris": 2000,
+   "tex": 256,
+   "bake": 1024
+  }
+ },
+ "pieces": {
+  "carp-figurehead-far": {"raw": "carp-figurehead", "tris": 200, "shape": "lumps", "voxels": 48, "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the carpentry halls, round two (the joinery hall): the light clean-up drawn at Board and Plan, swapped for the full one from Room in"},
+  "carp-ships-wheel-far": {"raw": "carp-ships-wheel", "tris": 240, "shape": "lumps", "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the joinery hall: the far version (lumps, as the full one, so the spokes stay)"},
+  "carp-chair-carved-far": {"raw": "carp-chair-carved", "tris": 150, "shape": "lumps", "voxels": 48, "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the joinery hall: the far version. The even grid of quads would not go under about 300 to 430 triangles (its own floor: the barrel and capstan came back at their full sizes), so lumps, which collapses to any goal"},
+  "carp-capstan-far": {"raw": "carp-capstan", "tris": 120, "shape": "lumps", "voxels": 48, "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the joinery hall: the far version. The even grid of quads would not go under about 300 to 430 triangles (its own floor: the barrel and capstan came back at their full sizes), so lumps, which collapses to any goal"},
+  "carp-arbor-scroll-far": {"raw": "carp-arbor-scroll", "tris": 220, "shape": "lumps", "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the joinery hall: the far version. The even grid of quads would not go under about 300 to 430 triangles (its own floor: the barrel and capstan came back at their full sizes), so lumps, which collapses to any goal"},
+  "carp-barrel-far": {"raw": "carp-barrel", "tris": 100, "shape": "lumps", "match_picture": false, "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the joinery hall: the far version. The even grid of quads would not go under about 300 to 430 triangles (its own floor: the barrel and capstan came back at their full sizes), so lumps, which collapses to any goal"},
+  "carp-cabriole-leg-far": {"raw": "carp-cabriole-leg", "tris": 80, "shape": "lumps", "match_picture": false, "profiles": {"plan": {"tex": 32, "bake": 256}}, "why": "the joinery hall: the far version (a leg is about 18 px at Plan)"},
+  "carp-figurehead": {"tris": 900, "voxels": 48, "why": "the carpentry studio: budgets from evidence/efficiency (about 1 triangle a pixel at Room zoom, not 1,200 for every piece); a figure keeps a figure's face triangles. With the usual skin the even grid of quads failed (3,301 scraps, 2,146 triangles), so the coarser skin (rule 5)"},
+  "carp-cabriole-leg": {"tris": 300, "shape": "lumps", "profiles": {"plan": {"tex": 64, "bake": 512}}, "why": "the carpentry studio: one leg used four times under a kit top, about 40 pixels each at Room zoom; its colour is re-mapped to walnut, so a small picture is enough. The even grid of quads at 200 lost the slender S-curve (a knee block and a ball foot, nothing between: carpentry/shots/hybrid-table-legs-quads-failed.png), so lumps (rule 4)"},
+  "carp-chair-carved": {"tris": 600, "voxels": 48, "why": "the carpentry studio: a pierced splat; the coarse skin first (rule 5), at a chair's pixels"},
+  "carp-capstan": {"tris": 400, "voxels": 48, "why": "the carpentry studio: the lathe recipe is 200 triangles for about 400 pixels at Room; TRELLIS gets twice that, to see what it adds. With the usual skin the even grid of quads failed (4,475 scraps, 3,019 triangles), so the coarser skin (rule 5)"},
+  "carp-ships-wheel": {"tris": 900, "shape": "lumps", "why": "the carpentry studio: thin spokes on purpose; lumps keeps thin parts (rule 4)"},
+  "carp-arbor-scroll": {"tris": 900, "why": "the carpentry studio: against the kit arbor (272 to 652 triangles)"},
+  "carp-barrel": {"tris": 400, "why": "the carpentry studio: the control for the lathe barrel (176 triangles)"},
+  "pot-mug-thin": {"shape": "lumps", "why": "the pottery, round two: rule 6, the lumps half of the pair"},
+  "pot-mug-thin-quads": {"shape": "quad", "why": "the pottery, round two: rule 6, the quads half of the pair (cottage/raw/pot-mug-thin-quads is a copy of pot-mug-thin's raw mesh: no job of its own)"},
+  "pot-teapot": {"shape": "lumps", "why": "the pottery, round two: rule 6 on a spout and a handle"},
+  "pot-still-three": {"voxels": 120, "shape": "lumps", "tris": 900, "why": "the pottery, round two: rule 9 at its budget, 3 things at 300 triangles"},
+  "pot-still-six": {"voxels": 48, "tris": 1800, "why": "the pottery, round two: rule 9 at its budget, 6 things at 300 triangles. Lumps on the usual skin (the tea set's recipe) shredded it at 1,800 and at 3,600; the coarse skin, which closes the cups' thin walls, keeps all six at 1,800"},
+  "pot-jug-thick": {"shape": "lumps", "why": "the pottery: the even grid of quads closed the handle's hole into a lump; collapsed as it comes, the loop and its hole stay"},
+  "pot-jug-thin": {"shape": "lumps", "why": "the pottery: tried as the thick jug, to see whether the thin handle is lost in TRELLIS or in the clean-up"},
+  "pot-vase-deep": {"voxels": 48, "why": "the pottery: with the usual skin the even grid of quads failed on the deep cuts and it fell back to 9,037 triangles in 15,695 scraps"},
+  "fig-santa": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (120 scraps)"},
+  "fig-toby-pirate": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (146 scraps)"},
+  "pot-tea-tray": {"voxels": 120, "shape": "lumps", "tris": 3000, "why": "the pottery: six things in one mesh. The even grid failed with the usual skin (2,139 scraps), and at 1,200 triangles every clean-up (coarse skin, open shell, lumps, quads) crushed it into a cage; lumps on the usual skin at a 3,000 goal (about 2,000 kept) is the first that reads as a tea set. The thin tray is lost in every way"},
+  "studio-wheel": {"voxels": 48, "why": "the pottery: the even grid failed with the usual skin (2,363 triangles, 2,945 scraps)"},
+  "santa-in-armchair": {
+   "tris": 3000,
+   "profiles": {
+    "plan": {
+     "tex": 256
+    }
+   }
+  },
+  "santa-dozing": {
+   "tris": 2000
+  },
+  "mrs-claus-standing": {
+   "tris": 2000,
+   "profiles": {
+    "plan": {
+     "tex": 256
+    }
+   }
+  },
+  "reindeer-standing": {
+   "tris": 1500
+  },
+  "reindeer-resting": {
+   "tris": 1500
+  },
+  "reindeer-eating": {
+   "tris": 1500,
+   "yaw": 180
+  },
+  "pigeonholes": {
+   "yaw": 180,
+   "voxels": 0
+  },
+  "suit-peg": {
+   "voxels": 0
+  },
+  "sleigh": {
+   "tris": 1800
+  },
+  "fireplace": {
+   "tris": 1500
+  },
+  "bed": {
+   "tris": 1500
+  },
+  "armchair": {
+   "tris": 1500
+  },
+  "stable": {
+   "tris": 1500
+  },
+  "pine": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "path-lamp": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "cookie-plate": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "nesting-santa": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "lantern-santa": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "figurine-shelf": {
+   "tris": 800
+  },
+  "snowman": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "footrest": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "lamp-bedside": {
+   "tris": 600
+  },
+  "lamp-desk": {
+   "tris": 600
+  },
+  "lamp-wall": {
+   "tris": 600
+  },
+  "night-light": {
+   "tris": 600
+  },
+  "flowers": {
+   "tris": 600
+  },
+  "blanket": {
+   "tris": 600
+  },
+  "tea-tray": {
+   "tris": 600
+  },
+  "clock": {
+   "tris": 600
+  },
+  "lantern": {
+   "tris": 600
+  },
+  "plant": {
+   "tris": 900,
+   "shape": "quad",
+   "voxels": 56
+  },
+  "folding-screen": {
+   "voxels": 240,
+   "tris": 1400
+  },
+  "resort-floor-lamp": {
+   "tris": 600
+  },
+  "patio-chair": {
+   "voxels": 64
+  },
+  "campfire": {
+   "tris": 800
+  },
+  "log-bench": {
+   "tris": 600
+  },
+  "field-desk": {
+   "tris": 900
+  },
+  "camp-lantern": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "camp-trunk": {
+   "tris": 600,
+   "voxels": 48
+  },
+  "specimen-shelf": {
+   "tris": 800
+  },
+  "glove-peg": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "bunk-bed": {
+   "tris": 1500,
+   "voxels": 48
+  },
+  "chuck-box": {
+   "tris": 1200
+  },
+  "lantern-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "string-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "nest-box-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "ring-stake": {
+   "tris": 300,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "washstand": {
+   "tris": 800,
+   "voxels": 48
+  },
+  "oak": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "voxels": 48,
+   "match_picture": false
+  },
+  "boulder": {
+   "tris": 300,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "voxels": 48,
+   "match_picture": false
+  },
+  "way-post": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "woodpile-summer": {
+   "tris": 600
+  },
+  "pup-tent": {
+   "tris": 800,
+   "voxels": 0
+  },
+  "tree-broadleaf": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "match_picture": false
+  },
+  "tree-fir": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-apple": {
+   "tris": 800,
+   "shape": "lumps",
+   "profiles": {
+    "plan": {
+     "tex": 128,
+     "bake": 1024
+    }
+   }
+  },
+  "tree-birch": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "tree-palm": {
+   "tris": 900,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "voxels": 48
+  },
+  "shrub-round": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "voxels": 0,
+   "match_picture": false
+  },
+  "shrub-flowering": {
+   "tris": 700,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "flower-bed": {
+   "tris": 800
+  },
+  "grass-tuft": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "voxels": 48
+  },
+  "fern-clump": {
+   "tris": 600,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "match_picture": false
+  },
+  "rock-cluster": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   },
+   "match_picture": false
+  },
+  "bird-bath": {
+   "tris": 500,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  },
+  "rose-arch": {
+   "tris": 1200
+  },
+  "tree-stump": {
+   "tris": 400,
+   "profiles": {
+    "plan": {
+     "tex": 64,
+     "bake": 512
+    }
+   }
+  }
+ }
+}

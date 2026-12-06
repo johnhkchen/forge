@@ -7,7 +7,8 @@ Serves gallery/ (the page), runs/ and comics/ (the files), sets/
 dioramas/ (story moments on a base),
 shots/ (what was filmed on the sets), exports/ (segments packed for an AI restyle, and what came back) and videos/ (clips you brought for
 `just video`), plus /api/runs, /api/comics, /api/sets,
-/api/takes, /api/dioramas (newest first), /api/videos, /api/restyles and /api/world (world.json and every saved epoch), built from the folders on each
+/api/takes, /api/dioramas (newest first), /api/videos, /api/restyles, /api/cottage-levels (the cottage's level files, for the
+variants sidebar) and /api/world (world.json and every saved epoch), built from the folders on each
 request, so a new run, comic or take shows up on reload. Binds to all
 interfaces so a phone on the same Wi-Fi (or on your tailnet)
 can open it; nothing here is meant for the internet.
@@ -21,7 +22,12 @@ POST /api/casting/<role>/<candidate>/note gives a candidate a note,
 makes a headshot a candidate, and /api/casting/<role>/plan says what a step
 would do and cost without doing it. They write only casting/<role>/candidates/
 <candidate>/candidate.json, through scripts/casting/casting.py, which checks
-every word. Nothing here starts a paid step. Everything else that is not a GET is refused.
+every word. Nothing here starts a paid step. And the look lab (/api/looks, looks/): POST
+/api/looks/<round>/<option>/feedback keeps the director's keep, maybe or drop, "more like this" and note on one
+option, and /api/looks/<round>/note a note on the round. They write only looks/feedback.json, through
+scripts/looks/looklab.py, which checks every word. And Rooms (gallery/rooms.js): POST /api/rooms/disagree adds one
+disagreement with a moodlet or a review line to rooms/feedback.json, a list in the repo that the rules are tuned
+from; every field is checked and cut to size, and no other file can be written. Everything else that is not a GET is refused.
 """
 import argparse
 import collections
@@ -32,6 +38,7 @@ import mimetypes
 import os
 import re
 import subprocess
+import time
 import socket
 import sys
 import threading
@@ -80,9 +87,15 @@ import people as video_people  # noqa: E402  (a clip's people, and the one thing
 sys.path.insert(0, os.path.join(ROOT, "scripts", "casting"))
 import casting as casting_file  # noqa: E402  (roles, candidates and their takes; the notes you give)
 CASTING = casting_file.CASTING
+sys.path.insert(0, os.path.join(ROOT, "scripts", "looks"))
+import looklab  # noqa: E402  (the look lab's rounds, and the one file of feedback this server may write for it)
+# /api/looks/1/note, /api/looks/1/m-cloisonne-painted/feedback
+LOOKS_PATH = re.compile(r"^/api/looks/([1-9][0-9]{0,2})(?:/note|/([a-z0-9][a-z0-9-]{0,47})/feedback)$")
 CHOICE_PATH = re.compile(r"^/api/videos/([a-z0-9][a-z0-9-]{0,63})/choice$")
 # /api/casting/robot/plan, /api/casting/robot/shortlist, /api/casting/robot/villager/note, .../status
 CASTING_PATH = re.compile(r"^/api/casting/([a-z0-9][a-z0-9-]{0,47})(?:/([a-z0-9][a-z0-9-]{0,47}))?/(note|status|shortlist|plan)$")
+ROOMS_FEEDBACK = os.environ.get("FORGE_ROOMS_FEEDBACK") or os.path.join(ROOT, "rooms", "feedback.json")  # where the player disagreed with the stay, and why
+DISAGREE_PATH = re.compile(r"^/api/rooms/disagree$")
 CHOICE_BYTES = 64 * 1024  # a choice is a few hundred bytes; nothing bigger is read
 PROFILE_ORDER = ["hero", "quads", "web", "game", "mobile", "midpoly", "lowpoly"]
 
@@ -445,6 +458,60 @@ def casting_write(role, candidate, action, body):
     return cast.set_status(role, candidate, str(body.get("status", "")))
 
 
+def rooms_disagree(body):
+    """Add one disagreement to rooms/feedback.json and say how many there are now. Only known fields, each cut to size."""
+    if not isinstance(body, dict):
+        raise ValueError("send one disagreement as an object")
+    words = {"guest": 40, "room": 40, "kind": 12, "id": 80, "title": 160, "text": 600, "rule": 600, "note": 800}
+    entry = {}
+    for key, most in words.items():
+        value = body.get(key, "")
+        if not isinstance(value, str):
+            raise ValueError("%s must be words" % key)
+        entry[key] = value[:most]
+    if entry["kind"] not in ("moodlet", "review", "delight") or not entry["guest"] or not entry["room"] or not entry["text"]:
+        raise ValueError("a disagreement names a guest, a room, a moodlet, delight or review line, and what it said")
+    for key in ("score", "stars", "hour"):
+        value = body.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and -1000 < value < 1000:
+            entry[key] = round(float(value), 3)
+    items = body.get("items")
+    if isinstance(items, list) and len(items) <= 120:  # the room as it stood, so the disagreement can be played back
+        kept = []
+        for it in items:
+            if isinstance(it, dict) and isinstance(it.get("kind"), str) and len(it["kind"]) <= 40:
+                kept.append({k: it[k] for k in ("kind", "x", "y", "rot", "motif", "window") if isinstance(it.get(k), (int, float, bool, str))})
+        entry["items"] = kept
+    entry["when"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    said = read_json(ROOMS_FEEDBACK)
+    said = said if isinstance(said, list) else []
+    said.append(entry)
+    os.makedirs(os.path.dirname(ROOMS_FEEDBACK), exist_ok=True)
+    with open(ROOMS_FEEDBACK + ".part", "w") as f:
+        json.dump(said, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(ROOMS_FEEDBACK + ".part", ROOMS_FEEDBACK)
+    return len(said)
+
+
+def cottage_levels():
+    """Every level file in cottage/levels/, so the variants sidebar (gallery/variant-families.js) lists a new one by
+    itself: its id (the file's name, as #/cottage/<id> opens it), its name, and its seasons. Read-only."""
+    folder = os.path.join(ROOT, "cottage", "levels")
+    found = []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        level = read_json(os.path.join(folder, name)) if name.endswith(".json") and not name.startswith((".", "_")) else None
+        if not isinstance(level, dict) or not str(level.get("format", "")).startswith("forge-level/"):
+            continue
+        site = level.get("site") if isinstance(level.get("site"), dict) else {}
+        seasons = level.get("seasons")
+        found.append({"id": name[:-len(".json")], "name": level.get("name") or name[:-len(".json")],
+                      "seasons": seasons if isinstance(seasons, list) else None,
+                      "home_season": level.get("home_season"), "season": site.get("season"),
+                      "impostors": bool(level.get("impostors"))})
+    return found
+
+
 def all_comics():
     """Every lettered comic in comics/: what its reader.json holds (scripts/comic/layout.py writes it)."""
     if not os.path.isdir(COMICS):
@@ -559,14 +626,27 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(the_world())
         if path.startswith("/evidence/"):  # pictures taken as proof, and the cut-away splats a diorama picture is drawn from
             return self.send_file(os.path.join(ROOT, "evidence"), path[len("/evidence/"):])
+        if path == "/api/cottage-levels":
+            return self.send_json(cottage_levels())
+        if path.startswith("/cottage/"):  # the dollhouse game's levels, catalogue and small meshes (gallery/cottage.js)
+            return self.send_file(os.path.join(ROOT, "cottage"), path[len("/cottage/"):])
+        if path.startswith("/catalogue/"):  # the resort's shared furnishings (catalogue/resort.json; gallery/catalogue.js)
+            return self.send_file(os.path.join(ROOT, "catalogue"), path[len("/catalogue/"):])
         if path.startswith("/marble/"):
             return self.send_file(MARBLE, path[len("/marble/"):])
         if path.startswith("/world/"):
             return self.send_file(WORLD, path[len("/world/"):])
+        if path == "/api/rooms/feedback":  # what has been disagreed with so far
+            said = read_json(ROOMS_FEEDBACK)
+            return self.send_json(said if isinstance(said, list) else [])
         if path == "/api/casting":
             return self.send_json(all_casting())
         if path.startswith("/casting/"):
             return self.send_file(CASTING, path[len("/casting/"):])
+        if path == "/api/looks":
+            return self.send_json(looklab.Lab().summary())
+        if path.startswith("/looks/"):  # a round's pictures and the prompts beside them
+            return self.send_file(looklab.LOOKS, path[len("/looks/"):])
         if path == "/api/comics":
             return self.send_json(all_comics())
         if path == "/api/dioramas":
@@ -606,11 +686,14 @@ class Handler(SimpleHTTPRequestHandler):
         self.close_connection = True
 
     def do_POST(self):
-        """The two things this server writes: who to follow in each shot of a clip (videos/<name>/choice.json), and
-        casting's notes and choices (casting/<role>/candidates/<candidate>/candidate.json)."""
+        """The three things this server writes: who to follow in each shot of a clip (videos/<name>/choice.json),
+        casting's notes and choices (casting/<role>/candidates/<candidate>/candidate.json), and the director's
+        feedback on the look lab (looks/feedback.json)."""
         asked = CHOICE_PATH.match(urlparse(self.path).path)  # the path as sent: nothing is decoded, so nothing can hide in it
         casting = CASTING_PATH.match(urlparse(self.path).path)
-        if not asked and not casting:
+        looks = LOOKS_PATH.match(urlparse(self.path).path)
+        disagree = DISAGREE_PATH.match(urlparse(self.path).path)
+        if not asked and not casting and not looks and not disagree:
             return self.refuse(HTTPStatus.NOT_FOUND, "nothing here takes a POST")
         # A page from somewhere else cannot send JSON here without asking first, and is told no.
         origin = self.headers.get("Origin")
@@ -624,6 +707,20 @@ class Handler(SimpleHTTPRequestHandler):
             return self.refuse(HTTPStatus.LENGTH_REQUIRED, "say how long the choice is")
         if not 0 < length <= CHOICE_BYTES:
             return self.refuse(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "a choice is small")
+        if looks:
+            try:
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                lab = looklab.Lab()
+                done = lab.say(looks.group(1), looks.group(2), body) if looks.group(2) else lab.say_round(looks.group(1), body)
+            except (ValueError, TypeError, UnicodeDecodeError) as error:
+                return self.refuse(HTTPStatus.NOT_FOUND if str(error).startswith("no such") else HTTPStatus.BAD_REQUEST, str(error))
+            return self.send_json({"saved": True, "result": done})
+        if disagree:
+            try:
+                count = rooms_disagree(json.loads(self.rfile.read(length).decode("utf-8")))
+            except (ValueError, TypeError, UnicodeDecodeError) as error:
+                return self.refuse(HTTPStatus.BAD_REQUEST, str(error))
+            return self.send_json({"saved": True, "count": count})
         if casting:
             try:
                 body = json.loads(self.rfile.read(length).decode("utf-8"))

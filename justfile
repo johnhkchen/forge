@@ -51,6 +51,8 @@ check:
     python3 scripts/video/test_video.py 2>/dev/null | tail -1
     python3 scripts/sets/test_camera_path.py | tail -1
     python3 scripts/video/test_omni.py 2>/dev/null | tail -1
+    node scripts/rooms/test_rooms.mjs | tail -1
+    python3 scripts/rooms/test_rooms_page.py --quick | tail -1
 
 # Would the Blender scripts get past the add-on's safe mode? (every skill script, or the files given)
 check-safe *files:
@@ -733,3 +735,183 @@ forge-addon:
 # Remove the Forge tools from Blender
 forge-addon-remove:
     rm -rf "{{blender_startup}}/forge_tools.py" "{{blender_startup}}/forge_tools"
+
+# The cottage (a level of the dollhouse game, #/cottage/santa). Free: check the level file, then open the page in a headless phone.
+cottage-check port="8065":
+    node scripts/cottage/test_level.mjs
+    node scripts/cottage/test_level.mjs showroom
+    node scripts/cottage/test_level.mjs campground
+    node scripts/cottage/test_level.mjs landscape-kit
+    node scripts/cottage/test_level.mjs pottery
+    node scripts/cottage/test_level.mjs carpentry
+    node scripts/cottage/test_level.mjs street
+    node scripts/catalogue/test_catalogue.mjs
+    python3 scripts/cottage/test_cottage.py --port {{port}} --gpu
+    python3 scripts/cottage/sweep.py --port {{port}} --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level showroom --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level campground --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level landscape-kit --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level pottery --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level carpentry --check
+    python3 scripts/cottage/sweep.py --port {{port}} --level street --check
+    python3 scripts/cottage/test_viewer.py --port {{port}} --gpu
+    python3 scripts/cottage/test_display.py --port {{port}} --gpu
+
+# Free: the cottage viewer's handheld and camera (gallery/cottage-controls.js) with real touches at four phone sizes and a desktop, and the display pass (gallery/cottage-display.js: off, CRT, LCD); pictures into evidence/viewer/ and evidence/viewer/display/ (the gallery must be running on that port)
+viewer-check port="8073":
+    python3 scripts/cottage/test_viewer.py --port {{port}} --gpu --shots evidence/viewer
+    python3 scripts/cottage/test_display.py --port {{port}} --gpu --shots evidence/viewer/display
+
+# Free: the pottery gallery (pottery/GALLERY.md): the exhibits' prompts and list, the level made again, checked, and pictured from the gallery on that port (pottery/shots/)
+pottery port="8071":
+    python3 pottery/exhibits.py
+    python3 pottery/make_level.py
+    node scripts/cottage/test_level.mjs pottery
+    python3 pottery/shots.py --port {{port}}
+
+# Free: the pirate's carpentry studio (carpentry/STUDIO.md): the joinery recipes and the level made again, checked, measured (evidence/efficiency/carpentry*), compared, and pictured from the gallery on that port (carpentry/shots/)
+carpentry port="8074":
+    python3 carpentry/joinery.py
+    python3 carpentry/pieces.py
+    python3 carpentry/make_level.py
+    node scripts/cottage/test_level.mjs carpentry
+    python3 scripts/cottage/efficiency.py carpentry --port {{port}}
+    for look in textured flat grain; do python3 scripts/cottage/efficiency.py carpentry --port {{port}} --look $look; done
+    python3 carpentry/compare.py
+    python3 carpentry/make_level.py
+    python3 carpentry/shots.py --port {{port}}
+
+# Free: round four of the carpentry studio, the boardwalk street and the troll's tea shop (carpentry/STUDIO.md): the recipes, the paint sheet (signs and painted false fronts), the cards baked from the cup and pot clusters, the street and its two line-ups, checked, measured (evidence/efficiency/street*), and pictured from the gallery on that port (carpentry/shots/street-*)
+street port="8075":
+    python3 carpentry/joinery.py
+    python3 carpentry/street.py
+    python3 carpentry/make_street.py
+    for r in teapot-shelves cup-rack table-set-0 table-set-1 table-set-2 troll-set cups-tray; do python3 scripts/cottage/bake_card.py card-$r $r --recipe --sizes 24,16,12,8 --port {{port}}; done
+    node scripts/cottage/test_level.mjs street
+    python3 scripts/cottage/efficiency.py street-walks-pieces --port {{port}} --zooms board,plan,room --board 8 --views 0,1
+    python3 scripts/cottage/efficiency.py street-pieces --port {{port}} --zooms board,plan,room,close,macro --board 8
+    for v in 0 1 2 3; do python3 scripts/cottage/efficiency.py street-pieces --port {{port}} --zooms plan,room,close --board 8 --views $v --no-earned --out evidence/efficiency/street-views/v$v; done
+    python3 carpentry/street_measure.py --port {{port}}
+    python3 scripts/cottage/efficiency.py street --port {{port}} --zooms board,plan,room,close,macro --board 8
+    python3 carpentry/street_shots.py --port {{port}}
+
+# Free: the carpentry halls' own makings (round two, carpentry/STUDIO.md): the lighter clean-ups and the ornaments cut from TRELLIS meshes (background Blender, one at a time), the recipes lofted from TRELLIS shapes, and the cards baked from meshes (the gallery on that port). Then `just carpentry`.
+carpentry-halls port="8074":
+    cd scripts/cottage && python3 -c "import os, meshes; [meshes.clean_one(n + '-far', os.path.join(meshes.RAW, n, 'mesh.glb')) for n in ['carp-figurehead', 'carp-ships-wheel', 'carp-chair-carved', 'carp-capstan', 'carp-arbor-scroll', 'carp-barrel', 'carp-cabriole-leg']]"
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/cut_ornament.py -- cottage/meshes/carp-chair-carved.glb cottage/meshes/carp-chair-back.glb --above 0.47 2>&1 | grep -E '^CUT|Error|Traceback'
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/cut_ornament.py -- cottage/meshes/carp-arbor-scroll.glb cottage/meshes/carp-arbor-top.glb --above 0.68 2>&1 | grep -E '^CUT|Error|Traceback'
+    python3 scripts/cottage/meshes.py list
+    python3 carpentry/loft.py --port {{port}}
+    python3 carpentry/joinery.py
+    python3 scripts/cottage/bake_card.py card-ships-wheel carp-ships-wheel --fit 0.9,0.334,0.992 --species oak --port {{port}}
+    python3 scripts/cottage/bake_card.py card-ships-wheel-2 carp-ships-wheel --fit 0.9,0.334,0.992 --species oak --views 2 --port {{port}}
+    python3 scripts/cottage/bake_card.py card-figurehead carp-figurehead --fit 0.691,0.7,1.312 --species painted:cream --port {{port}}
+    python3 carpentry/make_level.py
+
+# Free: the carpentry studio's Codex pictures for its TRELLIS pieces (every one, or the ones named) and their contact sheet, carpentry/sheet.jpg
+carpentry-draw *names:
+    python3 carpentry/pieces.py --draw {{names}}
+    python3 carpentry/pieces.py --sheet
+
+# Free: the pottery's Codex pictures (every exhibit, or the ones named) and its labelled contact sheet, pottery/sheet.jpg
+pottery-draw *names:
+    python3 pottery/exhibits.py --draw {{names}}
+    python3 pottery/exhibits.py --sheet
+
+# Free: each exhibit's comparison sheet (the picture, the raw TRELLIS mesh, the Visit bake, the Plan bake), into pottery/compare/; needs the raw meshes
+pottery-compare *names:
+    python3 pottery/compare.py {{names}}
+
+# Free: the campground level (Theodore's grass, the starting zone) made again from campground/make_level.py, checked, and pictured from the gallery on that port (campground/shots/)
+campground port="8070":
+    python3 campground/make_level.py
+    node scripts/cottage/test_level.mjs campground
+    python3 campground/shots.py --port {{port}}
+
+# Free: what each piece's triangles and texels buy on screen, at every zoom preset and view: pixels, triangles and bytes per pixel, the pixels a 12-triangle box would get wrong, colours and contrast, wood coherence (scripts/cottage/efficiency.py; the gallery must be running on that port). Out: evidence/efficiency/<level>/
+efficiency level port="8074" *flags:
+    python3 scripts/cottage/efficiency.py {{level}} --port {{port}} {{flags}}
+
+# Free: the variants sidebar (gallery/variants.js) in a headless Chrome at desktop and phone width: the cottage's levels, seasons and compares, a run, a set, the world, the look lab, rooms, catalogue, casting and tag; open, fold, pick, step with [ and ] (the gallery must be running on that port). Pictures into evidence/variants/.
+variants-check port="8072":
+    python3 scripts/variants/test_variants.py --port {{port}} --gpu --shots evidence/variants
+
+# Free: the layering sweep on its own (every view, cutaway and hour, and Santa at every stop), keeping the pictures.
+cottage-sweep out="evidence/cottage/sweep" port="8065":
+    python3 scripts/cottage/sweep.py --port {{port}} --out {{out}} --check
+
+# Free: the resort's shared catalogue and the showroom level, made again from the rooms branch's engine data and this repo's art table.
+catalogue-build:
+    node scripts/catalogue/build.mjs
+    node scripts/catalogue/test_catalogue.mjs
+
+# Free: draw the cottage's pictures with Codex (every one not drawn yet), and keep small copies for git.
+cottage-draw *names:
+    python3 scripts/cottage/draw.py {{ if names == "" { "--all" } else { names } }}
+    python3 scripts/cottage/sheet.py
+
+# What the cottage's TRELLIS.2 jobs would cost. Sends nothing.
+cottage-plan *names:
+    python3 scripts/cottage/meshes.py plan {{names}}
+
+# PAID: one TRELLIS.2 job for each named picture (the cap is in scripts/cottage/meshes.py). Then `just cottage-clean`.
+cottage-trellis +names:
+    python3 scripts/cottage/meshes.py trellis {{names}}
+
+# PAID (2 TRELLIS jobs, about $0.12): the troll and the lizardkin made into walking sprites and put on the street in place of their stand-ins (safe to run again: made meshes are skipped).
+street-figures port="8075":
+    python3 scripts/cottage/meshes.py plan troll-sheet lizardkin-sheet
+    python3 scripts/cottage/meshes.py trellis troll-sheet lizardkin-sheet
+    just cottage-figure troll 2.5 1 {{port}}
+    just cottage-figure lizardkin 1.9 1 {{port}}
+    python3 carpentry/make_street.py
+    node scripts/cottage/test_level.mjs street
+
+# Free: round five's dollhouse impostors for the street (carpentry/STUDIO.md): every still thing pictured at each rest
+# (about five minutes), the toons' sheets made compact, and the street measured each way against its meshes
+# (evidence/efficiency/impostors/, carpentry/shots/impostor-*.png). The gallery must be running on that port.
+street-impostors port="8076":
+    python3 -u scripts/cottage/bake_impostors.py street --port {{port}}
+    python3 scripts/cottage/compact_sprites.py pirate-deckhand troll lizardkin --port {{port}}
+    python3 -u carpentry/impostor_measure.py --port {{port}}
+
+# Free: raw meshes to small game pieces (two Blenders at a time), and the list the page reads.
+cottage-clean *names:
+    python3 scripts/cottage/meshes.py clean {{names}}
+
+# Free: a T-pose figure's raw mesh (cottage/raw/<name>-sheet/mesh.glb) cleaned, given the pipeline's skeleton and walk in a background Blender, and baked into a sprite sheet (needs the gallery on the port).
+cottage-figure name height="1.78" lift="1" port="8065":
+    mkdir -p cottage/figures/{{name}}/profiles
+    "{{blender_bin}}" -b --factory-startup -P scripts/cottage/clean.py -- cottage/raw/{{name}}-sheet/mesh.glb cottage/figures/{{name}}/profiles/lowpoly.glb --tris 3000 --tex 256 --bake 1024 --colours 16 --height {{height}} --picture cottage/pictures/{{name}}-sheet.png --palette-from-picture --project-min 0.8 2>&1 | grep -E '^CLEAN|Error|Traceback'
+    "{{blender_bin}}" -b --factory-startup --python-exit-code 1 -P scripts/cottage/rig_figure.py -- cottage/figures/{{name}}/profiles/lowpoly.glb cottage/figures/{{name}}/{{name}}-walk.glb 2>&1 | grep -E '^RIGGED|Error|Traceback'
+    python3 scripts/cottage/bake_sprites.py {{name}} cottage/figures/{{name}}/{{name}}-walk.glb --height {{height}} --lift {{lift}} --port {{port}}
+
+# Free: the texture lab. Each piece baked several ways from its raw mesh, pictured beside the raw and measured (evidence/cottage/lab/).
+cottage-lab +pieces:
+    python3 scripts/cottage/lab.py {{pieces}}
+    python3 scripts/cottage/lab.py --table
+
+# Prints the link to send; Ctrl-C closes the tunnel and the page. `just trim-page local` skips the tunnel (this Mac only).
+# Free, but PUBLIC while it runs: the trim page (scripts/trim/) on a Cloudflare quick tunnel, for someone elsewhere to upload a GLB and get it back trimmed.
+trim-page tunnel="tunnel" port="8090":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    key=$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')
+    python3 scripts/trim/server.py --port {{port}} --key "$key" > trim-page.log 2>&1 &
+    page=$!
+    trap 'kill $page 2>/dev/null' EXIT
+    sleep 1
+    if [ "{{tunnel}}" = "local" ]; then
+        echo "The trim page: http://127.0.0.1:{{port}}/k/$key/"
+        wait $page
+    else
+        cloudflared tunnel --no-autoupdate --url http://127.0.0.1:{{port}} 2>&1 | while IFS= read -r line; do
+            if [[ "$line" =~ (https://[a-z0-9-]+\.trycloudflare\.com) ]]; then
+                echo; echo "Send this link (anyone with it can upload): ${BASH_REMATCH[1]}/k/$key/"; echo
+            fi
+        done
+    fi
+
+# Free, this Mac only: the simplifier comparison (evidence/simplify/) side by side in 3D, one camera for every panel.
+compare-page port="8092":
+    python3 scripts/compare_page/server.py --port {{port}}

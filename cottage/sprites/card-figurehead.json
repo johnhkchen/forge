@@ -1,0 +1,123 @@
+{
+ "format": "forge-sprite/2",
+ "id": "card-figurehead",
+ "source": "cottage/meshes/carp-figurehead.glb",
+ "card": true,
+ "lit": true,
+ "height_m": 1.312,
+ "fit": [
+  0.69,
+  0.7,
+  1.312
+ ],
+ "elevation": 30,
+ "sheet": [
+  208,
+  257
+ ],
+ "views": 4,
+ "dirs": [
+  "front"
+ ],
+ "mirrored": false,
+ "anims": {
+  "idle": {
+   "column": 0,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 239,
+   "cell": [
+    12,
+    18
+   ],
+   "feet": [
+    6,
+    4
+   ]
+  },
+  "12": {
+   "y": 215,
+   "cell": [
+    16,
+    24
+   ],
+   "feet": [
+    8,
+    5
+   ]
+  },
+  "16": {
+   "y": 184,
+   "cell": [
+    20,
+    31
+   ],
+   "feet": [
+    10,
+    6
+   ]
+  },
+  "24": {
+   "y": 140,
+   "cell": [
+    28,
+    44
+   ],
+   "feet": [
+    14,
+    8
+   ]
+  },
+  "32": {
+   "y": 83,
+   "cell": [
+    36,
+    57
+   ],
+   "feet": [
+    18,
+    10
+   ]
+  },
+  "48": {
+   "y": 0,
+   "cell": [
+    52,
+    83
+   ],
+   "feet": [
+    26,
+    14
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 1
+ },
+ "sample": 4,
+ "species": "painted:cream",
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 3,
+ "colours_before_merging": 3,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for its line; A: there or not",
+ "palette": [
+  "#b3a684",
+  "#8f8466",
+  "#f6f0dc"
+ ],
+ "memory_mb": 0.214,
+ "by_size_mb": {
+  "8": 0.015,
+  "12": 0.02,
+  "16": 0.026,
+  "24": 0.037,
+  "32": 0.047,
+  "48": 0.069
+ },
+ "frames": 4,
+ "png_bytes": 32834
+}

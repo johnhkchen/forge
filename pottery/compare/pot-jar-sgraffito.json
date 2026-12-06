@@ -1,0 +1,40 @@
+{
+ "piece": "pot-jar-sgraffito",
+ "size_m": 0.6,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 14.57,
+   "speckle_pct": 9.3,
+   "edge_step": 7.5,
+   "edge_share_pct": 10.77,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.951,
+   "triangles": 298929
+  },
+  "visit": {
+   "from_raw": 5.27,
+   "from_picture": 13.15,
+   "speckle_pct": 0.0,
+   "edge_step": 6.7,
+   "edge_share_pct": 0.12,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.949,
+   "triangles": 1198,
+   "colours": 16,
+   "bytes": 95012
+  },
+  "plan": {
+   "from_raw": 5.32,
+   "from_picture": 13.13,
+   "speckle_pct": 0.0,
+   "edge_step": 7.0,
+   "edge_share_pct": 0.08,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.949,
+   "triangles": 1198,
+   "colours": 16,
+   "bytes": 49332
+  }
+ }
+}

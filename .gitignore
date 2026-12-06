@@ -35,5 +35,45 @@ motion/library/.joined/
 casting/*/screen/.cast/
 casting/*/screen/*.log
 
+# The cottage: Codex's full-size pictures and the raw TRELLIS meshes stay on this Mac; git keeps a 512-pixel JPEG
+# of each picture (scripts/cottage/sheet.py), the ledger of paid jobs, and the cleaned meshes
+cottage/pictures/*.png
+cottage/raw/*/
+cottage/figures/*/mesh.glb
+
 # Codex's full-size headshots stay on this Mac; git keeps a 1024-pixel JPEG of each (screen.py keep)
 casting/*/headshots/full/
+
+# The crazy-golf course experiment (scripts/course/): GLBs, full-size pictures and renders stay on this Mac
+evidence/course-trellis/full/
+
+# Codex full-size pictures stay on this Mac; git keeps a 1600-pixel JPEG of each (scripts/looks/draw.py)
+looks/*/full/
+
+# Concept art: git keeps a 1600-pixel JPEG beside each prompt; the full-size Codex PNGs stay on this Mac
+evidence/concepts/**/*.png
+!evidence/concepts/santa/santa-64px.png
+
+# The detail retry's intermediate pictures (landscape/detail_ab.py, normal_test.py): the sheets are kept, these are not
+landscape/detail/.work/
+trim-jobs/
+trim-page.log
+
+# meshoptimizer comparison (scripts/simplify_compare): packages, work files, and the uploaded ship (someone else's model)
+scripts/simplify_compare/node_modules/
+evidence/simplify/work/
+evidence/simplify/models/ship/
+# the comparison page's GLBs (about 480 MB, remade by scripts/simplify_compare)
+evidence/simplify/models/
+
+# macOS folder files
+.DS_Store
+
+# Round five's impostors from Close in (48, 64 and 96 px/m): about 66 MB of pictures, made again in about five minutes,
+# free, by `just street-impostors` (carpentry/STUDIO.md). The far ones (8 to 24 px/m) are kept: the hybrid needs only those
+cottage/impostors/*/backdrop/*-48/
+cottage/impostors/*/backdrop/*-64/
+cottage/impostors/*/backdrop/*-96/
+cottage/impostors/*/pieces/*-48/
+cottage/impostors/*/pieces/*-64/
+cottage/impostors/*/pieces/*-96/

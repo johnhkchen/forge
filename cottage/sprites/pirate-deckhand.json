@@ -1,0 +1,157 @@
+{
+ "format": "forge-sprite/2",
+ "id": "pirate-deckhand",
+ "source": "cottage/figures/pirate-deckhand/pirate-deckhand-walk.glb",
+ "lit": true,
+ "height_m": 1.78,
+ "cell_m": [
+  1.5,
+  2.1
+ ],
+ "feet_m": 0.35,
+ "elevation": 30,
+ "sheet": [
+  1368,
+  594
+ ],
+ "dirs": [
+  "front",
+  "back"
+ ],
+ "mirrored": true,
+ "anims": {
+  "walk": {
+   "column": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "column": 8,
+   "frames": 2,
+   "seconds": 2.4
+  },
+  "reach": {
+   "column": 10,
+   "frames": 2,
+   "seconds": 1.2
+  },
+  "sit": {
+   "column": 12,
+   "frames": 1,
+   "seconds": 1
+  },
+  "doze": {
+   "column": 13,
+   "frames": 2,
+   "seconds": 4
+  },
+  "settle": {
+   "column": 15,
+   "frames": 4,
+   "seconds": 0.7
+  }
+ },
+ "sizes": {
+  "8": {
+   "y": 560,
+   "cell": [
+    12,
+    17
+   ],
+   "feet": [
+    6,
+    3
+   ]
+  },
+  "12": {
+   "y": 508,
+   "cell": [
+    18,
+    26
+   ],
+   "feet": [
+    9,
+    4
+   ]
+  },
+  "16": {
+   "y": 440,
+   "cell": [
+    24,
+    34
+   ],
+   "feet": [
+    12,
+    6
+   ]
+  },
+  "24": {
+   "y": 338,
+   "cell": [
+    36,
+    51
+   ],
+   "feet": [
+    18,
+    8
+   ]
+  },
+  "32": {
+   "y": 202,
+   "cell": [
+    48,
+    68
+   ],
+   "feet": [
+    24,
+    11
+   ]
+  },
+  "48": {
+   "y": 0,
+   "cell": [
+    72,
+    101
+   ],
+   "feet": [
+    36,
+    17
+   ]
+  }
+ },
+ "walk": {
+  "seconds": 0.733
+ },
+ "sample": 4,
+ "head": 1.2,
+ "limbs": 1.12,
+ "line": "one pixel, a darker shade of the paint beside it",
+ "colours": 13,
+ "packed": "R, G: which way the pixel faces, across and up (towards the camera is worked out); B: which palette colour, 128 more for his line; A: there or not",
+ "palette": [
+  "#c51a1d",
+  "#b41824",
+  "#e1956c",
+  "#894913",
+  "#d7875f",
+  "#032482",
+  "#d07920",
+  "#021a6c",
+  "#031154",
+  "#890f1b",
+  "#3c1d02",
+  "#141413",
+  "#620a1a"
+ ],
+ "memory_mb": 3.25,
+ "by_size_mb": {
+  "8": 0.186,
+  "12": 0.285,
+  "16": 0.372,
+  "24": 0.558,
+  "32": 0.744,
+  "48": 1.105
+ },
+ "frames": 38,
+ "png_bytes": 466291
+}

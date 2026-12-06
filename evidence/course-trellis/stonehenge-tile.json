@@ -1,0 +1,208 @@
+{
+ "scan": {
+  "triangles": 294171,
+  "vertices": 144253,
+  "bytes": 12267028,
+  "texture": [
+   2048,
+   2048
+  ],
+  "size": [
+   1.0019476413726807,
+   1.001951515674591,
+   0.4336707592010498
+  ],
+  "leaned_degrees": 0.09,
+  "share_of_area_facing_up": 0.275,
+  "pieces": 90,
+  "triangles_outside_biggest_piece": 32617,
+  "biggest_loose_pieces": [
+   2272,
+   2206,
+   1434,
+   1406,
+   1388
+  ],
+  "open_edges": 772,
+  "edges_with_three_faces_or_more": 967
+ },
+ "play": {
+  "scale": {
+   "hole_m": 8.0,
+   "metres_per_mesh_unit": 7.976,
+   "cell_cm": 1.3
+  },
+  "tee_world": [
+   0.3620468762180534,
+   0.3616379478595584,
+   0.01394498348236084
+  ],
+  "cup_world": [
+   -0.03547803380801262,
+   -0.058255197064784214,
+   -0.020555734634399414
+  ],
+  "tee_cell": [
+   97.38473947410873,
+   541.8661074366834
+  ],
+  "cup_cell": [
+   355.2772397094431,
+   297.7118644067797
+  ],
+  "tee_to_cup_m": 4.61,
+  "climb_m": 0.11,
+  "cup": {
+   "found": true,
+   "by": "a pit in the mesh",
+   "radius_m": 0.211,
+   "depth_in_mesh_m": 0.09
+  },
+  "green": {
+   "area_m2": 5.41,
+   "tilt_degrees": 0.41,
+   "bumps_rms_mm": 17.0,
+   "bumps_p95_mm": 29.4,
+   "share_under_3_degrees": 0.25,
+   "share_under_8_degrees": 0.97
+  },
+  "pools": [],
+  "levels_m": [
+   1.51
+  ],
+  "ground_m2": {
+   "water": 0.0,
+   "fairway": 2.25,
+   "green": 5.41,
+   "tee": 1.05,
+   "mud / sand": 1.46,
+   "other grass": 34.09,
+   "prop": 18.92,
+   "cup": 0.14
+  },
+  "putt": {
+   "ground_joins_tee_to_cup": true,
+   "strokes_to_hole_out": 1,
+   "strokes_played": 1,
+   "left_to_walk_m": null,
+   "putts_tried": 1586,
+   "holed": 59,
+   "water": 0,
+   "out": 0,
+   "at rest": 1527,
+   "closest_m": 0.002,
+   "best": {
+    "angle_degrees": 0.0,
+    "speed_m_s": 4.799999999999999
+   }
+  },
+  "walk": {
+   "standable_m2": 49.24,
+   "walked_from_tee_m2": 44.34,
+   "with_jumps_m2": 47.15,
+   "dead_spots_m2": 2.09,
+   "share_of_top_walked": 0.7,
+   "share_of_top_with_jumps": 0.74,
+   "edge_m2": 3.06,
+   "walking_gets_within_m_of_cup": 0.0,
+   "jumps_to_the_green": 0,
+   "jumping_gets_within_m_of_cup": 0.0,
+   "most_jumps_needed": 1,
+   "jump": {
+    "up_or_down_m": 0.35,
+    "across_m": 0.3
+   }
+  },
+  "goals": [
+   {
+    "n": 1,
+    "kind": "the putt",
+    "what": "tee to cup; a toon stands 0.31 m from the cup",
+    "cell": [
+     333,
+     289
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     355.2772397094431,
+     297.7118644067797
+    ]
+   },
+   {
+    "n": 2,
+    "kind": "high point",
+    "what": "the highest ground a toon gets to, 0.18 m above the tee",
+    "cell": [
+     22,
+     376
+    ],
+    "jumps": 1,
+    "ok": true
+   },
+   {
+    "n": 3,
+    "kind": "hidden thing",
+    "what": "the far corner, 8.1 m from the tee",
+    "cell": [
+     605,
+     183
+    ],
+    "jumps": 0,
+    "ok": true
+   },
+   {
+    "n": 4,
+    "kind": "photograph",
+    "what": "the biggest pale prop (an egret, a stone), from 0.60 m",
+    "cell": [
+     290,
+     518
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     275.27201601164484,
+     561.7983988355168
+    ]
+   },
+   {
+    "n": 5,
+    "kind": "talk to a toon",
+    "what": "beside the biggest prop (the hut, the stones, the canoe), 0.35 m from its middle",
+    "cell": [
+     311,
+     44
+    ],
+    "jumps": 0,
+    "ok": true,
+    "subject": [
+     326.5537403267412,
+     22.0
+    ]
+   }
+  ],
+  "notes": [
+   "the drawn ball is a lump 30 cm high on the tee: levelled before rolling and walking"
+  ]
+ },
+ "mesh": {
+  "job_id": "f963e8d6-0885-4c73-9259-3893576a01a9-u2",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "bytes": 12267028,
+  "volume_path": "/runpod-volume/trellis2/outputs/f963e8d6-0885-4c73-9259-3893576a01a9-u2.glb",
+  "seconds": {
+   "export": 25.4,
+   "generate": 45.5,
+   "load_at_boot": 150.2
+  },
+  "wall_seconds": 86,
+  "settings": {
+   "seed": 42,
+   "pipeline_type": "1024_cascade",
+   "decimation_target": 300000,
+   "texture_size": 2048
+  }
+ },
+ "usd": 0.0267
+}

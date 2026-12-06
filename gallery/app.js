@@ -5,6 +5,8 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
+import { variants, onAddressChange } from "./variants.js";
+import { variantsFor, forgetVariants } from "./variant-families.js";
 
 const app = document.getElementById("app");
 const VERSION_NAMES = { raw: "Raw TRELLIS.2", hero: "Hero", quads: "Quads", web: "Web", game: "Game", mobile: "Mobile", midpoly: "Mid poly", lowpoly: "Low poly" };
@@ -1881,9 +1883,32 @@ function castingSlot() {
   return slot;
 }
 
+// The look lab's newest round, on the front page (filled in once gallery/looklab.js and /api/looks have come).
+function lookLabSlot() {
+  const slot = h("div", { class: "looklab-slot" });
+  Promise.all([import("./looklab.js"), fetch("api/looks").then((r) => r.json()).catch(() => null)])
+    .then(([looklab, lab]) => { const card = looklab.lookLabCard(lab, h); if (card) slot.replaceChildren(card); });
+  return slot;
+}
+
 // ---------- routing ----------
 
 async function route() {
+  forgetVariants();
+  try { await showPage(); } finally { showVariants(); }
+}
+
+// The variants sidebar (gallery/variants.js): the other entries this page could show, worked out from the address and
+// what is loaded (gallery/variant-families.js). Asked again when a page moves within itself (history.replaceState).
+let variantsAsked = 0;
+async function showVariants() {
+  const asked = ++variantsAsked, hash = location.hash;
+  const spec = await variantsFor(hash, { runs, sets, takes, comics, dioramas, videos, world, versionsOf, withPlanned, words, VERSION_NAMES }).catch(() => null);
+  if (asked === variantsAsked && hash === location.hash) variants.set(spec);
+}
+onAddressChange(showVariants);
+
+async function showPage() {
   if (!runs.length) {
     [runs, sets, takes] = await Promise.all(["api/runs", "api/sets", "api/takes"].map((url) => fetch(url).then((r) => r.json()).catch(() => [])));
   }
@@ -1973,12 +1998,60 @@ async function route() {
     }
   }
   // #/tag/<run id>: a field of that toon playing tag, drawn as meshes or as cards, to see what each costs.
-  const atTag = location.hash.match(/^#\/tag\/([^/]+)$/);
-  const tagged = atTag && runs.find((r) => r.id === decodeURIComponent(atTag[1]) && r.cards?.length);
-  if (tagged) {
+  // #/tag/mixed, #/tag/mixed/all, #/tag/mixed/<run>,<run>: several toons on one field (tag.js: castOf).
+  const atTag = location.hash.match(/^#\/tag\/([^/]+)$/), atMixed = location.hash.match(/^#\/tag\/mixed(?:\/([^/]+))?$/);
+  const tagged = !atMixed && atTag && runs.find((r) => r.id === decodeURIComponent(atTag[1]) && r.cards?.length);
+  if (tagged || (atMixed && runs.some((r) => r.cards?.length))) {
     viewer?.dispose();
-    const { tagPage } = await import("./tag.js");
-    const page = tagPage({ run: tagged, sets, h, loader });
+    const { tagPage, castOf } = await import("./tag.js");
+    const page = tagPage({ cast: tagged ? [tagged] : castOf(runs, decodeURIComponent(atMixed[1] || "")), runs, sets, h, loader });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
+  // #/looks[/<round>]: the look lab, where the game's look is chosen a round at a time (gallery/looklab.js, fetched when asked for).
+  const atLooks = location.hash.match(/^#\/looks(?:\/(\d+))?$/);
+  if (atLooks) {
+    viewer?.dispose();
+    viewer = null;
+    const [looklab, lab] = await Promise.all([import("./looklab.js"), fetch("api/looks").then((r) => r.json()).catch(() => null)]);
+    app.replaceChildren(looklab.lookLabPage({ lab, wanted: atLooks[1], h }));
+    window.scrollTo(0, 0);
+    return;
+  }
+  // #/rooms[/<guest>[/<room>]]: furnishing a room of the inn for a guest, and watching their stay (gallery/rooms.js, fetched when asked for).
+  const atRooms = location.hash.match(/^#\/rooms(?:\/([^/]+))?(?:\/([^/]+))?$/);
+  if (atRooms) {
+    viewer?.dispose();
+    viewer = null;
+    if (!document.querySelector('link[href="rooms.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "rooms.css" }));
+    const rooms = await import("./rooms.js");
+    const page = rooms.roomsPage({ h, wantedGuest: atRooms[1] && decodeURIComponent(atRooms[1]), wantedRoom: atRooms[2] && decodeURIComponent(atRooms[2]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
+  // #/catalogue[/<group>]: the resort's shared furnishings, every piece in every colourway (gallery/catalogue-page.js, fetched when asked for).
+  const atCatalogue = location.hash.match(/^#\/catalogue(?:\/([^/]+))?$/);
+  if (atCatalogue) {
+    viewer?.dispose();
+    for (const sheet of ["cottage.css", "catalogue.css"]) if (!document.querySelector(`link[href="${sheet}"]`)) document.head.append(h("link", { rel: "stylesheet", href: sheet }));
+    const { cataloguePage } = await import("./catalogue-page.js");
+    const page = cataloguePage({ h, wanted: atCatalogue[1] && decodeURIComponent(atCatalogue[1]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
+  // #/cottage[/<level>]: a level of the dollhouse game, drawn as the game will draw it (gallery/cottage.js, fetched when asked for).
+  const atCottage = location.hash.match(/^#\/cottage(?:\/([^/]+))?$/);
+  if (atCottage) {
+    viewer?.dispose();
+    if (!document.querySelector('link[href="cottage.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "cottage.css" }));
+    const { cottagePage } = await import("./cottage.js");
+    const page = cottagePage({ h, wanted: atCottage[1] && decodeURIComponent(atCottage[1]) });
     viewer = { dispose: () => page.dispose() };
     app.replaceChildren(page);
     window.scrollTo(0, 0);
@@ -2008,7 +2081,7 @@ async function route() {
   viewer = null;
   const run = match && runs.find((r) => r.id === decodeURIComponent(match[1]));
   const set = onSet && sets.find((x) => x.id === decodeURIComponent(onSet[1]));
-  const page = set ? [setPage(set, onSet[2] && decodeURIComponent(onSet[2]), onSet[3])] : run ? [objectPage(run, match[2])] : [stateOfTheWorld(), comicShelf(), castingSlot(), shelfHeading(), shelf(), videoShelf()];
+  const page = set ? [setPage(set, onSet[2] && decodeURIComponent(onSet[2]), onSet[3])] : run ? [objectPage(run, match[2])] : [stateOfTheWorld(), lookLabSlot(), comicShelf(), castingSlot(), shelfHeading(), shelf(), videoShelf()];
   app.replaceChildren(...page.filter(Boolean));
   window.scrollTo(0, 0);
 }

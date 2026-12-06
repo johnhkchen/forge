@@ -1,0 +1,2055 @@
+{
+  "about": "The small meshes the page may load (scripts/cottage/meshes.py). A kind with no mesh here is drawn as a greybox.",
+  "meshes": {
+    "armchair": {
+      "file": "armchair.glb",
+      "triangles": 1386,
+      "vertices": 695,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 51160,
+      "raw_triangles": 277254
+    },
+    "bed-child": {
+      "file": "bed-child.glb",
+      "triangles": 1196,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 42496,
+      "raw_triangles": 283963
+    },
+    "bed-double": {
+      "file": "bed-double.glb",
+      "triangles": 1190,
+      "vertices": 597,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 8,
+      "bytes": 36240,
+      "raw_triangles": 286083
+    },
+    "bed-single": {
+      "file": "bed-single.glb",
+      "triangles": 1198,
+      "vertices": 601,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 10,
+      "bytes": 38972,
+      "raw_triangles": 288820
+    },
+    "bed": {
+      "file": "bed.glb",
+      "triangles": 1248,
+      "vertices": 626,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 39176,
+      "raw_triangles": 293494
+    },
+    "bedside-table": {
+      "file": "bedside-table.glb",
+      "triangles": 1208,
+      "vertices": 606,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 38236,
+      "raw_triangles": 281106
+    },
+    "bedside": {
+      "file": "bedside.glb",
+      "triangles": 1198,
+      "vertices": 606,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 46228,
+      "raw_triangles": 297306
+    },
+    "bench": {
+      "file": "bench.glb",
+      "triangles": 1138,
+      "vertices": 569,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 8,
+      "bytes": 39068,
+      "raw_triangles": 294001
+    },
+    "bird-bath": {
+      "file": "bird-bath.glb",
+      "triangles": 422,
+      "vertices": 213,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 18028,
+      "raw_triangles": 279118
+    },
+    "bistro-set": {
+      "file": "bistro-set.glb",
+      "triangles": 1152,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 9,
+      "bytes": 43920,
+      "raw_triangles": 287398
+    },
+    "blanket": {
+      "file": "blanket.glb",
+      "triangles": 608,
+      "vertices": 306,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 23708,
+      "raw_triangles": 277307
+    },
+    "boot-bench": {
+      "file": "boot-bench.glb",
+      "triangles": 1199,
+      "vertices": 604,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 55200,
+      "raw_triangles": 295087
+    },
+    "boulder-v1": {
+      "file": "boulder-v1.glb",
+      "triangles": 372,
+      "vertices": 188,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 14684,
+      "raw_triangles": 296386
+    },
+    "boulder-v2rich": {
+      "file": "boulder-v2rich.glb",
+      "triangles": 890,
+      "vertices": 447,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 43008,
+      "raw_triangles": 291749
+    },
+    "boulder": {
+      "file": "boulder.glb",
+      "triangles": 432,
+      "vertices": 218,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 16212,
+      "raw_triangles": 291749
+    },
+    "bunk-bed": {
+      "file": "bunk-bed.glb",
+      "triangles": 1528,
+      "vertices": 764,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 46136,
+      "raw_triangles": 284622
+    },
+    "camp-lantern": {
+      "file": "camp-lantern.glb",
+      "triangles": 348,
+      "vertices": 176,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 15004,
+      "raw_triangles": 285890
+    },
+    "camp-trunk": {
+      "file": "camp-trunk.glb",
+      "triangles": 580,
+      "vertices": 292,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 24332,
+      "raw_triangles": 289083
+    },
+    "campfire": {
+      "file": "campfire.glb",
+      "triangles": 1505,
+      "vertices": 3361,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 144780,
+      "raw_triangles": 285534
+    },
+    "carp-arbor-scroll-far": {
+      "file": "carp-arbor-scroll-far.glb",
+      "triangles": 220,
+      "vertices": 112,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 15068,
+      "raw_triangles": 296532
+    },
+    "carp-arbor-scroll": {
+      "file": "carp-arbor-scroll.glb",
+      "triangles": 900,
+      "vertices": 452,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 38572,
+      "raw_triangles": 296532
+    },
+    "carp-arbor-top": {
+      "file": "carp-arbor-top.glb",
+      "triangles": 262,
+      "vertices": 218,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 18904
+    },
+    "carp-barrel-far": {
+      "file": "carp-barrel-far.glb",
+      "triangles": 100,
+      "vertices": 52,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 7952,
+      "raw_triangles": 285052
+    },
+    "carp-barrel": {
+      "file": "carp-barrel.glb",
+      "triangles": 310,
+      "vertices": 157,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 17952,
+      "raw_triangles": 285052
+    },
+    "carp-cabriole-leg-far": {
+      "file": "carp-cabriole-leg-far.glb",
+      "triangles": 80,
+      "vertices": 42,
+      "picture": [
+        32,
+        32
+      ],
+      "colours": 14,
+      "bytes": 6728,
+      "raw_triangles": 291360
+    },
+    "carp-cabriole-leg": {
+      "file": "carp-cabriole-leg.glb",
+      "triangles": 300,
+      "vertices": 152,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 17712,
+      "raw_triangles": 291360
+    },
+    "carp-capstan-far": {
+      "file": "carp-capstan-far.glb",
+      "triangles": 120,
+      "vertices": 62,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 10420,
+      "raw_triangles": 281914
+    },
+    "carp-capstan": {
+      "file": "carp-capstan.glb",
+      "triangles": 428,
+      "vertices": 216,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 21728,
+      "raw_triangles": 281914
+    },
+    "carp-chair-back": {
+      "file": "carp-chair-back.glb",
+      "triangles": 288,
+      "vertices": 308,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 21372
+    },
+    "carp-chair-carved-far": {
+      "file": "carp-chair-carved-far.glb",
+      "triangles": 150,
+      "vertices": 65,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 13552,
+      "raw_triangles": 290093
+    },
+    "carp-chair-carved": {
+      "file": "carp-chair-carved.glb",
+      "triangles": 576,
+      "vertices": 283,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 31584,
+      "raw_triangles": 290093
+    },
+    "carp-figurehead-far": {
+      "file": "carp-figurehead-far.glb",
+      "triangles": 200,
+      "vertices": 102,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 9,
+      "bytes": 12616,
+      "raw_triangles": 281978
+    },
+    "carp-figurehead": {
+      "file": "carp-figurehead.glb",
+      "triangles": 806,
+      "vertices": 405,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 31424,
+      "raw_triangles": 281978
+    },
+    "carp-ships-wheel-far": {
+      "file": "carp-ships-wheel-far.glb",
+      "triangles": 240,
+      "vertices": 106,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 20644,
+      "raw_triangles": 282058
+    },
+    "carp-ships-wheel": {
+      "file": "carp-ships-wheel.glb",
+      "triangles": 898,
+      "vertices": 435,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 55600,
+      "raw_triangles": 282058
+    },
+    "chair-desk": {
+      "file": "chair-desk.glb",
+      "triangles": 1228,
+      "vertices": 616,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 45396,
+      "raw_triangles": 278324
+    },
+    "chart-table": {
+      "file": "chart-table.glb",
+      "triangles": 1199,
+      "vertices": 604,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 43380,
+      "raw_triangles": 289581
+    },
+    "chuck-box": {
+      "file": "chuck-box.glb",
+      "triangles": 1160,
+      "vertices": 584,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45580,
+      "raw_triangles": 290983
+    },
+    "clock": {
+      "file": "clock.glb",
+      "triangles": 550,
+      "vertices": 275,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 24728,
+      "raw_triangles": 299458
+    },
+    "coat-hooks": {
+      "file": "coat-hooks.glb",
+      "triangles": 1258,
+      "vertices": 631,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 10,
+      "bytes": 42244,
+      "raw_triangles": 288959
+    },
+    "cookie-plate": {
+      "file": "cookie-plate.glb",
+      "triangles": 482,
+      "vertices": 241,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 22932,
+      "raw_triangles": 294530
+    },
+    "daybed": {
+      "file": "daybed.glb",
+      "triangles": 1096,
+      "vertices": 550,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 39900,
+      "raw_triangles": 299161
+    },
+    "desk": {
+      "file": "desk.glb",
+      "triangles": 1180,
+      "vertices": 590,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 41752,
+      "raw_triangles": 285653
+    },
+    "dresser": {
+      "file": "dresser.glb",
+      "triangles": 1094,
+      "vertices": 549,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 10,
+      "bytes": 39896,
+      "raw_triangles": 278266
+    },
+    "fan": {
+      "file": "fan.glb",
+      "triangles": 1300,
+      "vertices": 652,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 9,
+      "bytes": 41612,
+      "raw_triangles": 288951
+    },
+    "fern-clump-v1": {
+      "file": "fern-clump-v1.glb",
+      "triangles": 590,
+      "vertices": 297,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 24588,
+      "raw_triangles": 298179
+    },
+    "fern-clump-v2rich": {
+      "file": "fern-clump-v2rich.glb",
+      "triangles": 1796,
+      "vertices": 910,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 132288,
+      "raw_triangles": 284423
+    },
+    "fern-clump": {
+      "file": "fern-clump.glb",
+      "triangles": 596,
+      "vertices": 310,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 37212,
+      "raw_triangles": 284423
+    },
+    "field-desk": {
+      "file": "field-desk.glb",
+      "triangles": 891,
+      "vertices": 468,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39324,
+      "raw_triangles": 297254
+    },
+    "fig-haniwa-ninja": {
+      "file": "fig-haniwa-ninja.glb",
+      "triangles": 1284,
+      "vertices": 644,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 49032,
+      "raw_triangles": 286414
+    },
+    "fig-roosevelt-camp-v2": {
+      "file": "fig-roosevelt-camp-v2.glb",
+      "triangles": 1206,
+      "vertices": 603,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46148,
+      "raw_triangles": 281730
+    },
+    "fig-roosevelt-camp": {
+      "file": "fig-roosevelt-camp.glb",
+      "triangles": 1164,
+      "vertices": 582,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43528,
+      "raw_triangles": 289304
+    },
+    "fig-roosevelt-singlet": {
+      "file": "fig-roosevelt-singlet.glb",
+      "triangles": 1258,
+      "vertices": 629,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45484,
+      "raw_triangles": 299657
+    },
+    "fig-santa": {
+      "file": "fig-santa.glb",
+      "triangles": 1144,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 41404,
+      "raw_triangles": 283987
+    },
+    "fig-toby-pirate": {
+      "file": "fig-toby-pirate.glb",
+      "triangles": 1152,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 45472,
+      "raw_triangles": 296498
+    },
+    "figurine-shelf": {
+      "file": "figurine-shelf.glb",
+      "triangles": 686,
+      "vertices": 345,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 27096,
+      "raw_triangles": 287021
+    },
+    "fireplace": {
+      "file": "fireplace.glb",
+      "triangles": 1520,
+      "vertices": 762,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46732,
+      "raw_triangles": 294732
+    },
+    "floor-lamp": {
+      "file": "floor-lamp.glb",
+      "triangles": 1294,
+      "vertices": 649,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 40968,
+      "raw_triangles": 296497
+    },
+    "flower-bed": {
+      "file": "flower-bed.glb",
+      "triangles": 799,
+      "vertices": 404,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 34764,
+      "raw_triangles": 299514
+    },
+    "flowers": {
+      "file": "flowers.glb",
+      "triangles": 588,
+      "vertices": 297,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 10,
+      "bytes": 23692,
+      "raw_triangles": 287054
+    },
+    "footrest": {
+      "file": "footrest.glb",
+      "triangles": 538,
+      "vertices": 271,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 20476,
+      "raw_triangles": 280386
+    },
+    "framed-print": {
+      "file": "framed-print.glb",
+      "triangles": 1174,
+      "vertices": 589,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 37040,
+      "raw_triangles": 287668
+    },
+    "gate-arch": {
+      "file": "gate-arch.glb",
+      "triangles": 1296,
+      "vertices": 648,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 44392,
+      "raw_triangles": 291194
+    },
+    "glove-peg": {
+      "file": "glove-peg.glb",
+      "triangles": 404,
+      "vertices": 202,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 17040,
+      "raw_triangles": 291616
+    },
+    "grass-tuft": {
+      "file": "grass-tuft.glb",
+      "triangles": 593,
+      "vertices": 316,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 9,
+      "bytes": 29920,
+      "raw_triangles": 278403
+    },
+    "hay-bales": {
+      "file": "hay-bales.glb",
+      "triangles": 1136,
+      "vertices": 570,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 36756,
+      "raw_triangles": 288262
+    },
+    "hot-tub": {
+      "file": "hot-tub.glb",
+      "triangles": 1334,
+      "vertices": 669,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 41668,
+      "raw_triangles": 291818
+    },
+    "kitchen": {
+      "file": "kitchen.glb",
+      "triangles": 1032,
+      "vertices": 522,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 34952,
+      "raw_triangles": 277443
+    },
+    "lamp-bedside": {
+      "file": "lamp-bedside.glb",
+      "triangles": 566,
+      "vertices": 285,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 22104,
+      "raw_triangles": 280420
+    },
+    "lamp-desk": {
+      "file": "lamp-desk.glb",
+      "triangles": 584,
+      "vertices": 294,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 25564,
+      "raw_triangles": 289288
+    },
+    "lamp-wall": {
+      "file": "lamp-wall.glb",
+      "triangles": 548,
+      "vertices": 276,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 23484,
+      "raw_triangles": 299753
+    },
+    "lantern-post": {
+      "file": "lantern-post.glb",
+      "triangles": 468,
+      "vertices": 236,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 14,
+      "bytes": 19900,
+      "raw_triangles": 281678
+    },
+    "lantern-santa": {
+      "file": "lantern-santa.glb",
+      "triangles": 264,
+      "vertices": 134,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 12456,
+      "raw_triangles": 285096
+    },
+    "lantern": {
+      "file": "lantern.glb",
+      "triangles": 519,
+      "vertices": 474,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 10,
+      "bytes": 33568,
+      "raw_triangles": 288757
+    },
+    "log-bench": {
+      "file": "log-bench.glb",
+      "triangles": 484,
+      "vertices": 244,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 21332,
+      "raw_triangles": 293456
+    },
+    "luggage-rack": {
+      "file": "luggage-rack.glb",
+      "triangles": 1258,
+      "vertices": 621,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 49784,
+      "raw_triangles": 278668
+    },
+    "mirror": {
+      "file": "mirror.glb",
+      "triangles": 1400,
+      "vertices": 702,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 40496,
+      "raw_triangles": 286831
+    },
+    "mrs-claus-standing": {
+      "file": "mrs-claus-standing.glb",
+      "triangles": 1878,
+      "vertices": 941,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 13,
+      "bytes": 69172,
+      "raw_triangles": 283951
+    },
+    "nest-box-post": {
+      "file": "nest-box-post.glb",
+      "triangles": 500,
+      "vertices": 252,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 19160,
+      "raw_triangles": 293894
+    },
+    "nesting-santa": {
+      "file": "nesting-santa.glb",
+      "triangles": 320,
+      "vertices": 162,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 12464,
+      "raw_triangles": 288641
+    },
+    "night-light": {
+      "file": "night-light.glb",
+      "triangles": 570,
+      "vertices": 287,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 22012,
+      "raw_triangles": 291447
+    },
+    "oak-v1": {
+      "file": "oak-v1.glb",
+      "triangles": 542,
+      "vertices": 273,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 20752,
+      "raw_triangles": 298262
+    },
+    "oak-v2rich": {
+      "file": "oak-v2rich.glb",
+      "triangles": 1410,
+      "vertices": 708,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 84852,
+      "raw_triangles": 286364
+    },
+    "oak": {
+      "file": "oak.glb",
+      "triangles": 556,
+      "vertices": 281,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 25624,
+      "raw_triangles": 286364
+    },
+    "parcel-cupboard": {
+      "file": "parcel-cupboard.glb",
+      "triangles": 1214,
+      "vertices": 609,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 37624,
+      "raw_triangles": 295885
+    },
+    "path-lamp": {
+      "file": "path-lamp.glb",
+      "triangles": 346,
+      "vertices": 175,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 6,
+      "bytes": 13872,
+      "raw_triangles": 292791
+    },
+    "patio-chair": {
+      "file": "patio-chair.glb",
+      "triangles": 1096,
+      "vertices": 552,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 42568,
+      "raw_triangles": 298315
+    },
+    "patio-lounger": {
+      "file": "patio-lounger.glb",
+      "triangles": 1048,
+      "vertices": 526,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 37760,
+      "raw_triangles": 297457
+    },
+    "patio-table": {
+      "file": "patio-table.glb",
+      "triangles": 1150,
+      "vertices": 702,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 47580,
+      "raw_triangles": 287125
+    },
+    "pigeonholes": {
+      "file": "pigeonholes.glb",
+      "triangles": 8768,
+      "vertices": 3687,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 545804,
+      "raw_triangles": 290411
+    },
+    "pine": {
+      "file": "pine.glb",
+      "triangles": 474,
+      "vertices": 239,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 11,
+      "bytes": 17352,
+      "raw_triangles": 283273
+    },
+    "plant": {
+      "file": "plant.glb",
+      "triangles": 768,
+      "vertices": 386,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 31948,
+      "raw_triangles": 278194
+    },
+    "planter-tall": {
+      "file": "planter-tall.glb",
+      "triangles": 1078,
+      "vertices": 541,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 32008,
+      "raw_triangles": 283829
+    },
+    "pot-bowl-open": {
+      "file": "pot-bowl-open.glb",
+      "triangles": 1166,
+      "vertices": 585,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41080,
+      "raw_triangles": 286688
+    },
+    "pot-crock-lettered": {
+      "file": "pot-crock-lettered.glb",
+      "triangles": 1098,
+      "vertices": 551,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 38292,
+      "raw_triangles": 290946
+    },
+    "pot-gourd-painted": {
+      "file": "pot-gourd-painted.glb",
+      "triangles": 1330,
+      "vertices": 667,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 46616,
+      "raw_triangles": 278742
+    },
+    "pot-jar-blocks": {
+      "file": "pot-jar-blocks.glb",
+      "triangles": 1134,
+      "vertices": 569,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39376,
+      "raw_triangles": 280780
+    },
+    "pot-jar-crackle": {
+      "file": "pot-jar-crackle.glb",
+      "triangles": 1062,
+      "vertices": 533,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39552,
+      "raw_triangles": 275376
+    },
+    "pot-jar-drips": {
+      "file": "pot-jar-drips.glb",
+      "triangles": 1068,
+      "vertices": 536,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 8,
+      "bytes": 37328,
+      "raw_triangles": 283561
+    },
+    "pot-jar-glossy": {
+      "file": "pot-jar-glossy.glb",
+      "triangles": 1162,
+      "vertices": 583,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 41088,
+      "raw_triangles": 285345
+    },
+    "pot-jar-open": {
+      "file": "pot-jar-open.glb",
+      "triangles": 1140,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 45848,
+      "raw_triangles": 295455
+    },
+    "pot-jar-plain": {
+      "file": "pot-jar-plain.glb",
+      "triangles": 1032,
+      "vertices": 518,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 36788,
+      "raw_triangles": 281662
+    },
+    "pot-jar-scales": {
+      "file": "pot-jar-scales.glb",
+      "triangles": 1198,
+      "vertices": 606,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 48792,
+      "raw_triangles": 290379
+    },
+    "pot-jar-sgraffito": {
+      "file": "pot-jar-sgraffito.glb",
+      "triangles": 1198,
+      "vertices": 601,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 49332,
+      "raw_triangles": 298929
+    },
+    "pot-jar-speckle": {
+      "file": "pot-jar-speckle.glb",
+      "triangles": 1156,
+      "vertices": 580,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41260,
+      "raw_triangles": 289496
+    },
+    "pot-jar-wonky": {
+      "file": "pot-jar-wonky.glb",
+      "triangles": 1060,
+      "vertices": 532,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39216,
+      "raw_triangles": 280532
+    },
+    "pot-jug-thick": {
+      "file": "pot-jug-thick.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43720,
+      "raw_triangles": 286928
+    },
+    "pot-jug-thin": {
+      "file": "pot-jug-thin.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43780,
+      "raw_triangles": 276979
+    },
+    "pot-mug-thin-quads": {
+      "file": "pot-mug-thin-quads.glb",
+      "triangles": 1028,
+      "vertices": 516,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 34840,
+      "raw_triangles": 286092
+    },
+    "pot-mug-thin": {
+      "file": "pot-mug-thin.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 43320,
+      "raw_triangles": 286092
+    },
+    "pot-plate-painted": {
+      "file": "pot-plate-painted.glb",
+      "triangles": 1190,
+      "vertices": 622,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 50480,
+      "raw_triangles": 284145
+    },
+    "pot-still-six": {
+      "file": "pot-still-six.glb",
+      "triangles": 1799,
+      "vertices": 876,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 73820,
+      "raw_triangles": 279340
+    },
+    "pot-still-three": {
+      "file": "pot-still-three.glb",
+      "triangles": 900,
+      "vertices": 448,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 42300,
+      "raw_triangles": 290888
+    },
+    "pot-tea-tray": {
+      "file": "pot-tea-tray.glb",
+      "triangles": 2015,
+      "vertices": 3438,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 163936,
+      "raw_triangles": 298302
+    },
+    "pot-teapot": {
+      "file": "pot-teapot.glb",
+      "triangles": 1200,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 45740,
+      "raw_triangles": 297262
+    },
+    "pot-urn-low": {
+      "file": "pot-urn-low.glb",
+      "triangles": 1174,
+      "vertices": 589,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 41344,
+      "raw_triangles": 289415
+    },
+    "pot-urn-three": {
+      "file": "pot-urn-three.glb",
+      "triangles": 1248,
+      "vertices": 626,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 41396,
+      "raw_triangles": 282095
+    },
+    "pot-urn-two": {
+      "file": "pot-urn-two.glb",
+      "triangles": 1362,
+      "vertices": 683,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 42920,
+      "raw_triangles": 293592
+    },
+    "pot-vase-carved-painted": {
+      "file": "pot-vase-carved-painted.glb",
+      "triangles": 1310,
+      "vertices": 657,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 48968,
+      "raw_triangles": 294382
+    },
+    "pot-vase-deep": {
+      "file": "pot-vase-deep.glb",
+      "triangles": 1452,
+      "vertices": 728,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 52384,
+      "raw_triangles": 287933
+    },
+    "pot-vase-medium": {
+      "file": "pot-vase-medium.glb",
+      "triangles": 1046,
+      "vertices": 525,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 39564,
+      "raw_triangles": 292705
+    },
+    "pot-vase-painted": {
+      "file": "pot-vase-painted.glb",
+      "triangles": 842,
+      "vertices": 423,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 31628,
+      "raw_triangles": 283650
+    },
+    "pot-vase-shallow": {
+      "file": "pot-vase-shallow.glb",
+      "triangles": 960,
+      "vertices": 482,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 36388,
+      "raw_triangles": 285405
+    },
+    "pup-tent": {
+      "file": "pup-tent.glb",
+      "triangles": 4735,
+      "vertices": 2189,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 293016,
+      "raw_triangles": 279554
+    },
+    "reindeer-eating": {
+      "file": "reindeer-eating.glb",
+      "triangles": 1499,
+      "vertices": 752,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 59048,
+      "raw_triangles": 286465
+    },
+    "reindeer-resting": {
+      "file": "reindeer-resting.glb",
+      "triangles": 1488,
+      "vertices": 746,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 50164,
+      "raw_triangles": 295293
+    },
+    "reindeer-standing": {
+      "file": "reindeer-standing.glb",
+      "triangles": 1446,
+      "vertices": 725,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 53964,
+      "raw_triangles": 292936
+    },
+    "resort-daybed": {
+      "file": "resort-daybed.glb",
+      "triangles": 1150,
+      "vertices": 577,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 9,
+      "bytes": 40468,
+      "raw_triangles": 282908
+    },
+    "resort-dresser": {
+      "file": "resort-dresser.glb",
+      "triangles": 1154,
+      "vertices": 579,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 36588,
+      "raw_triangles": 298046
+    },
+    "resort-floor-lamp": {
+      "file": "resort-floor-lamp.glb",
+      "triangles": 592,
+      "vertices": 298,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 23716,
+      "raw_triangles": 279908
+    },
+    "ring-stake": {
+      "file": "ring-stake.glb",
+      "triangles": 384,
+      "vertices": 194,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 13896,
+      "raw_triangles": 293107
+    },
+    "rock-cluster-v1": {
+      "file": "rock-cluster-v1.glb",
+      "triangles": 378,
+      "vertices": 191,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 14220,
+      "raw_triangles": 297245
+    },
+    "rock-cluster-v2rich": {
+      "file": "rock-cluster-v2rich.glb",
+      "triangles": 1048,
+      "vertices": 526,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 56540,
+      "raw_triangles": 287975
+    },
+    "rock-cluster": {
+      "file": "rock-cluster.glb",
+      "triangles": 374,
+      "vertices": 189,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 17240,
+      "raw_triangles": 287975
+    },
+    "rose-arch": {
+      "file": "rose-arch.glb",
+      "triangles": 1144,
+      "vertices": 574,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 40572,
+      "raw_triangles": 280266
+    },
+    "santa-dozing": {
+      "file": "santa-dozing.glb",
+      "triangles": 1999,
+      "vertices": 1004,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 74512,
+      "raw_triangles": 299258
+    },
+    "santa-in-armchair": {
+      "file": "santa-in-armchair.glb",
+      "triangles": 2696,
+      "vertices": 1349,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 102368,
+      "raw_triangles": 299217
+    },
+    "shrub-flowering": {
+      "file": "shrub-flowering.glb",
+      "triangles": 594,
+      "vertices": 299,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 21692,
+      "raw_triangles": 287453
+    },
+    "shrub-round-v1": {
+      "file": "shrub-round-v1.glb",
+      "triangles": 460,
+      "vertices": 232,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 6,
+      "bytes": 15928,
+      "raw_triangles": 287658
+    },
+    "shrub-round-v2rich": {
+      "file": "shrub-round-v2rich.glb",
+      "triangles": 1499,
+      "vertices": 720,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 142092,
+      "raw_triangles": 284735
+    },
+    "shrub-round": {
+      "file": "shrub-round.glb",
+      "triangles": 499,
+      "vertices": 220,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 32988,
+      "raw_triangles": 284735
+    },
+    "sleigh": {
+      "file": "sleigh.glb",
+      "triangles": 1792,
+      "vertices": 898,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 58048,
+      "raw_triangles": 296860
+    },
+    "snowman": {
+      "file": "snowman.glb",
+      "triangles": 548,
+      "vertices": 276,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 6,
+      "bytes": 18084,
+      "raw_triangles": 290254
+    },
+    "sofa": {
+      "file": "sofa.glb",
+      "triangles": 1199,
+      "vertices": 604,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 50596,
+      "raw_triangles": 288889
+    },
+    "sorting-table": {
+      "file": "sorting-table.glb",
+      "triangles": 1199,
+      "vertices": 598,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 51932,
+      "raw_triangles": 293567
+    },
+    "specimen-shelf": {
+      "file": "specimen-shelf.glb",
+      "triangles": 799,
+      "vertices": 396,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 39516,
+      "raw_triangles": 281545
+    },
+    "stable": {
+      "file": "stable.glb",
+      "triangles": 1499,
+      "vertices": 754,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 53652,
+      "raw_triangles": 292591
+    },
+    "string-post": {
+      "file": "string-post.glb",
+      "triangles": 542,
+      "vertices": 273,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 10,
+      "bytes": 20112,
+      "raw_triangles": 294603
+    },
+    "studio-kiln": {
+      "file": "studio-kiln.glb",
+      "triangles": 1128,
+      "vertices": 566,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 37472,
+      "raw_triangles": 276003
+    },
+    "studio-wheel": {
+      "file": "studio-wheel.glb",
+      "triangles": 1199,
+      "vertices": 600,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 52324,
+      "raw_triangles": 292804
+    },
+    "suit-peg": {
+      "file": "suit-peg.glb",
+      "triangles": 1200,
+      "vertices": 590,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 16,
+      "bytes": 65784,
+      "raw_triangles": 293293
+    },
+    "table": {
+      "file": "table.glb",
+      "triangles": 1118,
+      "vertices": 557,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 44712,
+      "raw_triangles": 289450
+    },
+    "tea-tray": {
+      "file": "tea-tray.glb",
+      "triangles": 598,
+      "vertices": 296,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 11,
+      "bytes": 30716,
+      "raw_triangles": 286629
+    },
+    "tool-wall": {
+      "file": "tool-wall.glb",
+      "triangles": 1048,
+      "vertices": 526,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 33460,
+      "raw_triangles": 282819
+    },
+    "towel-rack": {
+      "file": "towel-rack.glb",
+      "triangles": 1290,
+      "vertices": 643,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 47016,
+      "raw_triangles": 288280
+    },
+    "tree-apple": {
+      "file": "tree-apple.glb",
+      "triangles": 800,
+      "vertices": 402,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 36348,
+      "raw_triangles": 276374
+    },
+    "tree-birch": {
+      "file": "tree-birch.glb",
+      "triangles": 592,
+      "vertices": 298,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 9,
+      "bytes": 19960,
+      "raw_triangles": 286088
+    },
+    "tree-broadleaf-v1": {
+      "file": "tree-broadleaf-v1.glb",
+      "triangles": 638,
+      "vertices": 321,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 14,
+      "bytes": 23924,
+      "raw_triangles": 292540
+    },
+    "tree-broadleaf-v2rich": {
+      "file": "tree-broadleaf-v2rich.glb",
+      "triangles": 1830,
+      "vertices": 917,
+      "picture": [
+        256,
+        256
+      ],
+      "colours": 16,
+      "bytes": 103796,
+      "raw_triangles": 278936
+    },
+    "tree-broadleaf": {
+      "file": "tree-broadleaf.glb",
+      "triangles": 638,
+      "vertices": 321,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "bytes": 27176,
+      "raw_triangles": 278936
+    },
+    "tree-fir": {
+      "file": "tree-fir.glb",
+      "triangles": 699,
+      "vertices": 354,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 13,
+      "bytes": 28520,
+      "raw_triangles": 279212
+    },
+    "tree-palm": {
+      "file": "tree-palm.glb",
+      "triangles": 858,
+      "vertices": 431,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 33568,
+      "raw_triangles": 297600
+    },
+    "tree-stump": {
+      "file": "tree-stump.glb",
+      "triangles": 399,
+      "vertices": 204,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "bytes": 18852,
+      "raw_triangles": 278541
+    },
+    "wardrobe": {
+      "file": "wardrobe.glb",
+      "triangles": 1204,
+      "vertices": 604,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 34720,
+      "raw_triangles": 297327
+    },
+    "washstand": {
+      "file": "washstand.glb",
+      "triangles": 782,
+      "vertices": 387,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 9,
+      "bytes": 36148,
+      "raw_triangles": 292367
+    },
+    "water-trough": {
+      "file": "water-trough.glb",
+      "triangles": 1178,
+      "vertices": 591,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 41388,
+      "raw_triangles": 281794
+    },
+    "way-post": {
+      "file": "way-post.glb",
+      "triangles": 550,
+      "vertices": 277,
+      "picture": [
+        64,
+        64
+      ],
+      "colours": 12,
+      "bytes": 23432,
+      "raw_triangles": 297528
+    },
+    "woodpile-summer": {
+      "file": "woodpile-summer.glb",
+      "triangles": 598,
+      "vertices": 301,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 15,
+      "bytes": 22236,
+      "raw_triangles": 286352
+    },
+    "woodpile": {
+      "file": "woodpile.glb",
+      "triangles": 1262,
+      "vertices": 628,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 14,
+      "bytes": 45424,
+      "raw_triangles": 289558
+    },
+    "woodstove": {
+      "file": "woodstove.glb",
+      "triangles": 1222,
+      "vertices": 603,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 13,
+      "bytes": 46808,
+      "raw_triangles": 296203
+    },
+    "workbench": {
+      "file": "workbench.glb",
+      "triangles": 1298,
+      "vertices": 641,
+      "picture": [
+        128,
+        128
+      ],
+      "colours": 12,
+      "bytes": 54036,
+      "raw_triangles": 295636
+    }
+  }
+}

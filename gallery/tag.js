@@ -1,4 +1,6 @@
 // Forge gallery: a field of Roosevelts playing tag, drawn five ways, to time flat cards against meshes. #/tag/<run>
+// Or a field of several characters at once (#/tag/mixed, #/tag/mixed/all, #/tag/mixed/<run>,<run>,...): each
+// keeps his own body, clips, speeds and cards, and each character is drawn in draws of his own (Troupe below).
 //
 // One game, many ways to draw it. The game (who is "it", who runs where, which move each is in and how far
 // through it) is worked out from a seed in fixed steps, so every way of drawing sees exactly the same field.
@@ -17,6 +19,9 @@
 // a runner is then just a place, a heading and a row of that table. Or every runner can work his own skeleton
 // out each frame, the plain way. Both are offered to every way of drawing.
 //
+// The game itself is tag-game.js (node can play it without a page); what the numbers mean for a cheap phone is
+// tag-budget.js.
+//
 // The moves come from MOVES below: a name, a .glb, which frames, and whether it loops. Swapping a move is an
 // edit of that table.
 import * as THREE from "three";
@@ -25,6 +30,8 @@ import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { eyeInBone, choose, place, corners, marchSteps, fanOf, FAN, density, FILL, inBone, behindOf } from "./impostor-math.js";
 import { CARD_VERTEX, CARD_FRAGMENT, JOINT_FRAGMENT, TOON_FRAGMENT, INK_FRAGMENT, picture, lineUniforms, setBalls, setBehind, sheetBalls, skinFor } from "./impostor.js";
+import { Game, STEP } from "./tag-game.js";
+import { BANDS, judge as verdictOn } from "./tag-budget.js";
 import { LOOKS, lookOf, bakedFor, modelsOf, paintOf, setPaint, cardLine, cardNumber, Screen, FINE_FROM, withoutHeads } from "./looks.js";
 
 // name: where its poses come from.
@@ -81,158 +88,8 @@ const WAYS = [
 const NEAR_M = 9;          // "meshes near, cards far": a runner nearer the eye than this is a mesh
 const FAR_M = 12;         // "search off far away": past this a card's picture is laid flat
 const JOINTS_M = 8;       // cards drawn all at once: a runner nearer than this has a piece of the real model in each big joint (bake_joints.py); further off his joints are the cards' own
-const STEP = 1 / 60;      // the game's own clock
 const SKY = 0xcfdde6;
-
-// ---------- the game ----------
-
-const RUN = 0, WANDER = 1, DODGE = 2, BREATH = 3, TAGGING = 4, TAGGED = 5, LAUGH = 6;
-const MOVE_OF = ["run", "walk", "dodge", "breath", "tag", "tagged", "laugh"];
-
-function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// Tag, with simple steering. Every runner has a place, a heading, a state and how far through its move he is.
-class Game {
-  constructor(count, seed, speeds, lengths) {
-    this.count = count;
-    this.speeds = speeds;
-    this.lengths = lengths; // how long each move plays, in seconds
-    this.half = Math.min(30, Math.max(8, 3 + 0.9 * Math.sqrt(count))); // the field: a square this far each way
-    this.rand = rng(seed);
-    const n = count;
-    this.x = new Float32Array(n); this.z = new Float32Array(n); this.heading = new Float32Array(n);
-    this.state = new Uint8Array(n); this.left = new Float32Array(n); this.breath = new Float32Array(n).fill(1);
-    this.safe = new Float32Array(n); this.clock = new Float32Array(n); this.sprinting = new Uint8Array(n);
-    this.side = new Int8Array(n); this.wait = new Float32Array(n); this.lean = new Float32Array(n);
-    this.scare = Math.min(10, this.half * 0.55); // how near "it" must be before a runner bolts
-    for (let i = 0; i < n; i++) {
-      this.x[i] = (this.rand() * 2 - 1) * this.half * 0.9;
-      this.z[i] = (this.rand() * 2 - 1) * this.half * 0.9;
-      this.heading[i] = this.rand() * Math.PI * 2;
-      this.state[i] = WANDER;
-      this.clock[i] = this.rand() * 2;
-      this.breath[i] = 0.4 + this.rand() * 0.6;
-      this.lean[i] = (this.rand() * 2 - 1) * 0.7;
-    }
-    this.it = 0;
-    this.tags = 0;
-    this.cells = new Map();
-  }
-
-  move(i) { return this.state[i] === RUN && this.sprinting[i] ? "sprint" : MOVE_OF[this.state[i]]; }
-
-  step(dt) {
-    const { x, z, heading, state, left, breath, safe, clock, count, half, speeds } = this;
-    const rand = this.rand, it = this.it;
-    // who is near whom: a grid of 2 m squares
-    const cells = this.cells;
-    cells.clear();
-    for (let i = 0; i < count; i++) {
-      const key = (Math.floor(x[i] / 2) + 64) * 256 + Math.floor(z[i] / 2) + 64;
-      const list = cells.get(key);
-      if (list) list.push(i); else cells.set(key, [i]);
-    }
-    // "it" goes for the nearest runner he may tag
-    let prey = -1, nearest = 1e9;
-    if (state[it] === RUN || state[it] === WANDER) {
-      for (let i = 0; i < count; i++) {
-        if (i === it || safe[i] > 0 || state[i] === TAGGED) continue;
-        const d = Math.hypot(x[i] - x[it], z[i] - z[it]) + (state[i] === BREATH ? -1.5 : 0); // a winded man is easy
-        if (d < nearest) { nearest = d; prey = i; }
-      }
-    }
-    for (let i = 0; i < count; i++) {
-      if (safe[i] > 0) safe[i] -= dt;
-      let want = heading[i], speed = 0, turn = 6;
-      this.sprinting[i] = 0;
-      if (state[i] === BREATH || state[i] === TAGGING || state[i] === TAGGED || state[i] === LAUGH) {
-        left[i] -= dt;
-        if (state[i] === BREATH) breath[i] = Math.min(1, breath[i] + dt * 0.3);
-        if (left[i] <= 0) {
-          if (state[i] === TAGGING) { state[i] = LAUGH; left[i] = this.lengths.laugh; } else state[i] = RUN; // the tagger has his laugh, then is off
-          clock[i] = 0;
-        }
-      } else if (i === it) {
-        if (this.wait[i] > 0) { this.wait[i] -= dt; } else if (prey >= 0) {
-          const dx = x[prey] - x[i], dz = z[prey] - z[i], d = Math.hypot(dx, dz);
-          want = Math.atan2(dx, dz);
-          state[i] = RUN;
-          this.sprinting[i] = 1;
-          speed = Math.max(speeds.sprint, speeds.run * 1.12) * 1.08; // a little faster than anyone he is after
-          turn = 9;
-          if (d < 0.95) { // tag!
-            state[i] = TAGGING; left[i] = this.lengths.tag; clock[i] = 0;
-            state[prey] = TAGGED; left[prey] = this.lengths.tagged; clock[prey] = 0;
-            heading[prey] = Math.atan2(-dx, -dz);
-            safe[i] = 5;
-            this.it = prey;
-            this.wait[prey] = this.lengths.tagged + 1.0; // he counts before he comes after anyone
-            this.tags += 1;
-            speed = 0;
-          }
-        }
-      } else {
-        const dx = x[i] - x[it], dz = z[i] - z[it], d = Math.hypot(dx, dz);
-        if (state[i] === DODGE) {
-          left[i] -= dt;
-          want = Math.atan2(dx, dz) + this.side[i] * 1.35;
-          speed = speeds.run * 1.15;
-          turn = 14;
-          if (left[i] <= 0) { state[i] = RUN; clock[i] = 0; }
-        } else if (d < this.scare) {
-          if (state[i] !== RUN) clock[i] = 0;
-          state[i] = RUN;
-          want = Math.atan2(dx, dz) + this.lean[i]; // each breaks away a little to his own side, so they scatter
-          speed = speeds.run * (d < 4 ? 1.12 : 1); // flat out when he is close
-          breath[i] -= dt * (d < 4 ? 0.16 : 0.09);
-          if (d < 2.3 && rand() < dt * 3) { state[i] = DODGE; left[i] = Math.min(0.7, this.lengths.dodge); clock[i] = 0; this.side[i] = rand() < 0.5 ? -1 : 1; }
-          if (breath[i] <= 0) { state[i] = BREATH; left[i] = Math.max(2.5 + rand() * 2, this.lengths.breath); clock[i] = 0; speed = 0; }
-        } else {
-          if (state[i] !== WANDER) clock[i] = 0;
-          state[i] = WANDER;
-          if (rand() < dt * 0.5) this.side[i] = rand() < 0.5 ? -1 : 1;
-          want = heading[i] + this.side[i] * 0.4;
-          speed = speeds.walk;
-          breath[i] = Math.min(1, breath[i] + dt * 0.06);
-        }
-      }
-      if (speed > 0) {
-        // stay on the field, and keep an arm's length from the others
-        let px = Math.sin(want), pz = Math.cos(want);
-        const edge = half - 1.5;
-        if (Math.abs(x[i]) > edge) px -= Math.sign(x[i]) * (Math.abs(x[i]) - edge);
-        if (Math.abs(z[i]) > edge) pz -= Math.sign(z[i]) * (Math.abs(z[i]) - edge);
-        const cx = Math.floor(x[i] / 2) + 64, cz = Math.floor(z[i] / 2) + 64;
-        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
-          const list = cells.get((cx + a) * 256 + cz + b);
-          if (!list) continue;
-          for (const j of list) {
-            if (j === i || (i === it && j === prey)) continue;
-            const ox = x[i] - x[j], oz = z[i] - z[j], d = Math.hypot(ox, oz);
-            if (d < 1.5 && d > 1e-4) { px += (ox / d) * (1.5 - d) * 2.5; pz += (oz / d) * (1.5 - d) * 2.5; }
-          }
-        }
-        want = Math.atan2(px, pz);
-        const off = Math.atan2(Math.sin(want - heading[i]), Math.cos(want - heading[i]));
-        heading[i] += Math.max(-turn * dt, Math.min(turn * dt, off));
-        x[i] = Math.max(-half, Math.min(half, x[i] + Math.sin(heading[i]) * speed * dt));
-        z[i] = Math.max(-half, Math.min(half, z[i] + Math.cos(heading[i]) * speed * dt));
-      }
-      // the move's own clock: feet that go over the ground keep step with it
-      const pace = speeds[this.move(i)];
-      clock[i] += dt * (pace > 0 && speed > 0 ? speed / pace : 1);
-    }
-  }
-}
+const TOO_MANY = 80e6;    // "Measure all" leaves out a field of more triangles than this (a thousand scan meshes are 600 million)
 
 // ---------- the moves, sampled once ----------
 
@@ -645,55 +502,57 @@ void main() {
 
 // ---------- the field ----------
 
-class Field {
-  constructor(pane, { run, baked, set, loader, onReady }) {
-    Object.assign(this, { run, baked, set, loader });
+// How many bytes the graphics card holds for a picture (with its smaller copies, when it makes them) and for
+// meshes (every list of numbers once, however many meshes share it; `only`: just the lists a draw hands over).
+const pictureBytes = (map) => {
+  if (!map?.image) return 0;
+  const each = map.type === THREE.FloatType ? 16 : map.type === THREE.HalfFloatType ? 8 : 4;
+  const copies = map.generateMipmaps && map.minFilter !== THREE.NearestFilter && map.minFilter !== THREE.LinearFilter ? 4 / 3 : 1;
+  return map.image.width * map.image.height * each * copies;
+};
+const shapeBytes = (shapes, only = null) => {
+  const seen = new Set();
+  let sum = 0;
+  for (const shape of shapes) {
+    for (const [name, list] of [...Object.entries(shape.attributes), ["index", shape.index]]) {
+      const numbers = list?.data?.array || list?.array;
+      if (!numbers || seen.has(numbers) || (only && name !== "index" && !only.includes(name))) continue;
+      seen.add(numbers);
+      sum += numbers.byteLength;
+    }
+  }
+  return sum;
+};
+const BATCHED = ["position", "normal", "uv", "color", "skinIndex", "skinWeight"]; // what a mesh drawn all at once hands over
+
+// One character's runners on the field: his meshes, his poses and his cards, and which of the game's runners
+// are his (members). A field of one character is one troupe with everybody in it; a mixed field has a troupe a
+// character, and every way of drawing draws each troupe in draws of its own.
+class Troupe {
+  constructor(field, run, model) {
+    this.field = field;
+    this.run = run;
     this.folder = `runs/${encodeURIComponent(run.id)}`;
-    this.el = pane;
-    this.status = pane.querySelector(".status");
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setClearColor(SKY);
-    this.renderer.info.autoReset = false; // a frame may be several passes: count them all
-    pane.prepend(this.renderer.domElement);
-    this.scene = new THREE.Scene();
-    this.scene.environment = new THREE.PMREMGenerator(this.renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-    this.camera = new THREE.PerspectiveCamera(36, 1, 0.3, 400);
-    this.scene.add(this.camera);
-    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.maxPolarAngle = Math.PI * 0.49;
-    this.controls.minDistance = 2;
-    this.controls.maxDistance = 140;
-    this.state = { count: 50, way: "card-batch", shared: true, views: null, paused: false, seed: 7, look: "comic", model: modelsOf(run)[0].id };
-    this.look = lookOf("comic");
-    this.screen = new Screen(this.renderer);
-    this.times = { frame: [], anim: [], place: [], draw: [], work: [] };
-    this.layers = {};
-    this.last = performance.now();
-    this.owed = 0;
-    this.resize = new ResizeObserver(() => this.layout());
-    this.resize.observe(pane);
-    this.layout();
-    this.ready = this.fill().then(onReady).catch((err) => { this.status.textContent = "Couldn't set the field out."; this.error = String(err?.stack || err); console.error(err); });
-    this.frame = requestAnimationFrame(() => this.tick());
+    this.model = model || modelsOf(run)[0].id;
+    this.members = []; // the game's numbers of his runners; everything below counts them 0, 1, 2... in this order
+    this.keepAll = field.keepAll;
   }
 
-  async fill() {
-    const { set } = this;
-    if (set?.glb) {
-      const model = (await this.loader.loadAsync(`sets/${set.id}/${set.glb}`)).scene;
-      this.scene.add(model);
-    }
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshBasicMaterial({ color: 0x8fae6b }));
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.03;
-    this.scene.add(ground, new THREE.HemisphereLight(0xffffff, 0x8a8f7a, 2.2));
-    // the runner himself: the meshes, bones and binds of the first move's file
-    const model = this.state.model, plays = this.run.cards.find((c) => c.profile === model)?.plays || model;
+  // what belongs to the whole field
+  get game() { return this.field.game; }
+  get camera() { return this.field.camera; }
+  get screen() { return this.field.screen; }
+  get look() { return this.field.look; }
+  get state() { return this.field.state; }
+  get loader() { return this.field.loader; }
+  sharing() { return this.field.sharing(); }
+
+  // The runner himself (the meshes, bones and binds of the first move's file) and every move, sampled on him.
+  async load(shot) {
+    const model = this.model, plays = this.run.cards.find((c) => c.profile === model)?.plays || model;
     let gltf = null;
     for (const file of bodyFiles(model, plays)) if ((gltf = await this.loader.loadAsync(`${this.folder}/${file}`).catch(() => null))) break;
     if (!gltf) throw new Error(`no walk to play the moves on: none of ${bodyFiles(model, plays).join(", ")}`);
-    const shot = await fetch(SHOT_INFO).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const shotFits = plays === shot?.version && String(shot?.character || "").includes(`/runs/${this.run.id}/`);
     this.source = gltf.scene;
     const keep = [];
@@ -711,25 +570,12 @@ class Field {
     this.speeds = Object.fromEntries(Object.entries(this.table.ranges).map(([k, v]) => [k, v.speed]));
     this.lengths = Object.fromEntries(Object.entries(this.table.ranges).map(([k, v]) => [k, v.frames / FPS]));
     this.pose = { value: this.poseTex };
-    this.keepAll = { value: new THREE.Vector2(0, 1e9) };
-    this.marker = new THREE.Group();
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.78, 28), new THREE.MeshBasicMaterial({ color: 0xd9502b, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.02;
-    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 10), new THREE.MeshBasicMaterial({ color: 0xd9502b }));
-    arrow.rotation.x = Math.PI;
-    arrow.position.y = 2.45;
-    this.marker.add(ring, arrow);
-    this.scene.add(this.marker);
-    await this.useLook(this.state.look);
-    this.restart();
-    this.status.remove();
   }
 
   // Change the look: the paint's numbers, and (when the look has a sheet of its own) which baked cards are read.
   async useLook(id) {
     const look = lookOf(id);
-    const folder = `${this.folder}/${bakedFor(this.run, look, this.state.model).folder}`;
+    const folder = `${this.folder}/${bakedFor(this.run, look, this.model).folder}`;
     if (folder !== this.cardFolder) {
       const card = await fetch(`${folder}/impostor.json`).then((r) => r.json());
       this.cardFolder = folder;
@@ -740,8 +586,6 @@ class Field {
       this.shade ||= paintOf(card.light);
       await this.useViews(card.default_views);
     }
-    this.look = look;
-    this.state.look = look.id;
     setPaint(this.shade, look);
   }
 
@@ -760,28 +604,7 @@ class Field {
     }
     this.state.views = name;
     this.sheet = this.sheets[name];
-    this.drop();
-  }
-
-  // A new game of the same seed, and the camera set to see all of it.
-  restart() {
-    this.game = new Game(this.state.count, this.state.seed, this.speeds, this.lengths);
-    this.drop();
-    const h = this.game.half;
-    this.camera.position.set(h * 0.5, h * 0.75 + 4, h * 1.55 + 6);
-    this.controls.target.set(0, 0.8, 0);
-    this.controls.update();
-    this.owed = 0;
-  }
-
-  // Throw away whatever was built to draw the last field.
-  drop() {
-    for (const layer of Object.values(this.layers)) {
-      this.scene.remove(layer.group);
-      layer.dispose?.();
-    }
-    this.layers = {};
-    if (this.own) { this.own = null; }
+    this.field.drop();
   }
 
   row(i) {
@@ -794,7 +617,7 @@ class Field {
   ownRunners() {
     if (this.own) return this.own;
     const clips = Object.fromEntries(Object.entries(this.table.ranges).map(([name, range]) => [name, clipOf(name, range, this.table, this.base)]));
-    this.own = Array.from({ length: this.game.count }, () => {
+    this.own = Array.from({ length: this.members.length }, () => {
       const body = cloneSkinned(this.source);
       const meshes = [];
       body.traverse((o) => { if (o.isSkinnedMesh && !o.userData.under) meshes.push(o); else if (o.isMesh) o.visible = false; });
@@ -816,8 +639,8 @@ class Field {
     if (!need) return;
     const own = this.ownRunners();
     const m = new THREE.Matrix4(), root = new THREE.Matrix4();
-    for (let i = 0; i < game.count; i++) {
-      const runner = own[i];
+    for (let k = 0; k < this.members.length; k++) {
+      const i = this.members[k], runner = own[k];
       if (this.sharing()) {
         if (state.way !== "mesh-each") continue;
         root.makeRotationY(game.heading[i]).setPosition(game.x[i], 0, game.z[i]);
@@ -850,11 +673,9 @@ class Field {
 
   // The bones of every runner, for the ways that read them from a picture. Shared: the table itself, and each
   // runner is a row of it. Own: a picture written afresh each frame, a row a runner.
-  // "meshes near, cards far" sorts runners by how far their feet are, which only shared poses carry
-  sharing() { return this.state.shared || this.state.way === "mix"; }
-
+  // (`runner` is given one of his own runners, counted from 0)
   boneSource() {
-    if (this.sharing()) return { tex: this.poseTex, runner: (i, out, at) => { out[at] = this.game.x[i]; out[at + 1] = this.game.z[i]; out[at + 2] = this.game.heading[i]; out[at + 3] = this.row(i); } };
+    if (this.sharing()) return { tex: this.poseTex, runner: (k, out, at) => { const i = this.members[k]; out[at] = this.game.x[i]; out[at + 1] = this.game.z[i]; out[at + 2] = this.game.heading[i]; out[at + 3] = this.row(i); } };
     const own = this.ownRunners(), wide = this.table.wide;
     if (!this.liveTex || this.liveTex.image.height !== own.length) {
       this.liveTex?.dispose();
@@ -883,13 +704,12 @@ class Field {
       uniforms: { ...this.shade, ...more, inkM: { value: 0 }, map: { value: map }, soften: { value: map ? Math.max(0, Math.log2(map.image.width / (/head/i.test(mesh.material.name) ? 512 : 256))) : 0 } } });
   }
 
-  // ---- the five ways ----
+  // ---- the five ways, for this character's runners ----
   layer(way) {
-    if (this.layers[way]) return this.layers[way];
     const { game, card, sheet } = this;
     const group = new THREE.Group();
     const layer = { group };
-    const n = game.count;
+    const n = this.members.length;
     if (way === "mesh-each") {
       const own = this.ownRunners();
       const paints = this.pieces.map((piece) => this.toonMaterial(piece, EACH_VERTEX, false));
@@ -950,14 +770,15 @@ class Field {
         const eye = this.camera.position.toArray();
         const own = this.sharing() ? null : this.ownRunners();
         const told = cardLine(card, this.look); // what this look does with the sheet's ink line
-        for (let i = 0; i < n; i++) {
+        for (let k = 0; k < n; k++) {
+          const i = this.members[k];
           const at = this.row(i) * this.table.wide * 4;
           if (!own) root.makeRotationY(game.heading[i]).setPosition(game.x[i], 0, game.z[i]);
-          mine = own ? own[i] : null;
+          mine = own ? own[k] : null;
           rowAt = at;
           card.parts.forEach((part, p) => {
-            if (own) world.copy(own[i].skeleton.bones[bones[p]].matrixWorld); else world.multiplyMatrices(root, m.fromArray(this.table.data, at + bones[p] * COLUMNS * 4));
-            const quad = quads[i * card.parts.length + p];
+            if (own) world.copy(own[k].skeleton.bones[bones[p]].matrixWorld); else world.multiplyMatrices(root, m.fromArray(this.table.data, at + bones[p] * COLUMNS * 4));
+            const quad = quads[k * card.parts.length + p];
             const view = choose(sheet.dirs, eyeInBone(world.elements, part.center, eye), null, 0, card.blend_deg).first;
             const cell = sheet.cells[part.name][view];
             const where = place(sheet.views[view], world.elements, part.center, eye);
@@ -991,13 +812,12 @@ class Field {
       layer.hull = near?.hull;
       layer.dispose = () => { cards.dispose(); near?.dispose(); };
     }
-    this.layers[way] = layer;
     return layer;
   }
 
   // Every runner's meshes in one draw a piece (and one more a piece for its ink shell).
   meshesAtOnce(group, pieces, bindAt, keep) {
-    const n = this.game.count;
+    const n = this.members.length;
     const spots = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
     spots.setUsage(THREE.DynamicDrawUsage);
     const made = [];
@@ -1029,7 +849,7 @@ class Field {
   // Every card of every runner in one draw.
   cardsAtOnce(group, farAway, keep) {
     const { card, sheet } = this;
-    const n = this.game.count, parts = card.parts;
+    const n = this.members.length, parts = card.parts;
     const shape = new THREE.InstancedBufferGeometry();
     shape.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
     shape.setIndex([0, 1, 2, 0, 2, 3]);
@@ -1095,7 +915,7 @@ class Field {
     const { skin, card } = this;
     const names = this.table.names;
     if (!skin || skin.pieces.some((piece) => piece.bones.some((name) => names.indexOf(name) < 0))) return null;
-    const n = this.game.count;
+    const n = this.members.length;
     const spots = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), figures = new THREE.InstancedBufferAttribute(new Float32Array(n), 1);
     spots.setUsage(THREE.DynamicDrawUsage);
     figures.setUsage(THREE.DynamicDrawUsage);
@@ -1136,7 +956,7 @@ class Field {
           const gone = Math.hypot(eye.x - one[0], eye.y - 1, eye.z - one[1]); // as the shaders measure it (RUNNER: putAway)
           if (sorted && (gone < near.value.x || gone >= near.value.y)) continue;
           spots.array.set(one, count * 4);
-          figures.array[count++] = i;
+          figures.array[count++] = this.members[i];
         }
         for (const shape of shapes) shape.instanceCount = count;
         spots.needsUpdate = figures.needsUpdate = true;
@@ -1144,6 +964,176 @@ class Field {
       },
       dispose: () => made.forEach((mesh, k) => { mesh.material.dispose(); if (k % 2 === 0) mesh.geometry.dispose(); }),
     };
+  }
+
+  // What the graphics card holds for this character drawn this way, in bytes: what it holds however many of him
+  // run (`parts`: the cards' sheets, the pieces in his joints, his meshes, their paint, his poses), and what
+  // each runner adds. Only what the way really hands over is counted: a mesh's second picture (how shiny it is)
+  // is never drawn here, and a mesh drawn all at once hands over six of its lists of numbers, not all of them.
+  memory(way = this.state.way, shared = this.sharing()) {
+    const cards = way.startsWith("card") || way === "mix", painted = way === "mesh-each" || way === "mesh-batch" || way === "mix", low = way === "mesh-low";
+    const each = way.endsWith("-each"), bones = this.base.bones.length;
+    const parts = {};
+    let runner = 0, widest = 0;
+    if (cards) {
+      parts.sheets = pictureBytes(this.sheet.colour) + pictureBytes(this.sheet.data) + pictureBytes(this.sheet.cellTex);
+      widest = Math.max(...this.sheet.size);
+      // a card of his own (four corners, and where each reads the sheet), or a line for each card in the one draw
+      runner += this.card.parts.length * (each ? 92 : 16);
+      const skin = this.skin;
+      if (!each && skin && !skin.pieces.some((piece) => piece.bones.some((name) => this.table.names.indexOf(name) < 0))) {
+        // the pieces of the model in his joints: their two pictures and their points (the bones of each point as 4 numbers)
+        parts.joints = pictureBytes(skin.colour) + pictureBytes(skin.data) + shapeBytes(skin.pieces.map((piece) => piece.geometry), ["position", "normal", "uv", "skinWeight"])
+          + skin.pieces.reduce((sum, piece) => sum + piece.geometry.attributes.position.count * 16, 0);
+        runner += 20;
+      }
+    }
+    if (painted) {
+      const maps = new Set(this.pieces.map((piece) => piece.userData.map || piece.material.map).filter(Boolean));
+      parts.meshes = shapeBytes(this.pieces.map((piece) => piece.geometry), way === "mesh-each" ? null : BATCHED);
+      parts.paint = 0;
+      for (const map of maps) { parts.paint += pictureBytes(map); widest = Math.max(widest, map.image.width, map.image.height); }
+      if (way !== "mesh-each") runner += 16;
+    }
+    if (low) { parts.meshes = shapeBytes(this.lowPieces.map((piece) => piece.geometry), BATCHED); runner += 16; }
+    if (!each && shared) parts.poses = this.table.data.byteLength; // every move's poses, as a picture
+    if (way === "mesh-each") runner += Math.max(4, Math.ceil(Math.sqrt(bones * 4) / 4) * 4) ** 2 * 16; // his skeleton's own picture of its bones
+    else if (!each && !shared) runner += this.table.wide * 16; // his row of the picture written afresh each frame
+    const fixed = Object.values(parts).reduce((a, b) => a + b, 0);
+    return { name: this.run.name, runners: this.members.length, fixed, parts, runner, grows: runner * this.members.length, widest };
+  }
+
+  // The triangles one of his runners is, each way (a mesh is drawn twice: once more for its ink shell).
+  triangles() {
+    const of = (pieces) => pieces.reduce((sum, piece) => sum + (piece.geometry.index ? piece.geometry.index.count : piece.geometry.attributes.position.count) / 3, 0) * 2;
+    return { meshes: of(this.pieces), low: of(this.lowPieces), cards: this.card.parts.length * 2 };
+  }
+}
+
+// The field: the game, the eye, and a troupe for every character on it.
+class Field {
+  constructor(pane, { cast, set, loader, onReady }) {
+    Object.assign(this, { cast, set, loader });
+    this.el = pane;
+    this.status = pane.querySelector(".status");
+    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setClearColor(SKY);
+    this.renderer.info.autoReset = false; // a frame may be several passes: count them all
+    pane.prepend(this.renderer.domElement);
+    this.scene = new THREE.Scene();
+    this.scene.environment = new THREE.PMREMGenerator(this.renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    this.camera = new THREE.PerspectiveCamera(36, 1, 0.3, 400);
+    this.scene.add(this.camera);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.maxPolarAngle = Math.PI * 0.49;
+    this.controls.minDistance = 2;
+    this.controls.maxDistance = 140;
+    this.keepAll = { value: new THREE.Vector2(0, 1e9) };
+    this.troupes = cast.map((run) => new Troupe(this, run));
+    // (model: which of the character's models his cards were pictured from; on a mixed field each keeps his own first)
+    this.state = { count: 50, way: "card-batch", shared: true, views: null, paused: false, seed: 7, look: "comic", model: cast.length === 1 ? this.troupes[0].model : null };
+    this.look = lookOf("comic");
+    this.screen = new Screen(this.renderer);
+    this.times = { frame: [], game: [], anim: [], place: [], draw: [], work: [], wait: [] };
+    this.layers = {};
+    this.last = performance.now();
+    this.owed = 0;
+    this.resize = new ResizeObserver(() => this.layout());
+    this.resize.observe(pane);
+    this.layout();
+    this.ready = this.fill().then(onReady).catch((err) => { this.status.textContent = "Couldn't set the field out."; this.error = String(err?.stack || err); console.error(err); });
+    this.frame = requestAnimationFrame(() => this.tick());
+  }
+
+  // the first character's, for whoever asks the field as if it had one (the pictures and timings scripts do)
+  get run() { return this.troupes[0].run; }
+  get table() { return this.troupes[0].table; }
+  get sheet() { return this.troupes[0].sheet; }
+  get card() { return this.troupes[0].card; }
+  get cardFolder() { return this.troupes[0].cardFolder; }
+  get speeds() { return this.troupes[0].speeds; }
+  get lengths() { return this.troupes[0].lengths; }
+  get jointsDrawn() {
+    const drawn = this.troupes.map((troupe) => troupe.jointsDrawn).filter(Boolean);
+    return drawn.length ? { runners: drawn.reduce((sum, d) => sum + d.runners, 0), triangles: drawn.reduce((sum, d) => sum + d.triangles, 0) } : undefined;
+  }
+
+  async fill() {
+    const { set } = this;
+    if (set?.glb) {
+      const model = (await this.loader.loadAsync(`sets/${set.id}/${set.glb}`)).scene;
+      this.scene.add(model);
+    }
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshBasicMaterial({ color: 0x8fae6b }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.03;
+    this.scene.add(ground, new THREE.HemisphereLight(0xffffff, 0x8a8f7a, 2.2));
+    const shot = await fetch(SHOT_INFO).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    await Promise.all(this.troupes.map((troupe) => troupe.load(shot)));
+    this.marker = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.78, 28), new THREE.MeshBasicMaterial({ color: 0xd9502b, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.02;
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 10), new THREE.MeshBasicMaterial({ color: 0xd9502b }));
+    arrow.rotation.x = Math.PI;
+    arrow.position.y = 2.45;
+    this.marker.add(ring, arrow);
+    this.scene.add(this.marker);
+    await this.useLook(this.state.look);
+    this.restart();
+    this.status.remove();
+  }
+
+  // Change the look for everyone (and, on a field of one character, which of his models the cards are of).
+  async useLook(id) {
+    const look = lookOf(id);
+    const only = this.troupes.length === 1 ? this.troupes[0] : null;
+    if (only && modelsOf(only.run).some((model) => model.id === this.state.model)) only.model = this.state.model;
+    await Promise.all(this.troupes.map((troupe) => troupe.useLook(id)));
+    this.look = look;
+    this.state.look = look.id;
+  }
+
+  // A new game of the same seed, and the camera set to see all of it. On a mixed field the runners are dealt
+  // round the characters in turn, so each has as near the same number as the count allows.
+  restart() {
+    const troupes = this.troupes, count = this.state.count;
+    const who = Uint8Array.from({ length: count }, (_, i) => i % troupes.length);
+    this.game = troupes.length > 1 ? new Game(count, this.state.seed, troupes.map((troupe) => troupe.speeds), troupes.map((troupe) => troupe.lengths), who)
+      : new Game(count, this.state.seed, troupes[0].speeds, troupes[0].lengths);
+    troupes.forEach((troupe, k) => { troupe.members = Array.from(who.keys()).filter((i) => who[i] === k); });
+    this.drop();
+    const h = this.game.half;
+    this.camera.position.set(h * 0.5, h * 0.75 + 4, h * 1.55 + 6);
+    this.controls.target.set(0, 0.8, 0);
+    this.controls.update();
+    this.owed = 0;
+  }
+
+  // Throw away whatever was built to draw the last field.
+  drop() {
+    for (const layer of Object.values(this.layers)) {
+      this.scene.remove(layer.group);
+      layer.dispose?.();
+    }
+    this.layers = {};
+    for (const troupe of this.troupes) troupe.own = null;
+  }
+
+  // "meshes near, cards far" sorts runners by how far their feet are, which only shared poses carry
+  sharing() { return this.state.shared || this.state.way === "mix"; }
+
+  // One way of drawing the whole field: each character's runners in draws of their own.
+  layer(way) {
+    if (this.layers[way]) return this.layers[way];
+    const group = new THREE.Group();
+    const parts = this.troupes.map((troupe) => troupe.layer(way));
+    for (const part of parts) group.add(part.group);
+    const layer = { group, place: () => { for (const part of parts) part.place?.(); }, dispose: () => { for (const part of parts) part.dispose?.(); } };
+    if (parts.some((part) => part.hull)) layer.hull = (on) => { for (const part of parts) part.hull?.(on); };
+    this.layers[way] = layer;
+    return layer;
   }
 
   // One frame: the game, the skeletons, the placing, the drawing; each timed.
@@ -1154,6 +1144,7 @@ class Field {
     const took = now - this.last;
     this.last = now;
     const { state, game } = this;
+    const tg = performance.now();
     if (!state.paused) {
       if (this.measuring) game.step(STEP); // a timed run plays the same frames whatever the frame rate
       else {
@@ -1162,7 +1153,7 @@ class Field {
       }
     }
     const t0 = performance.now();
-    this.animate();
+    for (const troupe of this.troupes) troupe.animate();
     const t1 = performance.now();
     const layer = this.layer(state.way);
     for (const [way, other] of Object.entries(this.layers)) {
@@ -1175,30 +1166,71 @@ class Field {
     const it = game.it;
     this.marker.position.set(game.x[it], 0, game.z[it]);
     layer.hull?.(this.look.hull !== false); // bold ink draws its lines on the finished picture, for cards and meshes alike
+    if (this.bare === undefined || this.bareFor !== this.bareKey()) this.emptyField(layer);
     const t2 = performance.now();
     this.screen.render(this.scene, this.camera, /^(card|mix)/.test(state.way) ? this.look : withoutHeads(this.look));
     const t3 = performance.now();
-    let t4 = t3;
-    if (this.measuring) { // wait for the graphics card to finish, so its share is in the time
+    const keep = this.times;
+    // wait for the graphics card to finish, so its share is in the time: every frame of a timed run, and one
+    // frame in twenty the rest of the time (the wait itself costs a little)
+    this.ticks = (this.ticks || 0) + 1;
+    if (this.measuring || this.ticks % 20 === 0) {
       const gl = this.renderer.getContext();
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, this.pixel ||= new Uint8Array(4));
-      t4 = performance.now();
+      const t4 = performance.now();
+      // asking costs something even with nothing left to finish: asked again at once, that is all the second
+      // asking takes, and it is taken off the wait (one timed frame in ten, so the timing itself stays cheap)
+      if (!this.measuring || this.ticks % 10 === 0 || this.asking === undefined) {
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, this.pixel);
+        const again = performance.now() - t4;
+        this.asking = this.asking === undefined ? again : this.asking * 0.8 + again * 0.2;
+      }
+      keep.work.push(t4 - tg); keep.wait.push(Math.max(0, t4 - t3 - this.asking));
     }
-    const keep = this.times;
-    keep.frame.push(took); keep.anim.push(t1 - t0); keep.place.push(t2 - t1); keep.draw.push(t3 - t2); keep.work.push(t4 - t0);
+    keep.frame.push(took); keep.game.push(t0 - tg); keep.anim.push(t1 - t0); keep.place.push(t2 - t1); keep.draw.push(t3 - t2);
     for (const list of Object.values(keep)) if (list.length > 900) list.shift();
     this.info = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
     this.renderer.info.reset();
   }
 
-  // What is being held in memory for pictures, in MB: the two sheets, the pose table, the meshes' own pictures.
-  memory() {
-    const sheet = (this.sheet.size[0] * this.sheet.size[1] * 8) / 1e6;
-    const poses = (this.table.data.byteLength + (this.liveTex && !this.state.shared ? this.liveTex.image.data.byteLength : 0)) / 1e6;
-    const maps = new Set(this.pieces.map((p) => p.userData.map || p.material.map).filter(Boolean));
-    let mesh = 0;
-    for (const map of maps) mesh += (map.image.width * map.image.height * 4 * 4) / 3 / 1e6;
-    return { sheet, poses, mesh };
+  // What the field costs the graphics card with nobody on it (the ground, the set, the look's own passes over the
+  // picture, and the browser handing the frame over): drawn so three times, the least wait taken. Worked out
+  // again when the picture's size or the look changes. tag-budget.js takes it as a cost that is there whatever
+  // is drawn, and the rest of the wait as what the runners cost.
+  bareKey() { const size = this.renderer.getDrawingBufferSize(new THREE.Vector2()); return `${size.x}x${size.y}|${this.state.look}|${this.state.way.startsWith("mesh")}`; }
+  emptyField(layer) {
+    const gl = this.renderer.getContext(), pixel = this.pixel ||= new Uint8Array(4);
+    const look = /^(card|mix)/.test(this.state.way) ? this.look : withoutHeads(this.look);
+    layer.group.visible = false;
+    let least = Infinity;
+    for (let k = 0; k < 3; k++) {
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      const from = performance.now();
+      this.screen.render(this.scene, this.camera, look);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      least = Math.min(least, performance.now() - from);
+    }
+    layer.group.visible = true;
+    this.renderer.info.reset();
+    this.bare = least;
+    this.bareFor = this.bareKey();
+  }
+
+  // What the graphics card holds for the field drawn this way, in MB: what it holds for the characters however
+  // many run (each one's, by what), and what grows with the runners.
+  memory(way = this.state.way, shared = this.sharing()) {
+    const each = this.troupes.map((troupe) => troupe.memory(way, shared));
+    const mb = (bytes) => bytes / 1e6, sum = (key) => each.reduce((total, one) => total + one[key], 0);
+    return { total: mb(sum("fixed") + sum("grows")), fixed: mb(sum("fixed")), grows: mb(sum("grows")), runner_kb: sum("grows") / Math.max(1, this.game.count) / 1e3,
+      widest: Math.max(...each.map((one) => one.widest)),
+      each: each.map((one) => ({ name: one.name, runners: one.runners, fixed: mb(one.fixed), grows: mb(one.grows), runner_kb: one.runner / 1e3, parts: Object.fromEntries(Object.entries(one.parts).map(([k, v]) => [k, mb(v)])) })) };
+  }
+
+  // The triangles a runner is, each way he can be drawn: the mean over the characters on the field.
+  triangles() {
+    const each = this.troupes.map((troupe) => troupe.triangles());
+    const mean = (key) => each.reduce((sum, one) => sum + one[key], 0) / each.length;
+    return { meshes: mean("meshes"), low: mean("low"), cards: mean("cards") };
   }
 
   reading() {
@@ -1208,8 +1240,12 @@ class Field {
     const size = this.renderer.getDrawingBufferSize(new THREE.Vector2());
     return {
       ready: Boolean(this.game && this.table), count: this.game?.count, way: this.state.way, look: this.state.look, model: this.state.model, shared: this.state.shared, views: this.state.views,
-      frame_ms: mean(t.frame), slow_ms: slow(t.frame), fps: 1000 / Math.max(mean(t.frame), 1e-6), anim_ms: mean(t.anim), place_ms: mean(t.place), draw_ms: mean(t.draw), work_ms: mean(t.work),
-      work_slow_ms: slow(t.work), calls: this.info?.calls, triangles: this.info?.triangles, memory: this.table && this.sheet ? this.memory() : null, pixels: [size.x, size.y], tags: this.game?.tags, it: this.game?.it,
+      characters: this.troupes.map((troupe) => troupe.run.id),
+      frame_ms: mean(t.frame), slow_ms: slow(t.frame), fps: 1000 / Math.max(mean(t.frame), 1e-6), game_ms: mean(t.game), anim_ms: mean(t.anim), place_ms: mean(t.place), draw_ms: mean(t.draw), work_ms: mean(t.work),
+      // the script's share of a frame (the game, the skeletons, placing, handing the draws over) and the wait for the graphics card after it
+      script_ms: mean(t.game) + mean(t.anim) + mean(t.place) + mean(t.draw), gpu_ms: mean(t.wait), bare_ms: this.bare || 0,
+      work_slow_ms: slow(t.work), calls: this.info?.calls, triangles: this.info?.triangles, memory: this.game && this.table && this.sheet ? this.memory() : null,
+      a_runner: this.table && this.card ? this.triangles() : null, pixels: [size.x, size.y], tags: this.game?.tags, it: this.game?.it,
       error: this.error || null,
     };
   }
@@ -1273,11 +1309,36 @@ class Field {
 
 // ---------- the page ----------
 
-export function tagPage({ run, sets, h, loader }) {
-  const baked = run.cards[0];
+// Who plays on a mixed field. The page's address says: #/tag/mixed is the usual four, #/tag/mixed/all everyone
+// who has cards, #/tag/mixed/<run>,<run>,... those runs (a run's whole id, or any part of it: "lincoln").
+// The usual four are a fast man, another, a dancer and a slow robot: sheets for four are about 75 MB in the
+// comic look, where the whole cast of eight is about 175.
+const USUAL = ["roosevelt", "lincoln", "flamenco", "tin-toy"];
+export function castOf(runs, spec) {
+  const carded = runs.filter((run) => run.cards?.length);
+  if (spec === "all") return carded;
+  const cast = [...new Set((spec ? spec.split(",") : USUAL).map((name) => carded.find((run) => run.id === name) || carded.find((run) => name && run.id.includes(name))).filter(Boolean))];
+  return cast.length ? cast : carded.slice(0, 4);
+}
+// The address of the page for a cast: one character's own page, or a mixed field.
+function hashOf(cast, runs) {
+  const carded = runs.filter((run) => run.cards?.length), usual = castOf(runs, "");
+  if (cast.length === 1) return `#/tag/${encodeURIComponent(cast[0].id)}`;
+  if (cast.length === carded.length) return "#/tag/mixed/all";
+  if (cast.length === usual.length && cast.every((run) => usual.includes(run))) return "#/tag/mixed";
+  return `#/tag/mixed/${cast.map((run) => encodeURIComponent(run.id)).join(",")}`;
+}
+
+// cast: the characters on the field (one: that character's own page, as it always was); runs: every run, for
+// the row that picks who plays.
+export function tagPage({ run, cast = [run], runs = cast, sets, h, loader }) {
+  const mixed = cast.length > 1;
+  run = cast[0];
   const pane = h("div", { class: "pane tag-pane" }, h("div", { class: "status" }, "Setting the field out…"));
   const stage = h("div", { class: "stage clay-surface" }, pane);
   const facts = h("div", { class: "facts tag-facts" });
+  const verdict = h("div", { class: "tag-verdict" });
+  const costs = h("div", { class: "tag-costs" });
   const table = h("div", { class: "tag-table" });
   const fact = (k, v, small) => h("div", { class: "fact clay-surface" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v, small ? h("small", {}, ` ${small}`) : null));
   let field = null;
@@ -1289,25 +1350,51 @@ export function tagPage({ run, sets, h, loader }) {
   const shareChips = [chip("Sampled once, shared", true, () => { press(shareChips, 0); field.state.shared = true; field.drop(); }),
     chip("Each works his own out", false, () => { press(shareChips, 1); field.state.shared = false; field.drop(); })];
   const lookChips = LOOKS.map((look, i) => chip(look.name, i === 0, () => { press(lookChips, i); field.useLook(look.id).then(() => field.drop()); }));
-  const models = modelsOf(run);
+  const models = mixed ? [] : modelsOf(run);
   const modelChips = models.map((model, i) => chip(model.name, i === 0, () => { press(modelChips, i); field.state.model = model.id; field.useLook(field.state.look).then(() => field.drop()); }));
+  // who plays: press a character in or out (the page opens again with that cast), or take everyone
+  const carded = runs.filter((r) => r.cards?.length);
+  const go = (next) => { if (next.length) location.hash = hashOf(next, runs); };
+  const castChips = [...carded.map((r) => chip(r.name, cast.includes(r), () => go(cast.includes(r) ? cast.filter((c) => c !== r) : carded.filter((c) => c === r || cast.includes(c))))),
+    chip("Whole cast", cast.length === carded.length && mixed, () => go(carded))];
   const pause = h("button", { class: "toggle clay-button clay-button--soft", type: "button", "aria-pressed": "false", onclick: () => {
     field.state.paused = !field.state.paused;
     pause.setAttribute("aria-pressed", String(field.state.paused));
   } }, "Pause");
   const again = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: () => field.restart() }, "Start again");
 
+  // The numbers, each with its verdict for a mid- to low-range phone (tag-budget.js), and one line over them all.
+  const band = (v) => `band-${BANDS[v]}`;
+  const tile = (f) => h("div", { class: `fact clay-surface ${band(f.band)}`, title: `Measured: ${f.raw}` },
+    h("div", { class: "k" }, f.name), h("div", { class: "v" }, f.value), h("div", { class: "band" }, BANDS[f.band]), h("small", {}, f.why), h("small", { class: "raw" }, f.raw));
+  const whole = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} million` : Math.round(n).toLocaleString("en"));
   const show = () => {
     if (!field?.game || !field.table || !field.sheet) return;
     const r = field.reading();
-    facts.replaceChildren(
-      fact("Frames a second", r.fps.toFixed(0), `${r.frame_ms.toFixed(1)} ms a frame, ${r.slow_ms.toFixed(1)} in the slow 5%`),
-      fact("Moving the skeletons", `${r.anim_ms.toFixed(2)} ms`, "each frame"),
-      fact("Placing", `${r.place_ms.toFixed(2)} ms`, "cards or runners"),
-      fact("Drawing", `${r.draw_ms.toFixed(2)} ms`, `${(r.calls || 0).toLocaleString()} draws, ${(r.triangles || 0).toLocaleString()} triangles`),
-      fact("Pictures in memory", `${(r.way.startsWith("card") ? r.memory.sheet : r.memory.mesh).toFixed(1)} MB`, `and ${r.memory.poses.toFixed(1)} MB of poses`),
-      fact("Tags so far", String(r.tags), `on a picture ${r.pixels[0]} by ${r.pixels[1]}`),
-    );
+    const v = verdictOn(r);
+    verdict.className = `tag-verdict clay-surface ${band(v.band)}`;
+    verdict.replaceChildren(h("b", {}, v.line), h("small", {}, ` ${r.count} runners${mixed ? ` of ${cast.length} characters` : ""}, ${WAYS.find((w) => w.id === r.way).name.toLowerCase()}; ${v.how}. The limits are rules of thumb: the phone test, on the phone, is the measurement.`));
+    // what one runner more costs, this way and the others
+    const a = r.a_runner, mine = r.way === "mesh-low" ? a.low : r.way.startsWith("mesh") ? a.meshes : a.cards;
+    const more = h("div", { class: "fact clay-surface" }, h("div", { class: "k" }, "Each runner more"),
+      h("div", { class: "v" }, r.way === "mix" ? `${whole(a.cards)} or ${whole(a.meshes)} triangles` : `${whole(mine)} triangles`),
+      h("small", {}, `${r.way === "mix" ? "cards far off, meshes near; " : ""}and ${r.memory.runner_kb < 1 ? `${Math.round(r.memory.runner_kb * 1000)} bytes` : `${r.memory.runner_kb.toFixed(1)} kB`} of memory. As meshes he is ${whole(a.meshes)} triangles, low-poly ${whole(a.low)}, as cards ${whole(a.cards)}`));
+    const f = v.facts;
+    facts.replaceChildren(tile(f.frame), tile(f.slow), tile(f.script), tile(f.memory), tile(f.draws), tile(f.triangles), more,
+      fact("Tags so far", String(r.tags), `on a picture ${r.pixels[0]} by ${r.pixels[1]}`));
+    // where the memory goes, a character at a time, and what the other ways would hold for the same field
+    const mb = (x) => (x >= 10 ? x.toFixed(0) : x >= 0.1 ? x.toFixed(1) : x.toFixed(2));
+    const NAMES = { sheets: "card sheets", joints: "joint pieces", meshes: "meshes", paint: "the meshes' paint", poses: "poses" };
+    const rows = r.memory.each.map((one) => h("tr", {}, h("th", {}, one.name), h("td", {}, String(one.runners)), h("td", {}, h("b", {}, `${mb(one.fixed)} MB`), h("small", {}, Object.entries(one.parts).map(([k, x]) => `${NAMES[k]} ${mb(x)}`).join(", "))),
+      h("td", {}, `${mb(one.grows)} MB`, h("small", {}, `${one.runner_kb < 1 ? `${Math.round(one.runner_kb * 1000)} bytes` : `${one.runner_kb.toFixed(1)} kB`} a runner`))));
+    const other = [["card-batch", "cards"], ["mesh-batch", "their meshes"], ["mesh-low", "low-poly meshes"]].map(([way, name]) => ({ name, m: field.memory(way, true), tris: r.count * (way === "card-batch" ? a.cards : way === "mesh-low" ? a.low : a.meshes) }));
+    costs.replaceChildren(
+      h("h3", {}, "Where the memory goes"),
+      h("div", { class: "tag-scroll" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Character"), h("th", {}, "Runners"), h("th", {}, "Held however many run"), h("th", {}, "Grows with the runners"))),
+        h("tbody", {}, rows, mixed ? h("tr", { class: "sum" }, h("th", {}, "All of them"), h("td", {}, String(r.count)), h("td", {}, h("b", {}, `${mb(r.memory.fixed)} MB`)), h("td", {}, `${mb(r.memory.grows)} MB`)) : null))),
+      h("p", { class: "about" }, `Memory is in the same range whichever way: ${other.map((o) => `as ${o.name} ${mb(o.m.total)} MB`).join(", ")}, nearly all of it held for the character${mixed ? "s" : ""} however many run. `
+        + `The runners are where cards win: these ${r.count} are ${whole(other[1].tris)} triangles as meshes, each point moved by its bones, and ${whole(other[0].tris)} as cards (${whole(other[1].tris / Math.max(1, other[0].tris))} times fewer), with only a card's corners to place. `
+        + "Counted: what this way of drawing hands the graphics card (pictures, with their smaller copies where it makes them; the meshes' points; the poses). Not counted: the picture on the screen itself, and anything still held from a way tried before."));
   };
   const timer = setInterval(show, 500);
 
@@ -1322,7 +1409,9 @@ export function tagPage({ run, sets, h, loader }) {
     measure.disabled = looksButton.disabled = true;
     for (const look of looks) for (const share of shared) for (const way of ways) for (const count of counts) {
       const most = WAYS.find((w) => w.id === way).most;
-      if (most && count > most && !options.all) { results.push({ way, count, shared: share, look, skipped: true }); continue; }
+      // (too many draws to be worth the wait, or more triangles than is worth asking of anything: scan meshes by the hundred)
+      const heavy = count * (way === "mesh-each" || way === "mesh-batch" ? field.triangles().meshes : 0) > TOO_MANY;
+      if (((most && count > most) || heavy) && !options.all) { results.push({ way, count, shared: share, look, skipped: true, heavy }); continue; }
       measure.textContent = `Measuring ${count}, ${WAYS.find((w) => w.id === way).name.toLowerCase()}…`;
       results.push(await field.measure(count, way, share, seconds, 0.8, look, model));
       draw(counts, ways, shared, looks);
@@ -1340,7 +1429,9 @@ export function tagPage({ run, sets, h, loader }) {
     for (const look of looks) for (const share of shared) for (const way of ways) {
       lines.push([lookOf(look).name, share ? "shared" : "own", WAYS.find((w) => w.id === way).name, ...counts.map((count) => {
         const r = results.find((x) => x.way === way && x.count === count && x.shared === share && x.look === look);
-        return !r ? "" : r.skipped ? "-" : `${r.work_ms.toFixed(1)} ms work (${r.anim_ms.toFixed(1)} skeletons, ${r.place_ms.toFixed(1)} placing), ${r.fps.toFixed(0)} fps, slow ${r.slow_ms.toFixed(0)} ms, ${r.calls} draws, ${r.triangles} tris`;
+        if (!r || r.skipped) return r ? "-" : "";
+        const v = verdictOn(r);
+        return `${BANDS[v.band]}${v.band ? ` (${v.limit_name.toLowerCase()})` : ""}: ${r.work_ms.toFixed(1)} ms work (${r.anim_ms.toFixed(1)} skeletons, ${r.place_ms.toFixed(1)} placing), ${r.fps.toFixed(0)} fps, slow ${r.slow_ms.toFixed(0)} ms, ${r.calls} draws, ${r.triangles} tris, ${r.memory.total.toFixed(0)} MB`;
       })].join("\t"));
     }
     return lines.join("\n");
@@ -1354,12 +1445,14 @@ export function tagPage({ run, sets, h, loader }) {
         h("tbody", {}, ways.map((way) => h("tr", {}, h("th", {}, WAYS.find((w) => w.id === way).name), counts.map((count) => {
           const r = results.find((x) => x.way === way && x.count === count && x.shared === share && x.look === look);
           if (!r) return h("td", {}, "");
-          if (r.skipped) return h("td", { class: "skipped", title: "Too many draws to be worth the wait" }, "not run");
-          return h("td", {}, h("b", {}, `${r.work_ms.toFixed(1)} ms`), h("small", {}, `${r.fps.toFixed(0)} a second`), h("small", {}, `${r.calls.toLocaleString()} draws`));
+          if (r.skipped) return h("td", { class: "skipped", title: r.heavy ? "More triangles than is worth asking of anything" : "Too many draws to be worth the wait" }, r.heavy ? "not run: too many triangles" : "not run");
+          const v = verdictOn(r);
+          return h("td", { class: band(v.band), title: v.line }, h("b", {}, `${r.work_ms.toFixed(1)} ms`), h("small", { class: "band" }, v.band ? `${BANDS[v.band]}: ${v.limit_name.toLowerCase()}` : BANDS[v.band]),
+            h("small", {}, `${r.fps.toFixed(0)} a second`), h("small", {}, `${r.calls.toLocaleString()} draws, ${r.memory.total.toFixed(0)} MB`));
         })))))));
     }
     const copy = h("button", { class: "toggle clay-button clay-button--soft", type: "button", onclick: () => navigator.clipboard?.writeText(text(counts, ways, shared, looks)).then(() => { copy.textContent = "Copied"; }) }, "Copy the table");
-    table.replaceChildren(...blocks, h("p", { class: "about" }, "The big number is the work in one frame: moving the skeletons, placing, drawing, and waiting for the graphics card to finish. Frames a second can't go past what the screen shows, so the work is the fairer number when both are fast."), copy);
+    table.replaceChildren(...blocks, h("p", { class: "about" }, "The big number is the work in one frame on this device: the game, moving the skeletons, placing, drawing, and waiting for the graphics card to finish. Frames a second can't go past what the screen shows, so the work is the fairer number when both are fast. Under it, whether a mid- to low-range phone would be comfortable, tight or over with it, and what the limit is: worked out as the tiles above are."), copy);
   };
   const measure = h("button", { class: "clay-button", type: "button", onclick: () => runAll() }, "Measure all");
 
@@ -1501,7 +1594,8 @@ export function tagPage({ run, sets, h, loader }) {
   const page = h("article", { class: "object cards-page tag-page" },
     h("a", { class: "back", href: `#/cards/${encodeURIComponent(run.id)}` }, "← Flat cards"),
     h("h1", {}, "Tag"),
-    h("p", { class: "lede" }, `A field of ${run.name.split(" ")[0]}s playing tag: the one with the ring under him is it. Pick how many, and how they are drawn, and watch what it costs. The game is the same game whichever way it is drawn.`),
+    h("p", { class: "lede" }, `A field of ${mixed ? `${cast.length} characters` : `${run.name.split(" ")[0]}s`} playing tag: the one with the ring under him is it. Pick ${mixed ? "who plays, " : ""}how many, and how they are drawn, and watch what it costs. The game is the same game whichever way it is drawn${mixed ? ", and each keeps his own body, pace and cards" : ""}.`),
+    carded.length > 1 ? group("Who plays", castChips) : null,
     group("Runners", countChips),
     group("Drawn as", wayChips),
     group("Skeletons", shareChips),
@@ -1511,11 +1605,13 @@ export function tagPage({ run, sets, h, loader }) {
     h("div", { class: "controls" }, testButton, h("span", { class: "about" }, "Six and a half minutes: which ways hold full speed at 100 to 1000 runners, and how much faster cards are than the cheapest meshes.")),
     answer,
     stage,
+    verdict,
     facts,
+    costs,
     table,
   );
   queueMicrotask(() => {
-    field = new Field(pane, { run, baked, set: sets.find((s) => s.id === "grass"), loader, onReady: show });
+    field = new Field(pane, { cast, set: sets.find((s) => s.id === "grass"), loader, onReady: show });
     window.forgeTag = { state: () => field.reading(), measureAll: runAll, look: (id) => field.useLook(id).then(() => field.drop()), results, text: () => text(...last), field, phoneTest,
       // one moment of the game, held still: for pictures of the same field drawn different ways
       // the eye brought up close to one runner

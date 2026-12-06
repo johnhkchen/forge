@@ -1,0 +1,108 @@
+The game as in a5faeba: 3 games of 10 minutes for each field
+
+Roosevelt alone, 10 runners (a field 16 m square)
+  tags a minute 9.8;  a chase 1.7 s, the worst 4 s;  "it" changes his mind 7.7 times a minute (0.79 a chase)
+  within 2 m of an edge 48.7% (even: 43.8%), of a corner 6.9% (even: 6.3%);  in the middle quarter 21.4% (even: 25.0%)
+  going nowhere 37.6%;  on top of another 0.1%
+
+Roosevelt alone, 50 runners (a field 19 m square)
+  tags a minute 10.1;  a chase 1.6 s, the worst 4 s;  "it" changes his mind 12.3 times a minute (1.22 a chase)
+  within 2 m of an edge 35.6% (even: 38.2%), of a corner 3.3% (even: 4.6%);  in the middle quarter 23.9% (even: 25.0%)
+  going nowhere 45.8%;  on top of another 0.4%
+
+Roosevelt alone, 250 runners (a field 34 m square)
+  tags a minute 9.8;  a chase 1.7 s, the worst 6 s;  "it" changes his mind 15.4 times a minute (1.57 a chase)
+  within 2 m of an edge 18.1% (even: 21.9%), of a corner 1.0% (even: 1.3%);  in the middle quarter 29.4% (even: 25.0%)
+  going nowhere 45.8%;  on top of another 1.4%
+
+the builder robot alone, 10 runners (a field 16 m square)
+  tags a minute 13.9;  a chase 3.2 s, the worst 8 s;  "it" changes his mind 6.5 times a minute (0.47 a chase)
+  within 2 m of an edge 57.8% (even: 43.8%), of a corner 8.6% (even: 6.3%);  in the middle quarter 17.3% (even: 25.0%)
+  going nowhere 53.3%;  on top of another 0.0%
+
+the builder robot alone, 50 runners (a field 19 m square)
+  tags a minute 19.7;  a chase 2.0 s, the worst 7 s;  "it" changes his mind 13.8 times a minute (0.70 a chase)
+  within 2 m of an edge 39.2% (even: 38.2%), of a corner 4.2% (even: 4.6%);  in the middle quarter 22.2% (even: 25.0%)
+  going nowhere 64.8%;  on top of another 0.1%
+
+the builder robot alone, 250 runners (a field 34 m square)
+  tags a minute 20.3;  a chase 1.9 s, the worst 10 s;  "it" changes his mind 14.5 times a minute (0.71 a chase)
+  within 2 m of an edge 19.0% (even: 21.9%), of a corner 1.0% (even: 1.3%);  in the middle quarter 28.3% (even: 25.0%)
+  going nowhere 73.2%;  on top of another 0.5%
+
+four mixed (Roosevelt, Lincoln, the dancer, the tin toy), 10 runners (a field 16 m square)
+  tags a minute 12.3;  a chase 2.8 s, the worst 29 s;  "it" changes his mind 29.8 times a minute (2.43 a chase)
+  within 2 m of an edge 53.5% (even: 43.8%), of a corner 7.7% (even: 6.3%);  in the middle quarter 19.9% (even: 25.0%)
+  going nowhere 36.0%;  on top of another 0.1%
+  each kind is 25.0% of the field:
+    roosevelt  takes  28.7% of the tags, is "it"  19.5% of the time (his chases   1.5 s);  chased  2.1 s before he is tagged,  64.2% of them inside 2 s;  got away  30.7% of the times "it" went for him
+    lincoln    takes  28.2% of the tags, is "it"  25.0% of the time (his chases   2.1 s);  chased  2.1 s before he is tagged,  64.4% of them inside 2 s;  got away  24.1% of the times "it" went for him
+    dancer     takes  16.0% of the tags, is "it"  14.6% of the time (his chases   2.3 s);  chased  1.8 s before he is tagged,  69.5% of them inside 2 s;  got away  25.3% of the times "it" went for him
+    tintoy     takes  27.1% of the tags, is "it"  40.9% of the time (his chases   5.4 s);  chased  1.5 s before he is tagged,  80.0% of them inside 2 s;  got away   4.8% of the times "it" went for him
+
+four mixed (Roosevelt, Lincoln, the dancer, the tin toy), 50 runners (a field 19 m square)
+  tags a minute 15.7;  a chase 2.0 s, the worst 28 s;  "it" changes his mind 20.8 times a minute (1.32 a chase)
+  within 2 m of an edge 36.6% (even: 38.2%), of a corner 4.0% (even: 4.6%);  in the middle quarter 24.3% (even: 25.0%)
+  going nowhere 44.5%;  on top of another 0.5%
+  each kind is 25.0% of the field:
+    roosevelt  takes  19.9% of the tags, is "it"  14.3% of the time (his chases   1.0 s);  chased  1.6 s before he is tagged,  81.9% of them inside 2 s;  got away  27.1% of the times "it" went for him
+    lincoln    takes  26.1% of the tags, is "it"  19.9% of the time (his chases   1.3 s);  chased  1.2 s before he is tagged,  86.2% of them inside 2 s;  got away  20.1% of the times "it" went for him
+    dancer     takes  21.8% of the tags, is "it"  18.5% of the time (his chases   1.3 s);  chased  1.1 s before he is tagged,  90.3% of them inside 2 s;  got away  13.4% of the times "it" went for him
+    tintoy     takes  32.2% of the tags, is "it"  47.3% of the time (his chases   3.8 s);  chased  1.1 s before he is tagged,  88.2% of them inside 2 s;  got away   4.4% of the times "it" went for him
+
+four mixed (Roosevelt, Lincoln, the dancer, the tin toy), 250 runners (a field 34 m square)
+  tags a minute 15.8;  a chase 2.1 s, the worst 16 s;  "it" changes his mind 16.0 times a minute (1.01 a chase)
+  within 2 m of an edge 19.3% (even: 21.9%), of a corner 1.1% (even: 1.3%);  in the middle quarter 28.9% (even: 25.0%)
+  going nowhere 47.0%;  on top of another 1.5%
+  each kind is 25.0% of the field:
+    roosevelt  takes  16.9% of the tags, is "it"  13.2% of the time (his chases   1.1 s);  chased  1.0 s before he is tagged,  88.8% of them inside 2 s;  got away  18.4% of the times "it" went for him
+    lincoln    takes  15.0% of the tags, is "it"  11.5% of the time (his chases   1.2 s);  chased  1.1 s before he is tagged,  87.3% of them inside 2 s;  got away  26.8% of the times "it" went for him
+    dancer     takes  16.9% of the tags, is "it"  12.7% of the time (his chases   1.3 s);  chased  1.3 s before he is tagged,  85.0% of them inside 2 s;  got away  23.1% of the times "it" went for him
+    tintoy     takes  51.2% of the tags, is "it"  62.5% of the time (his chases   3.0 s);  chased  1.5 s before he is tagged,  77.7% of them inside 2 s;  got away  13.6% of the times "it" went for him
+
+the whole cast of eight, 10 runners (a field 16 m square)
+  tags a minute 12.6;  a chase 3.0 s, the worst 21 s;  "it" changes his mind 35.3 times a minute (2.79 a chase)
+  within 2 m of an edge 54.1% (even: 43.8%), of a corner 7.7% (even: 6.3%);  in the middle quarter 17.7% (even: 25.0%)
+  going nowhere 38.0%;  on top of another 0.1%
+  each kind is 12.5% of the field:
+    roosevelt  takes  19.8% of the tags, is "it"  12.6% of the time (his chases   1.4 s);  chased  2.1 s before he is tagged,  65.3% of them inside 2 s;  got away  42.3% of the times "it" went for him
+    lincoln    takes  17.7% of the tags, is "it"  13.6% of the time (his chases   1.8 s);  chased  2.3 s before he is tagged,  64.2% of them inside 2 s;  got away  30.2% of the times "it" went for him
+    dancer     takes   7.4% of the tags, is "it"   6.2% of the time (his chases   1.9 s);  chased  1.8 s before he is tagged,  64.3% of them inside 2 s;  got away  42.9% of the times "it" went for him
+    villager   takes  10.0% of the tags, is "it"   8.1% of the time (his chases   1.9 s);  chased  2.6 s before he is tagged,  68.4% of them inside 2 s;  got away  24.0% of the times "it" went for him
+    ninja      takes   9.5% of the tags, is "it"   8.6% of the time (his chases   2.3 s);  chased  1.6 s before he is tagged,  72.2% of them inside 2 s;  got away  18.2% of the times "it" went for him
+    pirate     takes  10.0% of the tags, is "it"  10.5% of the time (his chases   3.6 s);  chased  2.0 s before he is tagged,  71.1% of them inside 2 s;  got away  22.4% of the times "it" went for him
+    tintoy     takes  12.9% of the tags, is "it"  21.4% of the time (his chases   6.0 s);  chased  1.3 s before he is tagged,  85.7% of them inside 2 s;  got away   0.0% of the times "it" went for him
+    builder    takes  12.7% of the tags, is "it"  19.0% of the time (his chases   5.7 s);  chased  1.3 s before he is tagged,  91.7% of them inside 2 s;  got away   4.0% of the times "it" went for him
+
+the whole cast of eight, 50 runners (a field 19 m square)
+  tags a minute 16.5;  a chase 2.2 s, the worst 21 s;  "it" changes his mind 23.2 times a minute (1.41 a chase)
+  within 2 m of an edge 36.5% (even: 38.2%), of a corner 3.8% (even: 4.6%);  in the middle quarter 25.0% (even: 25.0%)
+  going nowhere 45.8%;  on top of another 0.4%
+  each kind is 12.5% of the field:
+    roosevelt  takes   8.3% of the tags, is "it"   4.8% of the time (his chases   0.8 s);  chased  1.7 s before he is tagged,  80.5% of them inside 2 s;  got away  36.9% of the times "it" went for him
+    lincoln    takes   9.9% of the tags, is "it"   6.3% of the time (his chases   1.1 s);  chased  1.2 s before he is tagged,  89.8% of them inside 2 s;  got away  21.0% of the times "it" went for him
+    dancer     takes   6.7% of the tags, is "it"   3.9% of the time (his chases   0.8 s);  chased  1.5 s before he is tagged,  81.8% of them inside 2 s;  got away  28.3% of the times "it" went for him
+    villager   takes   8.3% of the tags, is "it"   6.2% of the time (his chases   1.3 s);  chased  1.4 s before he is tagged,  87.8% of them inside 2 s;  got away  21.2% of the times "it" went for him
+    ninja      takes   9.3% of the tags, is "it"   6.7% of the time (his chases   1.4 s);  chased  1.3 s before he is tagged,  89.1% of them inside 2 s;  got away  25.8% of the times "it" went for him
+    pirate     takes  16.7% of the tags, is "it"  17.1% of the time (his chases   2.3 s);  chased  1.6 s before he is tagged,  80.7% of them inside 2 s;  got away  18.6% of the times "it" went for him
+    tintoy     takes  19.6% of the tags, is "it"  23.4% of the time (his chases   3.0 s);  chased  1.3 s before he is tagged,  86.6% of them inside 2 s;  got away   9.3% of the times "it" went for him
+    builder    takes  21.4% of the tags, is "it"  31.7% of the time (his chases   3.9 s);  chased  1.2 s before he is tagged,  83.0% of them inside 2 s;  got away  10.2% of the times "it" went for him
+
+the whole cast of eight, 250 runners (a field 34 m square)
+  tags a minute 17.2;  a chase 2.1 s, the worst 24 s;  "it" changes his mind 15.9 times a minute (0.93 a chase)
+  within 2 m of an edge 19.5% (even: 21.9%), of a corner 1.0% (even: 1.3%);  in the middle quarter 25.9% (even: 25.0%)
+  going nowhere 50.3%;  on top of another 1.3%
+  each kind is 12.5% of the field:
+    roosevelt  takes   7.2% of the tags, is "it"   4.9% of the time (his chases   0.9 s);  chased  1.2 s before he is tagged,  89.2% of them inside 2 s;  got away  24.5% of the times "it" went for him
+    lincoln    takes   5.2% of the tags, is "it"   4.2% of the time (his chases   1.3 s);  chased  1.4 s before he is tagged,  77.8% of them inside 2 s;  got away  15.6% of the times "it" went for him
+    dancer     takes   6.6% of the tags, is "it"   5.1% of the time (his chases   1.3 s);  chased  1.0 s before he is tagged,  88.2% of them inside 2 s;  got away  32.0% of the times "it" went for him
+    villager   takes   7.2% of the tags, is "it"   5.0% of the time (his chases   1.0 s);  chased  1.4 s before he is tagged,  94.6% of them inside 2 s;  got away  27.5% of the times "it" went for him
+    ninja      takes   9.5% of the tags, is "it"   7.7% of the time (his chases   1.5 s);  chased  1.5 s before he is tagged,  87.8% of them inside 2 s;  got away  22.2% of the times "it" went for him
+    pirate     takes  15.7% of the tags, is "it"  13.2% of the time (his chases   1.6 s);  chased  1.8 s before he is tagged,  76.5% of them inside 2 s;  got away  12.0% of the times "it" went for him
+    tintoy     takes  24.2% of the tags, is "it"  27.6% of the time (his chases   2.7 s);  chased  1.3 s before he is tagged,  80.0% of them inside 2 s;  got away  16.7% of the times "it" went for him
+    builder    takes  24.4% of the tags, is "it"  32.3% of the time (his chases   3.3 s);  chased  1.6 s before he is tagged,  77.0% of them inside 2 s;  got away  17.6% of the times "it" went for him
+
+a step, one character, 100 runners: 0.035 ms
+a step, one character, 1000 runners: 0.480 ms
+a step, eight characters, 100 runners: 0.035 ms
+a step, eight characters, 1000 runners: 0.480 ms

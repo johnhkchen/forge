@@ -1,0 +1,71 @@
+{
+  "name": "Toon matter",
+  "version": "draft 0.1, with look lab round 1",
+  "what": "Toon matter is what toons are made of: hard, matte, flat-coloured pieces with their own dark lines painted on, put together like a jointed toy. It is a made-up material, but it keeps rules the way a real one does, and every rule is here because a step of our pipeline needs it.",
+  "rules": [
+    {
+      "rule": "A toon is a handful of rigid pieces: head, chest, hips, upper arms, forearms, hands, thighs, shins, feet.",
+      "why": "Each piece is one bone and one card. Nothing has to stretch across a joint, and stretching across joints is where the cards tore and doubled."
+    },
+    {
+      "rule": "Every piece ends at an edge the design put there: a collar, a belt, a cuff, a boot top, a peg, or a gap of air.",
+      "why": "The place where two cards meet is hidden behind something made on purpose, the way a TV cartoon's collar hides where the head's cel meets the body's."
+    },
+    {
+      "rule": "The line belongs to the object. It runs along every change of colour and stays where it is when the toon turns.",
+      "why": "Lines worked out live from steps in depth were the main source of stray ink in rounds 8 and 9. A painted line is just colour in the baked picture: it can't flicker, and it costs nothing to draw."
+    },
+    {
+      "rule": "Fills are flat and matte: one colour to an area, with at most one darker shade of it. No gloss, no gradients, no grain, no fuzz.",
+      "why": "Flat colour survives being baked small, cut down to a few colours and shown without smoothing. A highlight is baked in from one side and is wrong from the other. Fuzz turns into speckle."
+    },
+    {
+      "rule": "Few colours, in big areas: about six to a toon.",
+      "why": "At the gameplay camera a toon is about 34 pixels tall and the pixel look keeps a small palette. An area under two pixels wide isn't there at all."
+    },
+    {
+      "rule": "The line is as thick as the smallest view needs: about a fortieth of the toon's height.",
+      "why": "That is one pixel at the gameplay camera. A thinner line vanishes or shimmers as the toon moves. The same line is bold in a close-up, which suits the look."
+    },
+    {
+      "rule": "A badge, a face or a pattern sits in the middle of one piece, never across a joint.",
+      "why": "Anything painted across two cards is cut in two when the joint bends."
+    },
+    {
+      "rule": "Nothing thin, nothing dangling, nothing that overhangs. Hair, skirts and hats are solid shells.",
+      "why": "TRELLIS loses thin parts or fuses them to the body. Cards can't show cloth swinging. An overhang hides the piece under it in the baked views."
+    },
+    {
+      "rule": "Roughly human limbs, four to five heads tall, with arms and legs clear of the body at rest.",
+      "why": "The motion models learned from people, and move a figure well only if its limbs are about a person's. Limbs clear of the body let the rig tell an arm from a chest."
+    },
+    {
+      "rule": "Shape first: a toon reads when it is filled in solid black.",
+      "why": "TRELLIS is asked for the form only, and the material brings the look. At an eighth of a phone screen the outline is most of what there is."
+    }
+  ],
+  "test": "Could an ink-and-paint team draw this toon the same way ten thousand times? A detail that would drift from one drawing to the next will drift from one card to the next. Simplify until it wouldn't. (Round ears that are circles from every side pass. A lock of hair that has to be guessed at from behind doesn't.)",
+  "heritage": [
+    {"name": "Cloisonné enamel", "what": "Thin metal strips fence a surface into cells, and each cell is filled with one colour of enamel. The line is how the thing is built, not decoration added afterwards. Ours is painted, not wire."},
+    {"name": "Cloisonnism", "what": "At Pont-Aven in 1888, Émile Bernard, Louis Anquetin and Paul Gauguin borrowed that for painting: flat areas of strong colour inside dark contours, with no modelling of light and shade."},
+    {"name": "Japanese woodblock prints", "what": "One block carries the line and each colour has a block of its own, so colour is flat by nature, with at most one hand-wiped fade. The limits of the process became the style."},
+    {"name": "Ligne claire", "what": "The clear line of Franco-Belgian comics: one even weight of line, flat colour, no hatching, everything in the picture equally readable."},
+    {"name": "Ink and paint", "what": "Hand-drawn animation's cels: the line inked on the front, flat colour painted on the back, sometimes with the line in a darker shade of the colour it encloses. Characters were designed so that many hands could draw them the same."},
+    {"name": "UPA and limited animation", "what": "The UPA studio chose flat, graphic, sparely animated films as a design. Television studios later used limited animation to save money. The lesson we take: the same limits look like a style when the design was made for them, and like a shortcut when it wasn't."},
+    {"name": "Truth to materials", "what": "The craft idea that a thing should look like what it is made of and how it was made. Our toons are made of flat baked cards, so they should look like something that is honestly flat, hard and jointed."},
+    {"name": "The playhouse", "what": "A toy is a prop for imagining, and the simpler it is the more a child puts into it: Gombrich's \"beholder's share\", McCloud's amplification through simplification, the box art beside the sprite. The game is the toy. The portraits and comics, drawn from the toy's own renders, are the imagining."}
+  ],
+  "not": [
+    {"name": "Felt and fuzz", "what": "Soft fibres bake into speckle."},
+    {"name": "Shiny tin", "what": "Its highlights are baked in from one side."},
+    {"name": "Paper theatre", "what": "Flat layers have no depth for TRELLIS to build or for a camera to go round."},
+    {"name": "Raised wire", "what": "Real cloisonné wire is thin raised metal: something TRELLIS has to model and the cards have to light. We want the line as paint. (Round 1 found a catch: see \"Still open\".)"}
+  ],
+  "open": [
+    "Painted flush, or a slightly raised bead? When Codex is asked for lines painted perfectly flush on flat colour, it tends to hand back a 2D drawing (three of round 1's turnarounds), and a drawing gives TRELLIS no form to build. The thick-line version kept its roundness because its line reads as a soft bead. The picture for TRELLIS may need a little form that the bake then throws away.",
+    "Black line, or a darker shade of each fill?",
+    "The one darker shade: painted on the toon (the same from every side), or added live by the renderer from the light?",
+    "What hides a card join best: a gap of air, a peg, or a painted seam? This needs one toon built each way, which means TRELLIS runs, which cost money. Not started.",
+    "Can the cast we already have be repainted into toon matter in Blender (flat fills and lines painted onto the meshes we own), without making them again? That would be free to try."
+  ]
+}

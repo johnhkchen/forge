@@ -1,0 +1,873 @@
+{
+ "format": "forge-level/1",
+ "id": "showroom",
+ "name": "The showroom: an inn room and a bungalow",
+ "about": "Room 7 and Fern Bungalow from the rooms page (gallery/rooms-data.js ROOMS), each furnished with one of the needs engine's own answer layouts (ANSWERS), every piece from catalogue/resort.json. Made by scripts/catalogue/build.mjs.",
+ "grid": 0.125,
+ "catalogue": "../../catalogue/resort.json",
+ "site": {
+  "w": 15.5,
+  "d": 10.5,
+  "season": "summer"
+ },
+ "time": {
+  "hour": 18.5,
+  "dusk": 0.62
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "inn-room",
+   "name": "Room 7 at the inn",
+   "rooms": [
+    "room-7"
+   ],
+   "focus": [
+    3.875,
+    3.875
+   ],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "EW",
+     "over": [
+      2,
+      2,
+      5.75,
+      5.75
+     ],
+     "eaves": 2.5,
+     "rise": 1.2,
+     "overhang": 0.3
+    }
+   ],
+   "chimneys": []
+  },
+  {
+   "id": "bungalow",
+   "name": "Fern Bungalow",
+   "rooms": [
+    "bungalow-1"
+   ],
+   "focus": [
+    11,
+    4.25
+   ],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "EW",
+     "over": [
+      8.5,
+      2,
+      13.5,
+      6.5
+     ],
+     "eaves": 3.4,
+     "rise": 1.2,
+     "overhang": 0.3
+    }
+   ],
+   "chimneys": []
+  }
+ ],
+ "rooms": [
+  {
+   "id": "room-7",
+   "name": "Room 7",
+   "where": "upstairs, at the end of the hall",
+   "kind": "inn",
+   "floor": 0,
+   "w": 3.75,
+   "d": 3.75,
+   "ceiling": 2.4,
+   "door": {
+    "wall": "W",
+    "at": 2.5,
+    "width": 0.9,
+    "height": 2
+   },
+   "bath": {
+    "wall": "S",
+    "at": 2.25,
+    "width": 0.8
+   },
+   "bathroom": {
+    "step": false,
+    "about": "a level walk-in shower"
+   },
+   "windows": [
+    {
+     "wall": "E",
+     "at": 1,
+     "width": 1.25,
+     "sill": 0.9,
+     "head": 2.1,
+     "looksAt": "the orchard",
+     "view": 0.8,
+     "glow": 0.1,
+     "overlooked": 0,
+     "garden": true
+    }
+   ],
+   "outlets": [
+    {
+     "wall": "N",
+     "at": 1
+    },
+    {
+     "wall": "N",
+     "at": 2.75
+    },
+    {
+     "wall": "E",
+     "at": 3
+    },
+    {
+     "wall": "W",
+     "at": 1
+    }
+   ],
+   "site": {
+    "walk": 25,
+    "links": [
+     {
+      "kind": "stairs",
+      "floors": [
+       0,
+       1
+      ]
+     }
+    ],
+    "seclusion": 0.6,
+    "about": "upstairs at the quiet end of the hall"
+   },
+   "at": [
+    2,
+    2
+   ],
+   "finish": {
+    "floor": "boards-honey",
+    "wall": "plaster-cream",
+    "outside": "clapboard-cream"
+   },
+   "was": {
+    "floor": 1
+   }
+  },
+  {
+   "kind": "bungalow",
+   "floor": 0,
+   "w": 5,
+   "d": 4.5,
+   "ceiling": 3.3,
+   "door": {
+    "wall": "N",
+    "at": 3.5,
+    "width": 1,
+    "height": 2.3
+   },
+   "bath": {
+    "wall": "E",
+    "at": 2.5,
+    "width": 0.8
+   },
+   "bathroom": {
+    "step": false,
+    "about": "a level walk-in shower"
+   },
+   "outlets": [
+    {
+     "wall": "N",
+     "at": 2.75
+    },
+    {
+     "wall": "W",
+     "at": 0.5
+    },
+    {
+     "wall": "W",
+     "at": 3.5
+    },
+    {
+     "wall": "E",
+     "at": 1
+    },
+    {
+     "wall": "S",
+     "at": 4
+    },
+    {
+     "wall": "E",
+     "at": 4
+    }
+   ],
+   "id": "bungalow-1",
+   "name": "Fern Bungalow",
+   "where": "first on the garden path, 20 m from the lounge",
+   "windows": [
+    {
+     "wall": "N",
+     "at": 1,
+     "width": 1.25,
+     "sill": 0.9,
+     "head": 2.1,
+     "looksAt": "the garden path",
+     "view": 0.6,
+     "glow": 0.5,
+     "glowFrom": "the path lantern",
+     "overlooked": 0.8
+    },
+    {
+     "wall": "W",
+     "at": 1.25,
+     "width": 1.75,
+     "sill": 0.9,
+     "head": 2.1,
+     "looksAt": "the fern garden",
+     "view": 1,
+     "glow": 0.1,
+     "overlooked": 0.2,
+     "garden": true
+    },
+    {
+     "wall": "S",
+     "at": 1.5,
+     "width": 1.5,
+     "sill": 0.05,
+     "head": 2.1,
+     "looksAt": "the patio",
+     "view": 0.9,
+     "glow": 0.1,
+     "overlooked": 0.3,
+     "garden": true,
+     "glazedDoor": true
+    }
+   ],
+   "site": {
+    "walk": 20,
+    "garden": true,
+    "links": [],
+    "seclusion": 0.5,
+    "about": "the first bungalow on the path, 20 m from the lounge"
+   },
+   "patio": {
+    "x0": 0,
+    "y0": 4.75,
+    "x1": 5,
+    "y1": 6.75,
+    "overlooked": 0.65,
+    "seenFrom": [
+     5.6,
+     5.75
+    ]
+   },
+   "at": [
+    8.5,
+    2
+   ],
+   "finish": {
+    "floor": "boards-pale",
+    "wall": "plaster-sage",
+    "outside": "clapboard-sage"
+   },
+   "was": {
+    "floor": 0
+   }
+  }
+ ],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": [
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "bed-single",
+    "x": 1,
+    "y": 1.5,
+    "rot": 270,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "lamp-wall",
+    "x": 0.0625,
+    "y": 0.875,
+    "rot": 270,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "chair-desk",
+    "x": 3.3,
+    "y": 0.45,
+    "rot": 180,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "screen",
+    "x": 2.725,
+    "y": 0.725,
+    "rot": 90,
+    "motif": true,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "desk",
+    "x": 0.825,
+    "y": 0.3125,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "bedside",
+    "x": 3.5,
+    "y": 2.6,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "flowers",
+    "x": 3.625,
+    "y": 2.725,
+    "rot": 0,
+    "way": "harbour",
+    "on": "bedside",
+    "h": 0.55
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "rack",
+    "x": 1.5,
+    "y": 3.5,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "hooks",
+    "x": 0.0625,
+    "y": 2.2,
+    "rot": 270,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "night-light",
+    "x": 3.6875,
+    "y": 3.1,
+    "rot": 90,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "picture",
+    "x": 3.6875,
+    "y": 0.5,
+    "rot": 90,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "blackout",
+    "window": 0,
+    "motif": true,
+    "way": "harbour"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "bed-double",
+    "x": 2.65,
+    "y": 1,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "bedside",
+    "x": 1.65,
+    "y": 0.25,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "lamp-bedside",
+    "x": 1.65,
+    "y": 0.25,
+    "rot": 0,
+    "way": "kettle-sprig",
+    "on": "bedside",
+    "h": 0.55
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "lamp-wall",
+    "x": 3.45,
+    "y": 0.0625,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "armchair",
+    "x": 1,
+    "y": 1.6,
+    "rot": 90,
+    "motif": true,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "bench",
+    "x": 1,
+    "y": 2.9,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "bedside",
+    "x": 0.25,
+    "y": 2.25,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "lamp-floor",
+    "x": 0.3,
+    "y": 3.3,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "dresser",
+    "x": 0.75,
+    "y": 4.25,
+    "rot": 180,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "kettle",
+    "x": 0.5,
+    "y": 4.25,
+    "rot": 0,
+    "way": "kettle-sprig",
+    "on": "dresser",
+    "h": 0.95
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "flowers",
+    "x": 1,
+    "y": 4.25,
+    "rot": 0,
+    "way": "kettle-sprig",
+    "on": "dresser",
+    "h": 0.95
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "rack",
+    "x": 4.75,
+    "y": 1.6,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "hooks",
+    "x": 4.9375,
+    "y": 3.6,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "hooks",
+    "x": 4.9375,
+    "y": 4.2,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "picture",
+    "x": 4,
+    "y": 4.4375,
+    "rot": 180,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "night-light",
+    "x": 4.9375,
+    "y": 3.9,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "blackout",
+    "window": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "blackout",
+    "window": 1,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "blackout",
+    "window": 2,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "sheer",
+    "window": 1,
+    "motif": true,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "sheer",
+    "window": 2,
+    "motif": true,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "rug",
+    "x": 1.9,
+    "y": 2.2,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "plant",
+    "x": 3.5,
+    "y": 3.5,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "lamp-desk",
+    "x": 0.45,
+    "y": 0.3,
+    "rot": 0,
+    "way": "harbour",
+    "on": "desk",
+    "h": 0.75
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "clock",
+    "x": 3.6,
+    "y": 2.5,
+    "rot": 0,
+    "way": "harbour",
+    "on": "bedside",
+    "h": 0.55
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "sheer",
+    "way": "harbour",
+    "window": 0
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "wardrobe",
+    "x": 2.05,
+    "y": 0.3125,
+    "rot": 0,
+    "way": "harbour"
+   },
+   {
+    "room": "room-7",
+    "floor": 0,
+    "kind": "mirror",
+    "x": 0.5,
+    "y": 3.6875,
+    "rot": 180,
+    "way": "harbour"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "sofa",
+    "x": 4,
+    "y": 4.0625,
+    "rot": 180,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "blanket",
+    "x": 3.6,
+    "y": 4.05,
+    "rot": 0,
+    "way": "kettle-sprig",
+    "on": "sofa",
+    "h": 0.42
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "fan",
+    "x": 4.7,
+    "y": 0.3,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "room": "bungalow-1",
+    "floor": 0,
+    "kind": "rug",
+    "x": 2.6,
+    "y": 3,
+    "rot": 0,
+    "way": "kettle-sprig"
+   }
+  ]
+ },
+ "landscape": {
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "surface": "lawn",
+  "paths": [],
+  "patios": [
+   {
+    "id": "bungalow-1-patio",
+    "surface": "deck",
+    "x0": 8.5,
+    "y0": 6.875,
+    "x1": 13.5,
+    "y1": 8.875
+   }
+  ],
+  "fences": [],
+  "zones": [],
+  "items": [
+   {
+    "kind": "patio-lounger",
+    "x": 9.1,
+    "y": 7.875,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "patio-lounger",
+    "x": 10,
+    "y": 7.875,
+    "rot": 0,
+    "way": "berry"
+   },
+   {
+    "kind": "bistro-set",
+    "x": 11.9,
+    "y": 7.575,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "lantern",
+    "x": 10.8,
+    "y": 7.175,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "lantern",
+    "x": 13.2,
+    "y": 8.575,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "planter-tall",
+    "x": 9.2,
+    "y": 9.075,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "planter-tall",
+    "x": 10.6,
+    "y": 9.075,
+    "rot": 0,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "towel-rack",
+    "x": 13,
+    "y": 7.275,
+    "rot": 90,
+    "way": "kettle-sprig"
+   },
+   {
+    "kind": "plant",
+    "x": 10.8,
+    "y": 8.475,
+    "rot": 0,
+    "way": "kettle-sprig"
+   }
+  ]
+ },
+ "lights": {
+  "fittings": [
+   {
+    "id": "room-7-pendant",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "room-7",
+    "x": 1.875,
+    "y": 1.875,
+    "h": 2.1,
+    "colour": "#ffd08a",
+    "range": 3,
+    "on": "dusk"
+   },
+   {
+    "id": "bungalow-1-pendant",
+    "kind": "pendant",
+    "floor": 0,
+    "room": "bungalow-1",
+    "x": 2.5,
+    "y": 2.25,
+    "h": 3,
+    "colour": "#ffd08a",
+    "range": 3,
+    "on": "dusk"
+   }
+  ]
+ },
+ "occupants": []
+}

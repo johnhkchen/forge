@@ -1,0 +1,221 @@
+{
+ "about": "The carpentry studio's non-boxy pieces for TRELLIS (carpentry/pieces.py). Greyboxes until the meshes exist.",
+ "pieces": {
+  "carp-figurehead": {
+   "title": "Figurehead",
+   "species": "painted:cream",
+   "w": 0.7,
+   "d": 0.6,
+   "h": 1.4,
+   "proxy": "#d4c8a4",
+   "shape": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.4,
+     0.72
+    ],
+    [
+     0.32,
+     0.88
+    ],
+    [
+     0.24,
+     1.0
+    ]
+   ],
+   "why": "a carved figure: TRELLIS for form only, re-mapped to his cream paint with the face kept lightest (rule 3)",
+   "prompt": "carpentry/prompts/carp-figurehead.txt"
+  },
+  "carp-cabriole-leg": {
+   "title": "Cabriole leg (one, used four times)",
+   "species": "walnut",
+   "w": 0.22,
+   "d": 0.22,
+   "h": 0.71,
+   "proxy": "#62402c",
+   "shape": [
+    [
+     0.7,
+     0.1
+    ],
+    [
+     1.0,
+     0.22
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.85,
+     0.92
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "why": "an S-curved leg a lathe can't turn: one small TRELLIS job, then every table in the world can have it",
+   "prompt": "carpentry/prompts/carp-cabriole-leg.txt"
+  },
+  "carp-chair-carved": {
+   "title": "Chair with a carved back",
+   "species": "walnut",
+   "w": 0.66,
+   "d": 0.66,
+   "h": 1.05,
+   "proxy": "#62402c",
+   "shape": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.95,
+     0.5
+    ],
+    [
+     0.9,
+     1.0
+    ]
+   ],
+   "why": "a carved splat: carving smooths away in the clean-up (rule 1), so this tests whether the pierced shape survives",
+   "prompt": "carpentry/prompts/carp-chair-carved.txt"
+  },
+  "carp-capstan": {
+   "title": "Capstan (TRELLIS)",
+   "species": "oak",
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.0,
+   "proxy": "#7b5331",
+   "shape": [
+    [
+     1.0,
+     0.08
+    ],
+    [
+     0.45,
+     0.2
+    ],
+    [
+     0.4,
+     0.7
+    ],
+    [
+     1.0,
+     0.85
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "why": "the control for the lathe: the same capstan the recipe turns, to see what TRELLIS adds",
+   "prompt": "carpentry/prompts/carp-capstan.txt"
+  },
+  "carp-ships-wheel": {
+   "title": "Ship's wheel on its stand (tests thin spokes)",
+   "species": "oak",
+   "w": 0.9,
+   "d": 0.4,
+   "h": 1.15,
+   "proxy": "#7b5331",
+   "shape": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     1.0,
+     0.45
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "why": "thin parts on purpose: the spokes test the lumps clean-up (rule 4), the one thin piece in the set",
+   "prompt": "carpentry/prompts/carp-ships-wheel.txt"
+  },
+  "carp-arbor-scroll": {
+   "title": "Arbor with a scrolled top (TRELLIS)",
+   "species": "weathered",
+   "w": 2.0,
+   "d": 0.9,
+   "h": 2.6,
+   "proxy": "#87827a",
+   "shape": [
+    [
+     1.0,
+     0.04
+    ],
+    [
+     0.92,
+     0.78
+    ],
+    [
+     1.0,
+     0.9
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "why": "a curved top with scrollwork: the non-boxy part of an arbor, against the bent-board arch of the kit",
+   "prompt": "carpentry/prompts/carp-arbor-scroll.txt"
+  },
+  "carp-hull": {
+   "title": "Sailing-boat hull, as a shape reference (round three, optional)",
+   "species": "oak",
+   "w": 8.2,
+   "d": 2.6,
+   "h": 1.7,
+   "proxy": "#7b5331",
+   "shape": [
+    [
+     0.3,
+     0.3
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "why": "round three's optional paid job: a hull's lines for carpentry/boat.py to loft its strakes from (loft.py --hull); the boat is built without it",
+   "prompt": "carpentry/prompts/carp-hull.txt"
+  },
+  "carp-barrel": {
+   "title": "Barrel (TRELLIS)",
+   "species": "oak",
+   "w": 0.78,
+   "d": 0.78,
+   "h": 0.9,
+   "proxy": "#7b5331",
+   "shape": [
+    [
+     0.82,
+     0.05
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.82,
+     1.0
+    ]
+   ],
+   "why": "the control: what the lathe recipe already does for 180 triangles, to price the difference",
+   "prompt": "carpentry/prompts/carp-barrel.txt"
+  }
+ }
+}

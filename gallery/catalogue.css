@@ -1,0 +1,14 @@
+/* #/catalogue: the resort's shared furnishings (gallery/catalogue-page.js). The stage is the cottage page's own. */
+.catalogue-ways { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0 0 12px; }
+.catalogue-way { padding: 10px 12px; font-size: 0.9rem; }
+.catalogue-way span:last-child { display: block; color: var(--clay-ink-soft); }
+.catalogue-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 6px; margin-right: 4px; vertical-align: -4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.catalogue-stage .cottage-page { padding: 0; }
+.catalogue-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.catalogue-card { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 10px 12px; align-items: start; }
+.catalogue-card > div:only-child { grid-column: 1 / -1; }
+.catalogue-card img { width: 72px; height: 72px; object-fit: contain; border-radius: 10px; background: #fff; }
+.catalogue-card h3 { margin: 0 0 2px; font-size: 1rem; }
+.catalogue-card h3 small { font-weight: 400; color: var(--clay-ink-soft); }
+.catalogue-card p { margin: 0 0 3px; font-size: 0.86rem; }
+.catalogue-art { color: var(--clay-ink-soft); }

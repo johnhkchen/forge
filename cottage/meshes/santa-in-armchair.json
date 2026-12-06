@@ -1,0 +1,34 @@
+{
+  "raw_triangles": 299217,
+  "triangles": 2696,
+  "vertices": 1349,
+  "picture": [
+    256,
+    256
+  ],
+  "colours": 16,
+  "shape": "quad",
+  "paint": "texture",
+  "patches": null,
+  "bake": 1024,
+  "unwrap_deg": 80.0,
+  "islands": 58,
+  "mode": 2,
+  "palette": "picture",
+  "regions_repainted": 8,
+  "projected": {
+    "azimuth": 20,
+    "elevation": 20,
+    "outline_shared": 0.924,
+    "texels_from_picture": 0.244,
+    "used": true
+  },
+  "yaw": 0.0,
+  "squared_deg": 0.0,
+  "size": [
+    0.8043,
+    0.982,
+    0.9913
+  ],
+  "bytes": 102368
+}

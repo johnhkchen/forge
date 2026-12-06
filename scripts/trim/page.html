@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Trimmer</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --bg: #f6f3ee; --card: #fffdf9; --ink: #2a2723; --soft: #6f685f; --line: #e3ddd3; --accent: #2f6f62; --accent-ink: #fff; --warn: #a2482e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1c1b19; --card: #262522; --ink: #ece7df; --soft: #a59d92; --line: #3a3833; --accent: #5fae9c; --accent-ink: #10201c; --warn: #e08a6c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  p.lede { color: var(--soft); margin: 0 0 24px; max-width: 720px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  #drop { border: 2px dashed var(--line); border-radius: 12px; padding: 36px 16px; text-align: center; cursor: pointer; color: var(--soft); }
+  #drop.over { border-color: var(--accent); color: var(--ink); }
+  #drop strong { color: var(--ink); }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 12px; display: none; }
+  .bar div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 18px; }
+  label { display: block; font-size: 14px; color: var(--soft); }
+  label b { color: var(--ink); font-weight: 600; }
+  input[type=range], select { width: 100%; margin-top: 6px; }
+  select { padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button { font: inherit; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 7px 14px; cursor: pointer; }
+  button.go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; padding: 9px 20px; }
+  button:disabled { opacity: .5; cursor: default; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 14px 0; }
+  .pics figure { margin: 0; }
+  .pics img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 4px; }
+  .viewers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+  model-viewer { width: 100%; height: 340px; background: var(--bg); border-radius: 10px; border: 1px solid var(--line); }
+  .state { font-weight: 600; }
+  .failed { color: var(--warn); }
+  .muted { color: var(--soft); font-size: 14px; }
+  .big { font-size: 22px; font-weight: 700; }
+  a { color: var(--accent); }
+  .hidden { display: none; }
+  .estimate { margin: 16px 0 14px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .estimate .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .estimate .size { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .split { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 10px 0 6px; background: var(--line); }
+  .split .geo { background: #8a7b68; } .split .pic { background: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--soft); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .budget { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--soft); }
+  .budget input { width: 90px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .budget select { width: auto; margin: 0; }
+  .meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 8px; position: relative; }
+  .meter div { height: 100%; border-radius: 4px; }
+  .ok { color: var(--accent); } .over { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model Trimmer</h1>
+  <p class="lede">Drop in a GLB. It gets rebuilt as a light model: a few thousand triangles and one small colour picture, the way the dollhouse pieces are made. You get the light model back to download, a before-and-after, and the numbers. Try a few settings on the same upload to see where it stops looking right.</p>
+
+  <section class="card" id="upload-card">
+    <h2>1. Upload a model</h2>
+    <div id="drop"><strong>Drop a .glb here</strong> or click to choose one<br><span class="muted">Binary glTF only, up to 200 MB. It's sent to the computer running this page, trimmed there, and kept there until it's cleared.</span></div>
+    <input type="file" id="file" accept=".glb,model/gltf-binary" class="hidden">
+    <div class="bar" id="bar"><div></div></div>
+    <p id="upload-msg" class="muted"></p>
+  </section>
+
+  <section class="card hidden" id="original-card">
+    <h2>The original</h2>
+    <table id="original-table"></table>
+  </section>
+
+  <section class="card hidden" id="settings-card">
+    <h2>2. Choose how light</h2>
+    <div class="presets">
+      <button data-p='{"look":"painted","tris":5000,"tex":512}'>Painted (the default)</button>
+      <button data-p='{"look":"painted","tris":1500,"tex":256}'>Painted, lighter</button>
+      <button data-p='{"look":"painted","tris":15000,"tex":1024}'>Painted, detailed</button>
+      <button data-p='{"look":"flat","tris":1500,"tex":128,"colours":16}'>Flat colour blocks</button>
+    </div>
+    <div class="grid">
+      <label>Look
+        <select id="look"><option value="painted" selected>Painted: smooth colour, light and shade painted in</option><option value="flat">Flat: a few solid colours, hard pixels</option></select></label>
+      <label>Triangles <b id="tris-v"></b><input type="range" id="tris" min="0" max="100" step="1"></label>
+      <label>Colour picture <b id="tex-v"></b>
+        <select id="tex"><option>32</option><option>64</option><option>128</option><option>256</option><option selected>512</option><option>1024</option></select></label>
+      <label id="colours-box">Colours <b id="colours-v"></b><input type="range" id="colours" min="2" max="64" step="1" value="16"></label>
+      <label>Detail kept in thin parts <b id="voxels-v"></b><input type="range" id="voxels" min="40" max="400" step="10" value="200"></label>
+      <label>Surface
+        <select id="shape"><option value="smooth" selected>Smoothed (best for most)</option><option value="quad">Even quads</option><option value="lumps">Unsmoothed</option></select></label>
+    </div>
+    <div class="estimate" id="estimate">
+      <div class="head"><span class="muted">Estimated download</span><span class="size" id="est-size">–</span><span class="muted" id="est-vs"></span></div>
+      <div class="split"><div class="geo" id="est-geo-bar"></div><div class="pic" id="est-pic-bar"></div></div>
+      <div class="legend"><span><i style="background:#8a7b68"></i>Shape <b id="est-geo"></b></span><span><i style="background:var(--accent)"></i>Colour picture <b id="est-pic"></b></span><span>Graphics memory once loaded <b id="est-gpu"></b></span></div>
+      <div class="budget">
+        <label for="budget" style="display:inline">Budget</label>
+        <input id="budget" type="number" min="1" step="any" placeholder="none" inputmode="decimal">
+        <select id="budget-unit"><option value="1000">KB</option><option value="1000000" selected>MB</option></select>
+        <button id="fit" type="button">Fit to budget</button>
+        <span id="budget-msg"></span>
+      </div>
+      <div class="meter hidden" id="meter"><div id="meter-fill"></div></div>
+      <p class="muted" id="est-note" style="margin:8px 0 0"></p>
+    </div>
+    <p class="muted">Painted keeps every colour and paints the original's light and shade into the picture, so panel lines and trim survive where the triangles are gone. Flat sorts the colours into a few solid ones (set by Colours). Thin parts like fins and antennas need more "detail kept" or they come out in tatters; it makes the clean-up slower.</p>
+    <button class="go" id="go">Trim it</button> <span id="go-msg" class="muted"></span>
+  </section>
+
+  <div id="runs"></div>
+</main>
+<script>
+const base = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+const $ = (id) => document.getElementById(id);
+const mb = (b) => b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.round(b / 1e3) + " KB";
+const n = (x) => Number(x).toLocaleString("en-US");
+let job = null, original = null, polling = null;
+
+// triangles on a log slider, 200 to 40,000
+let exactTris = 5000;   // a preset's own number, until the slider is moved
+const nice = (x) => { const k = Math.pow(10, Math.floor(Math.log10(x)) - 1); return Math.round(x / k) * k; };
+const trisFrom = (v) => exactTris || nice(200 * Math.pow(200, v / 100));
+const trisTo = (t) => Math.round(100 * Math.log(t / 200) / Math.log(200));
+function showValues() {
+  $("tris-v").textContent = n(trisFrom(+$("tris").value));
+  $("tex-v").textContent = $("tex").value + " px";
+  $("colours-v").textContent = $("colours").value;
+  $("colours-box").style.display = $("look").value === "flat" ? "" : "none";
+  $("voxels-v").textContent = $("voxels").value;
+  if (typeof showEstimate === "function") showEstimate();
+}
+// ---- the size estimate. Measured on the page's own results (a trimmed GLB is the shape plus one PNG picture):
+//      the shape is about 32 bytes a vertex and 6 a triangle, with a vertex for every two triangles plus the
+//      extra ones the picture's seams need; the picture's bytes a pixel depend on the look (painted pictures are
+//      smooth and full of colour, so PNG packs them less than a few flat colours) ----
+const PAINTED_BPP = { 32: 1.8, 64: 1.8, 128: 1.65, 256: 1.55, 512: 1.43, 1024: 1.25 };
+const FLAT_BPP = { 32: 1.1, 64: 0.8, 128: 0.65, 256: 0.55, 512: 0.45, 1024: 0.4 };
+function estimate(look, tris, tex, colours) {
+  const verts = 0.5 * tris + 5 * Math.pow(tris, 0.754);
+  const geo = verts * 32 + tris * 3 * (verts < 65536 ? 2 : 4) + 1500;
+  let pic = tex * tex * (look === "painted" ? PAINTED_BPP[tex] : FLAT_BPP[tex] * (0.7 + 0.3 * Math.min(colours, 64) / 16));
+  const k = correction(look);
+  return { geo: geo * k, pic: pic * k, total: (geo + pic) * k, gpu: verts * 32 + tris * 6 + tex * tex * 4 * 4 / 3, calibrated: k !== 1 };
+}
+let lastRuns = {};
+function correction(look) {
+  // once this upload has results of the same look, the estimate is scaled to how far off it was for them
+  const done = Object.values(lastRuns).filter((r) => r.state === "done" && (r.settings.look || "flat") === look);
+  if (!done.length) return 1;
+  const ratios = done.map((r) => { const s = r.settings; const e = rawEstimate(look, s.tris, s.tex, s.colours); return r.result.stats.bytes / e; });
+  return Math.min(1.6, Math.max(0.6, ratios.reduce((a, b) => a + b, 0) / ratios.length));
+}
+function rawEstimate(look, tris, tex, colours) {
+  const verts = 0.5 * tris + 5 * Math.pow(tris, 0.754);
+  return verts * 32 + tris * 3 * (verts < 65536 ? 2 : 4) + 1500 + tex * tex * (look === "painted" ? PAINTED_BPP[tex] : FLAT_BPP[tex] * (0.7 + 0.3 * Math.min(colours, 64) / 16));
+}
+function budgetBytes() { const v = parseFloat($("budget").value); return v > 0 ? v * +$("budget-unit").value : 0; }
+function showEstimate() {
+  const look = $("look").value, tris = trisFrom(+$("tris").value), tex = +$("tex").value, colours = +$("colours").value;
+  const e = estimate(look, tris, tex, colours);
+  $("est-size").textContent = "about " + mb(e.total);
+  $("est-geo").textContent = mb(e.geo);
+  $("est-pic").textContent = mb(e.pic);
+  $("est-gpu").textContent = mb(e.gpu);
+  $("est-geo-bar").style.width = (100 * e.geo / e.total) + "%";
+  $("est-pic-bar").style.width = (100 * e.pic / e.total) + "%";
+  $("est-vs").textContent = original ? Math.max(1, Math.round(original.bytes / e.total)).toLocaleString("en-US") + "× smaller than the original" : "";
+  const budget = budgetBytes();
+  $("meter").classList.toggle("hidden", !budget);
+  if (budget) {
+    const share = e.total / budget, over = share > 1;
+    $("meter-fill").style.width = Math.min(100, 100 * share) + "%";
+    $("meter-fill").style.background = over ? "var(--warn)" : "var(--accent)";
+    $("budget-msg").className = over ? "over" : "ok";
+    $("budget-msg").textContent = over ? "over by about " + mb(e.total - budget) : Math.round(100 * share) + "% of it";
+  } else { $("budget-msg").textContent = ""; }
+  $("est-note").textContent = (e.calibrated ? "Adjusted to how this model's earlier results came out. " : "") +
+    (e.pic > 2 * e.geo ? "Most of it is the colour picture: a smaller picture saves the most. " : e.geo > 2 * e.pic ? "Most of it is the shape: fewer triangles save the most. " : "") +
+    "An estimate, usually within a fifth either way.";
+}
+function fitToBudget() {
+  // the biggest picture that still leaves room for a fair number of triangles (five for every pixel across), then
+  // as many triangles as the rest allows
+  const budget = budgetBytes(), look = $("look").value, colours = +$("colours").value;
+  if (!budget) { $("budget-msg").className = "over"; $("budget-msg").textContent = "type a budget first"; return; }
+  for (const tex of [1024, 512, 256, 128, 64, 32]) {
+    let lo = 200, hi = 40000;
+    if (estimate(look, lo, tex, colours).total > budget) continue;
+    while (hi - lo > 50) { const mid = (lo + hi) / 2; if (estimate(look, mid, tex, colours).total <= budget) lo = mid; else hi = mid; }
+    if (lo >= Math.min(40000, tex * 5) || tex === 32) {
+      const k = Math.pow(10, Math.floor(Math.log10(lo)) - 1);   // two figures, rounded down so it stays under
+      exactTris = Math.max(200, Math.floor(lo / k) * k);
+      $("tris").value = trisTo(exactTris); $("tex").value = tex; showValues(); return;
+    }
+  }
+  $("budget-msg").className = "over"; $("budget-msg").textContent = "too small for even the lightest settings";
+}
+$("fit").addEventListener("click", fitToBudget);
+["budget", "budget-unit"].forEach((id) => $(id).addEventListener("input", showEstimate));
+$("tris").value = trisTo(5000);
+$("tris").addEventListener("input", () => { exactTris = 0; });
+["tris", "tex", "colours", "voxels", "look"].forEach((id) => $(id).addEventListener("input", showValues));
+showValues();
+document.querySelectorAll(".presets button").forEach((b) => b.addEventListener("click", () => {
+  const p = JSON.parse(b.dataset.p);
+  exactTris = p.tris; $("tris").value = trisTo(p.tris); $("tex").value = p.tex; $("look").value = p.look; if (p.colours) $("colours").value = p.colours; showValues();
+}));
+
+// upload
+const drop = $("drop");
+drop.addEventListener("click", () => $("file").click());
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); });
+$("file").addEventListener("change", () => { if ($("file").files[0]) upload($("file").files[0]); });
+
+function upload(file) {
+  if (!/\.glb$/i.test(file.name)) { $("upload-msg").textContent = "That isn't a .glb file. Export it as binary glTF (.glb) first."; return; }
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", base + "upload");
+  xhr.setRequestHeader("X-File-Name", file.name.replace(/[^\w .()-]/g, ""));
+  $("bar").style.display = "block";
+  $("upload-msg").textContent = "Uploading " + file.name + " (" + mb(file.size) + ")…";
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) $("bar").firstElementChild.style.width = (100 * e.loaded / e.total) + "%"; };
+  xhr.onload = () => {
+    let body = {}; try { body = JSON.parse(xhr.responseText); } catch (e) {}
+    if (xhr.status !== 200) { $("upload-msg").textContent = body.error || ("Upload failed (" + xhr.status + ")"); return; }
+    job = body.id; original = body.original;
+    $("upload-msg").textContent = "Uploaded " + file.name + ". Now pick how light it should be.";
+    history.replaceState(null, "", base + "#" + job);
+    showOriginal(file.name);
+  };
+  xhr.onerror = () => { $("upload-msg").textContent = "The upload didn't get through. Try again?"; };
+  xhr.send(file);
+}
+
+function showOriginal(name) {
+  const o = original;
+  $("original-table").innerHTML =
+    `<tr><th>File</th><td>${name}</td></tr>` +
+    `<tr><th>Size</th><td>${mb(o.bytes)}${o.draco ? " (Draco-compressed)" : ""}</td></tr>` +
+    (o.triangles || !o.points ? `<tr><th>Triangles</th><td>${n(o.triangles)}</td></tr>` : `<tr><th>Points</th><td>${n(o.points)} <span class="muted">(a point cloud, not a surface: a surface is made from the points first)</span></td></tr>`) +
+    (o.vertices ? `<tr><th>Vertices</th><td>${n(o.vertices)}</td></tr>` : "") +
+    `<tr><th>Pictures inside</th><td>${o.images} (${mb(o.image_bytes)})</td></tr>` +
+    `<tr><th>Meshes / materials</th><td>${o.meshes} / ${o.materials}</td></tr>`;
+  $("original-card").classList.remove("hidden");
+  $("settings-card").classList.remove("hidden");
+  showEstimate();
+}
+
+$("go").addEventListener("click", async () => {
+  if (!job) return;
+  const s = { tris: trisFrom(+$("tris").value), tex: +$("tex").value, colours: +$("colours").value, voxels: +$("voxels").value, shape: $("shape").value, look: $("look").value };
+  $("go").disabled = true;
+  $("go-msg").textContent = "Sending…";
+  let r = null, body = {};
+  try {
+    r = await fetch(base + "trim/" + job, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
+    body = await r.json().catch(() => ({}));
+  } catch (e) { r = null; }
+  $("go").disabled = false;
+  if (!r) { $("go-msg").textContent = "That didn't reach the computer running this page. Press Trim it again in a moment."; return; }
+  $("go-msg").textContent = r.ok ? (body.again ? "Already tried with these settings; it's below." : "Started. A big model takes a few minutes; the result appears below.") : (body.error || "That didn't start. Press Trim it again?");
+  poll();
+});
+
+function poll() {
+  clearTimeout(polling);
+  fetch(base + "job/" + job).then((r) => r.json()).then((st) => {
+    if (st.original && !original) { original = st.original; showOriginal(st.name); }
+    render(st);
+    if (Object.values(st.runs).some((x) => x.state === "queued" || x.state === "running")) polling = setTimeout(poll, 2500);
+  }).catch(() => { polling = setTimeout(poll, 5000); });
+}
+
+const shown = {};
+function render(st) {
+  lastRuns = st.runs || {};
+  showEstimate();
+  const runs = Object.entries(st.runs).sort((a, b) => b[1].queued - a[1].queued);
+  for (const [rid, run] of runs) {
+    let el = $("run-" + rid);
+    if (!el) { el = document.createElement("section"); el.className = "card"; el.id = "run-" + rid; $("runs").append(el); }
+    $("runs").append(el);   // newest first: the list is walked newest first, so each goes to the end in turn
+    const key = run.state + (run.step || "");
+    if (shown[rid] === key) continue;
+    shown[rid] = key;
+    const s = run.settings;
+    const title = (s.look === "painted" ? "Painted" : "Flat") + `, ${n(s.tris)} triangles, ${s.tex} px picture` + (s.look === "painted" ? "" : `, ${s.colours} colours`);
+    if (run.state === "queued") { el.innerHTML = `<h2>${title}</h2><p class="state">Waiting its turn…</p>`; continue; }
+    if (run.state === "running") { el.innerHTML = `<h2>${title}</h2><p class="state">${run.step === "making a surface from the points" ? "Making a surface from the points…" : run.step ? "Drawing the before-and-after…" : "Rebuilding and baking the colour…"}</p><p class="muted">One model is worked on at a time.</p>`; continue; }
+    if (run.state === "failed") { el.innerHTML = `<h2>${title}</h2><p class="state failed">That didn't work.</p><p class="muted">${(run.error || "").replace(/</g, "&lt;")}</p>`; continue; }
+    const t = run.result.stats, o = st.original;
+    const f = (path) => `${base}file/${job}/${path}`;
+    const times = (a, b) => b ? Math.round(a / b).toLocaleString("en-US") + "×" : "–";
+    el.innerHTML = `
+      <h2>${title}</h2>
+      <p><span class="big">${times(o.triangles || (st.surface || {}).triangles, t.triangles)}</span> fewer triangles, <span class="big">${times(o.bytes, t.bytes)}</span> smaller file. <span class="muted">Took ${run.seconds} s. Estimated about ${mb(rawEstimate(s.look || "flat", s.tris, s.tex, s.colours || 16))}, came out ${mb(t.bytes)}.</span></p>
+      <table>
+        <tr><th></th><th class="num">Original</th><th class="num">Trimmed</th></tr>
+        <tr><td>File</td><td class="num">${mb(o.bytes)}</td><td class="num">${mb(t.bytes)}</td></tr>
+        ${o.triangles || !o.points ? `<tr><td>Triangles</td><td class="num">${n(o.triangles)}</td><td class="num">${n(t.triangles)}</td></tr>` : `<tr><td>Points</td><td class="num">${n(o.points)}</td><td class="num">–</td></tr><tr><td>Triangles</td><td class="num">${st.surface ? n(st.surface.triangles) + " once made a surface" : "–"}</td><td class="num">${n(t.triangles)}</td></tr>`}
+        <tr><td>Vertices</td><td class="num">${n(o.vertices)}</td><td class="num">${n(t.vertices)}</td></tr>
+        <tr><td>Pictures</td><td class="num">${o.images} (${mb(o.image_bytes)})</td><td class="num">1 (${s.tex} px, ${mb(t.image_bytes)})</td></tr>
+      </table>
+      <div class="pics">
+        <figure><img loading="lazy" src="${f("original-shaded.png")}" alt="The original"><figcaption>${o.triangles || !o.points ? "Original" : "Original, made a surface"}</figcaption></figure>
+        <figure><img loading="lazy" src="${f(rid + "/trimmed-shaded.png")}" alt="The trimmed model"><figcaption>Trimmed</figcaption></figure>
+        <figure><img loading="lazy" src="${f("original-wire.png")}" alt="" onerror="this.parentNode.remove()"><figcaption>${o.triangles || !o.points ? "Original" : "The surface made from the points"}, its triangles</figcaption></figure>
+        <figure><img loading="lazy" src="${f(rid + "/trimmed-wire.png")}" alt="The trimmed model's triangles"><figcaption>Trimmed, its triangles</figcaption></figure>
+      </div>
+      <p class="muted">Both pictures are drawn without metal, so they compare colour with colour. The trimmed model carries one colour picture: no metal, shine or bump maps.</p>
+      <p><a href="${f(rid + "/trimmed.glb")}?download">Download the trimmed GLB</a> · <a href="${f(rid + "/trimmed.png")}" target="_blank" rel="noopener">its colour picture</a> · <button data-3d="${rid}">Turn them around in 3D</button></p>
+      <div class="viewers hidden" id="v-${rid}"></div>`;
+    el.querySelector("[data-3d]").addEventListener("click", (e) => {
+      const box = $("v-" + rid);
+      if (!box.innerHTML) box.innerHTML =
+        `<div><model-viewer src="${f("original.glb")}" camera-controls auto-rotate shadow-intensity="0.6" exposure="1.1" alt="The original"></model-viewer><div class="muted">Original (${mb(o.bytes)} to load)</div></div>` +
+        `<div><model-viewer src="${f(rid + "/trimmed.glb")}" camera-controls auto-rotate shadow-intensity="0.6" exposure="1.1" alt="The trimmed model"></model-viewer><div class="muted">Trimmed</div></div>`;
+      box.classList.toggle("hidden");
+      e.target.textContent = box.classList.contains("hidden") ? "Turn them around in 3D" : "Hide the 3D view";
+    });
+  }
+}
+
+// coming back to an upload by its link
+if (location.hash.length > 1) { job = location.hash.slice(1).replace(/[^0-9a-f]/g, ""); poll(); $("upload-msg").textContent = "Showing an earlier upload. Drop another to start fresh."; }
+</script>
+</body>
+</html>

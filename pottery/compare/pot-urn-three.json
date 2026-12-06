@@ -1,0 +1,40 @@
+{
+ "piece": "pot-urn-three",
+ "size_m": 0.75,
+ "ways": {
+  "raw": {
+   "from_raw": 0.0,
+   "from_picture": 15.27,
+   "speckle_pct": 2.51,
+   "edge_step": 9.6,
+   "edge_share_pct": 1.0,
+   "picture_mb": 33.554,
+   "outline_shared_with_picture": 0.968,
+   "triangles": 282095
+  },
+  "visit": {
+   "from_raw": 8.37,
+   "from_picture": 13.99,
+   "speckle_pct": 0.29,
+   "edge_step": 9.6,
+   "edge_share_pct": 0.93,
+   "picture_mb": 0.262,
+   "outline_shared_with_picture": 0.951,
+   "triangles": 1248,
+   "colours": 13,
+   "bytes": 47600
+  },
+  "plan": {
+   "from_raw": 7.83,
+   "from_picture": 11.61,
+   "speckle_pct": 0.0,
+   "edge_step": 10.9,
+   "edge_share_pct": 1.01,
+   "picture_mb": 0.066,
+   "outline_shared_with_picture": 0.951,
+   "triangles": 1248,
+   "colours": 12,
+   "bytes": 41396
+  }
+ }
+}

@@ -1,0 +1,313 @@
+{
+  "round": 2,
+  "title": "What do you do here?",
+  "short": "Experiences",
+  "made": "2026-11-29",
+  "cover": "img/v-camera-2.jpg",
+  "intro": "Round 1 asked what the game looks like. That was the wrong first question: the look is a vehicle, not the subject. This round is concept art of experiences: fifteen moments of play, each showing what you do, what you see and feel, and why you'd come back tomorrow. They are drawn in round 1's painted cloisonné with a bold line, from the toons' own renders so the cast stays on model. Every one is a proposal. Nothing here is built and nothing is canon yet. Pictures carry no words, because image models garble them, so the words are in the captions. Costs are rough guesses, marked as such. Round 1 is still open for votes: its chip is just below.",
+  "next": "The next round takes the experiences you kept and works out how each would really play: screens, a first playable of the cheapest, and the canon decisions written up for you to make.",
+  "sections": [
+    {
+      "id": "home",
+      "title": "Home: the town you come back to",
+      "short": "Home",
+      "lede": "The hub. A small cosy town where toons keep their routines while you're away, and where there is always one small thing to look forward to.",
+      "options": [
+        {
+          "id": "v-hub",
+          "name": "The toy town, and \"finish this spot\"",
+          "line": "A cosy town that carries on without you. You place things, and you pay earned credits to have a grey block built overnight.",
+          "pictures": [
+            {"file": "img/v-hub-1.jpg", "caption": "The town. One grey block is ringed, with its price beside it; a bench has just been set down.", "prompt": "img/v-hub-1.prompt", "shown": "the troll's, lizardkin's and villager's renders"},
+            {"file": "img/v-hub-2.jpg", "caption": "Evening: you pay, and the scaffold goes up. Morning: it's a bandstand.", "prompt": "img/v-hub-2.prompt", "shown": "the villager's render"}
+          ],
+          "play": {
+            "does": "You look in on the town, set down a prop or two, and spend credits you earned playing to have one grey block finished by morning.",
+            "feels": "Like tending a windowsill garden. The town is a little more yours each day, and the toons seem to have had a day of their own.",
+            "back": "To see what got built overnight, and who is where. The wait is the pleasure, like a letter in the post.",
+            "tech": "The world view and its saved epochs, which exist today; toons at marks with routines; flat cards for a town's worth of toons on a phone. A finished spot is a set, made the way BUY HOUSE already makes a house from a brief.",
+            "made": "Routines: worked out on the phone, no model. A finished spot: overnight, by the pipeline, or picked from a stock of sets made ahead of time.",
+            "cost": "The town itself is cheap: it is mostly what we have. A newly designed building costs model time, a few dollars as a guess; a stock of ready ones costs nothing per player. Routines and saving a player's town are the real work.",
+            "canon": "Yes. Who is the player in the story, and can they spend credits? Canon says toons pool credits and the developer builds. The player could be the developer, a benefactor, or a toon."
+          }
+        },
+        {
+          "id": "v-inn",
+          "name": "The inn at the brew house",
+          "line": "Hospitality as the main loop: arrive, be recognised, tea and bread, your photos on your wall, and a farewell that hints at tomorrow.",
+          "pictures": [
+            {"file": "img/v-inn-1.jpg", "caption": "Through your own eyes: arrival at the lantern, tea on the counter, your room with your photographs, the farewell and what's being built.", "prompt": "img/v-inn-1.prompt"},
+            {"file": "img/v-inn-2.jpg", "caption": "The beer garden at dusk. The regulars are where they always are, and one chair is pulled out for you.", "prompt": "img/v-inn-2.prompt", "shown": "the pirate's, troll's, lizardkin's and dancer's renders"},
+            {"file": "img/v-inn-3.jpg", "caption": "The guest book: one line of stamps for every visit you've made.", "prompt": "img/v-inn-3.prompt"}
+          ],
+          "play": {
+            "does": "You arrive at the brew house, get your tea and a slice, see who's in the garden, look at your wall, and leave with a hint of what's ready tomorrow.",
+            "feels": "Expected. Someone noticed you were gone and is glad you're back. If something broke yesterday, there's a loaf by way of apology.",
+            "back": "The guest book remembers you, the regulars' days move on a little each visit, and the farewell always promises one thing.",
+            "tech": "The boxing house's brew house and beer garden are canon places with sets. The kettle and bread are made. Regulars at tables are toons in short loops from the motion library. The wall shows your camera photos (see the pinhole camera).",
+            "made": "Almost nothing is generated. The welcome, the stamps and the farewell hint are plain rules over your saved visits. Seasons are palette swaps.",
+            "cost": "Low in model time: this is mostly writing and saved state. It needs an inside for the brew house, and it needs an innkeeper.",
+            "canon": "Yes. The innkeeper is a new toon (drawn here as a hedgehog, only as a stand-in). Does the brew house take guests? And whose eyes are these: the ninja's, as in the strips, or the player's own?"
+          }
+        },
+        {
+          "id": "v-daily",
+          "name": "Today's visitor",
+          "line": "One small thing a day: a visitor at the gate, or one photo to go and take. Shared as a link.",
+          "pictures": [
+            {"file": "img/v-daily-1.jpg", "caption": "Morning at the gate. Today's visitor has a suitcase and a card of stamps; the dancer has a chair ready.", "prompt": "img/v-daily-1.prompt", "shown": "the dancer's render"}
+          ],
+          "play": {
+            "does": "Once a day you meet whoever has turned up, or take the one photo the day asks for, and send the result to a friend as a link.",
+            "feels": "A small appointment kept. Two minutes, finished, and something to show for it.",
+            "back": "It's different tomorrow, and it's gone if you miss it. A visitor might be a friend's toon, come to stay for the day.",
+            "tech": "A toon is one small file plus its cards, so lending one to another town is a link. The photo challenge is the pinhole camera with a subject set for the day.",
+            "made": "Ahead of time: a calendar of visitors and challenges. Nothing live.",
+            "cost": "Low, once the camera or the hub exists. Visiting toons need a stock of toons, each a few dollars to make, as a guess. Sharing links needs somewhere to keep them.",
+            "canon": "A little. Visitors who come and go need a reason: the gachapon brings toons for good. They could be guests of the inn."
+          }
+        },
+        {
+          "id": "v-paper",
+          "name": "The morning paper",
+          "line": "My addition. The town's newspaper is our real history: every real fix and build, told as town news.",
+          "pictures": [
+            {"file": "img/v-paper-1.jpg", "caption": "Breakfast in the beer garden. The troll reads about the floor being mended; the pirate wants to see.", "prompt": "img/v-paper-1.prompt", "shown": "the troll's and pirate's renders"}
+          ],
+          "play": {
+            "does": "You pick up the paper at breakfast and read what changed in the world since you were last here.",
+            "feels": "That the world is truly being made, by someone, a bit at a time, and that the toons have opinions about it.",
+            "back": "There's a new edition whenever the game really changes. It is the one feature that gets better the more we work.",
+            "tech": "Canon already has this idea: real commits become patch notes (\"Patch 0.6: the floor is solid now\"). A short model pass turns the commit log into headlines in the toons' voice.",
+            "made": "Ahead of time, once per release, by us. Nothing per player.",
+            "cost": "Very low: a few cents of model time a release, as a guess, and a page to show it. The cheapest thing in the round.",
+            "canon": "No. It fits what is written. Who writes the paper is a nice small question."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "title": "The toy and the dream",
+      "short": "Toy and dream",
+      "lede": "Phased imagining, turned into play. The game in front of you is the toy. The dream is what you earn.",
+      "options": [
+        {
+          "id": "v-camera",
+          "name": "The pinhole camera",
+          "line": "You frame a photo in the toy world with the ninja's camera. It develops into a dream painting of that same moment, and goes in your album.",
+          "pictures": [
+            {"file": "img/v-camera-1.jpg", "caption": "Framing the shot through the box and its brass spout. The only control is the shutter.", "prompt": "img/v-camera-1.prompt", "shown": "the troll's render"},
+            {"file": "img/v-camera-2.jpg", "caption": "The toy as you shot it; the print coming up in the tray; the dream it becomes.", "prompt": "img/v-camera-2.prompt", "shown": "the troll's and ninja's renders"},
+            {"file": "img/v-camera-3.jpg", "caption": "The album, with a space waiting for the next one.", "prompt": "img/v-camera-3.prompt", "shown": "the villager's, dancer's, pirate's and lizardkin's renders"}
+          ],
+          "play": {
+            "does": "You walk the toy town, find a moment, frame it and press the shutter. Later the print is ready: your own shot, painted as the world imagines it.",
+            "feels": "Like a photographer with a darkroom. The plain little toy scene was yours to compose, and the painting is a present made from it.",
+            "back": "A print is always developing. The album has empty spaces. Photos hang in your room at the inn and turn up as comic panels.",
+            "tech": "This is round 1's toy-and-dream pairs with the player holding the camera. The game's own frame goes to an image model as the picture to work from, which is what kept the cast on model in every pair we tried. The camera and the ninja's prints are canon.",
+            "made": "The photo: live, it's a screenshot. The dream: minutes later or overnight, one picture per photo. The wait is the developing.",
+            "cost": "The one real running cost in the round. Our pictures are free only because they come through a developer's own login, which players can't use. A shipped game pays an image service per print: cents each as a guess, so prints must be rationed (film is scarce, which also suits a pinhole camera). Building it is moderate.",
+            "canon": "A little. Canon says the ninja's prints are the strips. Does he lend the camera, or does the player see through his eyes?"
+          }
+        },
+        {
+          "id": "v-prize",
+          "name": "The prize machine",
+          "line": "New toons come from the gachapon, paid for with credits earned in play, never money. The capsule wobbles while the toon is being made.",
+          "pictures": [
+            {"file": "img/v-prize-1.jpg", "caption": "Tokens in; the capsule wobbles and a crowd gathers; someone new steps out.", "prompt": "img/v-prize-1.prompt", "shown": "the villager's render"},
+            {"file": "img/v-prize-2.jpg", "caption": "The wait, overnight. Someone is asleep in the capsule; the troll and the lizardkin keep watch.", "prompt": "img/v-prize-2.prompt", "shown": "the troll's and lizardkin's renders"}
+          ],
+          "play": {
+            "does": "You save up credits from play, put them in the machine, and wait while a capsule wobbles. Then you meet who was inside.",
+            "feels": "Anticipation with no sting. You can't buy a pull and nobody is rare for the sake of it. The wobble is a toon really being made.",
+            "back": "To see who came out, and then to find out who they think they are. Every new toon changes the town a little.",
+            "tech": "The whole pipeline, as the wait: idea, picture, mesh, rig, cards. The gachapon is a canon artifact and already means exactly this.",
+            "made": "A truly new toon: hours, with a person checking it today. More likely for players: toons made ahead of time by us and handed out by the machine, so the wobble is theatre over a stock.",
+            "cost": "A new toon costs a few dollars of model and GPU time today, plus fixing by hand. Too much per player pull. From a stock made ahead of time, a pull costs nothing. \"Spirits\" (a dream portrait on a recoloured shared body) would give breadth cheaply.",
+            "canon": "Mostly settled: the gachapon brings toons, one capsule at a time. Open: can a player's credits turn it, and are recoloured \"spirit\" toons real residents?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "The playground",
+      "short": "Playground",
+      "lede": "Two-minute games on Theodore's grass, seen from the far camera. This is where credits are earned, and where a taught move gets shown off.",
+      "options": [
+        {
+          "id": "v-playground",
+          "name": "Tag, and hide and seek",
+          "line": "Short rounds on the grass. You are one toon among the others; everyone else plays as themselves.",
+          "pictures": [
+            {"file": "img/v-tag-1.jpg", "caption": "Tag. Whoever is \"it\" carries the pennant; the sand timer runs two minutes. (In play the camera sits further back than this: toons about an eighth of the screen.)", "prompt": "img/v-tag-1.prompt", "shown": "the villager's, ninja's, troll's and dancer's renders"},
+            {"file": "img/v-hide-1.jpg", "caption": "Hide and seek. You can see what the seeker can't.", "prompt": "img/v-hide-1.prompt", "shown": "the villager's, ninja's and lizardkin's renders"}
+          ],
+          "play": {
+            "does": "You run, dodge and tag for two minutes, or you hide and hold your breath while the seeker counts.",
+            "feels": "Playground giddiness. The troll lumbers, the ninja is impossible to catch, and losing is funny.",
+            "back": "It's two minutes, it earns credits, and each toon plays differently, so a new neighbour is a new game.",
+            "tech": "The tag field exists today as a test page: a seeded game with dozens of card toons at once, measured on this Mac. Walks and runs exist for the cast. It needs a player's thumb, win and lose, and the other toons' wits.",
+            "made": "Nothing generated. All on the phone.",
+            "cost": "Low. The nearest thing here to a first playable. Hide and seek needs toons to pick sensible hiding spots, which is plain code.",
+            "canon": "No. Theodore's grass is for exactly this."
+          }
+        },
+        {
+          "id": "v-leader",
+          "name": "Follow the leader, and ghost races",
+          "line": "The leader does a move you taught; the others copy it. Or race a recording of your own earlier run.",
+          "pictures": [
+            {"file": "img/v-leader-1.jpg", "caption": "Follow the leader. The ninja's low sneak, copied by each in their own way.", "prompt": "img/v-leader-1.prompt", "shown": "the ninja's, villager's, troll's and pirate's renders"},
+            {"file": "img/v-ghost-1.jpg", "caption": "A ghost race against two earlier runs, yours and the pirate's.", "prompt": "img/v-ghost-1.prompt", "shown": "the villager's and pirate's renders"}
+          ],
+          "play": {
+            "does": "You lead a line of toons through moves and watch each one's version of them, or you race the pale outline of your last best run.",
+            "feels": "Delight at one move on seven different bodies. And the plain itch of beating yourself by half a second.",
+            "back": "Every taught move is a new round of follow the leader. A ghost can be sent to a friend as a link.",
+            "tech": "One skeleton for the whole cast is what lets any toon play any clip, and it's how the screen-test motions already work. A ghost is a recorded path and clip times, a few kilobytes, drawn as an outline.",
+            "made": "Nothing generated at play time. The moves come from the motion library or from teach-a-move.",
+            "cost": "Low for ghosts. Follow the leader is low once moves exist; its charm depends on moves looking good on odd bodies, and the troll and the dancer's skirt are the hard cases.",
+            "canon": "No."
+          }
+        },
+        {
+          "id": "v-teach",
+          "name": "Teach a move",
+          "line": "Type a sentence, or prop up your phone and show it. The toon learns the move, and then any toon can do it.",
+          "pictures": [
+            {"file": "img/v-teach-1.jpg", "caption": "\"Copy me\": you, the phone against a mug; the ninja has it; then everyone has it.", "prompt": "img/v-teach-1.prompt", "shown": "the ninja's, troll's and dancer's renders"},
+            {"file": "img/v-teach-2.jpg", "caption": "The practice yard. The sentence is on the slip; the move takes the empty fourth slot.", "prompt": "img/v-teach-2.prompt", "shown": "the ninja's render"}
+          ],
+          "play": {
+            "does": "You write \"sneaks forward, low\", or act it out in your living room, and a little later your toon does it.",
+            "feels": "Like teaching a pet a trick, and then finding the whole town has picked it up.",
+            "back": "Four move slots to fill and refill. Your move shows up in follow the leader, in photos, and on other toons.",
+            "tech": "Both halves exist offline today. A sentence becomes motion through NVIDIA's text-to-motion model on our rented GPU worker (the cast's runs were made this way). A filmed person becomes motion through the video tools. Fitting it to each toon's skeleton and limits exists too.",
+            "made": "A minute or so after you ask, on a rented GPU: not instant, so the toon \"practises\" while it's made. Then it's a small file, free to play forever.",
+            "cost": "Cents of GPU time a move, as a guess; we haven't measured it per move. So moves are earned or rationed. Filming people adds care: the video should stay on the phone or be thrown away at once. Moderate to build; quality on unusual bodies is the risk.",
+            "canon": "No."
+          }
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "title": "Going places",
+      "short": "Going places",
+      "lede": "The unbuilt world as the attraction. Half of it is grey boxes, and the toons have made a holiday of that.",
+      "options": [
+        {
+          "id": "v-agency",
+          "name": "Elsewhere Travel",
+          "line": "A toon travel agency that knows exactly what it's selling: \"trips to places that are almost there\".",
+          "pictures": [
+            {"file": "img/v-agency-1.jpg", "caption": "The booth, half built itself. Postcards, a ticket, a globe that's partly grey.", "prompt": "img/v-agency-1.prompt", "shown": "the pirate's render"},
+            {"file": "img/v-agency-2.jpg", "caption": "The brochure, and the trip. \"Brochure images are artist's impressions. Destinations may load as grey boxes.\"", "prompt": "img/v-agency-2.prompt", "shown": "the villager's render"},
+            {"file": "img/v-agency-3.jpg", "caption": "A homestay at the settlement: tea, bread and a long story by the fire.", "prompt": "img/v-agency-3.prompt", "shown": "the troll's, lizardkin's and villager's renders"}
+          ],
+          "play": {
+            "does": "You browse postcards of places that don't exist yet, book one, and go: to a homestay, a safari, or a grey cove with a suitcase and good humour.",
+            "feels": "In on the joke. The gap between brochure and grey box is the fun, and the toons' pride in it is sincere.",
+            "back": "New postcards appear. The places toons book most get built, so a second visit finds the cove a little more there.",
+            "tech": "Postcards are dream paintings made ahead of time, the same trick as the camera run the other way: the dream first, the toy later. Bookings are a vote on what we build next. Places are sets. The Niantic cove is already planned in canon.",
+            "made": "Postcards: ahead of time, by us. The trips: nothing generated; a grey destination is the cheapest place we can make.",
+            "cost": "Low to start, since grey boxes and postcards are nearly free. The promise is the cost: booked places must really get built, each a set's worth of work.",
+            "canon": "Yes. Who runs it? Drawn here with the pirate at the counter, as a stand-in: he wants a ship, and this is the next best thing. An earlier idea of ours had Roosevelt hiking customers about; that isn't canon either."
+          }
+        },
+        {
+          "id": "v-safari",
+          "name": "Greybox safari, and patch day",
+          "line": "See TODO labels in their natural habitat. On patch day, take a front-row seat and watch one become something.",
+          "pictures": [
+            {"file": "img/v-safari-1.jpg", "caption": "The safari. A herd of grey blocks on the open grid, tags and all.", "prompt": "img/v-safari-1.prompt", "shown": "the pirate's, villager's and dancer's renders"},
+            {"file": "img/v-safari-2.jpg", "caption": "Patch day. Half a block, half a windmill, and the whole town watching.", "prompt": "img/v-safari-2.prompt", "shown": "the villager's and troll's renders"}
+          ],
+          "play": {
+            "does": "You ride out over the unbuilt grid with a guide, spot the blocks, read their tags, and come back on patch day to watch one get built.",
+            "feels": "Affection for an unfinished thing. And on patch day, a small-town-fête excitement: everyone turned out to watch a wall go up.",
+            "back": "Patch day is a date in the calendar. You saw the block when it was grey, so the windmill is partly yours.",
+            "tech": "The world's empty land and its TODO corner are canon. A patch day is a real release: the before and after are two saved epochs of the world, which is how the world is already kept.",
+            "made": "Ahead of time. The \"build\" is a swap between two things we made, played as a show.",
+            "cost": "Very low. It makes a feature of what we'd otherwise hide. It only needs releases to keep coming.",
+            "canon": "A little. TODO labels and the developer's patches are canon. Toons treating patch day as a festival fits the tone rule; it should be written down."
+          }
+        },
+        {
+          "id": "v-heritage",
+          "name": "The heritage trail",
+          "line": "The town's history is our real history. Bugs become legends, and old versions retire to a shelf.",
+          "pictures": [
+            {"file": "img/v-heritage-1.jpg", "caption": "The Doubled Dial memorial: a real bug of ours, in bronze. The builder is a bit shy about it.", "prompt": "img/v-heritage-1.prompt", "shown": "the builder robot's and villager's renders"},
+            {"file": "img/v-heritage-2.jpg", "caption": "The shelf of earlier versions. The first builder, retired; early tries; the kettle and the loaf in the place of honour.", "prompt": "img/v-heritage-2.prompt", "shown": "the builder robot's render"}
+          ],
+          "play": {
+            "does": "You walk a short trail of plaques and statues: the site of the Reset, the Doubled Dial, the shelf where earlier versions rest.",
+            "feels": "Fondness. Every mistake was kept and given a plaque, and nobody was thrown away.",
+            "back": "A new stop appears whenever something memorable goes wrong or gets replaced. It rewards having been here a while.",
+            "tech": "All of it exists as files: old versions of toons, the first kettle and loaf, evidence pictures of the bugs. The trail is a few props and plaques in the world, and a statue is a recoloured mesh we already have.",
+            "made": "Ahead of time, by us, from what's already on disk.",
+            "cost": "Very low. Mostly writing and placing. A trail of five stops is days, not weeks.",
+            "canon": "Yes, gently. The Reset is canon. A shelf of earlier versions touches the spirit realm idea (\"nobody is ever really gone\"), which is listed as not yet seen. The builder robot isn't in the canon cast yet."
+          }
+        },
+        {
+          "id": "v-ride",
+          "name": "The ride",
+          "line": "Three minutes on rails through little lit scenes, tilting the phone to look about. Ghostly overlays show what the grey spots will become.",
+          "pictures": [
+            {"file": "img/v-ride-1.jpg", "caption": "From the car: a lit scene on the left; on the right, a grey block and the ghost of what it will be.", "prompt": "img/v-ride-1.prompt", "shown": "the troll's and lizardkin's renders"},
+            {"file": "img/v-ride-2.jpg", "caption": "The queue's pre-show while it loads; the ride; the photo at the end.", "prompt": "img/v-ride-2.prompt", "shown": "the ninja's, villager's and dancer's renders"}
+          ],
+          "play": {
+            "does": "You sit back and are carried through the town's story, looking where you like, and you get a photo at the end.",
+            "feels": "Looked after. Nothing is asked of you. The best three minutes of the world, paced by someone who cares.",
+            "back": "The ride changes when the town does: a new scene, a ghost that has become real. It is also the thing you show a friend first.",
+            "tech": "A scene is a diorama, which we have. Toons in short loops are the cards with library clips. A camera on a path through a set exists for filming. The ghost is a dream painting laid over a grey block. Because the route is fixed, every scene can be tuned for the one angle it's seen from, which suits flat cards very well.",
+            "made": "Ahead of time, all of it. The loading wait is the queue's pre-show. The finale photo could be a camera print.",
+            "cost": "Moderate. No running cost, but it's directed work: six or eight scenes, each staged and lit. It would be the best showcase for the least phone power.",
+            "canon": "A little. Where does the ride live, and who built it? The dioramas (\"moments kept as toys on a shelf\") are canon and nearly are this already."
+          }
+        },
+        {
+          "id": "v-minecart",
+          "name": "The minecart line",
+          "line": "The ride, built by players: lay simple track through the town and out into the grey. Each stop gets a little scene, and busy routes get built first.",
+          "pictures": [
+            {"file": "img/v-minecart-1.jpg", "caption": "Laying track out of town and into the grid. The next piece is waiting to be placed.", "prompt": "img/v-minecart-1.prompt", "shown": "the pirate's render"},
+            {"file": "img/v-minecart-2.jpg", "caption": "A stop. The dancer performs for whoever pulls in; behind her, the scaffold is up.", "prompt": "img/v-minecart-2.prompt", "shown": "the dancer's and villager's renders"}
+          ],
+          "play": {
+            "does": "You lay track piece by piece, choose where the stops go, then ride your own line and see what each stop has to show.",
+            "feels": "A train set on the living-room floor. And some pride when a stop you placed is where the next building goes up.",
+            "back": "To extend the line, to ride a friend's, and to see whether your route got popular enough to be built.",
+            "tech": "Track on a grid is simple; the world is already on a one-metre grid. A stop's scene is a toon, a mark and a loop. Counting which routes are ridden gives us the vote on what to build.",
+            "made": "Track and rides: on the phone. A stop's scene: picked from a stock, or made overnight for the busiest stops.",
+            "cost": "Moderate to high. It's an editor, a ride and shared state at once. It should come after the plain ride proves the idea.",
+            "canon": "Yes. A railway is a big thing to add to a small world, and players reshaping the map needs a rule."
+          }
+        },
+        {
+          "id": "v-run",
+          "name": "A trip into the grey, and the reset",
+          "line": "The town is home. Short trips go out into grey zones that are different every time, and end in a reset the town remembers.",
+          "pictures": [
+            {"file": "img/v-run-1.jpg", "caption": "Through the door; across the drifting blocks to the lantern; the zone folds away and the keepsake goes on the shelf.", "prompt": "img/v-run-1.prompt", "shown": "the villager's and ninja's renders"}
+          ],
+          "play": {
+            "does": "You step through a door with a friend, cross a small puzzle of grey blocks to find one keepsake, and bring it home before the zone folds up.",
+            "feels": "A little adventure with no danger in it. The world out there is unfinished, not hostile, and it tidies itself away.",
+            "back": "The zone is different each time, the shelf of keepsakes grows, and what you bring back can pay for finishing a spot.",
+            "tech": "Grey zones are blocks on the grid, laid out from a seed the way the tag field is. Walking, bumping into blocks and stepping up onto things exist in the walkabout. The reset echoes the canon Reset that began the world.",
+            "made": "On the phone, from a seed. Nothing generated.",
+            "cost": "Moderate. Cheap to draw; the work is making block layouts that are fun to cross. It is the one idea here that needs real level design.",
+            "canon": "Yes. \"The reset\" is the founding event in canon; making it a thing that happens every trip changes its weight. It might need another name."
+          }
+        }
+      ]
+    }
+  ]
+}

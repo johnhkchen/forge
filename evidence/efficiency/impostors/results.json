@@ -1,0 +1,4397 @@
+{
+ "level": "street",
+ "when": "2026-12-04 18:40",
+ "presets": [
+  [
+   "board",
+   8
+  ],
+  [
+   "plan",
+   16
+  ],
+  [
+   "room",
+   24
+  ],
+  [
+   "close",
+   48
+  ],
+  [
+   "detail",
+   64
+  ],
+  [
+   "macro",
+   96
+  ]
+ ],
+ "load_start": [
+  7.08,
+  5.75,
+  5.28
+ ],
+ "variants": {
+  "baseline": {
+   "costs": {
+    "board": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 8
+    },
+    "plan": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 16
+    },
+    "room": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 24
+    },
+    "close": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 48
+    },
+    "detail": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 64
+    },
+    "macro": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 13.251,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 21.025
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 3.25,
+       "loaded": null
+      },
+      {
+       "who": "troll",
+       "mb": 6.278,
+       "loaded": null
+      },
+      {
+       "who": "lizardkin",
+       "mb": 3.25,
+       "loaded": null
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 96
+    }
+   },
+   "fetched_open": {
+    "total": 2311.5,
+    "impostors": 0,
+    "sprites": 2148,
+    "meshes": 119.2,
+    "other": 44.3
+   },
+   "fetched_all": {
+    "total": 2311.5,
+    "impostors": 0,
+    "sprites": 2148,
+    "meshes": 119.2,
+    "other": 44.3
+   }
+  },
+  "compact": {
+   "costs": {
+    "board": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 0.679,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 8.453
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.104,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 8
+    },
+    "plan": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 1.409,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 9.184
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.462,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 16
+    },
+    "room": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 1.267,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 9.041
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.202,
+       "loaded": [
+        24,
+        16
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.391,
+       "loaded": [
+        24,
+        16
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.202,
+       "loaded": [
+        16,
+        24
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 24
+    },
+    "close": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 11.406
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 48
+    },
+    "detail": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 11.406
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 64
+    },
+    "macro": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 0,
+      "total": 11.406
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 96
+    }
+   },
+   "fetched_open": {
+    "total": 934.6,
+    "impostors": 0,
+    "sprites": 771.1,
+    "meshes": 119.2,
+    "other": 44.3
+   },
+   "toons": {
+    "plan@0.3": {
+     "toons": {
+      "visible": 0.03337453646477132,
+      "any": 0.11495673671199011,
+      "pixels": 809
+     },
+     "whole": {
+      "visible": 0.0001587861679604799,
+      "any": 0.0005469301340860974,
+      "pixels": 170040
+     },
+     "picture": null
+    },
+    "close@0.3": {
+     "toons": {
+      "visible": 0.04031187790311878,
+      "any": 0.13122096881220968,
+      "pixels": 6028
+     },
+     "whole": {
+      "visible": 0.001429075511644319,
+      "any": 0.0046518466243236885,
+      "pixels": 170040
+     }
+    },
+    "close@0.9": {
+     "toons": {
+      "visible": 0.021151586368977675,
+      "any": 0.15028071549810681,
+      "pixels": 7659
+     },
+     "whole": {
+      "visible": 0.0009527170077628794,
+      "any": 0.0067689955304634205,
+      "pixels": 170040
+     },
+     "picture": null
+    },
+    "macro@0.3": {
+     "toons": {
+      "visible": 0.0434019714094029,
+      "any": 0.14269494761831036,
+      "pixels": 19377
+     },
+     "whole": {
+      "visible": 0.004945895083509762,
+      "any": 0.016260879792989884,
+      "pixels": 170040
+     },
+     "picture": null
+    }
+   },
+   "fetched_all": {
+    "total": 3093.9,
+    "impostors": 0,
+    "sprites": 2930.4,
+    "meshes": 119.2,
+    "other": 44.3
+   }
+  },
+  "pieces": {
+   "fetched_open": {
+    "total": 1860.4,
+    "impostors": 689.7,
+    "sprites": 1007.1,
+    "meshes": 119.2,
+    "other": 44.3
+   },
+   "costs": {
+    "board": {
+     "calls": 9,
+     "triangles": 6866,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 0.679,
+      "picture": 3.401,
+      "impostors": 0.957,
+      "total": 9.41
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.104,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 8
+    },
+    "plan": {
+     "calls": 9,
+     "triangles": 6868,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 1.409,
+      "picture": 3.401,
+      "impostors": 2.523,
+      "total": 11.707
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.462,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 16
+    },
+    "room": {
+     "calls": 9,
+     "triangles": 6868,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 2.249,
+      "picture": 3.401,
+      "impostors": 4.527,
+      "total": 14.55
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.45,
+       "loaded": [
+        16,
+        24,
+        32
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.877,
+       "loaded": [
+        16,
+        24,
+        32
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.45,
+       "loaded": [
+        24,
+        16,
+        32
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 24
+    },
+    "close": {
+     "calls": 10,
+     "triangles": 6868,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 17.307,
+      "total": 28.713
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 48
+    },
+    "detail": {
+     "calls": 10,
+     "triangles": 6868,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 4.181,
+      "picture": 3.401,
+      "impostors": 26.466,
+      "total": 38.421
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.94,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.827,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.94,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 64
+    },
+    "macro": {
+     "calls": 12,
+     "triangles": 6868,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 56.991,
+      "total": 68.397
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 96
+    }
+   },
+   "diff": {
+    "board/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0002528816749000235,
+      "any": 0.0006116207951070336,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6866
+     ]
+    },
+    "board/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.821453775582216e-05,
+      "any": 0.0006116207951070336,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6866
+     ]
+    },
+    "board/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00014702422959303693,
+      "any": 0.0006821924253116913,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6866
+     ]
+    },
+    "board/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00017642907551164433,
+      "any": 0.0008174547165372854,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6866
+     ]
+    },
+    "plan/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0009291931310279934,
+      "any": 0.0017642907551164433,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "plan/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00032933427428840273,
+      "any": 0.0015349329569513057,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "plan/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0037108915549282522,
+      "any": 0.004998823806163255,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "plan/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0007174782404140202,
+      "any": 0.0023582686426723122,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "room/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005704540108209833,
+      "any": 0.0023759115502234767,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "room/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0003175723359209598,
+      "any": 0.003128675605739826,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "room/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0003587391202070101,
+      "any": 0.003363914373088685,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "room/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00028816749000235237,
+      "any": 0.005992707598212185,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "close/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.821453775582216e-05,
+      "any": 0.0032227711126793694,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "close/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005704540108209833,
+      "any": 0.0022582921665490474,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "close/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 2.9404845918607387e-05,
+      "any": 0.0009056692542931075,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "close/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0002528816749000235,
+      "any": 0.0004940014114326041,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "detail/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 9.409550693954363e-05,
+      "any": 0.004763585038814397,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "detail/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.000258762644083745,
+      "any": 0.003452128910844507,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "detail/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 4.116678428605034e-05,
+      "any": 0.00040578687367678196,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "detail/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00019995295224653023,
+      "any": 0.0006057398259233122,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "macro/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0002822865208186309,
+      "any": 0.005092919313102799,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      12
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "macro/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0029051987767584097,
+      "any": 0.0041225593977887555,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      12
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "macro/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 5.29287226534933e-05,
+      "any": 9.409550693954363e-05,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      12
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "macro/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.233356857210068e-05,
+      "any": 0.0006880733944954129,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      12
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    },
+    "dusk": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.001058574453069866,
+      "any": 0.0029404845918607385,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "roof": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0008880263467419431,
+      "any": 0.001587861679604799,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      9
+     ],
+     "triangles": [
+      22150,
+      6868
+     ]
+    },
+    "toon-close": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 5.880969183721477e-06,
+      "any": 0.006492589978828511,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      6868
+     ]
+    }
+   },
+   "time": {
+    "board": {
+     "meshes_ms": 1,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2000000476837158,
+       1,
+       1,
+       1,
+       1
+      ],
+      "on": [
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158,
+       0.6000001430511475,
+       0.6999998092651367
+      ]
+     }
+    },
+    "plan": {
+     "meshes_ms": 1.2,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158
+      ],
+      "on": [
+       0.7000000476837158,
+       0.7000000476837158,
+       0.7999999523162842,
+       0.7000000476837158,
+       0.7999999523162842
+      ]
+     }
+    },
+    "room": {
+     "meshes_ms": 1.3,
+     "impostors_ms": 0.8,
+     "rounds": {
+      "off": [
+       1.3000001907348633,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842
+      ],
+      "on": [
+       0.7999999523162842,
+       0.7999999523162842,
+       0.8999998569488525,
+       0.8000001907348633,
+       0.7999999523162842
+      ]
+     }
+    },
+    "close": {
+     "meshes_ms": 1.5,
+     "impostors_ms": 0.8,
+     "rounds": {
+      "off": [
+       1.5,
+       1.4000000953674316,
+       1.5,
+       1.5,
+       1.4000000953674316
+      ],
+      "on": [
+       0.7999999523162842,
+       0.7999999523162842,
+       0.9000000953674316,
+       0.9000000953674316,
+       0.7999999523162842
+      ]
+     }
+    },
+    "detail": {
+     "meshes_ms": 1.3,
+     "impostors_ms": 0.8,
+     "rounds": {
+      "off": [
+       1.3000001907348633,
+       1.2999999523162842,
+       1.3000001907348633,
+       1.2999999523162842,
+       1.3000001907348633
+      ],
+      "on": [
+       0.7999999523162842,
+       0.7999999523162842,
+       0.7999999523162842,
+       0.7999999523162842,
+       0.7999999523162842
+      ]
+     }
+    },
+    "macro": {
+     "meshes_ms": 1.4,
+     "impostors_ms": 0.8,
+     "rounds": {
+      "off": [
+       1.5,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.4000000953674316
+      ],
+      "on": [
+       0.8000001907348633,
+       0.8000001907348633,
+       0.8999998569488525,
+       0.8000001907348633,
+       0.8000001907348633
+      ]
+     }
+    }
+   },
+   "shimmer": {
+    "plan": {
+     "impostors": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 2.358434942572109e-05,
+      "any": 3.537652413858164e-05,
+      "pixels": 169604
+     }
+    },
+    "close": {
+     "impostors": {
+      "visible": 0.00012381783448503573,
+      "any": 0.00012381783448503573,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 0.00018867479540576873,
+      "any": 0.00021225914483148983,
+      "pixels": 169604
+     }
+    }
+   },
+   "load": {
+    "board": [
+     [
+      7.0,
+      5.75,
+      5.29
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ],
+    "plan": [
+     [
+      6.84,
+      5.74,
+      5.28
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ],
+    "room": [
+     [
+      6.84,
+      5.74,
+      5.28
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ],
+    "close": [
+     [
+      6.84,
+      5.74,
+      5.28
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ],
+    "detail": [
+     [
+      6.84,
+      5.74,
+      5.28
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ],
+    "macro": [
+     [
+      6.84,
+      5.74,
+      5.28
+     ],
+     [
+      6.84,
+      5.74,
+      5.28
+     ]
+    ]
+   },
+   "midglide": {
+    "rest": {
+     "calls": 9,
+     "triangles": 6868,
+     "active": true
+    },
+    "turn": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false
+    },
+    "zoom": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false
+    }
+   },
+   "fetched_all": {
+    "total": 24756.9,
+    "impostors": 18972.6,
+    "sprites": 5620.7,
+    "meshes": 119.2,
+    "other": 44.3
+   }
+  },
+  "backdrop": {
+   "fetched_open": {
+    "total": 1382.1,
+    "impostors": 211.5,
+    "sprites": 1007.1,
+    "meshes": 119.2,
+    "other": 44.3
+   },
+   "costs": {
+    "board": {
+     "calls": 7,
+     "triangles": 340,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 0.679,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 10.838
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.104,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 8
+    },
+    "plan": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 1.409,
+      "picture": 3.401,
+      "impostors": 2.386,
+      "total": 11.569
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.462,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 16
+    },
+    "room": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 2.249,
+      "picture": 3.401,
+      "impostors": 2.386,
+      "total": 12.409
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.45,
+       "loaded": [
+        16,
+        24,
+        32
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.877,
+       "loaded": [
+        24,
+        16,
+        32
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.45,
+       "loaded": [
+        24,
+        16,
+        32
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 24
+    },
+    "close": {
+     "calls": 7,
+     "triangles": 340,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 13.791
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 48
+    },
+    "detail": {
+     "calls": 7,
+     "triangles": 340,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 4.181,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 14.34
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.94,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.827,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.94,
+       "loaded": [
+        32,
+        48,
+        24
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 64
+    },
+    "macro": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 2.386,
+      "total": 13.792
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 96
+    }
+   },
+   "diff": {
+    "board/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00027052458245118793,
+      "any": 0.013779110797459422,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "board/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.821453775582216e-05,
+      "any": 0.014820042342978124,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      342
+     ]
+    },
+    "board/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00014702422959303693,
+      "any": 0.012597035991531405,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "board/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0002117148906139732,
+      "any": 0.011685485768054575,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "plan/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005645730416372619,
+      "any": 0.01835450482239473,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "plan/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0003587391202070101,
+      "any": 0.016996000940955068,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "plan/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005880969183721477,
+      "any": 0.012691131498470948,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "plan/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00038226299694189603,
+      "any": 0.012050105857445308,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "room/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005704540108209833,
+      "any": 0.0214126087979299,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "room/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00037638202775817453,
+      "any": 0.02196541990119972,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "room/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00037638202775817453,
+      "any": 0.011814867090096447,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "room/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00034109621265584567,
+      "any": 0.014596565513996707,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      336
+     ]
+    },
+    "close/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 7.057163020465773e-05,
+      "any": 0.03287461773700306,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "close/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00051752528816749,
+      "any": 0.03509174311926606,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "close/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 3.5285815102328866e-05,
+      "any": 0.006451423194542461,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "close/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005116443189837686,
+      "any": 0.004675370501058575,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "detail/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0001293813220418725,
+      "any": 0.02766996000940955,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "detail/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00014702422959303693,
+      "any": 0.04104916490237591,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "detail/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 3.5285815102328866e-05,
+      "any": 0.0009527170077628794,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "detail/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00011173841449070807,
+      "any": 0.001987767584097859,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "macro/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.821453775582216e-05,
+      "any": 0.030222300635144674,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      346
+     ]
+    },
+    "macro/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0025405786873676783,
+      "any": 0.04607151258527405,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      336
+     ]
+    },
+    "macro/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 4.7047753469771816e-05,
+      "any": 8.233356857210068e-05,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      346
+     ]
+    },
+    "macro/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 9.409550693954363e-05,
+      "any": 0.0031463185132909904,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    },
+    "dusk": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0011409080216419666,
+      "any": 0.0247529992942837,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "roof": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005234062573512114,
+      "any": 0.015384615384615385,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "toon-close": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 1.1761938367442954e-05,
+      "any": 0.02619383674429546,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      7
+     ],
+     "triangles": [
+      22136,
+      340
+     ]
+    }
+   },
+   "time": {
+    "board": {
+     "meshes_ms": 1.1,
+     "impostors_ms": 0.6,
+     "rounds": {
+      "off": [
+       1.1999998092651367,
+       1.0999999046325684,
+       1.0999999046325684,
+       1.0999999046325684,
+       1.0999999046325684
+      ],
+      "on": [
+       0.6000001430511475,
+       0.6000001430511475,
+       0.6000001430511475,
+       0.6999998092651367,
+       0.6000001430511475
+      ]
+     }
+    },
+    "plan": {
+     "meshes_ms": 1.2,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158
+      ],
+      "on": [
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158,
+       0.7000000476837158,
+       0.6000001430511475
+      ]
+     }
+    },
+    "room": {
+     "meshes_ms": 1.3,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842
+      ],
+      "on": [
+       0.6999998092651367,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.6999998092651367,
+       0.6999998092651367
+      ]
+     }
+    },
+    "close": {
+     "meshes_ms": 1.4,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.3999998569488525,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.3999998569488525
+      ],
+      "on": [
+       0.6999998092651367,
+       0.6999998092651367,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158
+      ]
+     }
+    },
+    "detail": {
+     "meshes_ms": 1.4,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.3999998569488525,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.3999998569488525,
+       1.3999998569488525
+      ],
+      "on": [
+       0.7000000476837158,
+       0.7000000476837158,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158
+      ]
+     }
+    },
+    "macro": {
+     "meshes_ms": 1.5,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.4000000953674316,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "on": [
+       0.7000000476837158,
+       0.7000000476837158,
+       0.7000000476837158,
+       0.7000000476837158,
+       0.7000000476837158
+      ]
+     }
+    }
+   },
+   "shimmer": {
+    "plan": {
+     "impostors": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 2.358434942572109e-05,
+      "any": 3.537652413858164e-05,
+      "pixels": 169604
+     }
+    },
+    "close": {
+     "impostors": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 0.00018867479540576873,
+      "any": 0.00021225914483148983,
+      "pixels": 169604
+     }
+    }
+   },
+   "load": {
+    "board": [
+     [
+      7.09,
+      5.81,
+      5.31
+     ],
+     [
+      7.09,
+      5.81,
+      5.31
+     ]
+    ],
+    "plan": [
+     [
+      7.09,
+      5.81,
+      5.31
+     ],
+     [
+      7.09,
+      5.81,
+      5.31
+     ]
+    ],
+    "room": [
+     [
+      7.09,
+      5.81,
+      5.31
+     ],
+     [
+      7.09,
+      5.81,
+      5.31
+     ]
+    ],
+    "close": [
+     [
+      7.09,
+      5.81,
+      5.31
+     ],
+     [
+      7.0,
+      5.81,
+      5.31
+     ]
+    ],
+    "detail": [
+     [
+      7.0,
+      5.81,
+      5.31
+     ],
+     [
+      7.0,
+      5.81,
+      5.31
+     ]
+    ],
+    "macro": [
+     [
+      7.0,
+      5.81,
+      5.31
+     ],
+     [
+      7.0,
+      5.81,
+      5.31
+     ]
+    ]
+   },
+   "midglide": {
+    "rest": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true
+    },
+    "turn": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false
+    },
+    "zoom": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false
+    }
+   },
+   "fetched_all": {
+    "total": 4946.3,
+    "impostors": 2605.5,
+    "sprites": 2177.3,
+    "meshes": 119.2,
+    "other": 44.3
+   }
+  },
+  "hybrid": {
+   "fetched_open": {
+    "total": 1253.6,
+    "impostors": 83,
+    "sprites": 1007.1,
+    "meshes": 119.2,
+    "other": 44.3
+   },
+   "costs": {
+    "board": {
+     "calls": 7,
+     "triangles": 340,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 0.679,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 10.838
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.051,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.104,
+       "loaded": [
+        8,
+        12
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.051,
+       "loaded": [
+        12,
+        8
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 8
+    },
+    "plan": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 1.409,
+      "picture": 3.401,
+      "impostors": 2.386,
+      "total": 11.569
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.462,
+       "loaded": [
+        12,
+        24,
+        16
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.237,
+       "loaded": [
+        12,
+        16,
+        24
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 16
+    },
+    "room": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 2.249,
+      "picture": 3.401,
+      "impostors": 2.386,
+      "total": 12.409
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.45,
+       "loaded": [
+        16,
+        24,
+        32
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 0.877,
+       "loaded": [
+        24,
+        16,
+        32
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.45,
+       "loaded": [
+        16,
+        24,
+        32
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 24
+    },
+    "close": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 13.791
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 48
+    },
+    "detail": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 13.791
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 64
+    },
+    "macro": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false,
+     "memory": {
+      "geometry": 1.748,
+      "sheet": 2.626,
+      "sprites": 3.632,
+      "picture": 3.401,
+      "impostors": 2.385,
+      "total": 13.791
+     },
+     "meshes": {
+      "world": 0.329,
+      "still": 0.133,
+      "wood": 1.272,
+      "ropes": 0,
+      "shadows": 0.003,
+      "sheet": 0.27,
+      "wood_pictures": 2.355,
+      "cards": 0.473
+     },
+     "sprites": [
+      {
+       "who": "pirate",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "troll",
+       "mb": 1.557,
+       "loaded": [
+        32,
+        48
+       ]
+      },
+      {
+       "who": "lizardkin",
+       "mb": 0.801,
+       "loaded": [
+        32,
+        48
+       ]
+      }
+     ],
+     "pixels": [
+      390,
+      436
+     ],
+     "ppm": 96
+    }
+   },
+   "diff": {
+    "board/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00027052458245118793,
+      "any": 0.013779110797459422,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "board/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 8.821453775582216e-05,
+      "any": 0.014820042342978124,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      342
+     ]
+    },
+    "board/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00014702422959303693,
+      "any": 0.012597035991531405,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "board/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0002117148906139732,
+      "any": 0.011685485768054575,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "plan/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005645730416372619,
+      "any": 0.01835450482239473,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "plan/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0003587391202070101,
+      "any": 0.016996000940955068,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "plan/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005880969183721477,
+      "any": 0.012691131498470948,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "plan/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00038226299694189603,
+      "any": 0.012050105857445308,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "room/v0": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005704540108209833,
+      "any": 0.0214126087979299,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "room/v1": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00037638202775817453,
+      "any": 0.02196541990119972,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      340
+     ]
+    },
+    "room/v2": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00037638202775817453,
+      "any": 0.011814867090096447,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "room/v3": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.00034109621265584567,
+      "any": 0.014596565513996707,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      336
+     ]
+    },
+    "close/v0": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "close/v1": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "close/v2": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "close/v3": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "detail/v0": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "detail/v1": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "detail/v2": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "detail/v3": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "macro/v0": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "macro/v1": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "macro/v2": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "macro/v3": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    },
+    "dusk": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0011409080216419666,
+      "any": 0.0247529992942837,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "roof": {
+     "ok": true,
+     "active": true,
+     "diff": {
+      "visible": 0.0005234062573512114,
+      "any": 0.015384615384615385,
+      "pixels": 170040
+     },
+     "calls": [
+      17,
+      7
+     ],
+     "triangles": [
+      22150,
+      346
+     ]
+    },
+    "toon-close": {
+     "ok": true,
+     "active": false,
+     "diff": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 170040
+     },
+     "calls": [
+      10,
+      10
+     ],
+     "triangles": [
+      22136,
+      22136
+     ]
+    }
+   },
+   "time": {
+    "board": {
+     "meshes_ms": 1.1,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2000000476837158,
+       1.0999999046325684,
+       1.0999999046325684,
+       1.0999999046325684,
+       1.0999999046325684
+      ],
+      "on": [
+       0.7000000476837158,
+       0.6000001430511475,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.6999998092651367
+      ]
+     }
+    },
+    "plan": {
+     "meshes_ms": 1.2,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.2999999523162842,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158,
+       1.2000000476837158
+      ],
+      "on": [
+       0.7000000476837158,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158,
+       0.7000000476837158
+      ]
+     }
+    },
+    "room": {
+     "meshes_ms": 1.3,
+     "impostors_ms": 0.7,
+     "rounds": {
+      "off": [
+       1.3000001907348633,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842
+      ],
+      "on": [
+       0.6000001430511475,
+       0.6999998092651367,
+       0.7000000476837158,
+       0.6999998092651367,
+       0.7000000476837158
+      ]
+     }
+    },
+    "close": {
+     "meshes_ms": 1.5,
+     "impostors_ms": 1.5,
+     "rounds": {
+      "off": [
+       1.4000000953674316,
+       1.5,
+       1.5,
+       1.4000000953674316,
+       1.5
+      ],
+      "on": [
+       1.4000000953674316,
+       1.5,
+       1.5,
+       1.4000000953674316,
+       1.5
+      ]
+     }
+    },
+    "detail": {
+     "meshes_ms": 1.4,
+     "impostors_ms": 1.4,
+     "rounds": {
+      "off": [
+       1.4000000953674316,
+       1.5,
+       1.5,
+       1.4000000953674316,
+       1.4000000953674316
+      ],
+      "on": [
+       1.4000000953674316,
+       1.5,
+       1.3999998569488525,
+       1.3999998569488525,
+       1.4000000953674316
+      ]
+     }
+    },
+    "macro": {
+     "meshes_ms": 1.5,
+     "impostors_ms": 1.4,
+     "rounds": {
+      "off": [
+       1.5,
+       1.5,
+       1.5,
+       1.4000000953674316,
+       1.5
+      ],
+      "on": [
+       1.5,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.4000000953674316,
+       1.5
+      ]
+     }
+    }
+   },
+   "shimmer": {
+    "plan": {
+     "impostors": {
+      "visible": 0,
+      "any": 0,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 2.358434942572109e-05,
+      "any": 3.537652413858164e-05,
+      "pixels": 169604
+     }
+    },
+    "close": {
+     "impostors": {
+      "visible": 0.00018867479540576873,
+      "any": 0.00021225914483148983,
+      "pixels": 169604
+     },
+     "meshes": {
+      "visible": 0.00018867479540576873,
+      "any": 0.00021225914483148983,
+      "pixels": 169604
+     }
+    }
+   },
+   "load": {
+    "board": [
+     [
+      7.0,
+      5.81,
+      5.31
+     ],
+     [
+      7.0,
+      5.81,
+      5.31
+     ]
+    ],
+    "plan": [
+     [
+      7.0,
+      5.81,
+      5.31
+     ],
+     [
+      6.92,
+      5.81,
+      5.32
+     ]
+    ],
+    "room": [
+     [
+      6.92,
+      5.81,
+      5.32
+     ],
+     [
+      6.92,
+      5.81,
+      5.32
+     ]
+    ],
+    "close": [
+     [
+      6.92,
+      5.81,
+      5.32
+     ],
+     [
+      6.92,
+      5.81,
+      5.32
+     ]
+    ],
+    "detail": [
+     [
+      6.92,
+      5.81,
+      5.32
+     ],
+     [
+      6.92,
+      5.81,
+      5.32
+     ]
+    ],
+    "macro": [
+     [
+      6.92,
+      5.81,
+      5.32
+     ],
+     [
+      6.92,
+      5.81,
+      5.32
+     ]
+    ]
+   },
+   "midglide": {
+    "rest": {
+     "calls": 7,
+     "triangles": 346,
+     "active": true
+    },
+    "turn": {
+     "calls": 10,
+     "triangles": 22136,
+     "active": false
+    },
+    "zoom": {
+     "calls": 17,
+     "triangles": 22150,
+     "active": false
+    }
+   },
+   "fetched_all": {
+    "total": 6363.1,
+    "impostors": 1736,
+    "sprites": 4463.5,
+    "meshes": 119.2,
+    "other": 44.3
+   }
+  }
+ },
+ "bake": {
+  "count_s": 43.1,
+  "encode_s": 260.3,
+  "total_s": 304.3,
+  "gpu_ms": 141256,
+  "renders": 25380
+ },
+ "palette": {
+  "colours": 987,
+  "facings": 1024,
+  "counted": {
+   "colours": 987,
+   "normals": 256539
+  },
+  "moved": {
+   "colour_px": 0,
+   "normal_px": 761592,
+   "of_px": 102325569
+  }
+ },
+ "spans": [
+  {
+   "i": 0,
+   "id": "teapot-shelves",
+   "batch": "wood",
+   "triangles": 1848,
+   "segments": 0
+  },
+  {
+   "i": 1,
+   "id": "cup-rack",
+   "batch": "wood",
+   "triangles": 968,
+   "segments": 0
+  },
+  {
+   "i": 2,
+   "id": "stove",
+   "batch": "wood",
+   "triangles": 96,
+   "segments": 0
+  },
+  {
+   "i": 3,
+   "id": "kettle",
+   "batch": "wood",
+   "triangles": 152,
+   "segments": 0
+  },
+  {
+   "i": 4,
+   "id": "counter",
+   "batch": "wood",
+   "triangles": 312,
+   "segments": 0
+  },
+  {
+   "i": 5,
+   "id": "bread-board",
+   "batch": "wood",
+   "triangles": 160,
+   "segments": 0
+  },
+  {
+   "i": 6,
+   "id": "loaf-basket",
+   "batch": "wood",
+   "triangles": 144,
+   "segments": 0
+  },
+  {
+   "i": 7,
+   "id": "tea-caddies",
+   "batch": "wood",
+   "triangles": 144,
+   "segments": 0
+  },
+  {
+   "i": 8,
+   "id": "cups-tray",
+   "batch": "wood",
+   "triangles": 732,
+   "segments": 0
+  },
+  {
+   "i": 9,
+   "id": "big-table",
+   "batch": "wood",
+   "triangles": 108,
+   "segments": 0
+  },
+  {
+   "i": 10,
+   "id": "big-bench",
+   "batch": "wood",
+   "triangles": 60,
+   "segments": 0
+  },
+  {
+   "i": 11,
+   "id": "troll-set",
+   "batch": "wood",
+   "triangles": 328,
+   "segments": 0
+  },
+  {
+   "i": 12,
+   "id": "window-seat",
+   "batch": "wood",
+   "triangles": 60,
+   "segments": 0
+  },
+  {
+   "i": 13,
+   "id": "tea-front",
+   "batch": "wood",
+   "triangles": 196,
+   "segments": 0
+  },
+  {
+   "i": 14,
+   "id": "tea-awning",
+   "batch": "wood",
+   "triangles": 180,
+   "segments": 0
+  },
+  {
+   "i": 15,
+   "id": "small-table",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 16,
+   "id": "table-set-0",
+   "batch": "wood",
+   "triangles": 268,
+   "segments": 0
+  },
+  {
+   "i": 17,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 18,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 19,
+   "id": "small-table",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 20,
+   "id": "table-set-1",
+   "batch": "wood",
+   "triangles": 388,
+   "segments": 0
+  },
+  {
+   "i": 21,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 22,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 23,
+   "id": "small-table",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 24,
+   "id": "table-set-2",
+   "batch": "wood",
+   "triangles": 180,
+   "segments": 0
+  },
+  {
+   "i": 25,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 26,
+   "id": "stool",
+   "batch": "wood",
+   "triangles": 76,
+   "segments": 0
+  },
+  {
+   "i": 27,
+   "id": "walk-north",
+   "batch": "wood",
+   "triangles": 684,
+   "segments": 0
+  },
+  {
+   "i": 28,
+   "id": "walk-south",
+   "batch": "wood",
+   "triangles": 840,
+   "segments": 0
+  },
+  {
+   "i": 29,
+   "id": "crossing",
+   "batch": "wood",
+   "triangles": 72,
+   "segments": 0
+  },
+  {
+   "i": 30,
+   "id": "shop-store-card",
+   "batch": "wood",
+   "triangles": 122,
+   "segments": 0
+  },
+  {
+   "i": 31,
+   "id": "awning-store",
+   "batch": "wood",
+   "triangles": 192,
+   "segments": 0
+  },
+  {
+   "i": 32,
+   "id": "shop-hardware-card",
+   "batch": "wood",
+   "triangles": 122,
+   "segments": 0
+  },
+  {
+   "i": 33,
+   "id": "awning-hardware",
+   "batch": "wood",
+   "triangles": 192,
+   "segments": 0
+  },
+  {
+   "i": 34,
+   "id": "shop-boots-card",
+   "batch": "wood",
+   "triangles": 122,
+   "segments": 0
+  },
+  {
+   "i": 35,
+   "id": "awning-boots",
+   "batch": "wood",
+   "triangles": 168,
+   "segments": 0
+  },
+  {
+   "i": 36,
+   "id": "hitching-rail",
+   "batch": "wood",
+   "triangles": 48,
+   "segments": 0
+  },
+  {
+   "i": 37,
+   "id": "hitching-rail",
+   "batch": "wood",
+   "triangles": 48,
+   "segments": 0
+  },
+  {
+   "i": 38,
+   "id": "water-trough",
+   "batch": "wood",
+   "triangles": 96,
+   "segments": 0
+  },
+  {
+   "i": 39,
+   "id": "hitching-rail",
+   "batch": "wood",
+   "triangles": 48,
+   "segments": 0
+  },
+  {
+   "i": 40,
+   "id": "sun-bench",
+   "batch": "wood",
+   "triangles": 72,
+   "segments": 0
+  },
+  {
+   "i": 41,
+   "id": "menu-board",
+   "batch": "wood",
+   "triangles": 50,
+   "segments": 0
+  },
+  {
+   "i": 42,
+   "id": "barrel",
+   "batch": "wood",
+   "triangles": 176,
+   "segments": 0
+  },
+  {
+   "i": 43,
+   "id": "barrel",
+   "batch": "wood",
+   "triangles": 176,
+   "segments": 0
+  },
+  {
+   "i": 44,
+   "id": "box",
+   "batch": "wood",
+   "triangles": 132,
+   "segments": 0
+  },
+  {
+   "i": 45,
+   "id": "box",
+   "batch": "wood",
+   "triangles": 132,
+   "segments": 0
+  },
+  {
+   "i": 46,
+   "id": "bench",
+   "batch": "wood",
+   "triangles": 60,
+   "segments": 0
+  },
+  {
+   "i": 47,
+   "id": "bench",
+   "batch": "wood",
+   "triangles": 60,
+   "segments": 0
+  },
+  {
+   "i": 48,
+   "id": "woodpile-summer",
+   "batch": "still",
+   "triangles": 598,
+   "segments": 0
+  },
+  {
+   "i": 49,
+   "id": "framed-front",
+   "batch": "wood",
+   "triangles": 266,
+   "segments": 0
+  },
+  {
+   "i": 50,
+   "id": "sawhorse",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 51,
+   "id": "sawhorse",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 52,
+   "id": "plank",
+   "batch": "wood",
+   "triangles": 12,
+   "segments": 0
+  },
+  {
+   "i": 53,
+   "id": "lumber-stack",
+   "batch": "wood",
+   "triangles": 216,
+   "segments": 0
+  },
+  {
+   "i": 54,
+   "id": "box",
+   "batch": "wood",
+   "triangles": 132,
+   "segments": 0
+  },
+  {
+   "i": 55,
+   "id": "lamp-post",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 56,
+   "id": "lamp-post",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 57,
+   "id": "lamp-post",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 58,
+   "id": "lamp-post",
+   "batch": "wood",
+   "triangles": 84,
+   "segments": 0
+  },
+  {
+   "i": 59,
+   "id": "tree-birch",
+   "batch": "still",
+   "triangles": 592,
+   "segments": 0
+  },
+  {
+   "i": 60,
+   "id": "tree-fir",
+   "batch": "still",
+   "triangles": 699,
+   "segments": 0
+  },
+  {
+   "i": 61,
+   "id": "shrub-round",
+   "batch": "still",
+   "triangles": 499,
+   "segments": 0
+  },
+  {
+   "i": 62,
+   "id": "fern-clump",
+   "batch": "still",
+   "triangles": 596,
+   "segments": 0
+  },
+  {
+   "i": 63,
+   "id": "tree-broadleaf",
+   "batch": "still",
+   "triangles": 638,
+   "segments": 0
+  },
+  {
+   "i": 64,
+   "id": "teapot-shelves-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 65,
+   "id": "cup-rack-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 66,
+   "id": "cups-tray-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 67,
+   "id": "troll-set-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 68,
+   "id": "table-set-0-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 69,
+   "id": "table-set-1-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  },
+  {
+   "i": 70,
+   "id": "table-set-2-card",
+   "batch": "card",
+   "triangles": 2,
+   "segments": 0
+  }
+ ],
+ "load_end": [
+  6.92,
+  5.81,
+  5.32
+ ]
+}

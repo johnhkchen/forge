@@ -1,0 +1,298 @@
+{
+ "format": "forge-level/1",
+ "id": "campground-pieces",
+ "name": "The campground's new pieces, front to the south",
+ "grid": 0.125,
+ "catalogue": "../catalogue.json",
+ "site": {
+  "w": 18.0,
+  "d": 14.8,
+  "season": "summer",
+  "top": 2.4
+ },
+ "time": {
+  "hour": 15,
+  "dusk": 0.1
+ },
+ "floors": [
+  {
+   "index": 0,
+   "z": 0,
+   "name": "Ground"
+  }
+ ],
+ "kinds": {},
+ "buildings": [],
+ "rooms": [],
+ "build": {
+  "wall": {
+   "thick": 0.125,
+   "cut": 0.3
+  },
+  "stairs": []
+ },
+ "layout": {
+  "items": []
+ },
+ "landscape": {
+  "terrain": {
+   "cell": 2,
+   "step": 0.25,
+   "heights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "paths": [],
+  "patios": [
+   {
+    "id": "floor",
+    "surface": "pale",
+    "x0": 0.1,
+    "y0": 0.1,
+    "x1": 17.9,
+    "y1": 14.700000000000001
+   }
+  ],
+  "fences": [],
+  "items": [
+   {
+    "kind": "campfire",
+    "x": 2.6,
+    "y": 2.6,
+    "rot": 0,
+    "scale": 2.0
+   },
+   {
+    "kind": "log-bench",
+    "x": 5.800000000000001,
+    "y": 2.6,
+    "rot": 0,
+    "scale": 1.14
+   },
+   {
+    "kind": "field-desk",
+    "x": 9.0,
+    "y": 2.6,
+    "rot": 0,
+    "scale": 2.0
+   },
+   {
+    "kind": "camp-lantern",
+    "x": 12.200000000000001,
+    "y": 2.6,
+    "rot": 0,
+    "scale": 5.71,
+    "h": 0
+   },
+   {
+    "kind": "camp-trunk",
+    "x": 15.4,
+    "y": 2.6,
+    "rot": 0,
+    "scale": 2.29
+   },
+   {
+    "kind": "specimen-shelf",
+    "x": 2.6,
+    "y": 5.800000000000001,
+    "rot": 0,
+    "scale": 2.0,
+    "h": 0
+   },
+   {
+    "kind": "glove-peg",
+    "x": 5.800000000000001,
+    "y": 5.800000000000001,
+    "rot": 0,
+    "scale": 4.0,
+    "h": 0
+   },
+   {
+    "kind": "bunk-bed",
+    "x": 9.0,
+    "y": 5.800000000000001,
+    "rot": 0,
+    "scale": 1.0
+   },
+   {
+    "kind": "chuck-box",
+    "x": 12.200000000000001,
+    "y": 5.800000000000001,
+    "rot": 0,
+    "scale": 1.6
+   },
+   {
+    "kind": "lantern-post",
+    "x": 15.4,
+    "y": 5.800000000000001,
+    "rot": 0,
+    "scale": 1.05
+   },
+   {
+    "kind": "string-post",
+    "x": 2.6,
+    "y": 9.0,
+    "rot": 0,
+    "scale": 0.83
+   },
+   {
+    "kind": "nest-box-post",
+    "x": 5.800000000000001,
+    "y": 9.0,
+    "rot": 0,
+    "scale": 1.18
+   },
+   {
+    "kind": "ring-stake",
+    "x": 9.0,
+    "y": 9.0,
+    "rot": 0,
+    "scale": 2.0
+   },
+   {
+    "kind": "washstand",
+    "x": 12.200000000000001,
+    "y": 9.0,
+    "rot": 0,
+    "scale": 2.11
+   },
+   {
+    "kind": "oak",
+    "x": 15.4,
+    "y": 9.0,
+    "rot": 0,
+    "scale": 0.56
+   },
+   {
+    "kind": "boulder",
+    "x": 2.6,
+    "y": 12.200000000000001,
+    "rot": 0,
+    "scale": 2.22
+   },
+   {
+    "kind": "way-post",
+    "x": 5.800000000000001,
+    "y": 12.200000000000001,
+    "rot": 0,
+    "scale": 1.25
+   },
+   {
+    "kind": "woodpile-summer",
+    "x": 9.0,
+    "y": 12.200000000000001,
+    "rot": 0,
+    "scale": 1.23
+   },
+   {
+    "kind": "pup-tent",
+    "x": 12.200000000000001,
+    "y": 12.200000000000001,
+    "rot": 0,
+    "scale": 1.0
+   }
+  ],
+  "backdrop": {
+   "resort": []
+  }
+ },
+ "lights": {
+  "fittings": []
+ },
+ "occupants": []
+}

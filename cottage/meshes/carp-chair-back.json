@@ -1,0 +1,18 @@
+{
+  "cut_from": "carp-chair-carved.glb",
+  "above": 0.47,
+  "below": 1.0,
+  "triangles": 288,
+  "vertices": 308,
+  "picture": [
+    128,
+    128
+  ],
+  "colours": 16,
+  "size": [
+    0.6062,
+    0.2198,
+    0.5211
+  ],
+  "bytes": 21372
+}

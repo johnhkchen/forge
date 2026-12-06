@@ -1,0 +1,105 @@
+{
+ "about": "The Landscape kit's paid step: TRELLIS.2 jobs, budgeted with retries. Nothing here has been sent.",
+ "jobs": 17,
+ "usd_total": 0.57,
+ "kinds": {
+  "tree-broadleaf": {
+   "tries": 1,
+   "w": 3.0,
+   "d": 3.0,
+   "h": 4.5,
+   "why": "lumps, not leaves; the trunk as thick as an arm"
+  },
+  "tree-fir": {
+   "tries": 1,
+   "w": 2.25,
+   "d": 2.25,
+   "h": 4.5,
+   "why": "the snowy pine's summer sister; a season swap frosts it"
+  },
+  "tree-apple": {
+   "tries": 1,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 3.0,
+   "why": "the apples are beads sunk in the crown, not hanging"
+  },
+  "tree-birch": {
+   "tries": 2,
+   "w": 1.75,
+   "d": 1.75,
+   "h": 4.0,
+   "why": "the risk is a thin trunk: asked for fat, with the crown clumped close"
+  },
+  "tree-palm": {
+   "tries": 2,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 4.0,
+   "why": "fronds are thin by nature: asked for as fat paddles"
+  },
+  "shrub-round": {
+   "tries": 1,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.875,
+   "why": "a ball"
+  },
+  "shrub-flowering": {
+   "tries": 1,
+   "w": 1.25,
+   "d": 1.25,
+   "h": 1.0,
+   "why": "the flowers are solid pompoms in the mound"
+  },
+  "flower-bed": {
+   "tries": 1,
+   "w": 1.5,
+   "d": 0.75,
+   "h": 0.5,
+   "why": "a box; the flowers fused into one band"
+  },
+  "grass-tuft": {
+   "tries": 1,
+   "w": 0.75,
+   "d": 0.75,
+   "h": 0.75,
+   "why": "blades are the risk: asked for blunt and fat, joined at the base"
+  },
+  "fern-clump": {
+   "tries": 1,
+   "w": 0.875,
+   "d": 0.875,
+   "h": 0.5,
+   "why": "the existing fern is potted; this one sits on the ground"
+  },
+  "rock-cluster": {
+   "tries": 1,
+   "w": 1.25,
+   "d": 1.0,
+   "h": 0.5,
+   "why": "three lumps touching; the boulder covers single rocks at any size"
+  },
+  "bird-bath": {
+   "tries": 1,
+   "w": 0.625,
+   "d": 0.625,
+   "h": 0.875,
+   "why": "a pedestal and a bowl; the water painted flat"
+  },
+  "rose-arch": {
+   "tries": 2,
+   "w": 1.75,
+   "d": 0.625,
+   "h": 2.25,
+   "why": "the lattice a real arch has is left out: posts and a covered arch, as the garden gateway was"
+  },
+  "tree-stump": {
+   "tries": 1,
+   "w": 0.75,
+   "d": 0.75,
+   "h": 0.5,
+   "why": "a cylinder"
+  }
+ }
+}
