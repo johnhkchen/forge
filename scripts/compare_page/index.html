@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Stage Trim Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gallery/vendor/b28-clay.css">
+<link rel="stylesheet" href="/gallery/variants.css">
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<style>
+  body { margin: 0; background: var(--clay-bg); color: var(--clay-ink); font-family: var(--clay-font-body, Karla, sans-serif); }
+  main { padding: 20px 16px 60px; max-width: 1500px; margin: 0 auto; position: relative; z-index: 1; }
+  h1 { font: 600 1.6rem/1.2 var(--clay-font-display, Lora, serif); margin: 0 0 4px; }
+  h2 { font: 600 1.15rem/1.3 var(--clay-font-display, Lora, serif); margin: 26px 0 4px; }
+  .sub, .about { color: var(--clay-ink-soft, #6b6358); margin: 0 0 12px; max-width: 900px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; align-items: center; }
+  .tools button { border: none; padding: 7px 14px; font: 600 0.9rem/1 var(--clay-font-body, Karla, sans-serif); color: var(--clay-ink); cursor: pointer; }
+  .tools button[aria-pressed="true"] { background: var(--clay-primary); color: #fff; }
+  .tools .hint { color: var(--clay-ink-soft, #6b6358); font-size: 0.85rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .panel { background: var(--clay-surface); border: 1px solid var(--clay-border); border-radius: 14px; overflow: hidden; }
+  .view { aspect-ratio: 1; position: relative; cursor: grab; }
+  .view:active { cursor: grabbing; }
+  .view .state { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: var(--clay-ink-soft, #6b6358); font-size: 0.9rem; }
+  .cap { padding: 10px 12px 12px; border-top: 1px solid var(--clay-border); font-size: 0.86rem; }
+  .cap b.name { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+  .cap .about { font-size: 0.8rem; margin: 0 0 6px; }
+  .cap table { width: 100%; border-collapse: collapse; }
+  .cap td { padding: 2px 0; vertical-align: top; }
+  .cap td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .best { color: var(--clay-primary); font-weight: 700; }
+  .best::after { content: " ★"; font-size: 0.75em; }
+  .short { color: #a2482e; font-weight: 700; }
+  .failed { color: #a2482e; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+  .matrix { display: grid; grid-template-columns: minmax(170px, 0.6fr) repeat(5, minmax(190px, 1fr)); gap: 12px; align-items: start; }
+  .mhead { padding: 0 4px; } .mhead p { margin: 2px 0 0; font-size: 0.8rem; }
+  .mfamily { grid-column: 1 / -1; font: 600 1rem/1.3 var(--clay-font-display, Lora, serif); margin: 12px 0 -2px; padding-top: 10px; border-top: 1px solid var(--clay-border); }
+  .mrow { font-size: 0.86rem; padding: 6px 4px; } .mrow p { font-size: 0.8rem; margin: 2px 0 8px; }
+  .mrow table { width: 100%; border-collapse: collapse; } .mrow td { padding: 2px 0; } .mrow td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .panel.na { display: flex; align-items: center; padding: 16px; min-height: 120px; background: transparent; border-style: dashed; }
+  .rank { overflow-x: auto; } .rank table { border-collapse: collapse; width: 100%; font-size: 0.88rem; min-width: 760px; }
+  .rank th, .rank td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--clay-border); text-align: left; } .rank .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .rank button.sort { border: none; background: none; font: inherit; font-weight: 700; color: var(--clay-ink); cursor: pointer; padding: 0; }
+  .rank button.sort[aria-pressed="true"] { color: var(--clay-primary); text-decoration: underline; }
+  .refs { grid-template-columns: repeat(auto-fill, minmax(250px, 320px)); }
+  @media (max-width: 900px) { .matrix { grid-template-columns: 1fr; } .mhead { display: none; } }
+  .pick { border: none; margin-top: 8px; padding: 6px 10px; font: 600 0.8rem/1 var(--clay-font-body, Karla, sans-serif); color: var(--clay-ink); cursor: pointer; }
+  .pick[aria-pressed="true"] { background: var(--clay-primary); color: #fff; }
+  .rank .pick { margin: 0 8px 0 0; padding: 3px 7px; font-size: 0.75rem; }
+  #tray { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 58; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+          max-width: calc(100vw - 32px); padding: 10px 14px; border-radius: 16px; background: var(--clay-surface-raised, #f7f3eb); border: 1px solid var(--clay-border);
+          box-shadow: 0 12px 30px -14px rgba(60, 40, 20, 0.45); font-size: 0.88rem; }
+  #tray[hidden] { display: none; }
+  #tray button { border: none; padding: 7px 12px; font: 600 0.85rem/1 var(--clay-font-body, Karla, sans-serif); color: var(--clay-ink); cursor: pointer; }
+  #tray .go { background: var(--clay-primary); color: #fff; }
+  #tray .go:disabled { opacity: 0.5; cursor: default; }
+  .tray-label { font-weight: 700; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-radius: 999px; background: var(--clay-well, #ece7dd); margin: 2px; }
+  .chip b { color: var(--clay-primary); } .chip button { padding: 2px 7px !important; background: none; }
+  #focus { position: fixed; inset: 0; z-index: 65; background: var(--clay-bg); display: flex; flex-direction: column; }
+  #focus[hidden] { display: none; }
+  .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border-bottom: 1px solid var(--clay-border); }
+  .fbar button { border: none; padding: 7px 11px; font: 600 0.85rem/1 var(--clay-font-body, Karla, sans-serif); color: var(--clay-ink); cursor: pointer; }
+  .fbar button[aria-pressed="true"] { background: var(--clay-primary); color: #fff; }
+  .fbar button:disabled { opacity: 0.45; cursor: default; }
+  .ftitle { font: 600 1.05rem/1.2 var(--clay-font-display, Lora, serif); margin-right: auto; }
+  .seg { display: flex; gap: 4px; }
+  #fviews { flex: 1; min-height: 0; display: grid; gap: 10px; padding: 10px 16px 4px; }
+  .fview { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .fcanvas { flex: 1; min-height: 0; position: relative; border-radius: 12px; background: var(--clay-surface); border: 1px solid var(--clay-border); cursor: grab; touch-action: none; }
+  .fcanvas:active { cursor: grabbing; }
+  .ftag { position: absolute; top: 8px; z-index: 3; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.85); font: 700 0.8rem/1.4 var(--clay-font-body, Karla, sans-serif); color: var(--clay-ink); pointer-events: none; }
+  .ftag.a { left: 8px; } .ftag.b { right: 8px; }
+  .fcap { padding: 8px 2px 0; font-size: 0.85rem; }
+  .fcap b { display: block; } .fcap .about { margin: 0; font-size: 0.8rem; }
+  .fnums { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .fnums span em { font-style: normal; color: var(--clay-ink-soft, #6b6358); }
+  .better { color: #2f7a4f; font-weight: 700; } .worse { color: #a2482e; font-weight: 700; }
+  .divider { position: absolute; top: 0; bottom: 0; width: 0; z-index: 4; border-left: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); cursor: ew-resize; }
+  .divider::after { content: "⇆"; position: absolute; top: 50%; left: -16px; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #fff; color: var(--clay-ink);
+                    display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  .divider-hit { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px; z-index: 5; cursor: ew-resize; touch-action: none; }
+  .fhint { margin: 0; padding: 4px 16px 10px; color: var(--clay-ink-soft, #6b6358); font-size: 0.82rem; }
+  body.focus-open #stage { z-index: 70; }
+  body.focus-open { overflow: hidden; }
+  .empty { padding: 40px 0; color: var(--clay-ink-soft, #6b6358); }
+</style>
+</head>
+<body class="b28-clay">
+<canvas id="stage"></canvas>
+<main>
+  <h1>Two stages, side by side</h1>
+  <p class="sub" id="sub">Loading the comparison…</p>
+  <div class="tools">
+    <button class="clay-chip" id="colour" aria-pressed="true">Colour</button>
+    <button class="clay-chip" id="clay" aria-pressed="false">Plain clay</button>
+    <button class="clay-chip" id="wire" aria-pressed="false">Wireframe</button>
+    <button class="clay-chip" id="closer">Closer</button>
+    <button class="clay-chip" id="further">Further</button>
+    <button class="clay-chip" id="reset">Reset view</button>
+    <button class="clay-chip" id="retired" aria-pressed="false" title="The rows made on the old voxel skin, before the solid skin replaced it">Old skin rows</button>
+    <span class="hint">Stage 1 cuts the triangles; stage 2 gives the result its colour. Drag any model to turn them all; pick the model and the budget on the right ([ and ] step through the models).</span>
+  </div>
+  <div id="rows"></div>
+</main>
+<div id="tray" hidden>
+  <span class="tray-label">Comparing</span>
+  <span id="tray-items"></span>
+  <button class="clay-chip go" id="tray-open">Open side by side</button>
+  <button class="clay-chip" id="tray-clear">Clear</button>
+</div>
+<div id="focus" hidden>
+  <div class="fbar">
+    <b class="ftitle" id="ftitle"></b>
+    <div class="seg" role="group" aria-label="How to compare">
+      <button class="clay-chip" data-mode="side">Side by side</button>
+      <button class="clay-chip" data-mode="swipe">Swipe</button>
+      <button class="clay-chip" data-mode="flip">Flip</button>
+    </div>
+    <div class="seg" role="group" aria-label="Turn to">
+      <button class="clay-chip" data-view="quarter">¾</button>
+      <button class="clay-chip" data-view="front">Front</button>
+      <button class="clay-chip" data-view="side">Side</button>
+      <button class="clay-chip" data-view="back">Back</button>
+      <button class="clay-chip" data-view="top">Top</button>
+    </div>
+    <div class="seg" role="group" aria-label="Look">
+      <button class="clay-chip" id="f-colour">Colour</button>
+      <button class="clay-chip" id="f-clay">Clay</button>
+      <button class="clay-chip" id="f-wire">Wireframe</button>
+    </div>
+    <button class="clay-chip" id="f-swap" title="Swap A and B (S)">Swap A ⇄ B</button>
+    <button class="clay-chip" id="f-close">Close (Esc)</button>
+  </div>
+  <div id="fviews"></div>
+  <p class="fhint" id="fhint"></p>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { variants } from "/gallery/variants.js";
+
+const $ = (id) => document.getElementById(id);
+const n = (x) => Number(x).toLocaleString("en-US");
+const size = (b) => b >= 1e6 ? (b / 1e6).toFixed(2) + " MB" : Math.round(b / 1e3) + " KB";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// ---- one renderer, one camera shared by every panel: each panel is drawn into its own square of the page ----
+const canvas = $("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setScissorTest(true);
+renderer.setClearColor(0x000000, 0);   // see-through outside the panels: the page shows through
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const HOME = new THREE.Vector3(1.05, 0.7, 1.55);
+camera.position.copy(HOME);
+const controls = new OrbitControls(camera, $("rows"));
+controls.enableZoom = false;           // the wheel scrolls the page; Closer and Further zoom
+controls.enableDamping = true;
+controls.addEventListener("change", () => dirty = true);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const clayMaterial = new THREE.MeshStandardMaterial({ color: 0xc9bfae, roughness: 0.9, metalness: 0 });
+const clayPoints = new THREE.PointsMaterial({ color: 0xc9bfae, size: 0.004 });
+const wireMaterial = new THREE.MeshBasicMaterial({ color: 0x2a2723, wireframe: true, transparent: true, opacity: 0.35 });
+let dirty = true, look = "colour", wire = false;
+let panels = [];   // {el, scene, root}
+
+function makeScene() {
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(2, 4, 3);
+  scene.add(sun);
+  return scene;
+}
+
+// every model of one input at the original's scale (so a model that shrank or grew shows it), each centred on itself
+let unit = 1;
+function place(root) {
+  const box = new THREE.Box3().setFromObject(root);
+  const mid = box.getCenter(new THREE.Vector3());
+  root.position.sub(mid);
+  const holder = new THREE.Group();
+  holder.add(root);
+  holder.scale.setScalar(unit);
+  return holder;
+}
+
+function applyLook(root, forceClay = false) {
+  root.traverse((o) => {
+    if (o.isMesh && !o.userData.isWire) {
+      o.userData.own ??= o.material;
+      o.material = look === "clay" || forceClay ? clayMaterial : o.userData.own;
+      if (!o.userData.wire) {
+        const w = new THREE.Mesh(o.geometry, wireMaterial);
+        w.userData.isWire = true;
+        o.add(w);
+        o.userData.wire = w;
+      }
+      o.userData.wire.visible = wire;
+    }
+    if (o.isPoints) {
+      o.userData.own ??= o.material;
+      o.material = look === "clay" || forceClay ? clayPoints : o.userData.own;
+      if (o.material.size !== undefined && look !== "clay") o.material.size = 0.004 / unit;
+    }
+  });
+}
+
+function dispose(root) {
+  root?.traverse((o) => {
+    if (o.userData.isWire) return;
+    o.geometry?.dispose();
+    for (const m of [o.userData.own, o.material].flat()) {
+      if (!m || m === clayMaterial || m === clayPoints || m === wireMaterial) continue;
+      for (const v of Object.values(m)) if (v?.isTexture) v.dispose();
+      m.dispose?.();
+    }
+  });
+}
+
+const cache = new Map();   // url -> Promise<gltf scene> (one input's models stay loaded while it is shown)
+function load(url) {
+  if (!cache.has(url)) cache.set(url, loader.loadAsync(url).then((g) => g.scene));
+  return cache.get(url);
+}
+
+// ---- the page ----
+let manifest = null, current = { input: null, target: null }, shownKey = "";
+
+async function fetchManifest() {
+  try {
+    const r = await fetch("/data/manifest.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch { return null; }
+}
+
+function route() {
+  const [, input, target] = location.hash.match(/^#\/([^/]+)\/(\d+)/) || [];
+  const inputs = manifest.inputs || [], targets = manifest.targets || [];
+  current.input = inputs.find((i) => i.id === input) ? input : inputs[0]?.id;
+  current.target = targets.includes(+target) ? +target : (targets.includes(5000) ? 5000 : targets[0]);
+}
+
+function sidebar() {
+  variants.set({ title: "Simplifiers", groups: [
+    { label: "Model", main: true, entries: manifest.inputs.map((i) => ({
+      label: i.label || i.id, hash: `#/${i.id}/${current.target}`, current: i.id === current.input,
+      note: (i.skin_ok === false ? "skin broken · " : "") + (i.triangles ? n(i.triangles) + " triangles" + (i.bytes ? ", " + size(i.bytes) : "") : "") })) },
+    { label: "Budget", entries: manifest.targets.map((t) => ({
+      label: n(t) + " triangles", hash: `#/${current.input}/${t}`, current: t === current.target })) },
+  ] });
+}
+
+// ---- the two stages: how the triangles are cut (stage 1), then where the colour comes from (stage 2) ----
+const STAGE1 = [
+  { id: "skin-quadriflow", family: "skin", label: "QuadriFlow", about: "Rebuilt as an even grid of quads (Blender), from our closed skin." },
+  { id: "skin-collapse", family: "skin", label: "Blender collapse", about: "Edges merged until the count is reached (Blender's Decimate), from the skin." },
+  { id: "skin-meshopt", family: "skin", label: "meshopt", about: "meshoptimizer's careful simplifier, from the skin." },
+  { id: "skin-meshopt-reg", family: "skin", label: "meshopt, regularized", about: "meshoptimizer asked for even-sized triangles, from the skin." },
+  { id: "skin-meshopt-sloppy", family: "skin", label: "meshopt, sloppy", about: "meshoptimizer's fast grid mode, from the skin." },
+  { id: "auto-quadriflow", family: "auto", label: "QuadriFlow", about: "The old skin where it comes out sound, the solid skin where it doesn't (clean.py --skin auto)." },
+  { id: "auto-collapse", family: "auto", label: "Blender collapse", about: "The same choice of skin, then Blender's collapse." },
+  { id: "solid-quadriflow", family: "solid", label: "QuadriFlow", about: "Rebuilt as even quads, from the solid skin." },
+  { id: "solid-collapse", family: "solid", label: "Blender collapse", about: "Edges merged until the count is reached, from the solid skin." },
+  { id: "solid-meshopt", family: "solid", label: "meshopt", about: "meshoptimizer's careful simplifier, from the solid skin." },
+  { id: "solid-meshopt-reg", family: "solid", label: "meshopt, regularized", about: "meshoptimizer asked for even-sized triangles, from the solid skin." },
+  { id: "solid-meshopt-sloppy", family: "solid", label: "meshopt, sloppy", about: "meshoptimizer's fast grid mode, from the solid skin." },
+  { id: "raw-meshopt", family: "raw", label: "meshopt on the raw file", about: "Careful mode straight on the TRELLIS file, no skin. Stops at the picture's seams." },
+  { id: "raw-meshopt-permissive", family: "raw", label: "meshopt on the raw file, permissive", about: "Allowed to cross the picture's seams to reach the count." },
+  { id: "raw-meshopt-sloppy", family: "raw", label: "meshopt on the raw file, sloppy", about: "The fast grid mode, straight on the TRELLIS file." },
+];
+const STAGE2 = [
+  { id: "shape", label: "Shape only", about: "No colour step: the stage 1 shape in plain clay." },
+  { id: "picture", label: "Original picture, shrunk", about: "The TRELLIS picture kept on its old seams, shrunk to 512 px. Only a raw-file shape still has it." },
+  { id: "painted", label: "Repainted", about: "A fresh unwrap and our painted bake from the raw file, 512 px." },
+  { id: "painted-lite", label: "Repainted, tighter layout", about: "The normal 512 px bake with only the free part of high quality: a looser unwrap (89°) and thinner margins, so more of the picture is used." },
+  { id: "painted-hq", label: "Repainted, high quality", about: "The same bake at 1,024 px (baked at 2,048 and brought down), a looser unwrap that wastes less of the picture, smoother shading." },
+];
+// the comparison's first method names, for results written before they carried stage1 and stage2
+const OLD = {
+  "A-quadriflow": ["skin-quadriflow", "shape"], "A-decimate": ["skin-collapse", "shape"], "A-simplify": ["skin-meshopt", "shape"],
+  "A-regularize": ["skin-meshopt-reg", "shape"], "A-sloppy": ["skin-meshopt-sloppy", "shape"],
+  "B-clean-quad": ["skin-quadriflow", "painted"], "B-clean-smooth": ["skin-collapse", "painted"],
+  "B-clean-meshopt": ["skin-meshopt", "painted"], "B-clean-meshopt-reg": ["skin-meshopt-reg", "painted"],
+  "B-simplify": ["raw-meshopt", "picture"], "B-permissive": ["raw-meshopt-permissive", "picture"], "B-sloppy": ["raw-meshopt-sloppy", "picture"],
+  "C-permissive-painted": ["raw-meshopt-permissive", "painted"], "C-sloppy-painted": ["raw-meshopt-sloppy", "painted"],
+};
+const stagesOf = (r) => [r.stage1 || OLD[r.method]?.[0], r.stage2 || OLD[r.method]?.[1]];
+// clean.py falls back to collapse when QuadriFlow cancels: such a result is not a QuadriFlow result
+// the old voxel skin's rows: retired once the solid skin replaced it
+const retired = (r) => !!r.retired || /^skin-/.test(stagesOf(r)[0] || "");
+const fellBack = (r) => !!r.shape_got && stagesOf(r)[0] === "skin-quadriflow" && !/quad/.test(r.shape_got);
+const gotName = (s) => (s === "smooth" || s === "lumps" ? "Blender collapse" : s);
+const label1 = (id) => STAGE1.find((s) => s.id === id)?.label || id;
+const label2 = (id) => STAGE2.find((s) => s.id === id)?.label || id;
+
+const SHAPE_MEASURES = [
+  ["error_mean_pct", "Shape error, mean", (v) => v.toFixed(2) + "%", "low"],
+  ["error_p95_pct", "Shape error, worst 5%", (v) => v.toFixed(2) + "%", "low"],
+  ["iou", "Outline match", (v) => (100 * v).toFixed(1) + "%", "high"],
+  ["quads_pct", "Quads", (v) => v.toFixed(0) + "%", "high"],
+  ["slivers_pct", "Slivers", (v) => v.toFixed(1) + "%", "low"],
+  ["nonmanifold", "Bad edges", (v) => n(v), "low"],
+  ["loose", "Loose parts", (v) => n(v), "low"],
+];
+const CELL_MEASURES = [
+  ["triangles", "Triangles", (v, r) => n(v) + (r.reached === false ? " (stopped short)" : ""), null],
+  ["seconds", "Time", (v) => v.toFixed(1) + " s", "low"],
+  ["bytes", "File", (v) => size(v), "low"],
+];
+const num = (v) => typeof v === "number" && isFinite(v);
+function bestOf(list, key, way) {
+  const vals = list.map((x) => x[key]).filter(num);
+  if (!way || vals.length < 2 || new Set(vals).size < 2) return null;
+  return way === "low" ? Math.min(...vals) : Math.max(...vals);
+}
+function rowsFor(r, measures, peers) {
+  return measures.filter(([k]) => num(r[k])).map(([k, label, show, way]) => {
+    const best = bestOf(peers, k, way);
+    const cls = k === "triangles" && r.reached === false ? "short" : best !== null && r[k] === best ? "best" : "";
+    return `<tr><td>${label}</td><td class="${cls}">${show(r[k], r)}</td></tr>`;
+  }).join("");
+}
+function stageTimes(r) {
+  const st = r.stages && Object.entries(r.stages).filter(([, v]) => num(v));
+  return st && st.length ? `<p class="about" style="margin:4px 0 0">${st.map(([k, v]) => `${esc(k)} ${v < 10 ? v.toFixed(1) : Math.round(v)} s`).join(" · ")}</p>` : "";
+}
+
+function panelHTML(title, about, body, id, pickId) {
+  return `<div class="panel"><div class="view" data-id="${id}"><div class="state">Loading…</div></div>
+    <div class="cap"><b class="name">${esc(title)}</b>${about ? `<p class="about">${esc(about)}</p>` : ""}${body}${pickId ? pickButton(pickId) : ""}</div></div>`;
+}
+// ---- picking results to compare: kept by combination, so the same picks follow you to another model or budget ----
+let items = {};    // pick id -> { id, label, url, clay, r } for the model and budget on show
+let picked = [];   // pick ids, in order: the first is A
+try { picked = JSON.parse(sessionStorage.getItem("compare.picked") || "[]").slice(0, 4); } catch { /* no storage: it starts empty */ }
+const MAXPICK = 4;
+function pickButton(id) {
+  const on = picked.includes(id);
+  return `<button class="pick clay-chip" data-pick="${esc(id)}" aria-pressed="${on}">${on ? "✓ " + "ABCD"[picked.indexOf(id)] + " in the comparison" : "＋ Compare"}</button>`;
+}
+function togglePick(id) {
+  if (picked.includes(id)) picked = picked.filter((x) => x !== id);
+  else if (picked.length < MAXPICK) picked.push(id);
+  else { picked.shift(); picked.push(id); }
+  try { sessionStorage.setItem("compare.picked", JSON.stringify(picked)); } catch { /* fine */ }
+  document.querySelectorAll("[data-pick]").forEach((b) => b.outerHTML = pickButton(b.dataset.pick));
+  wirePicks();
+  tray();
+  if (focusOpen) openFocus();
+}
+function wirePicks() {
+  document.querySelectorAll("[data-pick]").forEach((b) => {
+    b.onpointerdown = (e) => e.stopPropagation();
+    b.onclick = (e) => { e.stopPropagation(); togglePick(b.dataset.pick); };
+  });
+}
+function itemLabel(id) { return items[id]?.label || (id === "original" ? "The original" : id === "skin" ? "Our closed skin" : id.split("|").map((x, i) => (i ? label2 : label1)(x)).join(" → ")); }
+function tray() {
+  $("tray").hidden = !picked.length || focusOpen;
+  $("tray-items").innerHTML = picked.map((id, i) => `<span class="chip"><b>${"ABCD"[i]}</b> ${esc(itemLabel(id))}${items[id] ? "" : " <em>(not for this model)</em>"}<button data-unpick="${esc(id)}" aria-label="Take it out">×</button></span>`).join("");
+  $("tray-items").querySelectorAll("[data-unpick]").forEach((b) => b.onclick = () => togglePick(b.dataset.unpick));
+  $("tray-open").disabled = picked.filter((id) => items[id]).length < 2;
+  $("tray-open").textContent = picked.length > 2 ? "Open side by side" : "Open side by side";
+}
+
+// the ranking tables: this model at this budget, and the average over every model at this budget
+const RANK_COLS = [
+  ["error_mean_pct", "Shape error", (v) => v.toFixed(2) + "%", "low"],
+  ["error_p95_pct", "Worst 5%", (v) => v.toFixed(2) + "%", "low"],
+  ["slivers_pct", "Slivers", (v) => v.toFixed(1) + "%", "low"],
+  ["triangles", "Triangles", (v) => n(Math.round(v)), null],
+  ["seconds", "Time", (v) => v.toFixed(1) + " s", "low"],
+  ["bytes", "File", (v) => size(v), "low"],
+];
+let sortKey = "error_mean_pct";
+let showRetired = false;   // the old voxel-skin rows: kept in the results, hidden unless asked for
+function rankTable(rows, extra) {
+  const sorted = [...rows].sort((a, b) => (num(a[sortKey]) ? a[sortKey] : Infinity) - (num(b[sortKey]) ? b[sortKey] : Infinity));
+  const head = `<tr><th>Stage 1: shape</th><th>Stage 2: colour</th>${RANK_COLS.map(([k, l]) => `<th class="num"><button class="sort" data-k="${k}" aria-pressed="${k === sortKey}">${l}</button></th>`).join("")}${extra ? `<th class="num">${extra.label}</th>` : ""}</tr>`;
+  const body = sorted.map((r) => `<tr><td>${r.pickable !== false ? pickButton(r.s1 + "|" + r.s2) : ""}${esc(label1(r.s1))}</td><td>${esc(label2(r.s2))}</td>${RANK_COLS.map(([k, , show, way]) => {
+    const best = bestOf(rows, k, way);
+    return `<td class="num ${best !== null && r[k] === best ? "best" : ""}">${num(r[k]) ? show(r[k]) : "–"}</td>`;
+  }).join("")}${extra ? `<td class="num">${extra.show(r)}</td>` : ""}</tr>`).join("");
+  return `<div class="rank"><table>${head}${body}</table></div>`;
+}
+
+function show() {
+  const input = manifest.inputs.find((i) => i.id === current.input);
+  if (!input) { $("rows").innerHTML = `<p class="empty">No models yet. The comparison is still running; this page looks again every 10 seconds.</p>`; return; }
+  const results = manifest.results.filter((r) => r.input === input.id && r.target === current.target && (showRetired || !retired(r)));
+  const key = JSON.stringify([input.id, current.target, sortKey, manifest.results.filter((r) => r.target === current.target).map((r) => [r.input, r.method, r.stage1, r.stage2, r.glb, r.failed, r.bytes, r.error_mean_pct])]);
+  if (key === shownKey) return;
+  const sameInput = shownKey && JSON.parse(shownKey)[0] === input.id;
+  shownKey = key;
+  if (!sameInput) { for (const p of panels) dispose(p.root); cache.clear(); }
+  panels = [];
+  $("sub").textContent = `${input.label || input.id}: ${input.triangles ? n(input.triangles) + " triangles" : ""}${input.bytes ? ", " + size(input.bytes) : ""}, brought down to about ${n(current.target)} triangles.`;
+
+  // the cells: stage 1 × stage 2
+  const cell = {};
+  for (const r of results) {
+    const [s1, s2] = stagesOf(r);
+    if (!s1 || !s2) continue;
+    const k = s1 + "|" + s2, had = cell[k];
+    if (!had || (had.failed || !had.glb) && !r.failed && r.glb) cell[k] = { ...r, s1, s2 };   // a success beats a failed attempt
+  }
+  // a raw-file shape that only has its picture result is the same shape: shown in clay in the shape column
+  for (const s of STAGE1) if (!cell[s.id + "|shape"] && cell[s.id + "|picture"]?.glb) cell[s.id + "|shape"] = { ...cell[s.id + "|picture"], s2: "shape", borrowed: true };
+  const done = Object.values(cell).filter((r) => !r.failed && r.glb);
+
+  let html = "";
+  const views = [];
+  items = {};
+  // 1. the rankings
+  const mine = done.filter((r) => !r.borrowed && !fellBack(r));
+  html += `<h2>Ranked, this model</h2><p class="about">Every combination finished so far for this model at about ${n(current.target)} triangles. Click a column to sort; ★ is the best in a column.</p>${mine.length ? rankTable(mine) : `<p class="empty">Nothing finished yet.</p>`}`;
+  const across = {}, seen = {};
+  // one result per model and combination: its success if any attempt succeeded
+  for (const r of manifest.results.filter((x) => x.target === current.target && (showRetired || !retired(x)))) {
+    const [s1, s2] = stagesOf(r);
+    if (!s1 || !s2) continue;
+    const id = r.input + "|" + s1 + "|" + s2, had = seen[id];
+    if (!had || (had.failed || !had.glb) && !r.failed && r.glb) seen[id] = r;
+  }
+  for (const r of Object.values(seen)) {
+    const [s1, s2] = stagesOf(r);
+    const k = s1 + "|" + s2;
+    const a = (across[k] ??= { s1, s2, n: 0, failed: 0, sums: {}, counts: {} });
+    if (r.failed || !r.glb || fellBack(r)) { a.failed++; continue; }
+    a.n++;
+    for (const [m] of RANK_COLS) if (num(r[m])) { a.sums[m] = (a.sums[m] || 0) + r[m]; a.counts[m] = (a.counts[m] || 0) + 1; }
+  }
+  const avg = Object.values(across).map((a) => { const o = { s1: a.s1, s2: a.s2, n: a.n, failed: a.failed }; for (const [m] of RANK_COLS) if (a.counts[m]) o[m] = a.sums[m] / a.counts[m]; return o; });
+  html += `<h2>Ranked, every model</h2><p class="about">The same, averaged over all ${manifest.inputs.length} models at this budget. "Worked" counts the models a combination finished on.</p>${avg.length ? rankTable(avg, { label: "Worked", show: (r) => `${r.n} of ${r.n + r.failed}` }) : ""}`;
+
+  // 2. the references
+  html += `<h2>The starting point</h2>${input.skin_ok === false && showRetired ? `<p class="failed">This model's closed skin is broken: ${esc(input.skin_problem || "the raw file isn't watertight, so the skin came out as thin hollow sleeves")}. Every "from our closed skin" row below starts from it, so judge the skin reducers on the troll, Mrs. Claus and the ship.</p>` : ""}<div class="grid refs">`;
+  for (const ref of [input.original && { pid: "original", title: "The original", url: input.original, tris: input.triangles }, showRetired && input.skin && { pid: "skin", title: "The old voxel skin (retired)", url: input.skin, tris: input.skin_triangles }, input.skin_solid && { pid: "skin-solid", title: "The solid skin (where the solid rows start)", url: input.skin_solid, tris: input.skin_solid_triangles }].filter(Boolean)) {
+    const id = "v" + views.length;
+    views.push({ id, url: "/data/" + ref.url });
+    items[ref.pid] = { id: ref.pid, label: { original: "The original", skin: "Our closed skin", "skin-solid": "The solid skin" }[ref.pid], url: "/data/" + ref.url, clay: false, r: { triangles: ref.tris, bytes: ref.pid === "original" ? input.bytes : null } };
+    html += panelHTML(ref.title, null, ref.tris ? `<table><tr><td>Triangles</td><td>${n(ref.tris)}</td></tr></table>` : "", id, ref.pid);
+  }
+  html += `</div>`;
+
+  // 3. the grid
+  html += `<h2>Stage 1 × stage 2</h2><p class="about">Each row is one way of cutting the triangles; each column one way of giving it colour. The left column's numbers are the shape's own.</p>`;
+  html += `<div class="matrix"><div class="mhead"></div>${STAGE2.map((s) => `<div class="mhead"><b>Stage 2: ${esc(s.label)}</b><p class="about">${esc(s.about)}</p></div>`).join("")}`;
+  let family = null;
+  for (const s1 of STAGE1) {
+    if (s1.family !== family) {
+      family = s1.family;
+      const rowsHere = STAGE1.filter((s) => s.family === family).some((s) => STAGE2.some((s2) => cell[s.id + "|" + s2.id]));
+      if ((family !== "solid" || rowsHere || input.skin_solid) && (family !== "auto" || rowsHere) && (family !== "skin" || showRetired)) html += `<div class="mfamily">${family === "skin" ? "From the old voxel skin (retired)" : family === "auto" ? "Best skin for the model: the old one when it's sound, else the solid one" : family === "solid" ? "From the solid skin (what our pipeline now uses)" : "Straight from the raw file"}</div>`;
+    }
+    if ((s1.family === "solid" && !input.skin_solid || s1.family === "auto") && !STAGE2.some((s2) => cell[s1.id + "|" + s2.id])) continue;
+    if (s1.family === "skin" && !showRetired) continue;
+    const shapeR = cell[s1.id + "|shape"] || cell[s1.id + "|painted"] || cell[s1.id + "|picture"];
+    const peers = STAGE1.map((s) => cell[s.id + "|shape"]).filter((r) => r && !r.failed);
+    html += `<div class="mrow"><b>${esc(s1.label)}</b><p class="about">${esc(s1.about)}</p>${shapeR && !shapeR.failed ? `<table>${rowsFor(shapeR, SHAPE_MEASURES, peers)}</table>` : ""}</div>`;
+    for (const s2 of STAGE2) {
+      const r = cell[s1.id + "|" + s2.id];
+      const id = "v" + views.length;
+      const possible = !(s2.id === "picture" && s1.family !== "raw");
+      if (!possible) { html += `<div class="panel na"><p class="about">Not possible: the skin has no picture of its own. Its colour can only come from a rebake.</p></div>`; continue; }
+      if (!r) { html += panelHTML(label2(s2.id), null, `<p class="about">Still to come.</p>`, id); views.push({ id, url: null, note: "Still to come" }); continue; }
+      if (r.failed || !r.glb) { html += panelHTML(label2(s2.id), null, `<p class="failed">Failed: ${esc(r.failed || "no model written")}</p>`, id); views.push({ id, url: null, note: "Failed" }); continue; }
+      const colPeers = STAGE1.map((s) => cell[s.id + "|" + s2.id]).filter((x) => x && !x.failed && x.glb);
+      views.push({ id, url: "/data/" + r.glb, clay: s2.id === "shape" });
+      const pid = s1.id + "|" + s2.id;
+      items[pid] = { id: pid, label: label1(s1.id) + " → " + label2(s2.id), url: "/data/" + r.glb, clay: s2.id === "shape", r: shapeR && s2.id !== "shape" ? { ...shapeR, ...r, error_mean_pct: r.error_mean_pct ?? shapeR.error_mean_pct, error_p95_pct: r.error_p95_pct ?? shapeR.error_p95_pct, slivers_pct: r.slivers_pct ?? shapeR.slivers_pct } : r, fell: fellBack(r) };
+      html += panelHTML(label2(s2.id) + (r.borrowed ? " (the same shape, in clay)" : ""), null, (fellBack(r) ? `<p class="failed">QuadriFlow failed on this one; the pipeline quietly used ${esc(gotName(r.shape_got))} instead.</p>` : "") + `<table>${rowsFor(r, CELL_MEASURES, colPeers)}</table>${stageTimes(r)}`, id, s1.id + "|" + s2.id);
+    }
+  }
+  html += `</div>`;
+  $("rows").innerHTML = html;
+  wirePicks();
+  tray();
+  if (focusOpen) openFocus();
+  $("rows").querySelectorAll("button.sort").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); sortKey = b.dataset.k; shownKey = ""; show(); }));
+  for (const v of views) {
+    const el = document.querySelector(`.view[data-id="${v.id}"]`);
+    const panel = { el, scene: makeScene(), root: null, clay: !!v.clay };
+    panels.push(panel);
+    if (!v.url) { el.querySelector(".state").textContent = v.note; continue; }
+    load(v.url).then((scene) => {
+      if (!panels.includes(panel)) return;
+      panel.root = place(scene.clone(true));   // one loaded model may be shown in two panels
+      applyLook(panel.root, panel.clay);
+      panel.scene.add(panel.root);
+      el.querySelector(".state")?.remove();
+      dirty = true;
+    }).catch(() => { el.querySelector(".state").textContent = "Couldn't load this model."; });
+  }
+  dirty = true;
+}
+
+function setUnit() {
+  const input = manifest.inputs.find((i) => i.id === current.input);
+  unit = input?.size ? 1 / input.size : unit;
+}
+
+async function refresh(first) {
+  const m = await fetchManifest();
+  if (!m) { if (first) $("rows").innerHTML = `<p class="empty">No comparison yet (evidence/simplify/manifest.json isn't there). This page looks again every 10 seconds.</p>`; return; }
+  manifest = { targets: [], inputs: [], methods: [], results: [], ...m };
+  route();
+  sidebar();
+  // the original's longest side, read once from its file, sets the scale every panel of this input is drawn at
+  const input = manifest.inputs.find((i) => i.id === current.input);
+  if (input && !input.size && input.original) {
+    try {
+      const s = await load("/data/" + input.original);
+      const b = new THREE.Box3().setFromObject(s);
+      const d = b.getSize(new THREE.Vector3());
+      input.size = Math.max(d.x, d.y, d.z) || 1;
+      sizes[input.id] = input.size;
+    } catch { input.size = 1; }
+  } else if (input) input.size = sizes[input.id] || input.size;
+  setUnit();
+  show();
+}
+const sizes = {};
+
+window.addEventListener("hashchange", () => refresh(false));
+setInterval(() => refresh(false), 10000);
+refresh(true);
+
+// ---- controls ----
+function press(id, on) { $(id).setAttribute("aria-pressed", String(on)); }
+function relook() { for (const p of panels) if (p.root) applyLook(p.root, p.clay); dirty = true; }
+$("colour").onclick = () => { look = "colour"; press("colour", true); press("clay", false); relook(); };
+$("clay").onclick = () => { look = "clay"; press("clay", true); press("colour", false); relook(); };
+$("wire").onclick = () => { wire = !wire; press("wire", wire); relook(); };
+$("closer").onclick = () => { camera.position.multiplyScalar(0.85); dirty = true; };
+$("further").onclick = () => { camera.position.multiplyScalar(1 / 0.85); dirty = true; };
+$("retired").onclick = () => { showRetired = !showRetired; $("retired").setAttribute("aria-pressed", String(showRetired)); shownKey = ""; show(); };
+$("reset").onclick = () => { camera.position.copy(HOME); controls.target.set(0, 0, 0); controls.update(); dirty = true; };
+addEventListener("scroll", () => dirty = true, { passive: true });
+addEventListener("resize", () => dirty = true);
+
+// ---- drawing: only when something changed ----
+
+// ---- the focus view: the picked results large, one camera of its own, three ways to compare ----
+let focusOpen = false, mode = "side", swipeAt = 0.5, flipB = false, fpanels = [];
+const fcam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+fcam.position.copy(HOME);
+const fcontrols = new OrbitControls(fcam, $("fviews"));
+fcontrols.enableDamping = true;
+fcontrols.zoomSpeed = 0.6;
+fcontrols.addEventListener("change", () => dirty = true);
+const VIEWS = { quarter: [1.05, 0.7, 1.55], front: [0, 0.15, 1.9], side: [1.9, 0.15, 0], back: [0, 0.15, -1.9], top: [0, 1.9, 0.001] };
+function turnTo(name) {
+  const d = fcam.position.distanceTo(fcontrols.target) / Math.hypot(...VIEWS.quarter);
+  fcam.position.set(...VIEWS[name]).multiplyScalar(d);
+  fcontrols.target.set(0, 0, 0);
+  fcontrols.update();
+  dirty = true;
+}
+const DELTA = [
+  ["error_mean_pct", "shape error", (v) => v.toFixed(2) + "%", "low", (d) => (d > 0 ? "+" : "") + d.toFixed(2)],
+  ["error_p95_pct", "worst 5%", (v) => v.toFixed(2) + "%", "low", (d) => (d > 0 ? "+" : "") + d.toFixed(2)],
+  ["slivers_pct", "slivers", (v) => v.toFixed(1) + "%", "low", (d) => (d > 0 ? "+" : "") + d.toFixed(1)],
+  ["triangles", "triangles", (v) => n(v), null, (d) => (d > 0 ? "+" : "") + n(d)],
+  ["seconds", "time", (v) => v.toFixed(1) + " s", "low", (d) => (d > 0 ? "+" : "") + d.toFixed(1)],
+  ["bytes", "file", (v) => size(v), "low", (d) => (d > 0 ? "+" : "−") + size(Math.abs(d))],
+];
+function numbers(it, base) {
+  const r = it.r || {};
+  return `<div class="fnums">${DELTA.filter(([k]) => num(r[k])).map(([k, label, show, way, fmt]) => {
+    let delta = "";
+    if (base && base !== it && num(base.r?.[k]) && r[k] !== base.r[k]) {
+      const d = r[k] - base.r[k], good = way && (way === "low" ? d < 0 : d > 0);
+      delta = ` <span class="${way ? (good ? "better" : "worse") : ""}">(${fmt(d)})</span>`;
+    }
+    return `<span><em>${label}</em> ${show(r[k])}${delta}</span>`;
+  }).join("")}</div>`;
+}
+function caps(it, letter, base) {
+  return `<div class="fcap"><b>${letter} · ${esc(it.label)}</b>${it.fell ? `<p class="about worse">QuadriFlow failed here; this is Blender collapse.</p>` : ""}${numbers(it, base)}</div>`;
+}
+function openFocus() {
+  const chosen = picked.map((id) => items[id]).filter(Boolean);
+  if (chosen.length < 2) { closeFocus(); return; }
+  if (!focusOpen) {   // start from the grid's angle
+    fcam.position.copy(camera.position);
+    fcontrols.target.copy(controls.target);
+    fcontrols.update();
+  }
+  focusOpen = true;
+  document.body.classList.add("focus-open");
+  $("focus").hidden = false;
+  $("tray").hidden = true;
+  const two = chosen.length === 2 || mode !== "side";
+  if (chosen.length > 2 && mode !== "side") mode = "side";
+  document.querySelectorAll("[data-mode]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); b.disabled = b.dataset.mode !== "side" && chosen.length !== 2; });
+  $("f-swap").disabled = chosen.length < 2;
+  $("f-colour").setAttribute("aria-pressed", String(look === "colour"));
+  $("f-clay").setAttribute("aria-pressed", String(look === "clay"));
+  $("f-wire").setAttribute("aria-pressed", String(wire));
+  const input = manifest.inputs.find((i) => i.id === current.input);
+  $("ftitle").textContent = `${input?.label || ""} · about ${n(current.target)} triangles`;
+  const [A, B] = chosen;
+  let html;
+  if (mode === "side") {
+    const cols = chosen.length <= 2 ? chosen.length : 2;
+    $("fviews").style.gridTemplateColumns = `repeat(${chosen.length === 3 ? 3 : cols}, minmax(0, 1fr))`;
+    html = chosen.map((it, i) => `<div class="fview"><div class="fcanvas" data-f="${i}"><span class="ftag a">${"ABCD"[i]}</span></div>${caps(it, "ABCD"[i], i ? chosen[0] : null)}</div>`).join("");
+    $("fhint").textContent = "Drag to turn, scroll to zoom, right-drag to move. All views turn together. Numbers in brackets are against A: green is better, red is worse.";
+  } else if (mode === "swipe") {
+    $("fviews").style.gridTemplateColumns = "minmax(0, 1fr)";
+    html = `<div class="fview"><div class="fcanvas" data-f="swipe"><span class="ftag a">A</span><span class="ftag b">B</span><div class="divider"></div><div class="divider-hit"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${caps(A, "A", null)}${caps(B, "B", A)}</div></div>`;
+    $("fhint").textContent = "A on the left of the line, B on the right, from exactly the same camera. Drag the line; drag elsewhere to turn, scroll to zoom.";
+  } else {
+    $("fviews").style.gridTemplateColumns = "minmax(0, 1fr)";
+    const it = flipB ? B : A;
+    html = `<div class="fview"><div class="fcanvas" data-f="flip"><span class="ftag a">${flipB ? "B" : "A"}</span></div>${caps(it, flipB ? "B" : "A", flipB ? A : null)}</div>`;
+    $("fhint").textContent = "Press Space (or click the picture without dragging) to flip between A and B in place: the eye catches what changes.";
+  }
+  $("fviews").innerHTML = html;
+  // the scenes: one per picked result (only what this mode draws)
+  const need = mode === "side" ? chosen : mode === "swipe" ? [A, B] : [A, B];
+  const old = fpanels;
+  fpanels = need.map((it, i) => ({ it, scene: makeScene(), root: null, i }));
+  old.forEach((p) => p.root && p.scene.remove(p.root));
+  for (const p of fpanels) {
+    load(p.it.url).then((s) => {
+      if (!fpanels.includes(p)) return;
+      p.root = place(s.clone(true));
+      applyLook(p.root, p.it.clay);
+      p.scene.add(p.root);
+      dirty = true;
+    });
+  }
+  if (mode === "swipe") wireSwipe();
+  if (mode === "flip") {
+    const c = document.querySelector('[data-f="flip"]');
+    let down = null;
+    c.addEventListener("pointerdown", (e) => down = [e.clientX, e.clientY]);
+    c.addEventListener("pointerup", (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 4) flip(); down = null; });
+  }
+  dirty = true;
+}
+function flip() { flipB = !flipB; openFocus(); }
+function wireSwipe() {
+  const box = document.querySelector('[data-f="swipe"]'), line = box.querySelector(".divider"), hit = box.querySelector(".divider-hit");
+  const placeLine = () => { line.style.left = hit.style.left = (100 * swipeAt) + "%"; dirty = true; };
+  placeLine();
+  hit.addEventListener("pointerdown", (e) => {
+    e.stopPropagation(); e.preventDefault();
+    hit.setPointerCapture(e.pointerId);
+    const move = (ev) => { const r = box.getBoundingClientRect(); swipeAt = Math.min(0.98, Math.max(0.02, (ev.clientX - r.left) / r.width)); placeLine(); };
+    hit.onpointermove = move;
+    hit.onpointerup = () => { hit.onpointermove = null; };
+  });
+}
+function closeFocus() {
+  focusOpen = false;
+  document.body.classList.remove("focus-open");
+  $("focus").hidden = true;
+  fpanels = [];
+  tray();
+  dirty = true;
+}
+$("tray-open").onclick = () => openFocus();
+$("tray-clear").onclick = () => { picked = []; try { sessionStorage.removeItem("compare.picked"); } catch {} document.querySelectorAll("[data-pick]").forEach((b) => b.outerHTML = pickButton(b.dataset.pick)); wirePicks(); tray(); };
+$("f-close").onclick = closeFocus;
+$("f-swap").onclick = () => { if (picked.length >= 2) { [picked[0], picked[1]] = [picked[1], picked[0]]; try { sessionStorage.setItem("compare.picked", JSON.stringify(picked)); } catch {} openFocus(); } };
+document.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => { mode = b.dataset.mode; flipB = false; openFocus(); });
+document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => turnTo(b.dataset.view));
+$("f-colour").onclick = () => { $("colour").click(); openFocus(); };
+$("f-clay").onclick = () => { $("clay").click(); openFocus(); };
+$("f-wire").onclick = () => { $("wire").click(); openFocus(); };
+addEventListener("keydown", (e) => {
+  if (!focusOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Escape") { e.preventDefault(); closeFocus(); }
+  else if (e.key === " " && mode === "flip") { e.preventDefault(); flip(); }
+  else if (e.key === "s" || e.key === "S") $("f-swap").click();
+  else if ("12345".includes(e.key) && e.key.length === 1) turnTo(Object.keys(VIEWS)[+e.key - 1]);
+}, true);
+
+function drawFocus(w, h) {
+  if (fcontrols.update()) dirty = true;
+  const at = (sel) => document.querySelector(sel)?.getBoundingClientRect();
+  const draw = (scene, r, clip) => {
+    const y = h - r.bottom;
+    renderer.setViewport(r.left, y, r.width, r.height);
+    const c = clip || r;
+    renderer.setScissor(c.left, h - c.bottom, c.width, c.height);
+    fcam.aspect = r.width / r.height;
+    fcam.updateProjectionMatrix();
+    renderer.render(scene, fcam);
+  };
+  if (mode === "side") {
+    fpanels.forEach((p) => { const r = at(`[data-f="${p.i}"]`); if (r && p.root) draw(p.scene, r); });
+  } else if (mode === "swipe") {
+    const r = at('[data-f="swipe"]');
+    const [a, b] = fpanels;
+    if (!r) return;
+    const cut = r.left + r.width * swipeAt;
+    if (a?.root) draw(a.scene, r, { left: r.left, bottom: r.bottom, width: cut - r.left, height: r.height });
+    if (b?.root) draw(b.scene, r, { left: cut, bottom: r.bottom, width: r.right - cut, height: r.height });
+  } else {
+    const r = at('[data-f="flip"]');
+    const p = fpanels[flipB ? 1 : 0];
+    if (r && p?.root) draw(p.scene, r);
+  }
+}
+
+function frame() {
+  requestAnimationFrame(frame);
+  if (controls.update()) dirty = true;
+  if (focusOpen && fcontrols.update()) dirty = true;
+  if (!dirty) return;
+  dirty = false;
+  const w = innerWidth, h = innerHeight;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+  renderer.setScissor(0, 0, w, h);
+  renderer.clear();
+  if (focusOpen) { drawFocus(w, h); return; }
+  for (const p of panels) {
+    const r = p.el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > h || r.right < 0 || r.left > w || !p.root) continue;
+    const y = h - r.bottom;
+    renderer.setViewport(r.left, y, r.width, r.height);
+    renderer.setScissor(r.left, y, r.width, r.height);
+    camera.aspect = r.width / r.height;
+    camera.updateProjectionMatrix();
+    renderer.render(p.scene, camera);
+  }
+}
+frame();
+</script>
+</body>
+</html>

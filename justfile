@@ -878,3 +878,28 @@ cottage-figure name height="1.78" lift="1" port="8065":
 cottage-lab +pieces:
     python3 scripts/cottage/lab.py {{pieces}}
     python3 scripts/cottage/lab.py --table
+
+# Prints the link to send; Ctrl-C closes the tunnel and the page. `just trim-page local` skips the tunnel (this Mac only).
+# Free, but PUBLIC while it runs: the trim page (scripts/trim/) on a Cloudflare quick tunnel, for someone elsewhere to upload a GLB and get it back trimmed.
+trim-page tunnel="tunnel" port="8090":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    key=$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')
+    python3 scripts/trim/server.py --port {{port}} --key "$key" > trim-page.log 2>&1 &
+    page=$!
+    trap 'kill $page 2>/dev/null' EXIT
+    sleep 1
+    if [ "{{tunnel}}" = "local" ]; then
+        echo "The trim page: http://127.0.0.1:{{port}}/k/$key/"
+        wait $page
+    else
+        cloudflared tunnel --no-autoupdate --url http://127.0.0.1:{{port}} 2>&1 | while IFS= read -r line; do
+            if [[ "$line" =~ (https://[a-z0-9-]+\.trycloudflare\.com) ]]; then
+                echo; echo "Send this link (anyone with it can upload): ${BASH_REMATCH[1]}/k/$key/"; echo
+            fi
+        done
+    fi
+
+# Free, this Mac only: the simplifier comparison (evidence/simplify/) side by side in 3D, one camera for every panel.
+compare-page port="8092":
+    python3 scripts/compare_page/server.py --port {{port}}

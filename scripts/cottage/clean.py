@@ -2,7 +2,7 @@
 
     blender -b --factory-startup -P scripts/cottage/clean.py -- RAW.glb OUT.glb [--tris 1500] [--tex 128] [--bake 1024]
         [--colours 16] [--picture CODEX.png --palette-from-picture [--project]] [--unwrap 80] [--mode 2]
-        [--voxels 120] [--long x|y] [--yaw 0] [--height 1.78]
+        [--voxels 120] [--long x|y] [--yaw 0] [--height 1.78] [--reducer meshopt|meshopt-regularize] [--low LIGHT.glb] [--skin solid|voxel] [--margin 2.5] [--ao-samples 24]
 
 What it does, in order:
   1. joins the raw mesh into one object and welds it
@@ -28,7 +28,11 @@ The page fits the piece to its catalogue footprint, so the size written here doe
 import json
 import math
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 
 import bpy
 import numpy as np
@@ -41,7 +45,10 @@ TRIS, TEX, COLOURS, YAW = opt("--tris", 1500), opt("--tex", 128), opt("--colours
 VOXELS = opt("--voxels", 120)
 BAKE = opt("--bake", 0) or min(1024, TEX * 4)   # the colour is baked this big first, then brought down to --tex
 BAKE = max(1, round(BAKE / TEX)) * TEX
-UNWRAP = opt("--unwrap", 80.0)                    # faces within this many degrees of one direction share a piece of the unwrap
+UNWRAP = opt("--unwrap", 89.0)                    # faces within this many degrees of one direction share a piece of the unwrap (89: fewer, larger pieces; was 80)
+MARGIN = opt("--margin", 1.5)                     # texels between the unwrap's pieces (on the ship at 5,000 triangles, 89 degrees and a
+                                                  # 1.5 texel margin use 45% of the picture where 80 and 2.5 use 25%: evidence/simplify)
+AO_SAMPLES = opt("--ao-samples", 24)              # painted: rays a texel for the light and shade (more is smoother, slower)
 MODE = opt("--mode", 2)                           # passes of the clean-fill filter
 PICTURE = opt("--picture", "")                    # the Codex picture the mesh was made from
 PALETTE_FROM_PICTURE = "--palette-from-picture" in args   # each colour region takes the colour the picture has there
@@ -56,6 +63,26 @@ PATCH_ANGLE = opt("--patch-angle", 14.0)          # patches: faces of one colour
 DENSE = opt("--dense", 4.0)                       # patches: the regions are found on a mesh this many times the triangle budget
 LONG = opt("--long", "")       # "x" or "y": which way the piece's long side should lie, from its catalogue footprint ("" leaves it as it came)
 HEIGHT = opt("--height", 0.0)   # a figure: sized to stand this tall, in metres (0: left at the size it came)
+LOOK = opt("--look", "flat")    # flat: the colour sorted into --colours flat regions, texels hard-edged (the dollhouse);
+                                # painted: every colour kept and blended smooth, with the detailed model's light and shade
+                                # painted in, the way a hand-painted texture carries detail the triangles no longer have
+LIGHT = opt("--painted-light", 0.55)   # painted: how strongly that light and shade is painted in (0 none, 1 full)
+LOW = opt("--low", "")         # a GLB to use as the light copy as it is (skips the skin and reduce steps)
+SKIN = opt("--skin", "auto")    # auto (default): the voxel skin when it comes out sound, else the solid one. Where the voxel skin is sound
+                                # it is the more accurate (0.04-0.07% from the raw against 0.11-0.24%) and quicker (evidence/simplify/report.md);
+                                # solid: the flood-filled skin, scripts/cottage/solid_skin.py, sound on a leaky raw file but it fills small hollows;
+                                # voxel: Blender's voxel remesh laid back on the raw surface (hollow sleeves on a leaky file)
+REDUCER = opt("--reducer", "")   # "" (default): QuadriFlow (--shape quad) or collapse Decimate, as always.
+                                 # meshopt / meshopt-regularize: the skin is reduced by meshoptimizer's simplify instead
+                                 # (needs node and scripts/simplify_compare's packages; evidence/simplify/ compares them)
+STAGES, _clock = {}, [time.perf_counter()]
+
+
+def stage(name):
+    """Seconds since the last stage ended, recorded under `name` (OUT.json's "stages")."""
+    now = time.perf_counter()
+    STAGES[name] = round(now - _clock[0], 3)
+    _clock[0] = now
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=raw_path)
@@ -72,60 +99,162 @@ bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 high.name = "raw"
 raw_tris = sum(len(p.vertices) - 2 for p in high.data.polygons)
 
-# the light copy
-bpy.ops.object.duplicate()
-low = bpy.context.view_layer.objects.active
-low.name = "piece"
-bpy.ops.object.mode_set(mode="EDIT")
-bpy.ops.mesh.select_all(action="SELECT")
-bpy.ops.mesh.remove_doubles(threshold=1e-5)
-bpy.ops.object.mode_set(mode="OBJECT")
-# TRELLIS meshes come as many loose shells, which will not collapse far: skin the shape as one closed surface first
-# (--voxels says how fine the skin is: the piece's longest side over that many. A piece with thin slats or deep
-# cubbies needs it finer, or the skin comes out in tatters.)
-if VOXELS > 0:
-    remesh = low.modifiers.new("skin", "REMESH")
-    remesh.mode = "VOXEL"
-    remesh.voxel_size = max(low.dimensions) / VOXELS
-    bpy.ops.object.modifier_apply(modifier=remesh.name)
-else:
-    # --voxels 0: no skin. For an open shell (a relief panel with no back), which has no inside to skin: its loose
-    # shells are welded where they touch instead, and it is collapsed in a few passes
+if LOW:
+    # --low FILE: the light copy is given (already reduced elsewhere, e.g. meshoptimizer straight on the raw file):
+    # no skin, no reduce. Its own UVs and materials are dropped; it is unwrapped and baked afresh below.
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.abspath(LOW))
+    new_objects = [o for o in bpy.data.objects if o not in before]
+    given = [o for o in new_objects if o.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in given:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = given[0]
+    if len(given) > 1:
+        bpy.ops.object.join()
+    low = bpy.context.view_layer.objects.active
+    bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    for o in new_objects:
+        if o is not low and o.name in bpy.data.objects:
+            bpy.data.objects.remove(o, do_unlink=True)
+    low.name = "piece"
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.mesh.remove_doubles(threshold=max(low.dimensions) / 600)
+    bpy.ops.mesh.remove_doubles(threshold=1e-5)   # vertices split only by the old UVs or colours become one again
     bpy.ops.object.mode_set(mode="OBJECT")
-goal = int(TRIS * DENSE) if PAINT == "patches" else TRIS
-if VOXELS > 0 and SHAPE in ("smooth", "quad"):
-    # The skin comes off a grid of little cubes and keeps their steps, and collapsing a stepped surface leaves lumps:
-    # an unwrap of a lumpy thing is a hundred scraps. So the steps are smoothed away, and the smoothed skin is laid
-    # back onto the raw surface so it has not shrunk, and smoothed once more, lightly.
-    relax = low.modifiers.new("relax", "SMOOTH")
-    relax.factor, relax.iterations = 0.6, 10
-    bpy.ops.object.modifier_apply(modifier=relax.name)
-    wrap = low.modifiers.new("wrap", "SHRINKWRAP")
-    wrap.target, wrap.wrap_method = high, "NEAREST_SURFACEPOINT"
-    bpy.ops.object.modifier_apply(modifier=wrap.name)
-    relax = low.modifiers.new("relax", "SMOOTH")
-    relax.factor, relax.iterations = 0.5, 3
-    bpy.ops.object.modifier_apply(modifier=relax.name)
-quadded = False
-if VOXELS > 0 and SHAPE == "quad":
-    # ...and re-drawn as an even grid of quads that follows the form (QuadriFlow), at the size wanted: no collapse at all
-    try:
-        got = bpy.ops.object.quadriflow_remesh(mode="FACES", target_faces=max(200, goal // 2), use_mesh_symmetry=False, use_preserve_sharp=False, use_preserve_boundary=False, smooth_normals=True, seed=1)
-        quadded = "FINISHED" in got and len(low.data.polygons) > 50
-    except RuntimeError:
-        quadded = False
-for _ in range(0 if quadded else 4 if VOXELS <= 0 else 1):
-    now = sum(len(p.vertices) - 2 for p in low.data.polygons)
-    if now <= goal * 1.05:
-        break
-    mod = low.modifiers.new("decimate", "DECIMATE")
-    mod.ratio = min(1.0, goal / max(1, now))
-    mod.use_collapse_triangulate = True
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+    low.data.materials.clear()
+    for name in [a.name for a in low.data.color_attributes]:
+        low.data.color_attributes.remove(low.data.color_attributes[name])
+    goal = TRIS
+    quadded = mo_done = False
+    reduced_by = "given"
+    skin_used, skin_check = None, None   # (no skin made: the light copy was given)
+    stage("skin")
+else:
+    # the light copy
+    bpy.ops.object.duplicate()
+    low = bpy.context.view_layer.objects.active
+    low.name = "piece"
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=1e-5)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    # TRELLIS meshes come as many loose shells, which will not collapse far: skin the shape as one closed surface first
+    # (--voxels says how fine the skin is: the piece's longest side over that many. A piece with thin slats or deep
+    # cubbies needs it finer, or the skin comes out in tatters.)
+    if VOXELS > 0 and SKIN == "solid":
+        # A TRELLIS piece is often leaky (furniture especially: a bundle of sheets with gaps), and the voxel remesh then
+        # can't tell inside from out and wraps every sheet in a hollow sleeve. The solid skin floods the outside in on a
+        # grid instead and keeps what the flood can't reach: one closed piece, always (2026-12-05, evidence/simplify).
+        bpy.data.objects.remove(low, do_unlink=True)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from solid_skin import solid_skin
+        low, skin_info = solid_skin(high, voxels=VOXELS, smooth=0 if SHAPE == "lumps" else 6, name="piece")
+    elif VOXELS > 0:   # voxel, or auto (which tries this first)
+        remesh = low.modifiers.new("skin", "REMESH")
+        remesh.mode = "VOXEL"
+        remesh.voxel_size = max(low.dimensions) / VOXELS
+        bpy.ops.object.modifier_apply(modifier=remesh.name)
+    else:
+        # --voxels 0: no skin. For an open shell (a relief panel with no back), which has no inside to skin: its loose
+        # shells are welded where they touch instead, and it is collapsed in a few passes
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.remove_doubles(threshold=max(low.dimensions) / 600)
+        bpy.ops.object.mode_set(mode="OBJECT")
+    goal = int(TRIS * DENSE) if PAINT == "patches" else TRIS
+    if VOXELS > 0 and SKIN in ("voxel", "auto") and SHAPE in ("smooth", "quad"):
+        # The skin comes off a grid of little cubes and keeps their steps, and collapsing a stepped surface leaves lumps:
+        # an unwrap of a lumpy thing is a hundred scraps. So the steps are smoothed away, and the smoothed skin is laid
+        # back onto the raw surface so it has not shrunk, and smoothed once more, lightly.
+        relax = low.modifiers.new("relax", "SMOOTH")
+        relax.factor, relax.iterations = 0.6, 10
+        bpy.ops.object.modifier_apply(modifier=relax.name)
+        wrap = low.modifiers.new("wrap", "SHRINKWRAP")
+        wrap.target, wrap.wrap_method = high, "NEAREST_SURFACEPOINT"
+        bpy.ops.object.modifier_apply(modifier=wrap.name)
+        relax = low.modifiers.new("relax", "SMOOTH")
+        relax.factor, relax.iterations = 0.5, 3
+        bpy.ops.object.modifier_apply(modifier=relax.name)
+    skin_used, skin_check = (SKIN if VOXELS > 0 else "none"), None
+    if VOXELS > 0 and SKIN in ("voxel", "auto"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from solid_skin import measure, solid_skin, sound, tidy
+        cube = max(high.dimensions) / VOXELS
+        skin_check = measure(low, high, cube, float(Vector(high.dimensions).length))
+        if SKIN == "auto" and not sound(skin_check):
+            # hollow sleeves: the raw file is leaky, so the solid skin instead
+            bpy.data.objects.remove(low, do_unlink=True)
+            low, skin_info = solid_skin(high, voxels=VOXELS, smooth=0 if SHAPE == "lumps" else 6, name="piece")
+            skin_used = "solid"
+        else:
+            tidy(low, cube)   # a sound voxel skin still has a few near-zero edges, and QuadriFlow refuses any
+            skin_used = "voxel"
+    stage("skin")
+    quadded = mo_done = False
+    reduced_by = ""
+    if VOXELS > 0 and REDUCER in ("meshopt", "meshopt-regularize"):
+        # meshoptimizer's simplify on the prepared skin, in node (scripts/simplify_compare/mo_reduce.mjs); the result
+        # replaces the light copy's mesh, and everything after (unwrap, bake) is as for any other reducer
+        import struct
+        tool = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "simplify_compare", "mo_reduce.mjs")
+        tmp = tempfile.mkdtemp(prefix="clean-meshopt-")
+        me = low.data
+        co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co)
+        sizes = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("loop_total", sizes)
+        loops = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", loops)
 
+        def put(path, pos, sz, lp):
+            head = json.dumps({"nv": len(pos) // 3, "nf": len(sz), "nl": len(lp)}).encode()
+            pad = (-(8 + len(head))) % 4
+            with open(path, "wb") as f:
+                f.write(b"MBIN" + struct.pack("<I", len(head) + pad) + head + b" " * pad)
+                for a, t in ((pos, np.float32), (sz, np.uint32), (lp, np.uint32)):
+                    f.write(np.ascontiguousarray(a, t).tobytes())
+        put(os.path.join(tmp, "skin.mbin"), co, sizes, loops)
+        ran = subprocess.run([shutil.which("node") or "node", tool, os.path.join(tmp, "skin.mbin"), os.path.join(tmp, "low.mbin"), str(goal),
+                              "regularize" if REDUCER == "meshopt-regularize" else ""], capture_output=True, text=True, cwd=os.path.dirname(tool))
+        if ran.returncode:
+            raise SystemExit("meshopt reducer failed: " + ran.stderr[-400:])
+        with open(os.path.join(tmp, "low.mbin"), "rb") as f:
+            data = f.read()
+        hlen = struct.unpack("<I", data[4:8])[0]
+        head = json.loads(data[8:8 + hlen])
+        off = 8 + hlen
+        off += (-off) % 4
+        pos = np.frombuffer(data, np.float32, head["nv"] * 3, off); off += head["nv"] * 12
+        sz = np.frombuffer(data, np.uint32, head["nf"], off); off += head["nf"] * 4
+        lp = np.frombuffer(data, np.uint32, head["nl"], off)
+        shutil.rmtree(tmp, ignore_errors=True)
+        new = bpy.data.meshes.new("piece")
+        new.vertices.add(head["nv"]); new.vertices.foreach_set("co", pos)
+        new.loops.add(head["nl"]); new.loops.foreach_set("vertex_index", lp.astype(np.int32))
+        new.polygons.add(head["nf"]); new.polygons.foreach_set("loop_start", np.concatenate([[0], np.cumsum(sz)[:-1]]).astype(np.int32))
+        new.update(calc_edges=True)
+        new.validate(verbose=False)
+        old = low.data
+        low.data = new
+        bpy.data.meshes.remove(old)
+        reduced_by = REDUCER + " " + next((l for l in ran.stdout.splitlines() if l.startswith("MOREDUCE")), "")[9:]
+        mo_done = True   # (the collapse below is skipped: meshopt has gone as far as it can)
+    elif VOXELS > 0 and SHAPE == "quad":
+        # ...and re-drawn as an even grid of quads that follows the form (QuadriFlow), at the size wanted: no collapse at all
+        try:
+            got = bpy.ops.object.quadriflow_remesh(mode="FACES", target_faces=max(200, goal // 2), use_mesh_symmetry=False, use_preserve_sharp=False, use_preserve_boundary=False, smooth_normals=True, seed=1)
+            quadded = "FINISHED" in got and len(low.data.polygons) > 50
+        except RuntimeError:
+            quadded = False
+    for _ in range(0 if (quadded or mo_done) else 4 if VOXELS <= 0 else 1):
+        now = sum(len(p.vertices) - 2 for p in low.data.polygons)
+        if now <= goal * 1.05:
+            break
+        mod = low.modifiers.new("decimate", "DECIMATE")
+        mod.ratio = min(1.0, goal / max(1, now))
+        mod.use_collapse_triangulate = True
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+
+stage("reduce")
 # every face looking outwards (a thin piece can come out of the skinning inside out, and is then drawn as specks)
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
@@ -140,12 +269,13 @@ for layer in list(low.data.uv_layers):
 low.data.uv_layers.new(name="piece")
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
-bpy.ops.uv.smart_project(angle_limit=math.radians(UNWRAP), island_margin=2.5 / TEX, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+bpy.ops.uv.smart_project(angle_limit=math.radians(UNWRAP), island_margin=MARGIN / TEX, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
 bpy.ops.uv.select_all(action="SELECT")
 bpy.ops.uv.average_islands_scale()
-bpy.ops.uv.pack_islands(margin=2.5 / TEX)
+bpy.ops.uv.pack_islands(margin=MARGIN / TEX, rotate=True)
 bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.object.shade_smooth()
+stage("unwrap")
 
 
 def count_islands(mesh):
@@ -226,6 +356,8 @@ bpy.ops.object.bake(type="EMIT")
 baked = np.array(image.pixels[:], dtype=np.float32).reshape(BAKE, BAKE, 4)
 as_light = np.where(baked[:, :, :3] > 0.04045, ((baked[:, :, :3] + 0.055) / 1.055) ** 2.4, baked[:, :, :3] / 12.92)   # an 8-bit picture holds colours as seen
 covered = (baked[:, :, 3] > 0.5) & (as_light.max(-1) > LIFT * 0.5)       # a ray that found nothing is not a colour
+if not covered.any():   # (the ship at 1,500 through QuadriFlow: the light copy came out too far from the raw surface for any ray to land)
+    raise SystemExit("the bake found no colour: the light copy lies too far from the raw surface for the bake's rays (try more triangles or another --shape)")
 as_light = np.clip((as_light - LIFT) / (1 - LIFT), 0, 1)
 seen = np.where(as_light > 0.0031308, 1.055 * as_light ** (1 / 2.4) - 0.055, 12.92 * as_light)
 
@@ -391,72 +523,122 @@ if picture and (PROJECT or PALETTE_FROM_PICTURE):
     if score > PROJECT_MIN and PROJECT:
         seen = seen * (1 - weight[..., None]) + small[yi, xi] * weight[..., None]
 
-# ---- an indexed palette, and every texel snapped to it ----
-flat = lab(seen[covered])
-centres = kmeans(flat, COLOURS)
-index = nearest(flat, centres)
-rgb_flat = seen[covered]
-paint = np.array([rgb_flat[index == i].mean(0) if (index == i).any() else [0.5, 0.5, 0.5] for i in range(COLOURS)], dtype=np.float32)
-repainted = 0
-if pairs is not None and PALETTE_FROM_PICTURE:
-    # The intended colours are the picture's; TRELLIS drifts from them (a cream stripe comes back olive, a red coat
-    # maroon), and not by the same amount everywhere. But TRELLIS's regions are right. So each colour region keeps its
-    # shape and takes the colour the picture has where that region shows: the middle colour of all the picture's
-    # pixels that land on it, which a little misalignment at its edges does not move. A region the picture never
-    # sees (the back, the underside) moves by as much as its nearest seen neighbour in colour did.
-    weight_flat, picture_flat = pairs[0][covered], pairs[1][covered]
-    before, seen_enough = lab(paint), np.zeros(COLOURS, bool)
-    after = before.copy()
-    for i in range(COLOURS):
-        mine = (index == i) & (weight_flat > 0.6)
-        if mine.sum() >= max(40, 0.004 * len(index)):
-            there = lab(picture_flat[mine])
-            middle = np.median(there, axis=0)
-            # only if the picture is one colour there too: where it is a mixture, the region and the picture do not
-            # lie on each other (a seat's green and its snow's white, averaged, is neither)
-            if np.median(np.sqrt(((there - middle) ** 2).sum(-1))) < SPREAD:
-                after[i] = middle
-                seen_enough[i] = True
-    if seen_enough.any():
-        for i in np.nonzero(~seen_enough)[0]:
-            like = np.nonzero(seen_enough)[0][np.argmin(((before[seen_enough] - before[i]) ** 2).sum(-1))]
-            after[i] = before[i] + (after[like] - before[like])
-        paint = np.clip(unlab(after), 0, 1).astype(np.float32)
-        repainted = int(seen_enough.sum())
-big = np.full((BAKE, BAKE), -1, np.int32)
-big[covered] = index
+if LOOK == "painted":
+    # ---- painted: the detailed model's light and shade, baked onto the light copy and laid over the colour ----
+    scene.cycles.samples = AO_SAMPLES
+    scene.world = scene.world or bpy.data.worlds.new("sky")
+    scene.world.light_settings.distance = size * 0.06
+    occl = bpy.data.images.new("occlusion", BAKE, BAKE, alpha=True, float_buffer=True)
+    facing_img = bpy.data.images.new("facing", BAKE, BAKE, alpha=True, float_buffer=True)
+    bpy.ops.object.select_all(action="DESELECT")
+    high.select_set(True)
+    low.select_set(True)
+    bpy.context.view_layer.objects.active = low
+    scene.render.bake.use_selected_to_active = True
+    tex.image = occl
+    bpy.ops.object.bake(type="AO")
+    tex.image = facing_img
+    scene.render.bake.normal_space = "OBJECT"
+    bpy.ops.object.bake(type="NORMAL")
+    tex.image = image
+    ao = np.array(occl.pixels[:], dtype=np.float32).reshape(BAKE, BAKE, 4)[:, :, 0]
+    nor = np.array(facing_img.pixels[:], dtype=np.float32).reshape(BAKE, BAKE, 4)[:, :, :3] * 2 - 1
+    key = np.array([-0.35, -0.45, 0.82], np.float32)
+    key /= np.linalg.norm(key)
+    lit = 0.5 + 0.5 * np.clip(nor @ key, -1, 1)                     # a soft key light from the front, above
+    shade = (0.35 + 0.65 * lit) * (0.25 + 0.75 * np.clip(ao, 0, 1))
+    shade /= max(float(np.percentile(shade[covered], 92)), 1e-3)     # the lit tops keep their own colour
+    shade = 1 - LIGHT + LIGHT * np.clip(shade, 0, 1.15)
+    lin = np.clip((np.where(seen > 0.04045, ((seen + 0.055) / 1.055) ** 2.4, seen / 12.92)) * shade[..., None], 0, 1)
+    # down to the picture's size by averaging what each block covers (in light, so dark and bright mix as the eye does)
+    step = BAKE // TEX
+    w = covered.astype(np.float32).reshape(TEX, step, TEX, step).sum((1, 3))
+    s = (lin * covered[..., None]).reshape(TEX, step, TEX, step, 3).sum((1, 3))
+    small_rgb = np.where(w[..., None] > 0, s / np.maximum(w, 1)[..., None], 0)
+    filled = w > 0
+    for _ in range(TEX):   # the edges grown outwards into the empty texels, so smooth filtering never reads black
+        if filled.all():
+            break
+        padded, pf = np.pad(small_rgb, ((1, 1), (1, 1), (0, 0))), np.pad(filled, 1)
+        tot = sum(padded[1 + dy:1 + dy + TEX, 1 + dx:1 + dx + TEX] * pf[1 + dy:1 + dy + TEX, 1 + dx:1 + dx + TEX, None] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+        cnt = sum(pf[1 + dy:1 + dy + TEX, 1 + dx:1 + dx + TEX] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+        grow = ~filled & (cnt > 0)
+        small_rgb[grow] = tot[grow] / cnt[grow][:, None]
+        filled = filled | grow
+    small_rgb = np.where(small_rgb > 0.0031308, 1.055 * small_rgb ** (1 / 2.4) - 0.055, 12.92 * small_rgb)
+    paint = small_rgb.reshape(-1, 3).astype(np.float32)
+    small_index = np.arange(TEX * TEX).reshape(TEX, TEX)
+    repainted = 0
+    tex.interpolation = "Linear"
+    bpy.data.images.remove(occl)
+    bpy.data.images.remove(facing_img)
+else:
+    # ---- an indexed palette, and every texel snapped to it ----
+    flat = lab(seen[covered])
+    centres = kmeans(flat, COLOURS)
+    index = nearest(flat, centres)
+    rgb_flat = seen[covered]
+    paint = np.array([rgb_flat[index == i].mean(0) if (index == i).any() else [0.5, 0.5, 0.5] for i in range(COLOURS)], dtype=np.float32)
+    repainted = 0
+    if pairs is not None and PALETTE_FROM_PICTURE:
+        # The intended colours are the picture's; TRELLIS drifts from them (a cream stripe comes back olive, a red coat
+        # maroon), and not by the same amount everywhere. But TRELLIS's regions are right. So each colour region keeps its
+        # shape and takes the colour the picture has where that region shows: the middle colour of all the picture's
+        # pixels that land on it, which a little misalignment at its edges does not move. A region the picture never
+        # sees (the back, the underside) moves by as much as its nearest seen neighbour in colour did.
+        weight_flat, picture_flat = pairs[0][covered], pairs[1][covered]
+        before, seen_enough = lab(paint), np.zeros(COLOURS, bool)
+        after = before.copy()
+        for i in range(COLOURS):
+            mine = (index == i) & (weight_flat > 0.6)
+            if mine.sum() >= max(40, 0.004 * len(index)):
+                there = lab(picture_flat[mine])
+                middle = np.median(there, axis=0)
+                # only if the picture is one colour there too: where it is a mixture, the region and the picture do not
+                # lie on each other (a seat's green and its snow's white, averaged, is neither)
+                if np.median(np.sqrt(((there - middle) ** 2).sum(-1))) < SPREAD:
+                    after[i] = middle
+                    seen_enough[i] = True
+        if seen_enough.any():
+            for i in np.nonzero(~seen_enough)[0]:
+                like = np.nonzero(seen_enough)[0][np.argmin(((before[seen_enough] - before[i]) ** 2).sum(-1))]
+                after[i] = before[i] + (after[like] - before[like])
+            paint = np.clip(unlab(after), 0, 1).astype(np.float32)
+            repainted = int(seen_enough.sum())
+    big = np.full((BAKE, BAKE), -1, np.int32)
+    big[covered] = index
 
-# ---- down to the picture's own size: each texel takes the colour most of its part of the bake has (not their
-#      average, which is a colour that was never there) ----
-step = BAKE // TEX
-blocks = big.reshape(TEX, step, TEX, step).transpose(0, 2, 1, 3).reshape(TEX, TEX, step * step)
-counts = np.stack([(blocks == i).sum(-1) for i in range(COLOURS)], -1)
-small_index = np.where(counts.sum(-1) > 0, counts.argmax(-1), -1)
+    # ---- down to the picture's own size: each texel takes the colour most of its part of the bake has (not their
+    #      average, which is a colour that was never there) ----
+    step = BAKE // TEX
+    blocks = big.reshape(TEX, step, TEX, step).transpose(0, 2, 1, 3).reshape(TEX, TEX, step * step)
+    counts = np.stack([(blocks == i).sum(-1) for i in range(COLOURS)], -1)
+    small_index = np.where(counts.sum(-1) > 0, counts.argmax(-1), -1)
 
 
-def neighbours(grid):
-    """The eight texels round each texel (-1 past the edge)."""
-    padded = np.pad(grid, 1, constant_values=-1)
-    return np.stack([padded[1 + dy:1 + dy + grid.shape[0], 1 + dx:1 + dx + grid.shape[1]] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx], -1)
+    def neighbours(grid):
+        """The eight texels round each texel (-1 past the edge)."""
+        padded = np.pad(grid, 1, constant_values=-1)
+        return np.stack([padded[1 + dy:1 + dy + grid.shape[0], 1 + dx:1 + dx + grid.shape[1]] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx], -1)
 
 
-# ---- clean fills: a texel that most of its neighbours disagree with takes their colour (--mode passes). A stripe's
-#      edge stays where it is: along an edge a texel has as many neighbours of its own colour as of the other ----
-for _ in range(MODE):
-    around = neighbours(small_index)
-    tally = np.stack([(around == i).sum(-1) for i in range(COLOURS)], -1)
-    most, own_count = tally.argmax(-1), np.take_along_axis(tally, np.clip(small_index, 0, None)[..., None], -1)[..., 0]
-    change = (small_index >= 0) & (tally.max(-1) >= 5) & (own_count <= 2)
-    small_index = np.where(change, most, small_index)
-# ---- and the edges grown outwards into the empty texels, so a seam never reads the black beside it ----
-for _ in range(TEX):
-    empty = small_index < 0
-    if not empty.any():
-        break
-    around = neighbours(small_index)
-    fill = around.max(-1)
-    small_index = np.where(empty & (fill >= 0), fill, small_index)
-small_index = np.clip(small_index, 0, None)
+    # ---- clean fills: a texel that most of its neighbours disagree with takes their colour (--mode passes). A stripe's
+    #      edge stays where it is: along an edge a texel has as many neighbours of its own colour as of the other ----
+    for _ in range(MODE):
+        around = neighbours(small_index)
+        tally = np.stack([(around == i).sum(-1) for i in range(COLOURS)], -1)
+        most, own_count = tally.argmax(-1), np.take_along_axis(tally, np.clip(small_index, 0, None)[..., None], -1)[..., 0]
+        change = (small_index >= 0) & (tally.max(-1) >= 5) & (own_count <= 2)
+        small_index = np.where(change, most, small_index)
+    # ---- and the edges grown outwards into the empty texels, so a seam never reads the black beside it ----
+    for _ in range(TEX):
+        empty = small_index < 0
+        if not empty.any():
+            break
+        around = neighbours(small_index)
+        fill = around.max(-1)
+        small_index = np.where(empty & (fill >= 0), fill, small_index)
+    small_index = np.clip(small_index, 0, None)
 
 patches = None
 if PAINT == "patches":
@@ -541,6 +723,7 @@ image = final
 if PAINT == "patches":
     bpy.data.images.remove(final)
 
+stage("bake")
 # front to the south, middle on the origin, standing on the floor
 bpy.data.objects.remove(high, do_unlink=True)
 bpy.ops.object.select_all(action="DESELECT")
@@ -572,7 +755,8 @@ bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", use_selection=
                           export_animations=False, export_skins=False, export_cameras=False, export_lights=False,
                           **({"export_vertex_color": "ACTIVE", "export_all_vertex_colors": False, "export_active_vertex_color_when_no_material": True} if PAINT == "patches" else {}))
 tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
-record = {"raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "shape": "quad" if quadded else "lumps" if (VOXELS <= 0 or SHAPE == "lumps") else "smooth", "paint": PAINT, "patches": patches, "bake": BAKE, "unwrap_deg": UNWRAP, "islands": islands, "mode": MODE, "palette": "picture" if repainted else "shifted" if (PICTURE and SHIFT_TO_PICTURE) else "bake", "regions_repainted": repainted, "projected": record_fit, "yaw": YAW, "squared_deg": squared,
+stage("export")
+record = {"skin": None if LOW else skin_used, "skin_check": skin_check, "low": LOW or None, "stages": STAGES, "reducer": reduced_by or ("quadriflow" if quadded else "collapse"), "raw_triangles": raw_tris, "triangles": tris, "vertices": len(low.data.vertices), "picture": [TEX, TEX], "colours": int(used), "shape": "given" if LOW else "meshopt" if mo_done else "quad" if quadded else "lumps" if (VOXELS <= 0 or SHAPE == "lumps") else "smooth", "paint": PAINT, "patches": patches, "bake": BAKE, "unwrap_deg": UNWRAP, "islands": islands, "mode": MODE, "look": LOOK, "palette": "picture" if repainted else "shifted" if (PICTURE and SHIFT_TO_PICTURE) else "bake", "regions_repainted": repainted, "projected": record_fit, "yaw": YAW, "squared_deg": squared,
           "size": [round(float(v), 4) for v in (hi - lo)], "bytes": os.path.getsize(out_path)}
 with open(os.path.splitext(out_path)[0] + ".json", "w") as f:
     json.dump(record, f, indent=2)

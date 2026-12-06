@@ -1,0 +1,127 @@
+{
+ "raw": {
+  "path": "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/agent-ac986a73c2a1722c1/cottage/raw/bunk-bed/mesh.glb",
+  "diag": 1.4512002003357432,
+  "triangles": 284622,
+  "visible_share": 0.3294,
+  "topology": {
+   "faces": 284622,
+   "triangles": 284622,
+   "vertices": 142052,
+   "quad_share": 0.0,
+   "ideal_valence": 6,
+   "regular_valence_share": 0.365,
+   "valence_rms_dev": 1.12,
+   "sliver_share": 0.012,
+   "mean_min_angle": 38.69,
+   "degenerate_faces": 2,
+   "boundary_edges": 126,
+   "nonmanifold_edges": 411,
+   "loose_parts": 27
+  }
+ },
+ "K/voxel": {
+  "id": "K/voxel",
+  "path": "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/evidence/simplify/work/bunk-bed/K/voxel.mbin",
+  "raw_to_mesh_mean": 1.0539,
+  "raw_to_mesh_p95": 4.6098,
+  "raw_all_to_mesh_mean": 0.9082,
+  "raw_all_to_mesh_p95": 4.0151,
+  "mesh_to_raw_mean": 0.0109,
+  "mesh_to_raw_p95": 0.0542,
+  "iou_mean": 0.6658,
+  "iou_min": 0.594,
+  "iou_views": [
+   0.6721,
+   0.6067,
+   0.7166,
+   0.6171,
+   0.6516,
+   0.594,
+   0.707,
+   0.6212,
+   0.7544,
+   0.7169
+  ],
+  "shift_pct": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shift_abs": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_check_pct": null,
+  "topology": {
+   "faces": 197293,
+   "triangles": 390254,
+   "vertices": 198863,
+   "quad_share": 0.9773,
+   "ideal_valence": 4,
+   "regular_valence_share": 0.8429,
+   "valence_rms_dev": 0.492,
+   "sliver_share": 0.0202,
+   "mean_min_angle": 79.72,
+   "degenerate_faces": 0,
+   "boundary_edges": 11143,
+   "nonmanifold_edges": 5951,
+   "loose_parts": 631
+  },
+  "bytes": 9456652,
+  "measure_seconds": 1.59
+ },
+ "K/solid": {
+  "id": "K/solid",
+  "path": "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/evidence/simplify/work/bunk-bed/K/solid.mbin",
+  "raw_to_mesh_mean": 0.0324,
+  "raw_to_mesh_p95": 0.0543,
+  "raw_all_to_mesh_mean": 1.8766,
+  "raw_all_to_mesh_p95": 7.0587,
+  "mesh_to_raw_mean": 0.0134,
+  "mesh_to_raw_p95": 0.0221,
+  "iou_mean": 0.9993,
+  "iou_min": 0.9985,
+  "iou_views": [
+   0.9987,
+   0.9994,
+   0.9996,
+   0.9993,
+   0.9985,
+   0.9995,
+   0.9994,
+   0.9992,
+   0.9999,
+   0.9995
+  ],
+  "shift_pct": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shift_abs": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit_check_pct": null,
+  "topology": {
+   "faces": 99333,
+   "triangles": 198652,
+   "vertices": 99326,
+   "quad_share": 0.9998,
+   "ideal_valence": 4,
+   "regular_valence_share": 0.8857,
+   "valence_rms_dev": 0.367,
+   "sliver_share": 0.0001,
+   "mean_min_angle": 84.27,
+   "degenerate_faces": 0,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0,
+   "loose_parts": 1
+  },
+  "bytes": 4768532,
+  "measure_seconds": 1.05
+ }
+}

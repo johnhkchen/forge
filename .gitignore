@@ -56,3 +56,12 @@ evidence/concepts/**/*.png
 
 # The detail retry's intermediate pictures (landscape/detail_ab.py, normal_test.py): the sheets are kept, these are not
 landscape/detail/.work/
+trim-jobs/
+trim-page.log
+
+# meshoptimizer comparison (scripts/simplify_compare): packages, work files, and the uploaded ship (someone else's model)
+scripts/simplify_compare/node_modules/
+evidence/simplify/work/
+evidence/simplify/models/ship/
+# the comparison page's GLBs (about 480 MB, remade by scripts/simplify_compare)
+evidence/simplify/models/

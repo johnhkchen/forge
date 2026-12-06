@@ -3321,5 +3321,25 @@
       "decimation_target": 300000,
       "texture_size": 2048
     }
+  },
+  {
+    "name": "waterfall-hill",
+    "queued": "2026-12-05T16:29:23",
+    "ok": true,
+    "wall_seconds": 230,
+    "job_id": "3d86d8f8-9d72-4061-a9b0-917451a62552-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 11146476,
+    "seconds": {
+      "export": 17.6,
+      "generate": 43.0,
+      "load_at_boot": 142.0
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    }
   }
 ]

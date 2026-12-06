@@ -32,7 +32,7 @@ LEDGER = os.path.join(RAW, "jobs.json")
 PIPELINE = os.path.join(COTTAGE, "pipeline.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 MAIN = os.environ.get("FORGE_MAIN", "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude")
-CAP = 172  # jobs, counting every send: the troll and the lizardkin redrawn for the street (troll-sheet, lizardkin-sheet, 2; round four; 170 used before them), the carpentry boat's optional hull shape reference (carp-hull, round three; not run when the cap was raised), the pirate redrawn as the deckhand (pirate-deckhand-sheet, 1), the carpentry studio's 7 non-boxy pieces (carpentry/pieces.py; 162 used before them), the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), the Landscape kit's 17 (14 kinds with retries), the detail retry's 8 (6 kinds, 2 spare), and the pottery's 26 (24 exhibits and the wheel and kiln, first tries only: in a lab a failure is a result), and the pottery's second wing: 13 first tries and the 2 retries, and 3 retries on a grey ground (the pale-faced Toby jug, the glass, the plate) (a job is about 3 cents)
+CAP = 173  # jobs, counting every send: the waterfall hill diorama the user asked to put through TRELLIS (waterfall-hill, 1; 2026-12-05; 172 used before it), the troll and the lizardkin redrawn for the street (troll-sheet, lizardkin-sheet, 2; round four; 170 used before them), the carpentry boat's optional hull shape reference (carp-hull, round three; not run when the cap was raised), the pirate redrawn as the deckhand (pirate-deckhand-sheet, 1), the carpentry studio's 7 non-boxy pieces (carpentry/pieces.py; 162 used before them), the 48 of the first rounds, the 40 for the furnishings, the campground's 19 (of 27 approved), the Landscape kit's 17 (14 kinds with retries), the detail retry's 8 (6 kinds, 2 spare), and the pottery's 26 (24 exhibits and the wheel and kiln, first tries only: in a lab a failure is a result), and the pottery's second wing: 13 first tries and the 2 retries, and 3 retries on a grey ground (the pale-faced Toby jug, the glass, the plate) (a job is about 3 cents)
 USD_PER_S = 0.00031      # an RTX 4090 on RunPod serverless, a second: the same assumption as scripts/casting/casting.py
 WARM_S, COLD_S = 95, 300  # what a job took on 2026-11-29 (evidence/course-trellis/jobs.json): warm, and from a cold start
 
@@ -116,7 +116,7 @@ def clean_one(name: str, raw: str, stand_in: str | None = None, profile: str = "
     os.makedirs(folder, exist_ok=True)
     out = os.path.join(folder, name + ".glb")
     picture = os.path.join(PICTURES, name + ".png")
-    look = ["--bake", str(s.get("bake", 0)), "--unwrap", str(s.get("unwrap", 80)), "--mode", str(s.get("mode", 2)), "--shape", s.get("shape", "quad"), "--paint", s.get("paint", "texture"),
+    look = ["--bake", str(s.get("bake", 0)), "--unwrap", str(s.get("unwrap", 89)), "--margin", str(s.get("margin", 1.5)), "--mode", str(s.get("mode", 2)), "--shape", s.get("shape", "smooth"), "--paint", s.get("paint", "texture"),
             "--project-min", str(s.get("project_min", 0.88))]
     if os.path.exists(picture) and s.get("match_picture", True):
         look += ["--picture", picture, "--palette-from-picture"] + (["--project"] if s.get("project") else [])
