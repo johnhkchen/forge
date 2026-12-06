@@ -1,7 +1,7 @@
 """Cuts a rigged character into rigid parts, one per bone, and pictures each part from all around.
 
     Blender -b --factory-startup -P scripts/impostor/bake_impostor.py -- <run> <profile>
-        [--look comic|pixel|joe] [--dress auto|off] [--head-px 2] [--creases head|none] [--head-colours 16] [--face auto|none|FILE] [--plays painted] [--title "Detailed model"] [--soften 128] [--views 26,62] [--px 192] [--lap 0.4] [--lap-max-cm 4] [--lent plain|painted] [--ball 0.9] [--smooth-cm 2] [--overlap 0.25] [--trunk-overlap 0.04] [--held 1.35] [--ink-cm 1.4] [--rest-pose] [--out DIR] [--name impostor-comic-joined] [--bent knee,elbow] [--bends 0,45,90,120,150] [--layers 2] [--round-the-back] [--eyes 20,40] [--eyes-round 6]
+        [--look comic|pixel|joe] [--dress auto|off] [--head-px 2] [--creases head|none] [--head-colours 16] [--face auto|none|FILE] [--plays painted] [--title "Detailed model"] [--soften 128] [--views 26,62] [--px 192] [--lap 0.4] [--lap-max-cm 4] [--lent plain|painted] [--lids on|off] [--neck-card auto|off] [--folds on|fine|off] [--ball 0.9] [--smooth-cm 2] [--overlap 0.25] [--trunk-overlap 0.04] [--held 1.35] [--ink-cm 1.4] [--rest-pose] [--out DIR] [--name impostor-comic-joined] [--bent knee,elbow] [--bends 0,45,90,120,150] [--layers 2] [--round-the-back] [--eyes 20,40] [--eyes-round 6]
 
 Reads <run>/profiles/<profile>-walk.glb (the file the page plays, so a bone's frame here is exactly
 its frame there) and writes <run>/profiles/<profile>-impostor-<look>-joined/ (pages older than the mended
@@ -128,12 +128,36 @@ for side in ("l", "r"):
     PARTS += [("upper_arm_" + side, ["upper_arm_" + side]), ("forearm_" + side, ["forearm_" + side]), ("hand_" + side, ["hand_" + side]),
               ("thigh_" + side, ["thigh_" + side]), ("shin_" + side, ["shin_" + side]), ("foot_" + side, ["foot_" + side, "toe_" + side])]
 TO_GLB = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))  # Blender's z-up to a .glb's y-up
+NECK_SHARE = 0.01  # a hard character's neck bone gets a card of its own when this share of the model's points follow it
+
+
+def own_neck(yes=True):
+    """Gives the neck bone a card of its own (PARTS is changed in place, the neck's part last so every other part
+    keeps its place in the list), or folds it back into the chest's. On a soft character the neck is skin between
+    the chest and the head and a piece of the model is drawn there (bake_joints.py). On a hard one each point
+    follows one bone, and what follows the neck can be a great piece that is neither's: the whole top of the
+    builder's barrel, 9,275 points. Carried on the chest's card it stayed behind when he bowed, and the dark ring of
+    his neck showed in the gap, ringed again by bold ink (README: "A card for a hard neck")."""
+    chest = dict(PARTS)["chest"]
+    PARTS[:] = [p for p in PARTS if p[0] != "neck"]
+    if yes and "neck" in chest:
+        chest.remove("neck")
+        PARTS.append(("neck", ["neck"]))
+    elif not yes and "neck" not in chest:
+        chest.append("neck")
+
+
+def parts_as(card):
+    """PARTS as a baked character's cards were cut (its impostor.json): with a card for the neck or without."""
+    own_neck(any(p["name"] == "neck" for p in card["parts"]))
+
+
 EYE_AWAY = 10.0   # how far off the eye stands while picturing (m); nothing depends on it
 GUTTER = 2        # empty pixels between pictures on a sheet
 ROW_PX = 1400     # how wide one render of all the parts may be
 HEAD_PPM = 192.0  # pixel art pictures a head this fine
 CREASE = 0.42     # a fold drawn into a pixel-art head is the colour under it times this
-TRUNK = ("hips", "spine", "chest", "head")  # thick parts that hardly bend against each other: they lap over each other much further
+TRUNK = ("hips", "spine", "chest", "head", "neck")  # thick parts that hardly bend against each other: they lap over each other much further
 HANG = ("shoulder", "upper_arm", "forearm", "hand")  # the bones that are pictured as they hang in the clip, not as they rest
 
 
@@ -412,6 +436,70 @@ def piece(obj, posed, faces, into, ball=None):
     data.update()
     new = bpy.data.objects.new("part: " + obj.name, data)
     bpy.context.scene.collection.objects.link(new)
+    return new
+
+
+FOLD_MAX_M = 0.03   # --folds fine: bold ink's fold line is drawn into a picture only where the surface steps back by less than this.
+                    # A line on the far side of a deeper step (a hat's dome behind its brim) is on the wall of that step: seen from
+                    # another height the wall opens out and the line with it, a black band under the brim the model does not have.
+                    # The page draws a line at a deep step itself, from what it has drawn (impostor.bold_lines)
+LID_MIN_M = 0.05    # an open end smaller across than this is a pinhole of the scan's, and gets no lid
+
+
+def lids(objects, like):
+    """A lid over every open end of a hard part: one object more, or None. objects: the part's own faces and the
+    ones it borrows, already in the bone's frame. A hard part is a shell cut open where it met its neighbours: a
+    chest is a hoop, open at the neck, the waist and both arms. A picture taken from above looks down into the
+    hoop and shows its inside (the ink line's shell from behind, the far wall), and that is what the page drew in
+    the gap a bow opens behind the collar: dark rings on top of the trunk. So each open end (a ring of edges with a
+    face on one side only, points at one place counting as one) is shut with a fan of faces to its middle. The lid
+    is borrowed skin as the lap is: plain, no line, drawn only where no part's own skin is. like: an object whose
+    first material the lid wears, so every pass that swaps materials finds a slot on it."""
+    place, points, edges = {}, [], {}
+    for obj in objects:
+        ids = [place.setdefault((round(v.co.x, 4), round(v.co.y, 4), round(v.co.z, 4)), len(place)) for v in obj.data.vertices]
+        points += [None] * (len(place) - len(points))
+        for v, i in zip(obj.data.vertices, ids):
+            points[i] = v.co[:]
+        for poly in obj.data.polygons:
+            vs = [ids[i] for i in poly.vertices]
+            for a, b in zip(vs, vs[1:] + vs[:1]):
+                if a != b:
+                    edges[(min(a, b), max(a, b))] = edges.get((min(a, b), max(a, b)), 0) + 1
+    rim = [e for e, n in edges.items() if n == 1]
+    root = {}
+
+    def find(i):
+        root.setdefault(i, i)
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for a, b in rim:
+        root[find(a)] = find(b)
+    rings = {}
+    for a, b in rim:
+        rings.setdefault(find(a), []).append((a, b))
+    at, faces = [], []
+    for ring in rings.values():
+        around = np.array([points[i] for e in ring for i in e])
+        if len(ring) < 12 or float(np.linalg.norm(around.max(axis=0) - around.min(axis=0))) < LID_MIN_M:
+            continue
+        middle = len(at)
+        at.append(tuple(around.mean(axis=0)))
+        for a, b in ring:
+            at += [points[a], points[b]]
+            faces.append((middle, len(at) - 2, len(at) - 1))
+    if not faces:
+        return None
+    data = bpy.data.meshes.new("lid")
+    data.from_pydata(at, [], faces)
+    data.update()
+    if like.data.materials:
+        data.materials.append(like.data.materials[0])
+    new = bpy.data.objects.new("part: lid", data)
+    bpy.context.scene.collection.objects.link(new)
+    new["lap"] = True
     return new
 
 
@@ -740,6 +828,10 @@ def main():
     rest = impostor.Glb(source).pose(None)
     bent_kinds = [k for k in flag("--bent", "").split(",") if k]  # joints pictured bent as well: knee, elbow
     bends = [float(b) for b in flag("--bends", "0,45,90,120,150").split(",")]
+    is_hard = hard(bodies)  # (asked while the model's own meshes are still here)
+    if is_hard and "neck" in rig.data.bones and flag("--neck-card", "auto") != "off":
+        followers = sum(1 for o in bodies for v in o.data.vertices if any(o.vertex_groups[g.group].name == "neck" and g.weight > 0.5 for g in v.groups))
+        own_neck(followers >= NECK_SHARE * sum(len(o.data.vertices) for o in bodies))
     hinge = hinges(scene, rig, [bones[0] for name, bones in PARTS if BENT_KINDS.get(name[:-2]) in bent_kinds]) if bent_kinds else {}
     # a garment swung by chains that hang over the legs is a part of its own (--dress off: cut among the hips and legs)
     # (what it wears is read from the skeleton's own description of it, or from that of the version whose clips these cards play)
@@ -754,7 +846,6 @@ def main():
     out_to = {}  # for each part, the matrix from its bone's frame back to the model as it stands here
     whole_triangles = sum(len(p.vertices) - 2 for o in bodies for p in o.data.polygons)
 
-    is_hard = hard(bodies)  # (asked while the model's own meshes are still here)
     # The parts, each in its bone's own frame.
     if lap > 0:
         lap_max_m = float(flag("--lap-max-cm", str(HARD_LAP_CM) if is_hard else "0")) / 100.0 or None
@@ -772,6 +863,10 @@ def main():
         for obj, faces, borrowed, *onto in chosen[name]:
             objects.append(piece(obj, posed[obj.name], faces, into, onto[0] if onto else None))
             objects[-1]["lap"] = borrowed
+        if is_hard and flag("--lids", "on") == "on" and flag("--lent", "plain") == "plain":
+            lid = lids([o for o, (_, _, _, *onto) in zip(objects, chosen[name]) if not (onto and onto[0] is not None)], objects[0])  # (not the joint's ball: it is shut)
+            if lid is not None:
+                objects.append(lid)
         points = np.array([v.co[:] for o in objects for v in o.data.vertices])
         reach = float(np.linalg.norm(points, axis=1).max()) + ink_m
         lo, hi = points.min(axis=0), points.max(axis=0)
@@ -900,6 +995,10 @@ def main():
     # --lent plain|painted: borrowed skin in the part's own nearest colour, or as the part next door has it (a hard
     # character: plain; anyone else: painted, since skin and cloth do stretch over a joint)
     plain_lent = flag("--lent", "plain" if is_hard else "painted") == "plain"
+    # --folds on|fine|off: bold ink's folds drawn into the pictures at every step, only at steps under FOLD_MAX_M, or not
+    # at all (a hard character: fine; anyone else: on, as it was)
+    fold_mode = flag("--folds", "fine" if is_hard else "on")
+    folds, fold_max_m = fold_mode != "off", FOLD_MAX_M if fold_mode == "fine" else 1e9
     if plain_lent:
         print("IMPOSTOR borrowed skin painted plain, in the colour of the part's own skin next to it", flush=True)
     last = {}  # the layer just pictured, for the one behind it: {part: (how high each pixel stands, where there is one)}
@@ -1024,7 +1123,7 @@ def main():
                 # the line is marked: both of its facing's numbers are 0, and no pixel of the surface has that
                 packed[..., 0] = np.where(known & ~line & (packed[..., 0] < 0.5 / 255.0) & (packed[..., 1] < 0.5 / 255.0), 1.0 / 255.0, packed[..., 0])
                 packed[line, :2] = 0.0
-                if look == "joe":
+                if look == "joe" and folds:
                     # Bold ink: the lines inside a part are drawn here, into its picture: where the surface steps
                     # back by more than 2 cm from one pixel to the next (one fold of the body in front of another)
                     # or turns by more than about 70 degrees (a crease). The line goes on the further pixel.
@@ -1032,7 +1131,7 @@ def main():
                     inked = np.zeros_like(known)
                     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                         near_h, near_n, near_k = np.roll(metres_all, (dy, dx), axis=(0, 1)), np.roll(normal, (dy, dx), axis=(0, 1)), np.roll(known, (dy, dx), axis=(0, 1))
-                        inked |= known & near_k & ((near_h - metres_all > 0.02) | (((normal * near_n).sum(axis=-1) < 0.3) & (near_h >= metres_all)))
+                        inked |= known & near_k & (((near_h - metres_all > 0.02) | (((normal * near_n).sum(axis=-1) < 0.3) & (near_h >= metres_all))) & (near_h - metres_all < fold_max_m))
                     inked |= np.roll(inked, 1, axis=0) & known  # two pixels wide: about a centimetre
                     if plain_lent:
                         inked &= ~lent  # (plain borrowed skin has no folds drawn on it either)

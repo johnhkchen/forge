@@ -117,6 +117,7 @@ class Real:
     model cut into the cards' parts, each a rigid piece riding its bone."""
 
     def __init__(self, glb, card, round_=None, pieces=True):
+        bake_impostor.parts_as(card)  # (a hard neck's own card, if these cards were cut with one)
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self.scene = scene = bpy.context.scene
         bpy.ops.import_scene.gltf(filepath=glb)
@@ -210,7 +211,7 @@ class Real:
             out[bone] = math.degrees(math.acos(max(-1.0, min(1.0, (np.trace(cut.T @ (a.T @ b)) - 1.0) / 2.0))))
         return out
 
-    def shoot(self, eye):
+    def shoot(self, eye, raw=False):
         self.cam.data.angle_y = math.radians(eye.fov_deg)
         self.scene.render.resolution_x, self.scene.render.resolution_y = eye.size
         self.cam.location = Vector((eye.at[0], -eye.at[2], eye.at[1]))
@@ -226,16 +227,18 @@ class Real:
         got = np.empty(eye.size[0] * eye.size[1] * 4, dtype=np.float32)
         image.pixels.foreach_get(got)
         bpy.data.images.remove(image)
-        return np.round(got.reshape(eye.size[1], eye.size[0], 4) * 255.0).astype(np.uint8)
+        got = got.reshape(eye.size[1], eye.size[0], 4)
+        return got if raw else np.round(got * 255.0).astype(np.uint8)
 
-    def draw(self, eye, line_m):
-        """The real model through an eye, its ink line line_m wide on it (metres)."""
+    def draw(self, eye, line_m, raw=False):
+        """The real model through an eye, its ink line line_m wide on it (metres). raw: the picture's numbers as
+        they are, 0 to 1 (judge_features.Depth reads distances out of them)."""
         for obj in self.bodies:
             obj.hide_render = False
         for _, piece in self.pieces:
             piece.hide_render = True
         self.ink.outputs[0].default_value = line_m / max(0.1, float(np.linalg.norm(eye.at - self.frames["hips"][:3, 3])))
-        return self.shoot(eye)
+        return self.shoot(eye, raw)
 
     def body(self, eye):
         """Where the real model's own surface is, without its ink line."""

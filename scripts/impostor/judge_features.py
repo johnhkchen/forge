@@ -3,7 +3,7 @@ they were pictured from, over a sweep of its clips from all round, feature by fe
 
     Blender -b --factory-startup -P scripts/impostor/judge_features.py -- <run> --out <folder> [--tag before]
         [--clips rom:0.5,screen-all:1.5] [--around 6] [--heights 5,25,45] [--part 0/3] [--model detailed]
-        [--own-first off] [--fill 0] [--views 26] [--size 480x540]
+        [--own-first off] [--fill 0] [--views 26] [--size 480x540] [--yardstick bold|comic]
         [--frames <worst.json> --sheet <out.png>]
 
 judge_motion.py adds up a whole figure, and a figure can add up well with its one dial drawn twice. Seven times a
@@ -18,13 +18,17 @@ in pixels of a 480 by 540 picture:
     yellow_missing  yellow of the model's there with none of the cards' within two pixels
     ink_trunk, ink_head, ink_belt, ink_limbs
                     bold ink's dark pixels, on the spine's and chest's cards, the head's, the hips' and the rest,
-                    more than three pixels from any dark pixel of the model's: line where the model has none
+                    more than three pixels from any dark pixel of the model's: line where the model has none. The
+                    model's dark pixels are its own dark places and bold ink's lines drawn on the model's own depth
+                    by the rule the cards' are (Depth; --yardstick comic: the comic model's thin line only, as the
+                    first sweep had it, when every thick line of bold ink counted as stray)
+    ink_missing     the other way: pixels of the model's bold-ink lines with no dark pixel of the cards' within three
 
 --part k/n does every n-th eye starting at the k-th, for running n of these side by side. Each writes
 <out>/features[-tag][-k].json: every frame's row. merge() (below; `python3 judge_features.py merge <out> <tag>`,
 no Blender) puts the parts together, prints the sums and writes worst[-tag].json: the ten worst frames by the dial
 and the ten worst by the ink. --frames draws those frames again (cards in the comic look, cards in bold ink, the
-model, each cut close to the figure's trunk) into one --sheet to look at. Never touches an open Blender.
+model with bold ink's lines on it, and "Pixels, both" beside the comic cards, each cut close to the figure's trunk) into one --sheet to look at. Never touches an open Blender.
 """
 
 import json
@@ -39,8 +43,8 @@ sys.path.insert(0, HERE)
 import impostor  # noqa: E402
 
 FOV, AWAY, AIM_UP = 30.0, 4.4, 0.95
-INK_PARTS = {"head": "ink_head", "hips": "ink_belt", "spine": "ink_trunk", "chest": "ink_trunk"}
-KEYS = ("yellow_extra", "yellow_missing", "ink_trunk", "ink_head", "ink_belt", "ink_limbs")
+INK_PARTS = {"head": "ink_head", "hips": "ink_belt", "spine": "ink_trunk", "chest": "ink_trunk", "neck": "ink_trunk"}
+KEYS = ("yellow_extra", "yellow_missing", "ink_trunk", "ink_head", "ink_belt", "ink_limbs", "ink_missing")
 
 
 def grow(mask, rounds):
@@ -73,22 +77,71 @@ def bold(character, pose, eye):
     return impostor.with_lines(picture, lines & ~filled), who
 
 
+class Depth:
+    """How far off the real model is, pixel by pixel, so that bold ink's lines can be drawn on the model by the
+    same rule as on the cards (impostor.bold_lines). The model is rendered once more with every material swapped
+    for one that glows by its distance along the eye's line, one sample a pixel so no edge mixes two distances."""
+
+    SPAN_M = 3.0  # distances from this much nearer than the hips to this much further are told apart
+
+    def __init__(self, real):
+        import bpy
+        self.bpy, self.real = bpy, real
+        mat = bpy.data.materials.new("how far")
+        mat.use_nodes = True
+        tree = mat.node_tree
+        tree.nodes.clear()
+        cam, scale, glow, out = (tree.nodes.new(n) for n in ("ShaderNodeCameraData", "ShaderNodeMapRange", "ShaderNodeEmission", "ShaderNodeOutputMaterial"))
+        scale.clamp = True
+        tree.links.new(cam.outputs["View Z Depth"], scale.inputs["Value"])
+        tree.links.new(scale.outputs["Result"], glow.inputs["Color"])
+        tree.links.new(glow.outputs[0], out.inputs["Surface"])
+        self.mat, self.scale = mat, scale
+
+    def draw(self, eye):
+        """HxW metres in front of the eye (inf where the model is not), rows as Real.draw has them."""
+        bpy, real = self.bpy, self.real
+        scene, layer = real.scene, bpy.context.view_layer
+        middle = float(np.linalg.norm(eye.at - real.frames["hips"][:3, 3]))
+        lo, hi = middle - self.SPAN_M, middle + self.SPAN_M
+        self.scale.inputs["From Min"].default_value, self.scale.inputs["From Max"].default_value = lo, hi
+        kept = (scene.eevee.taa_render_samples, scene.render.filter_size, scene.render.image_settings.color_depth)
+        scene.eevee.taa_render_samples, scene.render.filter_size, scene.render.image_settings.color_depth = 1, 0.01, "16"
+        layer.material_override = self.mat
+        try:
+            got = real.draw(eye, 0.0, raw=True)
+        finally:
+            layer.material_override = None
+            scene.eevee.taa_render_samples, scene.render.filter_size, scene.render.image_settings.color_depth = kept
+        return np.where(got[..., 3] > 0.5, lo + got[..., 0] * (hi - lo), np.inf)
+
+
 def eye_at(hips, around_deg, above_deg, size):
     a, e = math.radians(around_deg), math.radians(above_deg)
     aim = np.array([hips[0], AIM_UP, hips[2]])
     return impostor.Eye(aim + AWAY * np.array([math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)]), aim, FOV, size)
 
 
-def measure(truth, comic, joe, who, names, head):
+def measure(truth, comic, joe, who, names, head, model_ink=None, neck=None):
     row = dict.fromkeys(KEYS, 0)
     model, cards = yellow(truth) & ~head, yellow(comic) & ~head
     row["yellow_extra"] = int((cards & ~grow(model, 2)).sum())
     row["yellow_missing"] = int((model & ~grow(cards, 2)).sum())
     row["yellow_model"] = int(model.sum())
-    stray = dark(joe) & ~grow(dark(truth), 3) & (truth[..., 3] > 127)
+    # the yardstick is the model in bold ink too (its own dark places, and bold ink's lines drawn on its depth by
+    # the rule the cards' are): against the comic model's thin line every thick line of bold ink counted as stray
+    there = dark(truth) if model_ink is None else dark(truth) | model_ink
+    stray = dark(joe) & ~grow(there, 3) & (truth[..., 3] > 127)
+    if model_ink is not None:  # and the other way: the model's lines the cards leave out (a crease lost is a loss too)
+        row["ink_missing"] = int((model_ink & ~grow(dark(joe), 3) & (joe[..., 3] > 127)).sum())
     part = np.where(who > 0, (who - 1) % impostor.PARTS_A_FIGURE, -1)
     for index, name in enumerate(names):
-        row[INK_PARTS.get(name, "ink_limbs")] += int((stray & (part == index)).sum())
+        mine = part == index % impostor.PARTS_A_FIGURE
+        if neck is not None and index % impostor.PARTS_A_FIGURE == names.index("neck") % impostor.PARTS_A_FIGURE:
+            # a hard neck's card is the seventeenth and its pixels carry the first card's number, the hips' (the
+            # numbers go round at sixteen): the two are told apart by which of them the pixel is nearer
+            mine = mine & (neck if name == "neck" else ~neck)
+        row[INK_PARTS.get(name, "ink_limbs")] += int((stray & mine).sum())
     row["body"] = int((truth[..., 3] > 127).sum())
     return row, stray
 
@@ -114,9 +167,9 @@ def merge(out, tag):
         json.dump({"sums": said, "rows": rows}, f)
     with open(os.path.join(out, "worst%s.json" % (tag and "-" + tag)), "w") as f:
         json.dump(worst, f, indent=1)
-    print("FEATURES %s|%d frames, the dial in %d: yellow beside the dial %.1f px a frame (worst %d, over 20 px in %d frames); dial missing %.1f (worst %d); bold ink where the model has none: trunk %.1f (worst %d), head %.1f (%d), belt %.1f (%d), limbs %.1f (%d)" % (
+    print("FEATURES %s|%d frames, the dial in %d: yellow beside the dial %.1f px a frame (worst %d, over 20 px in %d frames); dial missing %.1f (worst %d); bold ink where the model has none: trunk %.1f (worst %d), head %.1f (%d), belt %.1f (%d), limbs %.1f (%d); the model's lines left out %.1f (%d)" % (
         tag or "-", len(rows), said["dial_seen_in"], said["yellow_extra"]["mean"], said["yellow_extra"]["worst"], said["yellow_extra"]["frames_over_20"], said["yellow_missing"]["mean"], said["yellow_missing"]["worst"],
-        said["ink_trunk"]["mean"], said["ink_trunk"]["worst"], said["ink_head"]["mean"], said["ink_head"]["worst"], said["ink_belt"]["mean"], said["ink_belt"]["worst"], said["ink_limbs"]["mean"], said["ink_limbs"]["worst"]))
+        said["ink_trunk"]["mean"], said["ink_trunk"]["worst"], said["ink_head"]["mean"], said["ink_head"]["worst"], said["ink_belt"]["mean"], said["ink_belt"]["worst"], said["ink_limbs"]["mean"], said["ink_limbs"]["worst"], said["ink_missing"]["mean"], said["ink_missing"]["worst"]))
     for kind in ("dial", "ink"):
         for r in worst[kind]:
             print("FEATURES %s|worst %s: %s at %.2f s from %d round, %d up: yellow beside %d, missing %d; ink trunk %d, head %d, belt %d" % (tag or "-", kind, r["clip"], r["t"], r["around"], r["above"], r["yellow_extra"], r["yellow_missing"], r["ink_trunk"], r["ink_head"], r["ink_belt"]))
@@ -141,6 +194,8 @@ def main():
     names = [p["name"] for p in card["parts"]]
     head_part = next((p for p in card["parts"] if p["name"] == "head"), None)
     real = judge_seams.Real(os.path.join(profiles, card["source"]), card, pieces=False)
+    far = Depth(real) if flag("--yardstick", "bold") == "bold" else None
+    small = None  # the cards "Pixels, both" reads, for the sheet of worst frames only
     ys, xs = np.mgrid[0:size[1], 0:size[0]]
 
     def frame(clip_pose, around, above):
@@ -155,7 +210,18 @@ def main():
             middle = bone[:3, 3] + bone[:3, :3] @ np.asarray(head_part["center"], dtype=np.float64)
             at, _ = eye.to_pixels(middle[None])
             head = (xs + 0.5 - at[0][0]) ** 2 + (ys + 0.5 - at[0][1]) ** 2 < (head_part.get("reach_m", 0.3) / eye.m_per_px(middle)) ** 2
-        row, stray = measure(truth, cards, inked, who, names, head)
+        model_ink = None
+        if far is not None:
+            off = far.draw(eye)
+            model_ink = impostor.bold_lines(off, None, eye) & np.isfinite(off)
+            truth = impostor.with_lines(truth, model_ink)
+            if "--show-ink" in args:  # (for looking at the yardstick itself: the model's lines alone, black on white)
+                truth = np.where(model_ink[..., None], np.array((0, 0, 0, 255), dtype=np.uint8), np.where(np.isfinite(off)[..., None], np.array((255, 255, 255, 255), dtype=np.uint8), np.array((200, 220, 255, 255), dtype=np.uint8))).astype(np.uint8)
+        neck = None
+        if "neck" in names and "neck" in clip_pose:
+            at, _ = eye.to_pixels(np.array([clip_pose["neck"][:3, 3], clip_pose["hips"][:3, 3]]))
+            neck = (xs + 0.5 - at[0][0]) ** 2 + (ys + 0.5 - at[0][1]) ** 2 < (xs + 0.5 - at[1][0]) ** 2 + (ys + 0.5 - at[1][1]) ** 2
+        row, stray = measure(truth, cards, inked, who, names, head, model_ink, neck)
         return row, truth, cards, inked, stray, eye
 
     clips = {}
@@ -165,6 +231,9 @@ def main():
             wanted = json.load(f)
         wanted = wanted["dial"] + wanted["ink"] if isinstance(wanted, dict) else wanted
         tiles = []
+        import judge_joints
+        pixel_folder = next((os.path.join(profiles, "%s-impostor-%s" % (model, n)) for n in ("pixel-clear-layered-necked", "pixel-clear-necked", "pixel-clear") if os.path.isfile(os.path.join(profiles, "%s-impostor-%s" % (model, n), "impostor.json"))), None)
+        small = impostor.Character(pixel_folder, flag("--views", None)) if pixel_folder else None
         for r in wanted:
             clips.setdefault(r["clip"], glb(r["clip"]))
             pose = clips[r["clip"]].pose(r["t"])
@@ -176,9 +245,14 @@ def main():
             marked = over_paper(inked)
             marked[stray] = (230, 0, 160)
             cut = lambda picture: picture[y0:y1, x0:x1]
-            tile = np.concatenate([cut(over_paper(cards)), cut(over_paper(inked)), cut(marked), cut(over_paper(truth))], axis=1)
+            both = []
+            if small is not None:  # "Pixels, both", as the page draws it, brought to this picture's size
+                got = judge_joints.draw_look(small, pose, eye, "pixel-both")
+                ys_, xs_ = (np.arange(size[1]) * got.shape[0]) // size[1], (np.arange(size[0]) * got.shape[1]) // size[0]
+                both = [cut(over_paper(got[ys_][:, xs_]))]
+            tile = np.concatenate([cut(over_paper(cards))] + both + [cut(over_paper(inked)), cut(marked), cut(over_paper(truth))], axis=1)
             tiles.append(tile)
-            print("FEATURES tile %s %.2f s %d round %d up: yellow beside %d, missing %d; ink trunk %d head %d belt %d" % (r["clip"], r["t"], r["around"], r["above"], row["yellow_extra"], row["yellow_missing"], row["ink_trunk"], row["ink_head"], row["ink_belt"]), flush=True)
+            print("FEATURES tile %s %.2f s %d round %d up: yellow beside %d, missing %d; ink trunk %d head %d belt %d lost %d" % (r["clip"], r["t"], r["around"], r["above"], row["yellow_extra"], row["yellow_missing"], row["ink_trunk"], row["ink_head"], row["ink_belt"], row["ink_missing"]), flush=True)
         tall, wide = max(t.shape[0] for t in tiles), max(t.shape[1] for t in tiles)
         cols = 2
         sheet = np.full((tall * ((len(tiles) + cols - 1) // cols), wide * cols + 8 * (cols - 1), 3), 255, dtype=np.uint8)

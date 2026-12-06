@@ -308,6 +308,9 @@ def main():
     folders = [os.path.join(profiles, "%s-impostor-%s" % (profile, s)) for s in sources]
     with open(os.path.join(folders[0], "impostor.json")) as f:
         card = json.load(f)
+    bake_impostor.parts_as(card)
+    if any(p["name"] == "neck" for p in card["parts"]):  # a hard neck has its own card: there is no skin between chest and head to draw a piece of
+        kinds = [k for k in kinds if k != "neck"]
     source = os.path.join(profiles, card["source"])
     # a dress the cards were cut with (bake_impostor.py: chains_of), and its piece's size
     dressed = next((p for p in card["parts"] if p.get("dress")), None) if "dress" in kinds else None
