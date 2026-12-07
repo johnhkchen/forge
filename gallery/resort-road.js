@@ -249,7 +249,7 @@ export class District extends Place {
       const c = this.person(who, { x: X0 + 1.5, y: 4.4, z: [WIN[0], WIN[2], WIN[3], WIN[5]][i], facing: i % 2 ? -1.9 : -1.2, anim, shadow: false });
       if (c) c.bright = 0.82;
     });
-    this.stroll(this.person("postie"), [[-3, -3.4, 2.2, "hand", "carry"], [-3, 2.2], [8, 4.2], [34.4, ROAD - 0.9, 1.6, "hand", "walk"], [20, 7.8], [-2, 7.6], [-3, 2.2]], 1.5);
+    this.stroll(this.person("postie"), [[-3, -3.4, 2.2, "hand", "carry"], [-3, 2.2], [8, 4.2], [34.4, ROAD - 0.9, 1.6, "hand", "walk"], [20, 7.8], [-2, 7.6], [-3, 2.2]], 1.35);
     this.worker = this.person("lineworker", { x: 21.2, z: -5.6, facing: 0.4, anim: "fit" });
     this.conductor = this.person("conductor", { facing: Math.PI / 2 });
     this.arrive(this.tram.x, this.tram.z, Math.PI / 2, this.tram.deck);
@@ -269,9 +269,12 @@ export class District extends Place {
       const w = this.wire, k = ((t * 0.22 + i / 3) % 1) * (w.length - 1), a = w[Math.floor(k)], c = w[Math.min(w.length - 1, Math.floor(k) + 1)], f = k % 1;
       this.world.place(slot, M4().makeTranslation(lerp(a[0], c[0], f), lerp(a[1], c[1], f) - (Math.floor(k) < 3 ? 1.1 * 4 * f * (1 - f) : 0), lerp(a[2], c[2], f)));
     });
-    const near = Math.hypot(you.mover.pos.x - this.worker.pos.x, you.mover.pos.z - this.worker.pos.z) < 9;
+    const far = Math.hypot(you.mover.pos.x - this.worker.pos.x, you.mover.pos.z - this.worker.pos.z);
+    if (far < 8) this.greeting = true; else if (far > 10.5) this.greeting = false;   // not on and off at the edge
+    const near = !!this.greeting;
     this.worker.anim = near ? "wave" : "fit";
-    if (near) this.worker.facing = Math.atan2(you.mover.pos.x - this.worker.pos.x, you.mover.pos.z - this.worker.pos.z);
+    this.worker.toward = near;
+    this.worker.facing = near ? Math.atan2(you.mover.pos.x - this.worker.pos.x, you.mover.pos.z - this.worker.pos.z) : 0.4;
     if (this.state === "arriving") {
       // out of the hill and up to the platform, slowing
       const stop = -26.5, left = stop - tram.x;
@@ -287,7 +290,7 @@ export class District extends Place {
       you.mover.pos.set(lerp(this.from.x, this.from.x + 0.6, k), lerp(this.from.y, P, k) + Math.sin(k * Math.PI) * 0.6, lerp(this.from.z, 11.0, k));
       you.mover.facing = lerp(Math.PI / 2, Math.PI * 0.75, k);
       you.card.anim = k > 0 && k < 1 ? "jump" : "idle"; you.card.frameOverride = k > 0 && k < 1 ? (k < 0.5 ? 0 : 1) : null;
-      if (this.since > 1.1) { this.state = "free"; you.mover.locked = false; you.mover.onGround = true; this.conductor.anim = "wave"; this.game.hold(false); }
+      if (this.since > 1.1) { this.state = "free"; you.mover.locked = false; you.mover.onGround = true; this.conductor.anim = "wave"; this.conductor.toward = true; this.game.hold(false); }
     } else if (this.state === "free") {
       const p = you.mover.pos;
       this.conductor.facing = Math.atan2(p.x - this.conductor.pos.x, p.z - this.conductor.pos.z);

@@ -416,6 +416,9 @@ export class Card {
     this.scale = o.scale || 1; this.show = o.show !== false;
     this.palette = o.palette ?? sheet.palette; this.bright = 1; this.sketch = 0;
     this.side = 1; this.turn = 1;      // which way round the picture is, and the paper flip on its way there (-1 to 1)
+    this.back = false;                 // showing its back (held a little past side-on, so it does not flutter there)
+    this.toward = !!o.toward;          // greeting: its front is always to the eye, and it never turns over (a wave must not swap arms)
+    this.was = this.anim;              // the pose last shown: a new pose starts at its first frame
     this.flat = null;                  // { a, b, c, d }: laid on a surface instead of standing to face the eye
     this.shadow = o.shadow !== false;
     this.frameOverride = null;
@@ -512,6 +515,12 @@ export class CardBatch {
     const eye = camera.position;
     for (const c of this.cards) {
       if (!c.show || n >= this.max) continue;
+      if (c.anim !== c.was) {
+        // a new pose starts at its beginning, unless both are the walk under another name (walk, run, carry keep step)
+        const A = c.sheet.meta.anims, stride = c.sheet.meta.walk?.seconds, steps = (n) => A[n] && A[n].seconds === stride;
+        if (!(steps(c.anim) && steps(c.was))) c.time = 0;
+        c.was = c.anim;
+      }
       c.time += dt * c.rate;
       const m = c.sheet.meta, [cw, ch] = m.cell, ppm = m.ppm, s = c.scale;
       let view = 0, mirror = false, ax, az, wide = (cw / ppm) * s;
@@ -520,9 +529,12 @@ export class CardBatch {
       } else {
         // which way the person faces, as the eye sees it: towards (front view) or away (back view), to its left or right
         const toEye = Math.atan2(eye.x - c.pos.x, eye.z - c.pos.z), rel = turnTo(toEye, c.facing);
-        view = Math.abs(rel) > Math.PI / 2 ? 1 : 0;
+        if (c.toward) c.back = false;
+        else if (Math.abs(rel) > Math.PI / 2 + 0.16) c.back = true;
+        else if (Math.abs(rel) < Math.PI / 2 - 0.16) c.back = false;
+        view = c.back ? 1 : 0;
         const want = rel >= 0 ? 1 : -1;
-        if (Math.abs(rel) > 0.12 && Math.abs(rel) < Math.PI - 0.12 && want !== c.side) c.side = want;   // held near dead on, so it does not flutter
+        if (!c.toward && Math.abs(rel) > 0.12 && Math.abs(rel) < Math.PI - 0.12 && want !== c.side) c.side = want;   // held near dead on, so it does not flutter
         c.turn += clamp(c.side - c.turn, -dt * 9, dt * 9);                                                // the flip, like paper
         mirror = c.turn < 0;
         wide *= Math.max(0.04, Math.abs(c.turn));

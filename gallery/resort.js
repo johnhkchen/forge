@@ -168,7 +168,7 @@ class Game {
     if (!m.locked) {
       card.anim = !m.onGround ? "jump" : m.speed > 0.5 ? "run" : "idle";
       card.frameOverride = !m.onGround ? (m.vel.y > 0 ? 0 : 1) : null;
-      card.rate = card.anim === "run" ? clamp(m.speed / 4.3, 0.45, 1.15) : 1;
+      card.rate = card.anim === "run" ? clamp((m.speed / 4.3) * 1.9, 0.8, 1.9) : 1;   // about two and a half strides a second flat out
     }
     card.pos.copy(m.pos); card.facing = m.facing;
     card.floor = place.ground.top(m.pos.x, m.pos.z, m.pos.y + 0.05, 0.18);

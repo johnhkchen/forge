@@ -5,11 +5,11 @@
  "ppm": 128,
  "height_m": 1.62,
  "cell": [
-  116,
-  219
+  153,
+  235
  ],
  "feet": [
-  44,
+  45,
   11
  ],
  "views": [
@@ -19,7 +19,7 @@
  "quarter_deg": 35,
  "above_deg": 12,
  "mirrored": true,
- "frames": 16,
+ "frames": 20,
  "anims": {
   "walk": {
    "col": 0,
@@ -33,56 +33,58 @@
   },
   "paint": {
    "col": 10,
-   "frames": 4,
-   "seconds": 1.5
+   "frames": 6,
+   "seconds": 2
   },
   "hand": {
-   "col": 14,
-   "frames": 2,
-   "seconds": 0.9
+   "col": 16,
+   "frames": 4,
+   "seconds": 1.6
   }
  },
  "sheet": [
-  928,
-  876
+  918,
+  1645
  ],
- "cols": 8,
+ "cols": 6,
  "palette": [
   "#000000",
   "#fff6e6",
-  "#171b3b",
-  "#e6d2ab",
-  "#08335c",
-  "#643815",
-  "#af1e1a",
-  "#faa637",
-  "#f2a176",
-  "#e18d68",
-  "#02284b",
-  "#5c3314",
-  "#b2211d",
-  "#7b190f",
-  "#9f715b",
-  "#e4d0aa",
-  "#e8d4ad",
-  "#d1bc98",
-  "#e2cea8",
-  "#032442",
-  "#961a15",
-  "#54270d",
-  "#dfcca6",
-  "#dac6a0",
-  "#2b2b33",
-  "#495864",
-  "#ab1f1a",
+  "#171c3e",
+  "#0a3a5e",
+  "#94735d",
+  "#e7d4ad",
+  "#3a373f",
+  "#e6d2aa",
+  "#da9b55",
+  "#e3cfa9",
+  "#cd4a36",
+  "#e9956e",
+  "#032748",
   "#a81d19",
-  "#a11c18",
-  "#c1a989",
-  "#ddcaa4"
+  "#fdf2d9",
+  "#643816",
+  "#cdb793",
+  "#e0cda7",
+  "#58290e",
+  "#decba5",
+  "#51260d",
+  "#f5a477",
+  "#7e190f",
+  "#e9c391",
+  "#9b1b16",
+  "#dcc9a3",
+  "#c1a988",
+  "#af1f1b",
+  "#dac6a1",
+  "#5d3414",
+  "#d4c09c"
  ],
  "walk": {
-  "seconds": 0.6
+  "seconds": 0.6,
+  "scale": 1,
+  "speed": 0.88
  },
- "memory_mb": 0.813,
- "png_bytes": 81690
+ "memory_mb": 1.51,
+ "png_bytes": 101898
 }

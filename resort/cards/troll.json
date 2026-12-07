@@ -71,8 +71,10 @@
   "#85925a"
  ],
  "walk": {
-  "seconds": 1
+  "seconds": 1,
+  "scale": 0.92,
+  "speed": 0.635
  },
  "memory_mb": 1.78,
- "png_bytes": 197805
+ "png_bytes": 197804
 }

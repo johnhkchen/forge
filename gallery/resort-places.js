@@ -185,12 +185,13 @@ export class Place {
   strollAll(dt) {
     for (const s of this.strolls || []) {
       const c = s.card, to = s.pts[s.i], dx = to[0] - c.pos.x, dz = to[1] - c.pos.z, far = Math.hypot(dx, dz);
-      if (s.wait > 0) { s.wait -= dt; c.anim = s.rest || "idle"; continue; }
+      if (s.wait > 0) { s.wait -= dt; c.anim = s.rest || "idle"; c.rate = 1; continue; }
       if (far < 0.08) { s.wait = to[2] || 0; s.rest = to[3] || "idle"; if (to[4]) s.walk = to[4]; s.i = (s.i + 1) % s.pts.length; continue; }
       const step = Math.min(far, s.speed * dt);
       c.pos.x += (dx / far) * step; c.pos.z += (dz / far) * step;
       c.facing += turnTo(c.facing, Math.atan2(dx, dz)) * Math.min(1, dt * 10);
       c.anim = s.walk;
+      c.rate = clamp(s.speed / ((c.sheet.meta.walk?.speed || 1) * c.scale), 0.6, 1.5);
     }
   }
 
@@ -327,6 +328,7 @@ export class Pavilion extends Place {
     this.finish();
     this.moveTram(this.tram);
     this.conductor = this.person("conductor", { x: 2.6, y: P, z: -16.6, facing: 0.5, anim: "wave" });
+    if (this.conductor) this.conductor.toward = true;
     this.arrive(0, 21.5, Math.PI);
     this.eye = { yaw: 0, pitch: 0.2, dist: 8.2, height: 1.5, follow: 1.6, fov: 50, shiftY: 1.0 };
     this.route = [{ x: 0, z: 13 }, { x: 0, z: 9.6 }, { x: 0.4, z: 4.6, wait: 1.4 }, { x: 4.3, z: 2.2 }, { x: 4.3, z: -2.6 }, { x: 0.6, z: -5.2, wait: 0.8 }, { x: 0, z: -11 }, { x: 0, z: -14.6 }, { x: 0, z: -17.7 }];

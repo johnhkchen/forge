@@ -1,6 +1,9 @@
 """Bakes the resort's people into sheets of flat cards. Free: a headless Chrome and the page's own code.
 
-    python3 scripts/resort/bake_cards.py [who ...] [--port 8094] [--ppm 128]
+    python3 scripts/resort/bake_cards.py [who ...] [--port 8094] [--ppm 128] [--out DIR] [--anims a,b] [--faces DIR]
+
+--out bakes somewhere else (to try a change without touching what the resort shows), --anims pictures only those
+poses, and --faces saves each head seen straight on, as it was and with each drawn expression, to look at.
 
 For each person (resort/pieces.py's people, and the cottage's four walkers), the rigged, walking figure
 (resort/figures/<who>/<who>-walk.glb, or cottage/figures/<who>/<who>-walk.glb) is pictured by
@@ -30,7 +33,7 @@ JOBS = {
     "sculptor": ["walk", "idle", "sculpt", "hand"],
     "finisher": ["walk", "idle", "finish", "hand"],
     "puppeteer": ["walk", "idle", "fit", "hand"],
-    "performer": ["walk", "idle", "pose"],
+    "performer": ["walk", "idle"],
     "inbetweener": ["walk", "idle", "draw", "hand"],
     "pixelartist": ["walk", "idle", "draw", "hand"],
     "archivist": ["walk", "idle", "file", "carry"],
@@ -61,9 +64,10 @@ def people():
 def main():
     args = sys.argv[1:]
     opt = lambda flag, default: args[args.index(flag) + 1] if flag in args else default
-    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--port", "--ppm"))]
+    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--port", "--ppm", "--faces", "--out", "--anims"))]
     every = people()
-    os.makedirs(CARDS, exist_ok=True)
+    cards = opt("--out", CARDS)   # --out: somewhere else, to try a change without touching what the resort shows
+    os.makedirs(cards, exist_ok=True)
     page = Page("http://localhost:%s/" % opt("--port", "8094"), gpu=True)
     try:
         page.open("#/casting")
@@ -74,21 +78,35 @@ def main():
                 print("BAKE %s: no rigged figure yet" % who)
                 continue
             url, tall, anims = every[who]
+            anims = opt("--anims", ",".join(anims)).split(",")
             ask = {"url": url, "id": who, "height": tall, "ppm": int(opt("--ppm", "128")), "anims": anims}
             got = json.loads(page.value("import('./resort-bake.js').then((m) => m.bakeCards(%s)).then((r) => JSON.stringify(r)).catch((e) => JSON.stringify({ error: String(e.stack || e) }))" % json.dumps(ask), wait=True))
             if got.get("error"):
                 print("BAKE %s FAILED: %s" % (who, got["error"][:400]))
                 continue
-            raw = os.path.join(CARDS, who + ".rgba.png")
+            raw = os.path.join(cards, who + ".rgba.png")
             with open(raw, "wb") as f:
                 f.write(base64.b64decode(got["png"].split(",", 1)[1]))
             # one byte a pixel on disk too: a grey PNG is a third of the size to fetch
-            out = os.path.join(CARDS, who + ".png")
+            out = os.path.join(cards, who + ".png")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-pix_fmt", "gray", out], check=True)
             os.remove(raw)
             meta = got["meta"]
+            # the head straight on, as it was and with each drawn expression: to look at
+            if "--faces" in args and got.get("faces"):
+                os.makedirs(opt("--faces", ""), exist_ok=True)
+                for kind, data in got["faces"].items():
+                    with open(os.path.join(opt("--faces", ""), "%s-%s.png" % (who, kind)), "wb") as f:
+                        f.write(base64.b64decode(data.split(",", 1)[1]))
+                print("FACE %s: %s" % (who, json.dumps(got.get("found"))))
             meta["png_bytes"] = os.path.getsize(out)
-            with open(os.path.join(CARDS, who + ".json"), "w") as f:
+            # how fast the walk goes over the ground at this size, so a card can step at the pace it moves (no sliding feet)
+            record = os.path.join(REPO, url.replace(".glb", ".json"))
+            if os.path.exists(record):
+                gait = json.load(open(record)).get("gait") or {}
+                if gait.get("speed_m_s"):
+                    meta["walk"]["speed"] = round(gait["speed_m_s"] * meta["walk"].get("scale", 1), 3)
+            with open(os.path.join(cards, who + ".json"), "w") as f:
                 json.dump(meta, f, indent=1)
             print("BAKE %s: %d frames a side (%s), cell %d by %d, sheet %d by %d, %d colours, %.2f MB in memory, %.0f KB to fetch" % (
                 who, meta["frames"], ", ".join("%s %d" % (k, v["frames"]) for k, v in meta["anims"].items()), meta["cell"][0], meta["cell"][1],

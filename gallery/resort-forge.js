@@ -39,11 +39,11 @@ const JOINTS = ["head", "neck", "upper_arm_l", "upper_arm_r", "forearm_l", "fore
 const PUPPET = 1.25;                             // how tall a character is while it is being made: a puppet, not a person
 
 /** A point `k` of the way along a bent path, eased at both ends. */
-function along(k, pts) {
+function along(k, pts, steady = false) {
   const lens = [];
   let total = 0;
   for (let i = 1; i < pts.length; i++) { lens.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2])); total += lens[i - 1]; }
-  let d = ease(k) * total;
+  let d = (steady ? k : ease(k)) * total;   // steady: at one pace (a walker); otherwise away gently and in gently (a thing on a line)
   for (let i = 0; i < lens.length; i++) {
     if (d <= lens[i] || i === lens.length - 1) { const t = lens[i] ? clamp(d / lens[i], 0, 1) : 0; return [0, 1, 2].map((j) => lerp(pts[i][j], pts[i + 1][j], t)); }
     d -= lens[i];
@@ -202,12 +202,13 @@ export class Forge extends Place {
     this.crew = {};
     for (const wing of ["props", "cast"]) {
       const R = this.rooms[wing], swap = wing === "props" ? (n) => ({ swap: twin(this.sheets[n].meta, 0.42) }) : () => ({});
-      this.crew[wing] = [who("illustrator", R[0] - 0.55, -1.75, 2.5, swap("illustrator")), who("sculptor", R[1] - 0.75, -1.9, 1.9, swap("sculptor")), who("finisher", R[2] - 0.7, -1.9, 1.9, swap("finisher"))];
+      // turned to the corridor, a quarter towards their work on its stand: their faces and what their hands do can be seen through the glass
+      this.crew[wing] = [who("illustrator", R[0] - 0.6, -1.9, 0.75, swap("illustrator")), who("sculptor", R[1] - 0.7, -1.9, 0.75, swap("sculptor")), who("finisher", R[2] - 0.65, -1.9, 0.75, swap("finisher"))];
     }
-    this.crew.cast.push(who("puppeteer", X[3] - 0.65, -1.9, 1.9), who("performer", X[4] - 0.75, -2.1, 0.5, { y: 0.3 }), who("inbetweener", X[5] - 1.2, -1.75, 2.4), who("pixelartist", X[6] - 1.3, -2.7, 1.2));
+    this.crew.cast.push(who("puppeteer", X[3] - 0.65, -1.9, 0.75), who("performer", X[4] - 0.75, -2.1, 0.5, { y: 0.3 }), who("inbetweener", X[5] - 1.2, -1.75, 0.8), who("pixelartist", X[6] - 1.3, -2.7, 0.9));
     this.archivist = who("archivist", -2.1, -3.2, Math.PI, { anim: "file" });
     const stops = (xs) => xs.map((x) => [x - 1.6, -1.35, 2.4, "point"]);
-    this.stroll(who("producer", 0.4, -1.5, 0), [[0.6, -1.5, 3, "hand"], ...stops(this.rooms.props), [0.6, -1.4, 2, "hand", "carry"], ...stops(X), [X[6] - 1.6, -1.35, 0.1, "idle", "walk"]], 1.5);
+    this.stroll(who("producer", 0.4, -1.5, 0), [[0.6, -1.5, 3, "hand"], ...stops(this.rooms.props), [0.6, -1.4, 2, "hand", "carry"], ...stops(X), [X[6] - 1.6, -1.35, 0.1, "idle", "walk"]], 1.25);
     // the cards the two last rooms draw on, the sheaves that travel, the one that walks out
     const first = this.cards.addSheet(this.sheets[this.cast[0]]);
     this.sheetOf = Object.fromEntries(this.cast.map((n) => [n, this.cards.addSheet(this.sheets[n])]));
@@ -264,6 +265,7 @@ export class Forge extends Place {
     for (const slot of [...this.beads, ...this.sheaf, this.out]) W.place(slot, this.hidden);
     for (const c of [...this.pegCards, ...this.cellCards, ...this.sheafCards, this.walker]) c.show = false;
     this.busy = { props: [], cast: [] };
+    this.gave = { props: [], cast: [] };
     for (const wing of ["props", "cast"]) {
       const X = this.rooms[wing], c = this.carry[wing], list = wing === "props" ? this.props : this.cast, dir = wing === "props" ? -1 : 1;
       this.set(c.note, [X[0] - 1.2, 1.95, -DEEP + 0.14]);
@@ -272,7 +274,7 @@ export class Forge extends Place {
       if (!list.length) continue;
       const newest = Math.floor(t / EVERY[wing]);
       for (let n = newest; n >= 0 && t - n * EVERY[wing] < LIFE[wing]; n--) this.flow(wing, this.items[list[n % list.length]], t - n * EVERY[wing], X, c, dir);
-      this.crew[wing].forEach((card, i) => { if (!card) return; const work = ["paint", "sculpt", "finish", "fit", "walk", "draw", "draw"][i]; card.anim = this.busy[wing][i] ? work : "idle"; });
+      this.crew[wing].forEach((card, i) => { if (!card) return; const work = ["paint", "sculpt", "finish", "fit", "walk", "draw", "draw"][i]; card.anim = this.busy[wing][i] ? work : this.gave[wing][i] && work !== "walk" ? "hand" : "idle"; });
     }
     // the hall: a sack goes out by the hatch now and then; the power runs along the wall to every room
     const k = (t % 34) / 34;
@@ -282,7 +284,9 @@ export class Forge extends Place {
 
   /** Where one piece is, `age` seconds after its brief came in: the same for a thing and a character as far as the finisher's room. */
   flow(wing, it, age, X, c, dir) {
-    const W = this.world, s = it.slots, busy = this.busy[wing];
+    const W = this.world, s = it.slots, busy = this.busy[wing], gave = this.gave[wing];
+    // the moment a piece leaves a pair of hands: held out, and a pleased face
+    [[9.2, 0], [20.6, 1], [33.2, 2], ...(it.cast ? [[45, 3], [71.2, 5], [84.8, 6]] : [])].forEach(([at, i]) => { if (age >= at && age < at + 1.6) gave[i] = true; });
     const easel = [X[0] + 0.45, 0.95, -2.6], board = [X[1] - 0.3, 1.9, -DEEP + 0.14], spot = (i) => [X[i] + 0.45, 0.78, -2.3], line = (x, y = 2.15) => [x, y, RAIL];
     // the brief: a note from the hall, along the line, to the board beside the easel
     if (age < 2.4) this.set(c.note, along(seg(age, 0, 2.4), [[dir * 1.2, 1.3, -1.6], line(dir * 1.2, 2.85), line(X[0] - 1.2, 2.85), [X[0] - 1.2, 1.95, -DEEP + 0.14]]));
@@ -330,8 +334,8 @@ export class Forge extends Place {
       if (root && busy[4]) {
         root.visible = true;
         root.matrix.copy(M4().makeTranslation(...stage).multiply(it.fit));
-        const secs = performer?.sheet.meta.anims.walk.seconds || 1;
-        it.mixer.setTime((((performer?.time || age) / secs) % 1) * (it.clip || 1));
+        const stride = performer?.sheet.meta.anims.walk, secs = stride?.seconds || 1, steps = stride?.frames || 8;
+        it.mixer.setTime((Math.floor((((performer?.time || age) / secs) % 1) * steps) / steps) * (it.clip || 1));   // the same step of the walk as the performer's card shows, held as long
         root.updateMatrixWorld(true);
       } else { this.set(s.clean, stage); joints(stage, 99); }
       if (age > 57) {
@@ -363,8 +367,10 @@ export class Forge extends Place {
         w.pos.set(lerp(from[0], to[0], k), lerp(from[1], to[1], k) + Math.sin(k * Math.PI) * 0.7, lerp(from[2], to[2], k));
         w.facing = 0; w.anim = "idle"; w.frameOverride = null; w.floor = 0;
       } else {
-        const p = along(seg(age, 86.4, 99) * 0.999, [[X[6] + 0.5, 0, -1.9], [X[6] + 1.75, 0, -0.5], [X[6] + 1.75, 0, 1.0], [X[6] + 3.9, 0, 1.6]]), q = along(Math.min(1, seg(age, 86.4, 99) + 0.02), [[X[6] + 0.5, 0, -1.9], [X[6] + 1.75, 0, -0.5], [X[6] + 1.75, 0, 1.0], [X[6] + 3.9, 0, 1.6]]);
-        w.pos.set(p[0], 0, p[2]); w.facing = Math.atan2(q[0] - p[0], q[2] - p[2]); w.anim = "walk"; w.frameOverride = null; w.floor = 0;
+        // at its own walking pace, so its feet do not slide; then it is gone through the door
+        const way = [[X[6] + 0.5, 0, -1.9], [X[6] + 1.75, 0, -0.5], [X[6] + 1.75, 0, 1.0], [X[6] + 3.9, 0, 1.6]], pace = (sheet.meta.walk?.speed || 1) * small;
+        const k = ((age - 86.4) * pace) / 5.6, p = along(Math.min(0.999, k), way, true), q = along(Math.min(1, k + 0.02), way, true);
+        w.pos.set(p[0], 0, p[2]); w.facing = Math.atan2(q[0] - p[0], q[2] - p[2]); w.anim = "walk"; w.rate = 1; w.frameOverride = null; w.floor = 0; w.show = k < 1;
       }
     }
   }

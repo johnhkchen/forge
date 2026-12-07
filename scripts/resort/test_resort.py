@@ -151,6 +151,9 @@ def hands(page):
     check("the jump button jumps", state(page)["jumps"] > jumps, state(page))
     words = page.value("document.querySelector('.resort-page').innerText.trim()")
     check("nothing is written on the page", words == "", words)
+    # nor anywhere else on the screen: the gallery's own header and its Variants tab are put away on these pages
+    words = page.value("document.body.innerText.trim()")
+    check("nothing is written anywhere on the screen", words == "", words[:80])
 
 
 def run(page, out):

@@ -5,6 +5,8 @@
 
 html.resort-full, html.resort-full body { overflow: hidden; overscroll-behavior: none; }
 html.resort-full .masthead { visibility: hidden; }
+/* no words on the screen: the gallery's Variants tab and its drawer are put away here (each part of the resort is still reached by its address) */
+html.resort-full .variants, html.resort-full .variants-tab, html.resort-full .variants-scrim { display: none !important; }
 
 .resort-page {
   position: fixed; inset: 0; z-index: 50;

@@ -12,6 +12,7 @@
 // a colourway is a palette, and a sheet costs a quarter of what a picture of the same size would.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { paintFaces, makeTools, FACE_OF, FACE_FIX } from "./resort-faces.js";
 
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const QUARTER = 35 * Math.PI / 180, ABOVE = 12 * Math.PI / 180;
@@ -36,38 +37,58 @@ function arm(b, side, down, fwd = 0, bend = 0, across = 0) {
   turn(b, "forearm_" + side, X, -bend);
 }
 const wave = (k, n) => Math.sin((k / n) * Math.PI * 2);
+// an arm held up beside the head from the T-pose: the upper arm `up` degrees above level, the forearm `fore` degrees from level (90 is straight up)
+function raise(b, side, up, fore) {
+  const s = side === "l" ? 1 : -1;
+  turn(b, "upper_arm_" + side, Z, s * up);
+  turn(b, "forearm_" + side, Z, s * (fore - up));
+}
 
 // The poses the pipeline's walk does not give, built from the T-pose by turning bones. The figure faces +Z, its left is +X.
-// name: [frames, seconds for the loop, (bones, frame, frames) => void, uses the walk clip]
+// The cards are pictured from the figure's right, a quarter round: so the LEFT arm is the far one, and what it holds out in
+// front shows clear of the body (the near arm, held out, crosses the chest and hides the face). The working hand is the left;
+// the archivist, who is seen from behind at her cabinet, works with her right for the same reason.
+// name: [frames, seconds for the loop, (bones, frame, frames, rest) => void, uses the walk clip]
 export const POSES = {
   walk: [8, 0, null, true],
-  run: [8, 0, (b) => { turn(b, "spine", X, 7); turn(b, "forearm_l", X, -70); turn(b, "forearm_r", X, -70); }, true],
-  carry: [8, 0, (b, k, n, rest) => { rest("upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "shoulder_l", "shoulder_r"); arm(b, "l", 72, 52, 38, 14); arm(b, "r", 72, 52, 38, 14); }, true],
+  // the walk's own swing made bigger: longer strides, knees up, elbows bent and pumping, a lean (the baker lifts it off the ground at full stride)
+  run: [8, 0, (b, k, n, rest, more) => {
+    // how far each arm swings in the walk at this moment, from hanging; then the arms are put back and swung three times as far, elbows bent
+    const at = new THREE.Vector3(), to = new THREE.Vector3();
+    const swing = (side) => { b["upper_arm_" + side].getWorldPosition(at); b["forearm_" + side].getWorldPosition(to); return Math.atan2(to.z - at.z, at.y - to.y) * 180 / Math.PI; };
+    const l = swing("l"), r = swing("r");
+    more(2.3, "thigh_l", "thigh_r"); more(1.9, "shin_l", "shin_r");
+    rest("upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "shoulder_l", "shoulder_r", "hand_l", "hand_r");
+    arm(b, "l", 80, l * 3, 80); arm(b, "r", 80, r * 3, 80);
+    turn(b, "spine", X, 11); turn(b, "head", X, -5);
+  }, true],
+  // walking with something held against the chest in both arms
+  carry: [8, 0, (b, k, n, rest) => { rest("upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "shoulder_l", "shoulder_r", "hand_l", "hand_r"); arm(b, "l", 80, 24, 58, 6); arm(b, "r", 80, 24, 58, 6); }, true],
   idle: [2, 2.6, (b, k) => { arm(b, "l", 74); arm(b, "r", 74); if (k) { turn(b, "chest", X, 2.5); turn(b, "head", X, 2.5); } }],
   jump: [2, 0.5, (b, k) => {
     if (!k) { arm(b, "l", -38); arm(b, "r", -38); turn(b, "thigh_l", X, -42); turn(b, "shin_l", X, 62); turn(b, "thigh_r", X, -18); turn(b, "shin_r", X, 30); turn(b, "chest", X, -4); }
     else { arm(b, "l", 8, 10); arm(b, "r", 8, 10); turn(b, "thigh_l", X, -10); turn(b, "thigh_r", X, 12); turn(b, "shin_r", X, 14); turn(b, "chest", X, 6); }
   }],
   sit: [1, 1, (b) => { turn(b, "thigh_l", X, -84); turn(b, "thigh_r", X, -84); turn(b, "shin_l", X, 84); turn(b, "shin_r", X, 84); arm(b, "l", 66, 10, 50); arm(b, "r", 66, 10, 50); }],
-  hand: [2, 0.9, (b, k) => { arm(b, "l", 72, 78 + k * 6, 6, 12); arm(b, "r", 72, 78 + k * 6, 6, 12); turn(b, "chest", X, 5 + k * 5); }],
-  wave: [4, 1.0, (b, k, n) => { arm(b, "l", 74); arm(b, "r", -46, 6, 0); turn(b, "forearm_r", Z, 52 + 26 * wave(k, n)); turn(b, "head", Z, -5); }],
-  point: [2, 1.4, (b, k) => { arm(b, "l", 74); arm(b, "r", 72, 84 + k * 5, 4); turn(b, "chest", X, 4); }],
+  // a hand-off: both hands held out with it, and a little bow
+  hand: [4, 1.6, (b, k, n) => { const t = [0, 0.7, 1, 0.7][k]; arm(b, "l", 80, 44 + 14 * t, 30 - 10 * t, -8); arm(b, "r", 80, 44 + 14 * t, 30 - 10 * t, -8); turn(b, "chest", X, 4 + 6 * t); turn(b, "head", X, -3 * t); }],
+  // a wave: the near arm up beside the head, the forearm upright and swinging from the elbow like a windscreen wiper
+  wave: [6, 1.1, (b, k, n) => { const w = wave(k, n); arm(b, "l", 76); raise(b, "r", 30 + 4 * w, 76 + 22 * w); turn(b, "hand_r", Z, 8 * w); turn(b, "chest", Z, 2.5); turn(b, "head", Z, 5); }],
+  // the producer: the far arm pointing the way, the clipboard held to the chest in the near one
+  point: [4, 2.0, (b, k, n) => { const t = [0, 1, 1, 0.5][k]; arm(b, "l", 86, 96 + 14 * t, 3, -46); arm(b, "r", 78, 26, 84, 34); turn(b, "chest", X, -2 * t); turn(b, "head", X, -4 * t); }],
   pose: [4, 1.6, (b, k, n) => { arm(b, "l", -30 - 18 * wave(k, n), 8, 12); arm(b, "r", 40 + 18 * wave(k, n), 30, 20); turn(b, "chest", Z, 6 * wave(k, n)); turn(b, "thigh_l", X, -16 - 10 * wave(k, n)); turn(b, "shin_l", X, 26 + 12 * wave(k, n)); }],
-  // at an easel: the brush hand up and down the canvas, the other hand out with the palette
-  paint: [4, 1.5, (b, k, n) => { arm(b, "r", 72, 82 + 20 * wave(k, n), 16 + 10 * wave(k + 1, n)); arm(b, "l", 72, 26, 62, -8); turn(b, "head", X, -4 - 5 * wave(k, n)); turn(b, "chest", X, 3); }],
-  // over a bench: both hands pressing clay, one then the other
-  sculpt: [4, 1.3, (b, k, n) => { arm(b, "l", 72, 52 + 14 * wave(k, n), 40 - 12 * wave(k, n), 16); arm(b, "r", 72, 52 - 14 * wave(k, n), 40 + 12 * wave(k, n), 16); turn(b, "chest", X, 12); turn(b, "head", X, 10); }],
-  // over a bench: one hand steadies the piece, the other strokes across it
-  finish: [4, 1.2, (b, k, n) => { arm(b, "l", 72, 48, 34, 10); arm(b, "r", 72, 62, 24, 4 + 26 * wave(k, n)); turn(b, "chest", X, 9); turn(b, "head", X, 9); turn(b, "chest", Y, 5 * wave(k, n)); }],
-  // small work held up close: both hands together, turning
-  fit: [4, 1.4, (b, k, n) => { arm(b, "l", 72, 44, 80, 22 + 6 * wave(k, n)); arm(b, "r", 72, 44, 80, 22 - 6 * wave(k, n)); turn(b, "head", X, 12); turn(b, "chest", X, 5); }],
-  // bent over a table, drawing
-  draw: [4, 1.1, (b, k, n) => { arm(b, "l", 72, 40, 58, 6); arm(b, "r", 72, 50 + 6 * wave(k, n), 52 - 8 * wave(k + 1, n), 12 + 6 * wave(k, n)); turn(b, "chest", X, 17); turn(b, "head", X, 12); }],
-  // filing: up to a high drawer, down to a low one
-  file: [4, 2.4, (b, k) => {
-    if (k < 2) { arm(b, "l", 74, 10, 10); arm(b, "r", 72, 118 + k * 8, 8); turn(b, "head", X, -12); }
-    else { arm(b, "l", 72, 40, 30, 8); arm(b, "r", 72, 52 + (k - 2) * 8, 20, 8); turn(b, "chest", X, 14); turn(b, "head", X, 10); }
-  }],
+  // at an easel: the brush held out at arm's length, up and down the canvas; the palette on the other arm
+  paint: [6, 2.0, (b, k, n) => { const w = wave(k, n); arm(b, "l", 84, 40 + 7 * w, 44 + 16 * w, -36); arm(b, "r", 80, 22, 52, 4); turn(b, "chest", X, -2); turn(b, "head", X, -2 - 4 * w); }],
+  // at the turntable: the mallet lifted and brought down on the clay, the other hand steadying it
+  sculpt: [6, 1.5, (b, k, n) => { const t = [0.15, 0.6, 1, 0.55, 0, 0][k]; arm(b, "l", 82, 40 + 14 * t, 26 + 70 * t, -32); arm(b, "r", 78, 50, 12, 6); turn(b, "chest", X, 11 - 5 * t); turn(b, "head", X, 9 - 3 * t); }],
+  // a wide brush drawn slowly up the piece, the paint tin hanging from the other hand
+  finish: [6, 2.2, (b, k, n) => { const t = [0, 0.25, 0.5, 0.75, 1, 0.5][k]; arm(b, "l", 84, 26 + 26 * t, 8 + 22 * t, -36); arm(b, "r", 80, 6, 8); turn(b, "chest", X, 9 - 9 * t); turn(b, "head", X, 8 - 10 * t); turn(b, "thigh_l", X, -8 + 8 * t); turn(b, "shin_l", X, 14 - 14 * t); turn(b, "thigh_r", X, -8 + 8 * t); turn(b, "shin_r", X, 14 - 14 * t); }],
+  // a joint done up: the spanner swung up and down on it, the other hand holding the piece still
+  fit: [6, 1.4, (b, k, n) => { const w = wave(k, n); arm(b, "l", 84, 42, 40 + 18 * w, -34); arm(b, "r", 78, 54, 14, 2); turn(b, "chest", X, 6); turn(b, "head", X, 8 + 3 * w); }],
+  // bent over the desk: the pencil going to and fro, the other hand flat on the paper
+  draw: [6, 1.3, (b, k, n) => { const w = wave(k, n); arm(b, "l", 82, 30 + 4 * w, 52, -26 + 9 * w); arm(b, "r", 80, 30, 46, 4); turn(b, "chest", X, 9); turn(b, "head", X, 7 + 2 * w); }],
+  // at the cabinet: a card lifted to a high drawer, slid in, and the hand brought down for the next
+  file: [6, 3.0, (b, k) => { const t = [0, 0.5, 1, 1, 0.5, 0][k], push = k === 3 ? 10 : 0; arm(b, "l", 76, 8, 12); arm(b, "r", 80, 52 + 62 * t + push, 46 - 40 * t); turn(b, "head", X, 6 - 16 * t); turn(b, "chest", X, 3 - 5 * t); }],
 };
 
 function kmeans(points, k, rounds = 14) {
@@ -88,7 +109,7 @@ function kmeans(points, k, rounds = 14) {
 }
 
 /** Picture a rigged figure as a sheet of cards. Returns { png (a data URL: one byte a pixel, in the red), meta }. */
-export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3, anims = ["walk", "idle"], colours = 28, head = 1.0 }) {
+export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3, anims = ["walk", "idle"], colours = 28, head = 1.0, faces = true, tools = true }) {
   const gltf = await new GLTFLoader().loadAsync(url);
   const root = gltf.scene, scene = new THREE.Scene();
   scene.add(root);
@@ -110,6 +131,9 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   root.position.set(-(box.min.x + box.max.x) / 2 * scale, floor, -(box.min.z + box.max.z) / 2 * scale);
   root.updateMatrixWorld(true);
   const tall = (box.max.y - box.min.y) * scale;
+  // the faces drawn by hand (one picture of the figure for each expression), and the tools of the trade in the hands
+  const drawn = meshes.map((m) => (faces ? paintFaces(m, bones, FACE_FIX[id] ?? {}) : null));
+  const show = tools ? makeTools(bones, root, steps, id, tall) : () => {};
   const rest = Object.values(bones).map((b) => [b, b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
   const restOf = Object.fromEntries(rest.map((r) => [r[0].name, r]));
   const reset = () => { for (const [b, p, q, s] of rest) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); } root.updateMatrixWorld(true); };
@@ -125,10 +149,21 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
     if (walks && action) { action.play(); mixer.setTime((k / n) * clip.duration); } else if (action) action.stop();
     if (!walks) reset();
     // a pose over the walk puts the named bones back as they rest first, so the walk's own swing does not add to it
-    if (fn) fn(bones, k, n, (...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.copy(r[2]); } root.updateMatrixWorld(true); });
+    if (fn) fn(bones, k, n,
+      (...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.copy(r[2]); } root.updateMatrixWorld(true); },
+      // more(times, ...names): those bones turned that many times as far from rest as the walk has them
+      (times, ...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.slerpQuaternions(r[2], r[0].quaternion.clone(), times); } root.updateMatrixWorld(true); });
+    if (name === "run" && bones.foot_l && bones.foot_r) {
+      root.updateMatrixWorld(true);
+      const apart = Math.abs(bones.foot_l.getWorldPosition(new THREE.Vector3()).z - bones.foot_r.getWorldPosition(new THREE.Vector3()).z);
+      root.position.y += Math.min(0.11, apart * 0.16) * (tall / 1.6);   // both feet off the ground at full stride
+    }
     if (name === "sit") root.position.y -= hipsRest.y - knee - 0.02;
     if (name === "jump") root.position.y += 0;
     if (head !== 1 && bones.head) bones.head.scale.setScalar(head);
+    const kind = FACE_OF[name] || "smile";
+    for (const d of drawn) if (d) d.wear(kind);
+    show(name);
     root.updateMatrixWorld(true);
   };
 
@@ -140,7 +175,7 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   renderer.setClearColor(0x000000, 0);
 
   // every frame is pictured in a roomy cell first; the sheet's cell is then cut to what the frames really use
-  const S = sample, roomW = Math.ceil((Math.max(1.5, tall * 1.05) * ppm) / 2) * 2, roomH = Math.ceil((tall * 1.22 + 0.25) * ppm), feetRow = Math.round(0.12 * ppm);
+  const S = sample, roomW = Math.ceil((Math.max(2.2, tall * 1.4) * ppm) / 2) * 2, roomH = Math.ceil((tall * 1.22 + 0.25) * ppm), feetRow = Math.round(0.12 * ppm);
   renderer.setSize(roomW * S, roomH * S, false);
   const camera = new THREE.OrthographicCamera(-roomW / (2 * ppm), roomW / (2 * ppm), (roomH - feetRow) / ppm, -feetRow / ppm, 0.1, 60);
   const gl = renderer.getContext(), big = new Uint8Array(roomW * S * roomH * S * 4);
@@ -257,10 +292,11 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   const line = [dark[0] * 0.42 + 22, dark[1] * 0.36 + 14, dark[2] * 0.44 + 30];
   const meta = { format: "forge-cards/1", id, source: url, ppm, height_m: +tall.toFixed(3), cell: [cw, ch], feet: [Math.round(roomW / 2 - x0), (y1 + 1) - (roomH - feetRow)],
     views: ["front", "back"], quarter_deg: 35, above_deg: 12, mirrored: true, frames: perView, anims: {}, sheet: [sheetW, sheetH], cols,
-    palette: ["#000000", "#fff6e6", hexOf(line), ...centres.map(hexOf)], walk: { seconds: clip ? +clip.duration.toFixed(3) : 1 }, memory_mb: +((sheetW * sheetH) / 1e6).toFixed(3) };
+    palette: ["#000000", "#fff6e6", hexOf(line), ...centres.map(hexOf)], walk: { seconds: clip ? +clip.duration.toFixed(3) : 1, scale: +scale.toFixed(4) }, memory_mb: +((sheetW * sheetH) / 1e6).toFixed(3) };
   let col = 0;
   for (const [name, count, seconds] of list) { meta.anims[name] = { col, frames: count, seconds: POSES[name][3] ? meta.walk.seconds : seconds }; col += count; }
-  return { png: canvas.toDataURL("image/png"), meta };
+  const first = drawn.find((d) => d);
+  return { png: canvas.toDataURL("image/png"), meta, faces: first ? first.shots : null, found: first ? first.found : null };
 }
 
 const clampByte = (v) => Math.min(255, Math.max(0, v));
