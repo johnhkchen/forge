@@ -915,3 +915,11 @@ trim-page tunnel="tunnel" port="8090":
 # Free, this Mac only: the simplifier comparison (evidence/simplify/) side by side in 3D, one camera for every panel.
 compare-page port="8092":
     python3 scripts/compare_page/server.py --port {{port}}
+
+# Free: the S3 store on the NUC. `just store-key` moves ~/forge.env (from John) into .env and deletes it; `just store-check` runs the checks.
+store-key file="~/forge.env" *flags:
+    python3 scripts/store/import_key.py {{file}} {{flags}}
+
+store-check:
+    python3 scripts/store/forge_store.py selftest
+    python3 scripts/store/forge_store.py check
