@@ -15,7 +15,18 @@
 #     -H "Authorization: Bearer $RUNPOD_API_KEY"
 #
 # Scales to zero: no workers run, and nothing is billed, until a job arrives;
-# a worker stays 60 s after its last job. Two at most.
+# a worker stays 60 s after its last job. Two at most (HUNYUAN_MAX_WORKERS).
+#
+# RunPod caps the sum of every endpoint's max workers (5 on this account,
+# Dec 2026: TRELLIS 3, MotionBricks 1, GEM-X 1). If the create is refused for
+# that, create it with HUNYUAN_MAX_WORKERS=0 and raise it later:
+#   curl -sS -X PATCH https://api.runpod.io/v2/serverless/$HUNYUAN_ENDPOINT_ID \
+#     -H "Authorization: Bearer $RUNPOD_API_KEY" -H "Content-Type: application/json" \
+#     -d '{"workers": {"max": 2}}'
+#
+# FlashBoot is off: the plan allows it on 3 endpoints and the other three
+# have it. Without it a worker that has the image cached still loads P3-SAM
+# afresh on each start (about half a minute).
 #
 # Nothing it needs is gated, so no HF token and no RunPod secret.
 # initTimeout is 30 minutes for the first pull of a ~15 GB image; jobs time
@@ -30,10 +41,10 @@ body=$(cat <<JSON
   "type": "QUEUE",
   "image": "${HUNYUAN_IMAGE}",
   "gpu": { "pools": ["ADA_24"], "count": 1, "minCudaVersion": "12.4" },
-  "workers": { "min": 0, "max": 2, "idleTimeout": 60, "initTimeout": 1800 },
+  "workers": { "min": 0, "max": ${HUNYUAN_MAX_WORKERS:-2}, "idleTimeout": 60, "initTimeout": 1800 },
   "scaling": { "type": "QUEUE_DELAY", "queueDelay": 4 },
   "dataCenterIds": ["US-IL-1", "US-CA-2", "US-NC-1", "US-TX-3"],
-  "flashboot": "FLASHBOOT",
+  "flashboot": "${HUNYUAN_FLASHBOOT:-OFF}",
   "timeout": 1800000,
   "disk": 20
 }

@@ -77,3 +77,7 @@ cottage/impostors/*/backdrop/*-96/
 cottage/impostors/*/pieces/*-48/
 cottage/impostors/*/pieces/*-64/
 cottage/impostors/*/pieces/*-96/
+
+# Hunyuan3D-Part trials (scripts/hunyuan_client.py): the GLBs and per-face arrays stay on this Mac; git keeps renders and summaries
+evidence/hunyuan/**/*.glb
+evidence/hunyuan/**/*.npy

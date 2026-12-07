@@ -45,6 +45,24 @@ datacentres, and don't point EU endpoints at this image.
 - `../scripts/create-hunyuan-endpoint.sh`: creates the endpoint.
 - `../scripts/hunyuan_client.py`: the client (below).
 
+## The endpoint
+
+- id `fx0knhs5z5y3wr` (`HUNYUAN_ENDPOINT_ID` in the main checkout's `.env`)
+- image `ghcr.io/johnhkchen/hunyuan-worker:fe62190d2e32f313129a5f805dd9b2247629b4fe`
+  (public, 11.9 GB compressed in 17 layers; the largest, X-Part's DiT, 5.2 GB)
+- RTX 4090 pool (`ADA_24`) in US-IL-1, US-CA-2, US-NC-1, US-TX-3; no volume,
+  no secrets; FlashBoot off (the plan allows it on 3 endpoints, all taken)
+- **created with max 0 workers**: RunPod caps the sum of all endpoints' max
+  workers at 5 on this account and TRELLIS (3), MotionBricks (1) and GEM-X (1)
+  use them all. Until that changes it accepts jobs but never runs them. To
+  open it, free two workers elsewhere (or have RunPod raise the quota), then:
+
+  ```sh
+  curl -sS -X PATCH https://api.runpod.io/v2/serverless/fx0knhs5z5y3wr \
+    -H "Authorization: Bearer $RUNPOD_API_KEY" -H "Content-Type: application/json" \
+    -d '{"workers": {"max": 2}}'
+  ```
+
 ## Using it
 
 ```sh
