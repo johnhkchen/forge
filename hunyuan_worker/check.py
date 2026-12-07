@@ -68,8 +68,9 @@ for name in ("model", "conditioner", "shapevae", "scheduler"):
     print("X-Part", name, "classes import")
 instantiate_from_config(EasyDict(json.load(open(f"{WEIGHTS}/scheduler/config.json"))))
 
-# pymeshlab as X-Part's fix_mesh uses it.
-fixed = fix_mesh(trimesh.creation.icosphere(subdivisions=3, radius=0.5))
+# pymeshlab as X-Part's fix_mesh uses it. It drops every edge longer than
+# 8/512, so the sphere has to be as fine as a marching-cubes mesh.
+fixed = fix_mesh(trimesh.creation.icosphere(subdivisions=6, radius=0.5))
 assert len(fixed.faces) > 0
 print("pymeshlab fix_mesh ok", len(fixed.faces))
 
