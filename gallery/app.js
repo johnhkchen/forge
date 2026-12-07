@@ -2045,8 +2045,20 @@ async function showPage() {
     window.scrollTo(0, 0);
     return;
   }
+  // #/resort[/<beat>]: the resort you walk around: its pavilion, the tram, the Forge District and the Forge building (gallery/resort.js, fetched when asked for).
+  const atResort = location.hash.match(/^#\/resort(?:\/([^/]+))?$/);
+  if (atResort) {
+    viewer?.dispose();
+    if (!document.querySelector('link[href="resort.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "resort.css" }));
+    const { resortPage } = await import("./resort.js");
+    const page = resortPage({ h, wanted: atResort[1] && decodeURIComponent(atResort[1]) });
+    viewer = { dispose: () => page.dispose() };
+    app.replaceChildren(page);
+    window.scrollTo(0, 0);
+    return;
+  }
   // #/cottage[/<level>]: a level of the dollhouse game, drawn as the game will draw it (gallery/cottage.js, fetched when asked for).
-  const atCottage = location.hash.match(/^#\/cottage(?:\/([^/]+))?$/);
+  const atCottage =location.hash.match(/^#\/cottage(?:\/([^/]+))?$/);
   if (atCottage) {
     viewer?.dispose();
     if (!document.querySelector('link[href="cottage.css"]')) document.head.append(h("link", { rel: "stylesheet", href: "cottage.css" }));

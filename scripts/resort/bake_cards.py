@@ -1,0 +1,101 @@
+"""Bakes the resort's people into sheets of flat cards. Free: a headless Chrome and the page's own code.
+
+    python3 scripts/resort/bake_cards.py [who ...] [--port 8094] [--ppm 128]
+
+For each person (resort/pieces.py's people, and the cottage's four walkers), the rigged, walking figure
+(resort/figures/<who>/<who>-walk.glb, or cottage/figures/<who>/<who>-walk.glb) is pictured by
+gallery/resort-bake.js `bakeCards`: from the front and from behind, a quarter turned, the walk and the poses that
+person's job needs. Writes resort/cards/<who>.png (one byte a pixel: the number of a colour) and <who>.json (the
+palette, the frames, the cell). The gallery must be running on --port, from this checkout.
+"""
+import base64
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(REPO, "scripts", "world"))
+from test_walkabout import Page  # noqa: E402
+
+CARDS = os.path.join(REPO, "resort", "cards")
+
+# who: (the figure's .glb as the gallery serves it, how tall in metres, the poses pictured)
+JOBS = {
+    "visitor": ["walk", "idle", "run", "jump", "sit"],
+    "conductor": ["walk", "idle", "wave"],
+    "postie": ["walk", "idle", "carry", "hand"],
+    "illustrator": ["walk", "idle", "paint", "hand"],
+    "sculptor": ["walk", "idle", "sculpt", "hand"],
+    "finisher": ["walk", "idle", "finish", "hand"],
+    "puppeteer": ["walk", "idle", "fit", "hand"],
+    "performer": ["walk", "idle", "pose"],
+    "inbetweener": ["walk", "idle", "draw", "hand"],
+    "pixelartist": ["walk", "idle", "draw", "hand"],
+    "archivist": ["walk", "idle", "file", "carry"],
+    "producer": ["walk", "idle", "carry", "hand", "point"],
+    "lineworker": ["walk", "idle", "fit", "wave"],
+}
+# the cottage's walkers, who come through the building as work in progress and walk out
+PAST = {"santa": 1.78, "troll": 2.3, "lizardkin": 1.9, "pirate-deckhand": 1.78}
+
+
+def people():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("resort_pieces", os.path.join(REPO, "resort", "pieces.py"))
+    pieces = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pieces)
+    out = {}
+    for name, (_, tall, _) in pieces.PEOPLE.items():
+        who = name.removeprefix("res-")
+        glb = os.path.join(REPO, "resort", "figures", who, who + "-walk.glb")
+        if os.path.exists(glb):
+            out[who] = ("resort/figures/%s/%s-walk.glb" % (who, who), tall, JOBS.get(who, ["walk", "idle"]))
+    for who, tall in PAST.items():
+        if os.path.exists(os.path.join(REPO, "cottage", "figures", who, who + "-walk.glb")):
+            out[who] = ("cottage/figures/%s/%s-walk.glb" % (who, who), tall, ["walk", "idle"])
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    opt = lambda flag, default: args[args.index(flag) + 1] if flag in args else default
+    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--port", "--ppm"))]
+    every = people()
+    os.makedirs(CARDS, exist_ok=True)
+    page = Page("http://localhost:%s/" % opt("--port", "8094"), gpu=True)
+    try:
+        page.open("#/casting")
+        page.until("document.readyState === 'complete'", 30)
+        page.tab.sock.settimeout(600)
+        for who in names or list(every):
+            if who not in every:
+                print("BAKE %s: no rigged figure yet" % who)
+                continue
+            url, tall, anims = every[who]
+            ask = {"url": url, "id": who, "height": tall, "ppm": int(opt("--ppm", "128")), "anims": anims}
+            got = json.loads(page.value("import('./resort-bake.js').then((m) => m.bakeCards(%s)).then((r) => JSON.stringify(r)).catch((e) => JSON.stringify({ error: String(e.stack || e) }))" % json.dumps(ask), wait=True))
+            if got.get("error"):
+                print("BAKE %s FAILED: %s" % (who, got["error"][:400]))
+                continue
+            raw = os.path.join(CARDS, who + ".rgba.png")
+            with open(raw, "wb") as f:
+                f.write(base64.b64decode(got["png"].split(",", 1)[1]))
+            # one byte a pixel on disk too: a grey PNG is a third of the size to fetch
+            out = os.path.join(CARDS, who + ".png")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-pix_fmt", "gray", out], check=True)
+            os.remove(raw)
+            meta = got["meta"]
+            meta["png_bytes"] = os.path.getsize(out)
+            with open(os.path.join(CARDS, who + ".json"), "w") as f:
+                json.dump(meta, f, indent=1)
+            print("BAKE %s: %d frames a side (%s), cell %d by %d, sheet %d by %d, %d colours, %.2f MB in memory, %.0f KB to fetch" % (
+                who, meta["frames"], ", ".join("%s %d" % (k, v["frames"]) for k, v in meta["anims"].items()), meta["cell"][0], meta["cell"][1],
+                meta["sheet"][0], meta["sheet"][1], len(meta["palette"]), meta["memory_mb"], meta["png_bytes"] / 1e3), flush=True)
+    finally:
+        page.close()
+
+
+if __name__ == "__main__":
+    main()

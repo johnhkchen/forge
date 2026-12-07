@@ -1,0 +1,93 @@
+{
+ "format": "forge-cards/1",
+ "id": "visitor",
+ "source": "resort/figures/visitor/visitor-walk.glb",
+ "ppm": 128,
+ "height_m": 1.55,
+ "cell": [
+  166,
+  224
+ ],
+ "feet": [
+  76,
+  15
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 21,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.767
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "run": {
+   "col": 10,
+   "frames": 8,
+   "seconds": 0.767
+  },
+  "jump": {
+   "col": 18,
+   "frames": 2,
+   "seconds": 0.5
+  },
+  "sit": {
+   "col": 20,
+   "frames": 1,
+   "seconds": 1
+  }
+ },
+ "sheet": [
+  996,
+  1568
+ ],
+ "cols": 6,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#2c1720",
+  "#636a70",
+  "#bf420c",
+  "#dd7d4a",
+  "#d2bf98",
+  "#144a80",
+  "#c59f7b",
+  "#b36540",
+  "#b81907",
+  "#29413b",
+  "#f2a00b",
+  "#079494",
+  "#e2930b",
+  "#068d8e",
+  "#b7260e",
+  "#069192",
+  "#703621",
+  "#068888",
+  "#ab1506",
+  "#cc271a",
+  "#b41806",
+  "#13477c",
+  "#d45922",
+  "#124578",
+  "#a11506",
+  "#dfcda4",
+  "#b01606",
+  "#351805",
+  "#146c67"
+ ],
+ "walk": {
+  "seconds": 0.767
+ },
+ "memory_mb": 1.562,
+ "png_bytes": 133725
+}

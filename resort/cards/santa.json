@@ -1,0 +1,78 @@
+{
+ "format": "forge-cards/1",
+ "id": "santa",
+ "source": "cottage/figures/santa/santa-walk.glb",
+ "ppm": 128,
+ "height_m": 1.78,
+ "cell": [
+  135,
+  242
+ ],
+ "feet": [
+  63,
+  12
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 10,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.667
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  }
+ },
+ "sheet": [
+  945,
+  726
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#362638",
+  "#d9281c",
+  "#e2d9d2",
+  "#aca090",
+  "#e83e2a",
+  "#ebe3dd",
+  "#2b5b7b",
+  "#f3dcbb",
+  "#e43424",
+  "#db291d",
+  "#e5c0a4",
+  "#e02d1f",
+  "#f59c7c",
+  "#786c64",
+  "#efddce",
+  "#ed422d",
+  "#807067",
+  "#f4ddbc",
+  "#dd291d",
+  "#de2f21",
+  "#f5debd",
+  "#f1daba",
+  "#dd2b1f",
+  "#f0d8b8",
+  "#4b423c",
+  "#e86f58",
+  "#de291d",
+  "#de291d",
+  "#847469"
+ ],
+ "walk": {
+  "seconds": 0.667
+ },
+ "memory_mb": 0.686,
+ "png_bytes": 70152
+}

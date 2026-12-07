@@ -630,6 +630,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(cottage_levels())
         if path.startswith("/cottage/"):  # the dollhouse game's levels, catalogue and small meshes (gallery/cottage.js)
             return self.send_file(os.path.join(ROOT, "cottage"), path[len("/cottage/"):])
+        if path.startswith("/resort/"):  # the resort you walk around (gallery/resort.js): its small meshes, the people's cards, its pictures
+            return self.send_file(os.path.join(ROOT, "resort"), path[len("/resort/"):])
         if path.startswith("/catalogue/"):  # the resort's shared furnishings (catalogue/resort.json; gallery/catalogue.js)
             return self.send_file(os.path.join(ROOT, "catalogue"), path[len("/catalogue/"):])
         if path.startswith("/marble/"):
