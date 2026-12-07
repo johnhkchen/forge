@@ -10,8 +10,9 @@
 //                 that moves has a "slot": a row of a small table the graphics card reads, holding where it is, how much
 //                 of it is painted yet, and whether it shows. Moving a thing is writing sixteen numbers.
 //   CardBatch     every person in a scene as ONE draw: two triangles each, a frame of a sheet baked from the rigged,
-//                 walking figure (scripts/resort/bake_cards.py). A card turns to face the eye, shows the figure from
-//                 the front or from behind, and flips like paper when the figure turns the other way.
+//                 walking figure (scripts/resort/bake_cards.py). A card turns to face the eye and shows the figure
+//                 from the side nearest to how it is turned to the eye (two sides baked for most people, five for the
+//                 visitor, each mirrored for the other half), and flips like paper when it turns right over.
 //   Shadows       a soft round shadow under each person and thing that moves: one draw
 //   Glass         every pane in a scene: one draw
 //   Stage         the renderer: a small picture, shown at a whole number of screen pixels to each
@@ -405,6 +406,21 @@ const CARD_FRAG = /* glsl */`
   }`;
 
 const LAYER = 1024;
+const LOOK_HOLD = 0.28, LOOK_WAIT = 0.1;   // a new direction is taken when the turn is 8 degrees past halfway to it, and not within a tenth of a second of the last
+
+/**
+ * The directions a sheet pictures a person from: [{ a, view, mirror }], a in radians round from the front towards its
+ * right side. Each baked side (meta.view_deg; older sheets: a quarter in front and a quarter behind), and its mirror for
+ * the left, except the dead front and the dead back, which are their own mirrors.
+ */
+export function directions(meta) {
+  const q = meta.quarter_deg ?? 35, degs = meta.view_deg || [q, 180 - q], out = [];
+  degs.forEach((deg, view) => {
+    out.push({ a: deg * Math.PI / 180, view, mirror: false });
+    if (meta.mirrored !== false && deg % 180) out.push({ a: -deg * Math.PI / 180, view, mirror: true });
+  });
+  return out;
+}
 
 /** One person (or one drawing of one): a frame of a sheet, standing at a place, facing a way. */
 export class Card {
@@ -416,13 +432,49 @@ export class Card {
     this.scale = o.scale || 1; this.show = o.show !== false;
     this.palette = o.palette ?? sheet.palette; this.bright = 1; this.sketch = 0;
     this.side = 1; this.turn = 1;      // which way round the picture is, and the paper flip on its way there (-1 to 1)
-    this.back = false;                 // showing its back (held a little past side-on, so it does not flutter there)
+    this.back = false;                 // showing its back, or a back quarter
+    this.shown = null;                 // the direction pictured: one of the sheet's `dirs`, { a (radians from the front, + its right side to the eye), view, mirror }
+    this.from = null;                  // while turning over like paper: the direction it turns from, shown until the paper is edge on
+    this.held = 0;                     // seconds since the direction last changed
     this.toward = !!o.toward;          // greeting: its front is always to the eye, and it never turns over (a wave must not swap arms)
     this.was = this.anim;              // the pose last shown: a new pose starts at its first frame
     this.flat = null;                  // { a, b, c, d }: laid on a surface instead of standing to face the eye
     this.shadow = o.shadow !== false;
     this.frameOverride = null;
   }
+
+  /**
+   * Which of the sheet's directions to show, for how the person is turned to the eye (rel, radians: 0 facing it, more
+   * than 0 turned so the eye sees its right side). The nearest one; but the one shown is kept until the turn is well
+   * past halfway to the next (LOOK_HOLD) and for a moment after it changed (LOOK_WAIT), so the card does not flicker
+   * at a boundary. Stepping to the next direction round is a cut, as an eight-way sprite does. Jumping right over to
+   * the other side (the mirror, and more than 60 degrees round) turns over like paper. Returns what to draw now.
+   */
+  look(rel, dt) {
+    const dirs = this.sheet.dirs, now = dirs.includes(this.shown) ? this.shown : null;   // (a card given another sheet starts afresh)
+    this.held += dt;
+    let best = dirs[0], cost = Infinity;
+    for (const d of dirs) {
+      // greeting: the nearest to dead front, never the mirror of what it shows (a wave must not swap arms)
+      const c = this.toward ? Math.abs(d.a) + (now && d.mirror !== now.mirror ? 10 : 0) : Math.abs(turnTo(rel, d.a));
+      if (c < cost) { cost = c; best = d; }
+    }
+    if (!now) { this.shown = best; this.side = this.turn = best.mirror ? -1 : 1; this.from = null; this.held = 0; }
+    else if (best !== now && (this.toward || (Math.abs(turnTo(rel, now.a)) - cost > LOOK_HOLD && this.held > LOOK_WAIT))) {
+      const was = this.drawn(), over = best.mirror !== was.mirror && Math.abs(turnTo(was.a, best.a)) > Math.PI / 3;
+      this.from = over ? was : null;
+      this.shown = best; this.held = 0;
+      this.side = best.mirror ? -1 : 1;
+      if (!over) this.turn = this.side;
+    }
+    this.turn += clamp(this.side - this.turn, -dt * 9, dt * 9);   // the flip, like paper
+    const drawn = this.drawn();
+    this.back = Math.abs(drawn.a) > Math.PI / 2;
+    return drawn;
+  }
+
+  /** The direction on the card now: mid-flip, the one it turns from until the paper is edge on. */
+  drawn() { return this.from && Math.sign(this.turn) !== this.side ? this.from : this.shown; }
 
   /**
    * The frame of the sheet being shown: [view, index among every frame of that view].
@@ -480,7 +532,7 @@ export class CardBatch {
       this.paletteData.set([(c >> 16) & 255, (c >> 8) & 255, c & 255, 255], (palette * 256 + i) * 4);
     });
     this.dirty = true;
-    const sheet = { id: loaded.id, meta: m, strips, palette, cols: Math.floor(loaded.w / cw) };
+    const sheet = { id: loaded.id, meta: m, strips, palette, cols: Math.floor(loaded.w / cw), dirs: directions(m) };
     this.sheets.set(key, sheet);
     return sheet;
   }
@@ -533,16 +585,9 @@ export class CardBatch {
       if (c.flat) {
         view = c.flat.view || 0; mirror = !!c.flat.mirror;
       } else {
-        // which way the person faces, as the eye sees it: towards (front view) or away (back view), to its left or right
-        const toEye = Math.atan2(eye.x - c.pos.x, eye.z - c.pos.z), rel = turnTo(toEye, c.facing);
-        if (c.toward) c.back = false;
-        else if (Math.abs(rel) > Math.PI / 2 + 0.16) c.back = true;
-        else if (Math.abs(rel) < Math.PI / 2 - 0.16) c.back = false;
-        view = c.back ? 1 : 0;
-        const want = rel >= 0 ? 1 : -1;
-        if (!c.toward && Math.abs(rel) > 0.12 && Math.abs(rel) < Math.PI - 0.12 && want !== c.side) c.side = want;   // held near dead on, so it does not flutter
-        c.turn += clamp(c.side - c.turn, -dt * 9, dt * 9);                                                // the flip, like paper
-        mirror = c.turn < 0;
+        // which way the person faces, as the eye sees it: the side of the figure pictured nearest to that (Card.look)
+        const toEye = Math.atan2(eye.x - c.pos.x, eye.z - c.pos.z), shown = c.look(turnTo(toEye, c.facing), dt);
+        view = shown.view; mirror = shown.mirror;
         wide *= Math.max(0.04, Math.abs(c.turn));
         const dx = eye.x - c.pos.x, dz = eye.z - c.pos.z, len = Math.hypot(dx, dz) || 1;
         ax = dz / len; az = -dx / len;      // the card's across: square on to the eye, upright

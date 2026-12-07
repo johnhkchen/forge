@@ -3,9 +3,12 @@
 // capture stage, which is the point of that room).
 //
 // The dollhouse's sprites (cottage-sprites.js) are pictured from its one fixed camera. The resort's eye goes
-// anywhere, so a figure is pictured from two sides, a little above eye level: from the front, a quarter turned, and
-// from behind, a quarter turned. The page shows the front or the back as the figure faces towards or away from the
-// eye, and the other two quarters are those in a mirror: a card that turns over like paper.
+// anywhere, so a figure is pictured from several sides, a little above eye level. Most people are pictured from two:
+// from the front, a quarter turned, and from behind, a quarter turned; the other two quarters are those in a mirror,
+// and the card turns over like paper between them. A figure may be pictured from more sides (`views`, in degrees
+// round from its front towards its right: the visitor has the front, both quarters, the right side and the back);
+// every side but the dead front and the dead back is mirrored for the figure's left. The page shows the side
+// nearest to how the figure is turned to the eye (resort-engine.js `Card.look`).
 //
 // What a sheet is: every frame the same size, in rows; one byte a pixel, the number of a colour in the figure's own
 // short palette (0 nothing, 1 the paper edge round a figure, 2 the line inside it). The palette is in the .json, so
@@ -15,7 +18,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { paintFaces, makeTools, FACE_OF, FACE_FIX } from "./resort-faces.js";
 
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
-const QUARTER = 35 * Math.PI / 180, ABOVE = 12 * Math.PI / 180;
+const QUARTER = 35, ABOVE = 12 * Math.PI / 180;
+// the sides a figure is pictured from, unless told otherwise: the front quarter and the back quarter
+export const VIEWS = [QUARTER, 180 - QUARTER];
+const VIEW_NAMES = { 0: "front", 90: "side", 180: "back" };
+const viewName = (deg) => VIEW_NAMES[deg] ?? (deg < 90 ? "front-quarter" : "back-quarter");
 
 // Turn a bone about an axis of the room (not its own), where it stands (as cottage-sprites.js does).
 function turn(bones, name, axis, degrees) {
@@ -141,7 +148,7 @@ function kmeans(points, k, rounds = 14) {
 }
 
 /** Picture a rigged figure as a sheet of cards. Returns { png (a data URL: one byte a pixel, in the red), meta }. */
-export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3, anims = ["walk", "idle"], colours = 28, head = 1.0, faces = true, tools = true }) {
+export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3, anims = ["walk", "idle"], views = VIEWS, colours = 28, head = 1.0, faces = true, tools = true }) {
   const gltf = await new GLTFLoader().loadAsync(url);
   const root = gltf.scene, scene = new THREE.Scene();
   scene.add(root);
@@ -210,9 +217,9 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   const list = anims.map((name) => [name, POSES[name][0], POSES[name][1]]), perView = list.reduce((sum, a) => sum + a[1], 0);
   const frames = [];   // { rgb: Float32Array(roomW * roomH * 3), solid: Uint8Array }
   const limbs = {};    // pose: { feet: [[left forward, left up, right forward, right up] a frame], hands: [[left forward, right forward] a frame] }, in metres
-  for (let view = 0; view < 2; view++) {
-    // from the figure's right, a quarter round: in front of it, or behind it
-    const az = view ? Math.PI - QUARTER : QUARTER;
+  for (let view = 0; view < views.length; view++) {
+    // from the figure's front, turned round towards its right by so many degrees (35: a quarter in front; 90: its right side; 180: its back)
+    const az = views[view] * Math.PI / 180;
     const from = new THREE.Vector3(-Math.sin(az) * Math.cos(ABOVE), Math.sin(ABOVE), Math.cos(az) * Math.cos(ABOVE));
     // the eye looks level at the figure's middle from a little above: the feet stay on the cell's foot line
     camera.position.copy(from).multiplyScalar(20);
@@ -325,7 +332,7 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   const dark = centres.slice().sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]))[0];
   const line = [dark[0] * 0.42 + 22, dark[1] * 0.36 + 14, dark[2] * 0.44 + 30];
   const meta = { format: "forge-cards/1", id, source: url, ppm, height_m: +tall.toFixed(3), cell: [cw, ch], feet: [Math.round(roomW / 2 - x0), (y1 + 1) - (roomH - feetRow)],
-    views: ["front", "back"], quarter_deg: 35, above_deg: 12, mirrored: true, frames: perView, anims: {}, sheet: [sheetW, sheetH], cols,
+    views: views.length === 2 && views[0] === QUARTER && views[1] === 180 - QUARTER ? ["front", "back"] : views.map(viewName), view_deg: views, quarter_deg: views[0], above_deg: 12, mirrored: true, frames: perView, anims: {}, sheet: [sheetW, sheetH], cols,
     palette: ["#000000", "#fff6e6", hexOf(line), ...centres.map(hexOf)], walk: { seconds: clip ? +clip.duration.toFixed(3) : 1, scale: +scale.toFixed(4) }, memory_mb: +((sheetW * sheetH) / 1e6).toFixed(3) };
   let col = 0;
   for (const [name, count, seconds] of list) {

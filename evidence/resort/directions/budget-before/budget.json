@@ -1,0 +1,51 @@
+{
+ "budget": {
+  "memory_mb": 70,
+  "draws": 40,
+  "triangles": 200000,
+  "frame_ms": 33.3
+ },
+ "phone": "390 by 844, three pixels to a point",
+ "places": {
+  "pavilion": {
+   "draws": 4,
+   "triangles": 43144,
+   "memory_mb": 13.0,
+   "ms_here": 1.5,
+   "ms_on_a_phone_12x_slower": 18.0,
+   "people": 2,
+   "fits": true,
+   "says": "Fits a mid- to low-range phone, without much to spare"
+  },
+  "ride": {
+   "draws": 4,
+   "triangles": 131284,
+   "memory_mb": 28.1,
+   "ms_here": 1.3,
+   "ms_on_a_phone_12x_slower": 15.6,
+   "people": 6,
+   "fits": true,
+   "says": "Fits a mid- to low-range phone, without much to spare"
+  },
+  "district": {
+   "draws": 4,
+   "triangles": 58243,
+   "memory_mb": 29.8,
+   "ms_here": 1,
+   "ms_on_a_phone_12x_slower": 12,
+   "people": 14,
+   "fits": true,
+   "says": "Fits a mid- to low-range phone, without much to spare"
+  },
+  "forge": {
+   "draws": 4,
+   "triangles": 83960,
+   "memory_mb": 52.2,
+   "ms_here": 0.8,
+   "ms_on_a_phone_12x_slower": 9.6,
+   "people": 25,
+   "fits": true,
+   "says": "Fits a mid- to low-range phone, without much to spare"
+  }
+ }
+}

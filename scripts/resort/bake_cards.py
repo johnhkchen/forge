@@ -1,14 +1,15 @@
 """Bakes the resort's people into sheets of flat cards. Free: a headless Chrome and the page's own code.
 
-    python3 scripts/resort/bake_cards.py [who ...] [--port 8094] [--ppm 128] [--out DIR] [--anims a,b] [--faces DIR]
+    python3 scripts/resort/bake_cards.py [who ...] [--port 8094] [--ppm 128] [--out DIR] [--anims a,b] [--views 35,145] [--faces DIR]
 
 --out bakes somewhere else (to try a change without touching what the resort shows), --anims pictures only those
-poses, and --faces saves each head seen straight on, as it was and with each drawn expression, to look at.
+poses, --views pictures from those sides (see VIEWS), and --faces saves each head seen straight on, as it was and
+with each drawn expression, to look at.
 
 For each person (resort/pieces.py's people, and the cottage's four walkers), the rigged, walking figure
 (resort/figures/<who>/<who>-walk.glb, or cottage/figures/<who>/<who>-walk.glb) is pictured by
-gallery/resort-bake.js `bakeCards`: from the front and from behind, a quarter turned, the walk and the poses that
-person's job needs. Writes resort/cards/<who>.png (one byte a pixel: the number of a colour) and <who>.json (the
+gallery/resort-bake.js `bakeCards`: from the front and from behind, a quarter turned (or from the sides VIEWS lists),
+the walk and the poses that person's job needs. Writes resort/cards/<who>.png (one byte a pixel: the number of a colour) and <who>.json (the
 palette, the frames, the cell). The gallery must be running on --port, from this checkout.
 """
 import base64
@@ -41,6 +42,15 @@ JOBS = {
     "lineworker": ["walk", "idle", "fit", "wave"],
 }
 JOBS["sculptor-built"] = JOBS["sculptor"]   # the sculptor made again in the style on trial
+# the sides a person is pictured from, in degrees round from their front towards their right (0 the front, 90 the
+# right side, 180 the back). Each side but the dead front and back is shown mirrored for the left too, and the game
+# shows whichever is nearest to how the person is turned to the eye. Not listed: [35, 145], the front and the back a
+# quarter turned (four directions, the card turning over like paper between them). Every side costs a whole set of
+# frames, so only the visitor, who is seen from every way round and close up, has eight directions. Keep the first
+# two a front quarter and a back quarter: a card laid flat (resort-engine.js `flat.view`) means those by 0 and 1.
+VIEWS = {
+    "visitor": [45, 135, 0, 90, 180],
+}
 # the cottage's walkers, who come through the building as work in progress and walk out
 PAST = {"santa": 1.78, "troll": 2.3, "lizardkin": 1.9, "pirate-deckhand": 1.78}
 
@@ -65,7 +75,7 @@ def people():
 def main():
     args = sys.argv[1:]
     opt = lambda flag, default: args[args.index(flag) + 1] if flag in args else default
-    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--port", "--ppm", "--faces", "--out", "--anims"))]
+    names = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--port", "--ppm", "--faces", "--out", "--anims", "--views"))]
     every = people()
     cards = opt("--out", CARDS)   # --out: somewhere else, to try a change without touching what the resort shows
     os.makedirs(cards, exist_ok=True)
@@ -80,7 +90,8 @@ def main():
                 continue
             url, tall, anims = every[who]
             anims = opt("--anims", ",".join(anims)).split(",")
-            ask = {"url": url, "id": who, "height": tall, "ppm": int(opt("--ppm", "128")), "anims": anims}
+            views = [int(v) for v in opt("--views", ",".join(str(v) for v in VIEWS.get(who, [35, 145]))).split(",")]
+            ask = {"url": url, "id": who, "height": tall, "ppm": int(opt("--ppm", "128")), "anims": anims, "views": views}
             got = json.loads(page.value("import('./resort-bake.js').then((m) => m.bakeCards(%s)).then((r) => JSON.stringify(r)).catch((e) => JSON.stringify({ error: String(e.stack || e) }))" % json.dumps(ask), wait=True))
             if got.get("error"):
                 print("BAKE %s FAILED: %s" % (who, got["error"][:400]))
@@ -115,8 +126,8 @@ def main():
                             pose["stride_read"], pose["stride"] = pose["stride"], round(meta["walk"]["speed"] * meta["walk"]["seconds"], 3)
             with open(os.path.join(cards, who + ".json"), "w") as f:
                 json.dump(meta, f, indent=1)
-            print("BAKE %s: %d frames a side (%s), cell %d by %d, sheet %d by %d, %d colours, %.2f MB in memory, %.0f KB to fetch" % (
-                who, meta["frames"], ", ".join("%s %d" % (k, v["frames"]) for k, v in meta["anims"].items()), meta["cell"][0], meta["cell"][1],
+            print("BAKE %s: %d sides (%s), %d frames a side (%s), cell %d by %d, sheet %d by %d, %d colours, %.2f MB in memory, %.0f KB to fetch" % (
+                who, len(meta["view_deg"]), ",".join(str(v) for v in meta["view_deg"]), meta["frames"], ", ".join("%s %d" % (k, v["frames"]) for k, v in meta["anims"].items()), meta["cell"][0], meta["cell"][1],
                 meta["sheet"][0], meta["sheet"][1], len(meta["palette"]), meta["memory_mb"], meta["png_bytes"] / 1e3), flush=True)
     finally:
         page.close()
