@@ -8,8 +8,9 @@ Open the gallery (`just gallery`) and go to `#/resort`.
 1. **The pavilion.** You arrive on the path. The pavilion is a handsome open frame: posts, beams, a pergola, a
    teal roof over the middle, flags. Eight stands run down its sides: three hold things Forge has made, five wait.
    It fills in as more is made; a young tree with a seat round it is the middle of it all.
-2. **The station and the tram.** Behind the pavilion. Walk to the yellow edge by the tram and you hop up onto its
-   roof. The ride goes past places the pipeline has already furnished (the camp, the winter yard, pots as big as
+2. **The station and the tram.** Behind the pavilion: out through its north doorway, under a gate with a clock and
+   the way drawn on it, up the steps onto a platform with two canopies. Walk the carpet to the yellow edge by the tram
+   and you hop up onto its roof. The ride goes past places the pipeline has already furnished (the camp, the winter yard, pots as big as
    houses, the joinery, the terrace) and into a tunnel. The Forge District is got ready while you ride.
 3. **The Forge District.** The tram comes out of the hill; you step off, and the board that says Forge is straight
    ahead. Run up the road; there are crates to jump and climb.
@@ -23,6 +24,32 @@ The play button (top right) walks the whole way for you; touch anything and it i
 pavilion for nine seconds, the walk starts by itself.
 
 `#/resort/tour`, `/ride`, `/district` and `/forge` start at that part (they are in the sidebar on the right).
+
+## The station
+
+The start of the journey, built to be read on a phone held upright, where the eye sees only a narrow strip straight
+ahead. So the important things are on the line you walk: the pavilion's middle post on the north side is gone (two
+posts make a doorway instead), the gate frames the tram, a carpet of copper diamonds runs from the doorway to the
+tram's door and ends in two yellow arrows at the edge, and the tram stands under open sky between the canopies.
+
+- **The gate** has a clock in its gable and, on its lintel, the way drawn without a word: the pavilion ringed in
+  yellow, the tram, a tent, a snowman and a pot, the hill with the tunnel, and the Forge's saw-tooth roof at the end.
+- **The platform**: flags laid in courses, a band of bumps and a yellow line at the edge, a stone coping. Two
+  canopies with fretted edges, cast-iron brackets and hanging lamps; they slope down towards the track so the eye that
+  follows you out on the tram's roof sees over them. A rail along the back.
+- **The ticket booth** at the west end: a lit window with a striped awning, a ticket on the counter, a queue rail,
+  and a travel picture on its back (the tram under the Forge's hill).
+- **Waiting and parcels**: benches and trunks under the west canopy; a handcart with a mail sack and crates, the
+  station clock and more parcels under the east one.
+- **The line starts here**: buffers at the west end, a detailed track through the station (ballast, sleepers, the
+  chairs that hold the rails, loose stones), a signal with its arm raised to the east, telegraph wires going that way.
+- **Where you are going**: straight past the tram, on a hill up the line, the Forge itself, small: its saw-tooth roof,
+  lit windows and a blank red board. It shows over the tram's roof from the platform, and fills the view once you are
+  sitting on the tram.
+
+All of it is built geometry and existing pieces from the library; no new TRELLIS pieces. The clay kiosk is no longer
+used here (the built booth replaced it). `Place.railway()`, `lay()`, `valance()`, `disc()` and `picture()` in
+`resort-places.js` are shared helpers any place can use.
 
 ## Who does what, inside
 
