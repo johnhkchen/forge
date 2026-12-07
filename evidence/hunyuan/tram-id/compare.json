@@ -1,0 +1,156 @@
+{
+ "p3sam_parts": 28,
+ "reference_classes": 8,
+ "reference_instances": 20,
+ "vs_classes": {
+  "pure": 0.7196,
+  "whole": 0.3707
+ },
+ "vs_instances": {
+  "pure": 0.7109,
+  "whole": 0.7317
+ },
+ "by_class": [
+  {
+   "class": "side wall panels",
+   "share_of_mesh": 0.0407,
+   "instances": 4,
+   "p3sam_parts_covering": {
+    "1": 0.326,
+    "4": 0.175,
+    "15": 0.194,
+    "16": 0.149
+   },
+   "those_parts_inside_class": {
+    "1": 0.111,
+    "4": 0.114,
+    "15": 0.385,
+    "16": 0.38
+   }
+  },
+  {
+   "class": "deck planks",
+   "share_of_mesh": 0.028,
+   "instances": 1,
+   "p3sam_parts_covering": {
+    "3": 0.293,
+    "5": 0.297,
+    "13": 0.147,
+    "14": 0.12,
+    "18": 0.114
+   },
+   "those_parts_inside_class": {
+    "3": 0.119,
+    "5": 0.144,
+    "13": 0.155,
+    "14": 0.161,
+    "18": 0.222
+   }
+  },
+  {
+   "class": "benches",
+   "share_of_mesh": 0.0455,
+   "instances": 5,
+   "p3sam_parts_covering": {
+    "1": 0.343,
+    "4": 0.166,
+    "7": 0.161,
+    "8": 0.194,
+    "20": 0.088
+   },
+   "those_parts_inside_class": {
+    "1": 0.13,
+    "4": 0.121,
+    "7": 0.139,
+    "8": 0.173,
+    "20": 0.321
+   }
+  },
+  {
+   "class": "underframe",
+   "share_of_mesh": 0.028,
+   "instances": 1,
+   "p3sam_parts_covering": {
+    "0": 0.336,
+    "2": 0.522,
+    "16": 0.066
+   },
+   "those_parts_inside_class": {
+    "0": 0.066,
+    "2": 0.208,
+    "16": 0.115
+   }
+  },
+  {
+   "class": "top rails",
+   "share_of_mesh": 0.0283,
+   "instances": 3,
+   "p3sam_parts_covering": {
+    "10": 0.474,
+    "12": 0.406,
+    "25": 0.096
+   },
+   "those_parts_inside_class": {
+    "10": 0.361,
+    "12": 0.43,
+    "25": 0.97
+   }
+  },
+  {
+   "class": "doorway steps",
+   "share_of_mesh": 0.0143,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "0": 0.104,
+    "1": 0.125,
+    "17": 0.181,
+    "19": 0.198,
+    "23": 0.134,
+    "24": 0.197
+   },
+   "those_parts_inside_class": {
+    "0": 0.01,
+    "1": 0.015,
+    "17": 0.166,
+    "19": 0.217,
+    "23": 0.358,
+    "24": 0.591
+   }
+  },
+  {
+   "class": "wheels",
+   "share_of_mesh": 0.0093,
+   "instances": 0,
+   "p3sam_parts_covering": {
+    "9": 0.362,
+    "11": 0.394,
+    "16": 0.104,
+    "22": 0.122
+   },
+   "those_parts_inside_class": {
+    "9": 0.067,
+    "11": 0.115,
+    "16": 0.061,
+    "22": 0.181
+   }
+  },
+  {
+   "class": "end panels",
+   "share_of_mesh": 0.0263,
+   "instances": 4,
+   "p3sam_parts_covering": {
+    "1": 0.379,
+    "2": 0.279,
+    "7": 0.061,
+    "21": 0.143
+   },
+   "those_parts_inside_class": {
+    "1": 0.083,
+    "2": 0.104,
+    "7": 0.03,
+    "21": 0.312
+   }
+  }
+ ],
+ "note": "pure: share of each P3-SAM part inside one reference part (1 = never joins two). whole: share of each reference part inside one P3-SAM part (1 = never splits). Classes are the ID colours (all wheels one class); instances are their connected pieces over 0.3% of area."
+}

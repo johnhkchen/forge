@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunyuan3D-Part on RunPod: P3-SAM and X-Part on TRELLIS meshes</title>
+<style>
+  body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 1180px; padding: 24px; color: #222; background: #fafafa; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  p.lede { color: #555; margin-top: 0; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .row figure { margin: 0; }
+  .row img { width: 100%; background: #ddd; display: block; }
+  figcaption { font-size: 12px; color: #666; text-align: center; }
+  .verdict { background: #fff; border-left: 4px solid #888; padding: 6px 12px; margin: 8px 0; }
+  .win { border-color: #3a7; } .lose { border-color: #c54; }
+  code { font-size: 13px; background: #eee; padding: 1px 3px; }
+</style>
+</head>
+<body>
+<h1>Hunyuan3D-Part on RunPod: P3-SAM and X-Part on TRELLIS meshes</h1>
+<p class="lede">2026-12-07. Endpoint <code>fx0knhs5z5y3wr</code> (RTX 4090, 24 GB, US datacentres only: US-IL-1, US-CA-2, US-NC-1, US-TX-3). Every job ran in <b>US-NC-1</b>. Image <code>ghcr.io/johnhkchen/hunyuan-worker</code>, 11.9 GB, weights baked in.</p>
+
+<h2>Short answer</h2>
+<ul>
+  <li><b>P3-SAM works on full TRELLIS meshes</b> (280–296k faces) with no decimation: 17–24 s of model time, about $0.01 a mesh, labels for every face in the mesh's own face order.</li>
+  <li><b>It finds objects, not paint.</b> Where a part has its own shape (top rails, single wheels, steps, roof, lamp, hat, boots) it separates it, and it separates <i>instances</i>, which the ID-colour labels never do. Where the boundary is only painted or the parts touch flat-on (bench against wall, door in wall, upper arm into forearm, deck planks), it fuses or fragments.</li>
+  <li><b>So the two are complementary:</b> ID colours say <i>what</i> a face is; P3-SAM can split a class into its pieces (four wheels, two benches, each wall).</li>
+  <li><b>X-Part:</b> <b>fits on 24 GB once its DiT stays in bf16</b> (10.7 GB resident, 21.7 GB peak), and made every part asked for: 28 of 28 on the tram in 209 s, 18 of 18 on the kiosk in 134 s, about $0.10 and $0.06. The parts are only as good as the boxes. Compact parts come out as clean, closed solids. A box that P3-SAM's boundaries made too big (a part with streaks running up a wall, a bench fused to its wall) comes out as a solid that fills the box.</li>
+</ul>
+
+<h2>Runs, times and costs</h2>
+<table>
+<tr><th>mesh</th><th>faces</th><th>P3-SAM parts</th><th>model time</th><th>job billed</th><th>cost</th><th>note</th></tr>
+<tr><td>tram (ID-coloured)</td><td class="n">296,012</td><td class="n">28</td><td class="n">23.7 s</td><td class="n">27.8 s</td><td class="n">$0.010</td><td>cold start: 97.5 s in queue (11.9 GB pull + boot), weights loaded in 2.3 s</td></tr>
+<tr><td>tram (first sweep, real colour)</td><td class="n">280,677</td><td class="n">24</td><td class="n">21.7 s</td><td class="n">24.6 s</td><td class="n">$0.009</td><td>warm</td></tr>
+<tr><td>kiosk (papercraft)</td><td class="n">285,601</td><td class="n">18</td><td class="n">21.0 s</td><td class="n">25.0 s</td><td class="n">$0.009</td><td>warm</td></tr>
+<tr><td>conductor (ID-coloured)</td><td class="n">290,118</td><td class="n">8</td><td class="n">17.4 s</td><td class="n">121.6 s</td><td class="n">$0.045</td><td>103 s spent on oriented boxes (fixed since: about 5 s)</td></tr>
+<tr><td>conductor (first sweep)</td><td class="n">287,806</td><td class="n">17</td><td class="n">17.5 s</td><td class="n">51.7 s</td><td class="n">$0.019</td><td>33 s on oriented boxes (fixed since)</td></tr>
+<tr><td>X-Part: tram, 28 boxes</td><td class="n">296,012</td><td class="n">28 made</td><td class="n">209 s</td><td class="n">256 s</td><td class="n">$0.095</td><td>new image on a new worker: 186 s in queue, X-Part loaded in 32 s; peak 21.7 GB</td></tr>
+<tr><td>X-Part: kiosk, 18 boxes</td><td class="n">285,601</td><td class="n">18 made</td><td class="n">134 s</td><td class="n">148 s</td><td class="n">$0.055</td><td>warm; peak 21.5 GB</td></tr>
+</table>
+<p>Billed is execution time at $1.34/h (4090 flex). The worker also bills while it boots and for its 60 s idle timeout; counted that way, the whole round, failed X-Part attempts and two image updates included, came to about $0.85. Peak GPU memory during P3-SAM was 22.3 GB: it asks for 16 prompts at a time, runs out, and the worker halves to 8 on its own.</p>
+
+<h3>How labels reach the full mesh</h3>
+<p>No transfer is needed at this size: P3-SAM labels every face of the mesh it is given. The worker loads the GLB as one mesh (<code>trimesh.load(force="mesh", process=False)</code>, then <code>merge_vertices()</code>, which keeps faces in order), so <code>face_parts</code> lines up with the faces of <code>mesh.glb</code> as the parts line loads it. If a mesh is ever decimated first (<code>max_faces</code>), labels come back to the full mesh by nearest neighbour on face centres. The ids are written to each mesh's <code>3-label-p3sam/ids.npy</code> slot for <code>compare_labels.py</code>.</p>
+
+<h2>P3-SAM, mesh by mesh</h2>
+<p>Each row: the mesh as textured, P3-SAM's parts, the same parts pulled apart from the centre, and (where one exists) the ID-colour classes from the parts line. Colours are per part and carry no meaning across images.</p>
+
+<h3>Tram, ID-coloured mesh: 28 parts</h3>
+<div class="row">
+  <figure><img src="tram-id/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="tram-id/p3sam-front.png" alt=""><figcaption>P3-SAM</figcaption></figure>
+  <figure><img src="tram-id/p3sam-exploded-front.png" alt=""><figcaption>P3-SAM, pulled apart</figcaption></figure>
+  <figure><img src="tram-id/idcolour-front.png" alt=""><figcaption>ID-colour classes</figcaption></figure>
+</div>
+<div class="row">
+  <figure><img src="tram-id/source-back.png" alt=""><figcaption>source, back</figcaption></figure>
+  <figure><img src="tram-id/p3sam-back.png" alt=""><figcaption>P3-SAM, back</figcaption></figure>
+  <figure><img src="tram-id/p3sam-exploded-back.png" alt=""><figcaption>pulled apart, back</figcaption></figure>
+  <figure><img src="tram-id/idcolour-back.png" alt=""><figcaption>ID colours, back</figcaption></figure>
+</div>
+<div class="verdict win">Separates what ID colours cannot: each top rail, each wheel, each step, each end panel and side wall is its own part. Against the 20 ID-colour pieces (connected pieces of a class, over 0.3% of the area) it scores 0.71 pure and 0.73 whole.</div>
+<div class="verdict lose">One bench is fused with the wall it backs onto; the deck breaks into five fragments; the underframe splits into skirt pieces. Against the 8 classes it is 0.72 pure but only 0.37 whole, because it splits every class into instances.</div>
+
+<h3>Tram, first sweep (real colour): 24 parts</h3>
+<div class="row">
+  <figure><img src="tram-sweep/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="tram-sweep/p3sam-front.png" alt=""><figcaption>P3-SAM</figcaption></figure>
+  <figure><img src="tram-sweep/p3sam-exploded-front.png" alt=""><figcaption>pulled apart</figcaption></figure>
+  <figure><img src="tram-sweep/p3sam-side.png" alt=""><figcaption>side</figcaption></figure>
+</div>
+<div class="verdict win">Both side walls and the top rail come out clean; both benches are separate from the walls here; most wheels are single parts.</div>
+<div class="verdict lose">The floor and chassis are one large slab; one axle comes out with both its wheels; the front end with its round window splits into several small pieces.</div>
+
+<h3>Kiosk (papercraft): 18 parts</h3>
+<div class="row">
+  <figure><img src="kiosk/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="kiosk/p3sam-front.png" alt=""><figcaption>P3-SAM</figcaption></figure>
+  <figure><img src="kiosk/p3sam-back.png" alt=""><figcaption>P3-SAM, back (hatch side)</figcaption></figure>
+  <figure><img src="kiosk/p3sam-exploded-back.png" alt=""><figcaption>pulled apart</figcaption></figure>
+</div>
+<div class="verdict win">The cleanest result: roof in one piece, lamp, plinth, each wall, each gable, the clock face, the hatch frame and the counter shelf are all separate. The back door is its own part.</div>
+<div class="verdict lose">The front door is fused into its wall (painted, not carved); the plinth's part runs up the walls in ragged streaks where the plank texture was modelled as bumps. No ID-colour labels exist for the kiosk, so there is no score.</div>
+
+<h3>Conductor, ID-coloured mesh: 8 parts</h3>
+<div class="row">
+  <figure><img src="conductor-id/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="conductor-id/p3sam-front.png" alt=""><figcaption>P3-SAM</figcaption></figure>
+  <figure><img src="conductor-id/p3sam-exploded-front.png" alt=""><figcaption>pulled apart</figcaption></figure>
+  <figure><img src="conductor-id/idcolour-front.png" alt=""><figcaption>ID-colour classes</figcaption></figure>
+</div>
+<div class="verdict lose">Body regions, not limbs: hat, head, vest, and each arm whole (upper arm, forearm and hand together, one hand apart). The skirt, both legs and both feet are a single part. Against the 10 classes it scores 0.63 pure, 0.71 whole. For rigging the ID colours win clearly: they give thigh, shin, foot, upper arm and forearm.</div>
+
+<h3>Conductor, first sweep: 17 parts</h3>
+<div class="row">
+  <figure><img src="conductor-sweep/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="conductor-sweep/p3sam-front.png" alt=""><figcaption>P3-SAM</figcaption></figure>
+  <figure><img src="conductor-sweep/p3sam-exploded-front.png" alt=""><figcaption>pulled apart</figcaption></figure>
+  <figure><img src="conductor-sweep/p3sam-side.png" alt=""><figcaption>side</figcaption></figure>
+</div>
+<div class="verdict win">Here the shape has more steps and it uses them: hat, head, nose, collar, coat, belt, coat skirt, hem, each leg and each boot separate.</div>
+<div class="verdict lose">Arms are still whole from shoulder to hand: no elbow, no wrist.</div>
+
+<h2>X-Part: complete parts from P3-SAM's boxes</h2>
+<p>X-Part takes the mesh and one box per part and generates each part as a whole, closed solid, including what the whole object hides. Here the boxes are P3-SAM's own (axis-aligned, one per part, from <code>boxes.json</code>), with the official settings: 50 steps, octree 512, seed 42. Each part is cut to at most 60k faces after generation.</p>
+<h3>Fitting it on a 24 GB card</h3>
+<p>As the official demo loads it, X-Part does not fit: even 2 boxes ran out of memory. Its DiT ships as 3.3B parameters in bf16, and the demo upcasts everything to float32 (13.3 GB for the DiT alone). Sampling already runs under bf16 autocast, so the worker keeps the DiT's weights in bf16, as shipped. That changes nothing but memory, and frees 6.6 GB. The worker also feeds the conditioner two parts at a time (its batch of 28 parts at once needed another 8.75 GB; parts are encoded independently, so the result is the same). <code>XPART_DIT_DTYPE=fp32</code> brings back the official setting on a bigger card.</p>
+
+<h3>Kiosk: 18 parts</h3>
+<div class="row">
+  <figure><img src="kiosk/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="kiosk/xpart-front.png" alt=""><figcaption>X-Part parts together</figcaption></figure>
+  <figure><img src="kiosk/xpart-exploded-front.png" alt=""><figcaption>pulled apart</figcaption></figure>
+  <figure><img src="kiosk/xpart-exploded-back.png" alt=""><figcaption>pulled apart, back</figcaption></figure>
+</div>
+<div class="verdict win">Put back together, the parts read as the kiosk. The roof comes out whole, underside included. The walls are plank panels with their grain and the front door in place. The gable with the clock is completed as a full triangle behind the roof, and the lamp, hatch frame and counter are clean pieces.</div>
+<div class="verdict lose">The plinth's P3-SAM part had streaks running up the walls, so its box spans the whole kiosk, and X-Part made it an open-topped box that doubles every wall. One bad box gives one bad part; the rest are unaffected.</div>
+
+<h3>Tram: 28 parts</h3>
+<div class="row">
+  <figure><img src="tram-id/source-front.png" alt=""><figcaption>source</figcaption></figure>
+  <figure><img src="tram-id/xpart-front.png" alt=""><figcaption>X-Part parts together</figcaption></figure>
+  <figure><img src="tram-id/xpart-exploded-front.png" alt=""><figcaption>pulled apart</figcaption></figure>
+  <figure><img src="tram-id/xpart-exploded-back.png" alt=""><figcaption>pulled apart, back</figcaption></figure>
+</div>
+<div class="verdict win">Small parts come out complete and clean. The wheels are full octagonal discs, the steps solid blocks, and the top rail one clean L-shaped bar.</div>
+<div class="verdict lose">Every large box becomes a solid that fills it. The fused bench-and-wall and the fragmented deck give slabs, a closed lid over the open top and tub shapes in the bay, and parts that overlap and repeat the same walls. As it stands, unusable for the tram. Tighter boxes (one per real part, for example from the ID-colour pieces) are the obvious next test.</div>
+
+<h2>Where this leaves P3-SAM against the ID colours</h2>
+<table>
+<tr><th></th><th>ID colours + clustering</th><th>P3-SAM</th></tr>
+<tr><td>part classes (what a face is)</td><td>yes, named</td><td>no, ids only</td></tr>
+<tr><td>instances (which wheel, which bench)</td><td>no</td><td>yes, where the pieces have their own shape</td></tr>
+<tr><td>painted boundaries (door in wall, bench against wall)</td><td>yes</td><td>often fused</td></tr>
+<tr><td>limb joints on a character</td><td>yes (upper arm, forearm, hand)</td><td>no: whole arms, sometimes whole legs</td></tr>
+<tr><td>flat thin parts (deck planks)</td><td>one class</td><td>fragmented</td></tr>
+<tr><td>needs a coloured re-generation</td><td>yes</td><td>no: works on any mesh</td></tr>
+</table>
+<p>A practical use: keep the ID-colour class, and inside each class take P3-SAM's parts as the instances, so “wheels” becomes four wheels and “benches” becomes two.</p>
+
+<h2>Files</h2>
+<ul>
+  <li>Per mesh: <code>segment.json</code> (timings, parts, boxes), <code>face_parts.npy</code> (one id per face, -1 for none), <code>parts.glb</code> (one coloured node per part), <code>boxes.json</code>, and the renders. GLBs and arrays are not committed; the ids are also in the parts line's <code>3-label-p3sam/</code> slots.</li>
+  <li>Worker: <code>hunyuan_worker/</code>; client: <code>scripts/hunyuan_client.py segment|parts</code>; renders: <code>scripts/hunyuan_render.py</code> (headless Blender, Workbench).</li>
+</ul>
+</body>
+</html>

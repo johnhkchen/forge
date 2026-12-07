@@ -1,0 +1,429 @@
+{
+ "files": {
+  "xpart.glb": {
+   "bytes": 18555416,
+   "sha256": "43443a2e93840cfcd61c184993401d49b6e5e63f67b1ebab33d032a5eff51260"
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "kind": "done",
+ "peak_gpu_gb": 21.54,
+ "seconds": {
+  "gpu_gb_before_xpart": 10.69,
+  "job": 147.5,
+  "load_at_boot": 2,
+  "read_mesh": 0.1,
+  "write_xpart_glb": 0.1,
+  "xpart": 133.8,
+  "xpart_export": 5.6,
+  "xpart_load": 31.7,
+  "xpart_prepare": 2.1
+ },
+ "task": "parts",
+ "xpart": {
+  "made": 18,
+  "parts": [
+   {
+    "bounds": {
+     "max": [
+      0.431136,
+      0.407093,
+      0.378435
+     ],
+     "min": [
+      -0.457177,
+      0.060338,
+      -0.378352
+     ]
+    },
+    "box": 0,
+    "faces": 59998,
+    "faces_generated": 1534964,
+    "made": true,
+    "name": "part_00",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.372092,
+      0.185987,
+      0.365766
+     ],
+     "min": [
+      -0.380106,
+      -0.501958,
+      -0.353297
+     ]
+    },
+    "box": 1,
+    "faces": 59999,
+    "faces_generated": 1785531,
+    "made": true,
+    "name": "part_01",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.362162,
+      0.068161,
+      0.377206
+     ],
+     "min": [
+      -0.326899,
+      -0.434591,
+      0.234569
+     ]
+    },
+    "box": 2,
+    "faces": 59998,
+    "faces_generated": 482642,
+    "made": true,
+    "name": "part_02",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      -0.321433,
+      0.184383,
+      0.336095
+     ],
+     "min": [
+      -0.365924,
+      -0.430402,
+      -0.336591
+     ]
+    },
+    "box": 3,
+    "faces": 60000,
+    "faces_generated": 600702,
+    "made": true,
+    "name": "part_03",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.443277,
+      0.063479,
+      0.157959
+     ],
+     "min": [
+      0.186035,
+      -0.433205,
+      -0.307493
+     ]
+    },
+    "box": 4,
+    "faces": 60000,
+    "faces_generated": 396348,
+    "made": true,
+    "name": "part_04",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.359947,
+      0.12199,
+      -0.234492
+     ],
+     "min": [
+      -0.312638,
+      -0.430384,
+      -0.376044
+     ]
+    },
+    "box": 5,
+    "faces": 59998,
+    "faces_generated": 438898,
+    "made": true,
+    "name": "part_05",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.213595,
+      0.072894,
+      -0.30476
+     ],
+     "min": [
+      -0.367032,
+      -0.432346,
+      -0.37063
+     ]
+    },
+    "box": 6,
+    "faces": 59999,
+    "faces_generated": 224179,
+    "made": true,
+    "name": "part_06",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.371855,
+      0.060944,
+      0.354094
+     ],
+     "min": [
+      0.252995,
+      -0.434882,
+      -0.071696
+     ]
+    },
+    "box": 7,
+    "faces": 60000,
+    "faces_generated": 230736,
+    "made": true,
+    "name": "part_07",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.371104,
+      0.09454,
+      0.183019
+     ],
+     "min": [
+      0.198684,
+      -0.241979,
+      -0.257086
+     ]
+    },
+    "box": 8,
+    "faces": 59998,
+    "faces_generated": 252094,
+    "made": true,
+    "name": "part_08",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.357763,
+      0.242291,
+      0.35503
+     ],
+     "min": [
+      0.308065,
+      -0.026423,
+      -0.335254
+     ]
+    },
+    "box": 9,
+    "faces": 59998,
+    "faces_generated": 236202,
+    "made": true,
+    "name": "part_09",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      -0.175433,
+      0.370722,
+      0.318458
+     ],
+     "min": [
+      -0.381629,
+      0.094699,
+      -0.316981
+     ]
+    },
+    "box": 10,
+    "faces": 60000,
+    "faces_generated": 216384,
+    "made": true,
+    "name": "part_10",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.358353,
+      0.366562,
+      0.336531
+     ],
+     "min": [
+      0.305419,
+      -0.024793,
+      -0.329819
+     ]
+    },
+    "box": 11,
+    "faces": 59998,
+    "faces_generated": 232000,
+    "made": true,
+    "name": "part_11",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      -0.213631,
+      0.191107,
+      0.350292
+     ],
+     "min": [
+      -0.369378,
+      0.052634,
+      -0.332013
+     ]
+    },
+    "box": 12,
+    "faces": 60000,
+    "faces_generated": 169004,
+    "made": true,
+    "name": "part_12",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      -0.208196,
+      0.174189,
+      -0.247848
+     ],
+     "min": [
+      -0.369802,
+      -0.431781,
+      -0.350852
+     ]
+    },
+    "box": 13,
+    "faces": 60000,
+    "faces_generated": 134088,
+    "made": true,
+    "name": "part_13",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      -0.189177,
+      0.122873,
+      0.359752
+     ],
+     "min": [
+      -0.372108,
+      -0.431486,
+      0.23366
+     ]
+    },
+    "box": 14,
+    "faces": 59998,
+    "faces_generated": 194604,
+    "made": true,
+    "name": "part_14",
+    "watertight": false
+   },
+   {
+    "bounds": {
+     "max": [
+      0.372766,
+      0.312001,
+      0.122799
+     ],
+     "min": [
+      0.341997,
+      0.062251,
+      -0.148132
+     ]
+    },
+    "box": 15,
+    "faces": 60000,
+    "faces_generated": 74534,
+    "made": true,
+    "name": "part_15",
+    "watertight": true
+   },
+   {
+    "bounds": {
+     "max": [
+      0.136043,
+      0.118021,
+      0.361943
+     ],
+     "min": [
+      -0.202939,
+      -0.024894,
+      0.327603
+     ]
+    },
+    "box": 16,
+    "faces": 41888,
+    "faces_generated": 41888,
+    "made": true,
+    "name": "part_16",
+    "watertight": true
+   },
+   {
+    "bounds": {
+     "max": [
+      0.307383,
+      0.502263,
+      0.045431
+     ],
+     "min": [
+      0.213357,
+      0.383352,
+      -0.045789
+     ]
+    },
+    "box": 17,
+    "faces": 28736,
+    "faces_generated": 28736,
+    "made": true,
+    "name": "part_17",
+    "watertight": true
+   }
+  ],
+  "settings": {
+   "boxes_from": "input",
+   "max_parts": 50,
+   "octree_resolution": 512,
+   "part_faces": 60000,
+   "seed": 42,
+   "steps": 50
+  },
+  "files": [
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_00.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_01.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_02.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_03.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_04.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_05.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_06.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_07.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_08.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_09.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_10.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_11.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_12.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_13.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_14.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_15.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_16.glb",
+   "/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/kiosk/parts/part_17.glb"
+  ]
+ },
+ "job": {
+  "job_id": "a1354318-658f-445a-85ec-00eccc9c4746-u2",
+  "task": "parts",
+  "delay_ms": 63,
+  "execution_ms": 148177,
+  "wall_seconds": 152.1,
+  "usd_estimate": 0.0552
+ },
+ "source": {
+  "path": "/Users/johnchen/swe/ai/experiments/3d/text-to-glb-parts/outputs/parts/kiosk-codex/trellis-full/mesh.glb",
+  "sha256": "72969cd903fc7e581efea4fed3dfba41f2a6f76f995d9cd3bc52eaa1784b133f",
+  "faces": 285601
+ }
+}

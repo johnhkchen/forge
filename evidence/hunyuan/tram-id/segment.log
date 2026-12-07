@@ -1,0 +1,7 @@
+hunyuan: mesh.glb: 296012 faces, job 3.5 MB
+hunyuan: queued segment as job 3c3fa127-30aa-4370-acfc-5716a6c3c3a4-u2
+hunyuan: {"faces": 296012, "gpu": "NVIDIA GeForce RTX 4090", "stage": "loaded", "task": "segment"}
+hunyuan: job 3c3fa127-30aa-4370-acfc-5716a6c3c3a4-u2 in_progress (99s)
+hunyuan: {"stage": "segmenting"}
+hunyuan: job 3c3fa127-30aa-4370-acfc-5716a6c3c3a4-u2 completed (129s)
+hunyuan: done in 129.4s wall, 28s billed (~$0.0104), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/hunyuan-worker/evidence/hunyuan/tram-id

@@ -1,0 +1,140 @@
+{
+ "p3sam_parts": 8,
+ "reference_classes": 10,
+ "reference_instances": 16,
+ "vs_classes": {
+  "pure": 0.6262,
+  "whole": 0.7095
+ },
+ "vs_instances": {
+  "pure": 0.633,
+  "whole": 0.8186
+ },
+ "by_class": [
+  {
+   "class": "head",
+   "share_of_mesh": 0.1061,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "1": 0.642,
+    "3": 0.358
+   },
+   "those_parts_inside_class": {
+    "1": 0.307,
+    "3": 0.317
+   }
+  },
+  {
+   "class": "chest",
+   "share_of_mesh": 0.0858,
+   "instances": 1,
+   "p3sam_parts_covering": {
+    "0": 0.33,
+    "2": 0.651
+   },
+   "those_parts_inside_class": {
+    "0": 0.081,
+    "2": 0.434
+   }
+  },
+  {
+   "class": "hips",
+   "share_of_mesh": 0.042,
+   "instances": 1,
+   "p3sam_parts_covering": {
+    "0": 0.931
+   },
+   "those_parts_inside_class": {
+    "0": 0.112
+   }
+  },
+  {
+   "class": "upper arm",
+   "share_of_mesh": 0.0233,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "4": 0.485,
+    "5": 0.5
+   },
+   "those_parts_inside_class": {
+    "4": 0.13,
+    "5": 0.147
+   }
+  },
+  {
+   "class": "forearm",
+   "share_of_mesh": 0.0298,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "4": 0.504,
+    "5": 0.495
+   },
+   "those_parts_inside_class": {
+    "4": 0.173,
+    "5": 0.186
+   }
+  },
+  {
+   "class": "hand",
+   "share_of_mesh": 0.0168,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "4": 0.496,
+    "6": 0.483
+   },
+   "those_parts_inside_class": {
+    "4": 0.096,
+    "6": 0.82
+   }
+  },
+  {
+   "class": "thigh",
+   "share_of_mesh": 0.0142,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "0": 1.0
+   },
+   "those_parts_inside_class": {
+    "0": 0.041
+   }
+  },
+  {
+   "class": "shin",
+   "share_of_mesh": 0.0272,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "0": 0.985
+   },
+   "those_parts_inside_class": {
+    "0": 0.076
+   }
+  },
+  {
+   "class": "foot",
+   "share_of_mesh": 0.0328,
+   "instances": 2,
+   "p3sam_parts_covering": {
+    "0": 0.923
+   },
+   "those_parts_inside_class": {
+    "0": 0.087
+   }
+  },
+  {
+   "class": "joinium",
+   "share_of_mesh": 0.0042,
+   "instances": 0,
+   "p3sam_parts_covering": {
+    "0": 0.4,
+    "2": 0.448,
+    "5": 0.127
+   },
+   "those_parts_inside_class": {
+    "0": 0.005,
+    "2": 0.015,
+    "5": 0.007
+   }
+  }
+ ],
+ "note": "pure: share of each P3-SAM part inside one reference part (1 = never joins two). whole: share of each reference part inside one P3-SAM part (1 = never splits). Classes are the ID colours (all wheels one class); instances are their connected pieces over 0.3% of area."
+}

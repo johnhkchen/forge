@@ -48,20 +48,34 @@ datacentres, and don't point EU endpoints at this image.
 ## The endpoint
 
 - id `fx0knhs5z5y3wr` (`HUNYUAN_ENDPOINT_ID` in the main checkout's `.env`)
-- image `ghcr.io/johnhkchen/hunyuan-worker:fe62190d2e32f313129a5f805dd9b2247629b4fe`
-  (public, 11.9 GB compressed in 17 layers; the largest, X-Part's DiT, 5.2 GB)
+- image `ghcr.io/johnhkchen/hunyuan-worker:<commit>`, built from this branch;
+  the endpoint runs the tag it was last PATCHed to (`"image"` in the
+  endpoint's JSON). Public, 11.9 GB compressed in 17 layers; the largest,
+  X-Part's DiT, 5.2 GB.
 - RTX 4090 pool (`ADA_24`) in US-IL-1, US-CA-2, US-NC-1, US-TX-3; no volume,
   no secrets; FlashBoot off (the plan allows it on 3 endpoints, all taken)
-- **created with max 0 workers**: RunPod caps the sum of all endpoints' max
-  workers at 5 on this account and TRELLIS (3), MotionBricks (1) and GEM-X (1)
-  use them all. Until that changes it accepts jobs but never runs them. To
-  open it, free two workers elsewhere (or have RunPod raise the quota), then:
+- max 1 worker, min 0. RunPod caps the sum of all endpoints' max workers at
+  5 on this account; it was created at 0 and opened to 1 when TRELLIS went
+  from 3 to 2. To change it:
 
   ```sh
   curl -sS -X PATCH https://api.runpod.io/v2/serverless/fx0knhs5z5y3wr \
     -H "Authorization: Bearer $RUNPOD_API_KEY" -H "Content-Type: application/json" \
-    -d '{"workers": {"max": 2}}'
+    -d '{"workers": {"max": 1}}'
   ```
+
+## What it costs and how long it takes (2026-12-07, RTX 4090)
+
+| | time | billed |
+|---|---|---|
+| cold start (image pull + boot) | 98–186 s in queue | not per job, but the worker is up |
+| P3-SAM on a full TRELLIS mesh (280–296k faces) | 17–24 s model, 25–28 s job | about $0.01 |
+| X-Part, first job on a worker (loads 32 s) | tram, 28 boxes: 209 s sampling | 256 s, about $0.10 |
+
+No decimation is needed: P3-SAM labels every face of a ~300k-face mesh.
+Peak memory is about 22 GB for both (P3-SAM halves its prompt batch to 8 on
+its own; X-Part's DiT is held in bf16, as shipped, because float32 does not
+fit beside the rest). Results and renders: `evidence/hunyuan/index.html`.
 
 ## Using it
 
