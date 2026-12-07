@@ -26,6 +26,7 @@ Input (job["input"]):
     part_faces   int, default 60000: decimate each generated part to about
                  this many faces (0 = keep X-Part's full output)
     max_parts    int, default 50 (X-Part's own limit): the largest boxes win
+    cond_chunk   int, default 2: parts conditioned at once (memory)
 
 Output is streamed (poll /stream/{job_id}), as the TRELLIS worker does:
   {"kind": "info", "stage": ..., ...}
@@ -42,13 +43,13 @@ The summary carries each part's boxes; see parts.part_records.
 """
 
 import base64
-import contextlib
-import io
+import gc
 import json
 import os
 import sys
 import tempfile
 import time
+import traceback
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 HY = os.environ.get("HY3DPART_DIR", "/app/hy3dpart")
@@ -175,6 +176,7 @@ def segment(mesh: trimesh.Trimesh, params: dict, seconds: dict):
 
     t0 = time.time()
     face_ids, bs = run_p3sam(work, postprocess, seed, int(params.get("prompt_bs", 16)))
+    torch.cuda.empty_cache()
     seconds["p3sam"] = round(time.time() - t0, 1)
 
     t0 = time.time()
@@ -197,6 +199,18 @@ def segment_files(mesh, labels):
     t0 = time.time()
     glb = P.coloured_parts_glb(mesh, labels)
     return {"face_parts.u16": labels.astype("<u2").tobytes(), "parts.glb": glb}, round(time.time() - t0, 1)
+
+
+def _join(outs):
+    """Batches of conditioner output (tensors, or dicts/tuples of them) joined on dim 0."""
+    first = outs[0]
+    if isinstance(first, torch.Tensor):
+        return torch.cat(outs, dim=0)
+    if isinstance(first, dict):
+        return {k: _join([o[k] for o in outs]) for k in first}
+    if isinstance(first, (list, tuple)):
+        return type(first)(_join([o[i] for o in outs]) for i in range(len(first)))
+    return first
 
 
 def generate_parts(mesh: trimesh.Trimesh, boxes: np.ndarray, colors: list, params: dict, seconds: dict):
@@ -240,7 +254,23 @@ def generate_parts(mesh: trimesh.Trimesh, boxes: np.ndarray, colors: list, param
         made[-1] = result[0] if isinstance(result, list) else result
         return result
 
+    # X-Part encodes every part's conditioning in one batch (about 0.3 GB a
+    # part at once in its part encoder), which runs a 24 GB card out of
+    # memory past a few parts. Each part is encoded on its own (the
+    # conditioner never mixes parts), so encode a few at a time and join.
+    chunk = max(1, int(params.get("cond_chunk", 2)))
+    original_encode = pipe.encode_cond
+
+    def encode_cond(part_surface_inbbox, object_surface, do_classifier_free_guidance):
+        if do_classifier_free_guidance:
+            return original_encode(part_surface_inbbox, object_surface, do_classifier_free_guidance)
+        n = part_surface_inbbox.shape[0]
+        outs = [pipe.conditioner(part_surface_inbbox[i : i + chunk], object_surface[i : i + chunk]) for i in range(0, n, chunk)]
+        return _join(outs)
+
     pipe._export = export
+    pipe.encode_cond = encode_cond
+    seconds["gpu_gb_before_xpart"] = round(torch.cuda.memory_allocated() / 2**30, 2)
     t0 = time.time()
     try:
         torch.manual_seed(seed)
@@ -256,6 +286,7 @@ def generate_parts(mesh: trimesh.Trimesh, boxes: np.ndarray, colors: list, param
         )
     finally:
         pipe._export = original_export
+        pipe.encode_cond = original_encode
         torch.cuda.empty_cache()
     seconds["xpart"] = round(time.time() - t0, 1)
 
@@ -282,6 +313,26 @@ def generate_parts(mesh: trimesh.Trimesh, boxes: np.ndarray, colors: list, param
 
 
 def handler(job):
+    """Runs the job; on failure, frees the GPU before reporting.
+
+    A raised exception keeps its frames, and with them every tensor they
+    held, alive: the next job on this worker would start with the GPU half
+    full. So the error is turned into text, the exception dropped, memory
+    collected, and only then is a plain error raised.
+    """
+    error = None
+    try:
+        yield from run_job(job)
+    except Exception as exc:  # noqa: BLE001  reported to RunPod below
+        error = f"{type(exc).__name__}: {exc}\n{traceback.format_exc()[-6000:]}"
+    if error is not None:
+        gc.collect()
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats()
+        raise RuntimeError(error)
+
+
+def run_job(job):
     params = job["input"]
     task = params.get("task", "segment")
     if task not in ("segment", "parts"):

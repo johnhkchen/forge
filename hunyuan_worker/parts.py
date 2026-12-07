@@ -124,6 +124,27 @@ def _vec(a) -> list:
     return [round(float(x), 6) for x in a]
 
 
+def oriented_box(verts: np.ndarray, sample: int = 3000) -> dict:
+    """A tight oriented box around verts.
+
+    trimesh's search is slow on a big, noisy part (100 s on one conductor), so
+    the axes are found on at most `sample` of the hull's points; the box is
+    then sized on every vertex along those axes, so it always encloses them.
+    """
+    hull = trimesh.convex.convex_hull(verts).vertices
+    if len(hull) > sample:
+        hull = hull[np.random.default_rng(0).choice(len(hull), sample, replace=False)]
+    to_origin, _ = trimesh.bounds.oriented_bounds(hull)
+    axes = to_origin[:3, :3]  # rows: the box's axes
+    local = verts @ axes.T
+    lo, hi = local.min(axis=0), local.max(axis=0)
+    return {
+        "center": _vec(axes.T @ ((lo + hi) / 2)),
+        "extents": _vec(hi - lo),
+        "rotation": [_vec(row) for row in axes.T],
+    }
+
+
 def part_records(mesh: trimesh.Trimesh, labels: np.ndarray) -> list[dict]:
     """One record per part: face count, share of area, colour and boxes.
 
@@ -148,13 +169,7 @@ def part_records(mesh: trimesh.Trimesh, labels: np.ndarray) -> list[dict]:
             "aabb": {"min": _vec(lo), "max": _vec(hi), "center": _vec((lo + hi) / 2), "size": _vec(hi - lo)},
         }
         try:
-            to_origin, extents = trimesh.bounds.oriented_bounds(verts)
-            back = np.linalg.inv(to_origin)
-            rec["obb"] = {
-                "center": _vec(back[:3, 3]),
-                "extents": _vec(extents),
-                "rotation": [_vec(row) for row in back[:3, :3]],
-            }
+            rec["obb"] = oriented_box(verts)
         except Exception:  # a flat or tiny part can defeat the hull
             rec["obb"] = None
         records.append(rec)
