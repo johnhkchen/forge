@@ -11,8 +11,8 @@
    "draws": 4,
    "triangles": 43144,
    "memory_mb": 13.0,
-   "ms_here": 1.2,
-   "ms_on_a_phone_12x_slower": 14.4,
+   "ms_here": 1,
+   "ms_on_a_phone_12x_slower": 12,
    "people": 2,
    "fits": true,
    "says": "Fits a mid- to low-range phone, without much to spare"
@@ -21,8 +21,8 @@
    "draws": 4,
    "triangles": 131284,
    "memory_mb": 28.1,
-   "ms_here": 1.1,
-   "ms_on_a_phone_12x_slower": 13.2,
+   "ms_here": 0.8,
+   "ms_on_a_phone_12x_slower": 9.6,
    "people": 6,
    "fits": true,
    "says": "Fits a mid- to low-range phone, without much to spare"
@@ -30,19 +30,19 @@
   "district": {
    "draws": 4,
    "triangles": 58243,
-   "memory_mb": 28.8,
-   "ms_here": 1.2,
-   "ms_on_a_phone_12x_slower": 14.4,
+   "memory_mb": 29.8,
+   "ms_here": 1.4,
+   "ms_on_a_phone_12x_slower": 16.8,
    "people": 14,
    "fits": true,
    "says": "Fits a mid- to low-range phone, without much to spare"
   },
   "forge": {
    "draws": 4,
-   "triangles": 87965,
-   "memory_mb": 53.0,
-   "ms_here": 1,
-   "ms_on_a_phone_12x_slower": 12,
+   "triangles": 83960,
+   "memory_mb": 52.2,
+   "ms_here": 0.9,
+   "ms_on_a_phone_12x_slower": 10.8,
    "people": 25,
    "fits": true,
    "says": "Fits a mid- to low-range phone, without much to spare"

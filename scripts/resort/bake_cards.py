@@ -106,6 +106,12 @@ def main():
                 gait = json.load(open(record)).get("gait") or {}
                 if gait.get("speed_m_s"):
                     meta["walk"]["speed"] = round(gait["speed_m_s"] * meta["walk"].get("scale", 1), 3)
+                    # a pose that is the pipeline's walk (the walk itself, or carrying on it) covers exactly that much ground a
+                    # cycle: the walk was made with its planted foot going back at that speed. What the baker read off the
+                    # ankles is kept beside it (an ankle travels a little less than the ball of the foot does).
+                    for pose in meta["anims"].values():
+                        if pose.get("limbs") and pose["seconds"] == meta["walk"]["seconds"]:
+                            pose["stride_read"], pose["stride"] = pose["stride"], round(meta["walk"]["speed"] * meta["walk"]["seconds"], 3)
             with open(os.path.join(cards, who + ".json"), "w") as f:
                 json.dump(meta, f, indent=1)
             print("BAKE %s: %d frames a side (%s), cell %d by %d, sheet %d by %d, %d colours, %.2f MB in memory, %.0f KB to fetch" % (

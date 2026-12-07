@@ -933,9 +933,13 @@ resort-test port="0":
 resort-cards port="8028" *who:
     python3 scripts/resort/bake_cards.py {{who}} --port {{port}}
 
-# Free: light stand-ins of raw TRELLIS meshes for the sculptor's room (resort/rough/; Blender, two at a time; reads the raw meshes where they are)
+# Free: light stand-ins of raw TRELLIS meshes for the sculptor's room (resort/rough/; whole and lumpy; Blender, one at a time; reads the raw meshes where they are)
 resort-rough *names:
     python3 scripts/resort/standin.py {{names}}
+
+# Free: film the live resort at real speed with real keys and thumbs, and measure the legs against the ground (the gallery must be running on 8094; needs Chrome). e.g. just resort-record out.mp4 --moves "w:2,-:0.5,t0.45:2" --close
+resort-record out *args:
+    python3 scripts/resort/record.py {{out}} {{args}}
 
 # Free: list what the resort page may load (resort/manifest.json)
 resort-manifest:

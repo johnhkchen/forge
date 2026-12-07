@@ -8,7 +8,7 @@
 //   #/resort            the pavilion, yours to walk; left alone for a while, it starts the walk for you
 //   #/resort/tour       the whole way, walked for you
 //   #/resort/ride       … /district, /forge: straight to that part
-import { Stage, Rig, Assets, clamp } from "./resort-engine.js";
+import { Stage, Rig, Assets, clamp, RUN, WALK } from "./resort-engine.js";
 import { Pavilion } from "./resort-places.js";
 import { Ride, District } from "./resort-road.js";
 import { Forge } from "./resort-forge.js";
@@ -122,8 +122,10 @@ class Game {
     const k = this.keys;
     let x = (k.has("d") || k.has("arrowright") ? 1 : 0) - (k.has("a") || k.has("arrowleft") ? 1 : 0) + this.stick.x;
     let y = (k.has("w") || k.has("arrowup") ? 1 : 0) - (k.has("s") || k.has("arrowdown") ? 1 : 0) + this.stick.y;
+    // two gaits, not every speed between: a gentle push on the stick walks, a full one (or a key) runs, so the
+    // legs can always keep pace with the ground
     const len = Math.hypot(x, y);
-    if (len > 1) { x /= len; y /= len; }
+    if (len > 0.08) { const to = len < 0.55 ? WALK / RUN : 0.8 + 0.2 * Math.min(1, (len - 0.55) / 0.45); x *= to / len; y *= to / len; }
     const jump = this.jumpNow;
     this.jumpNow = false;
     return { ...this.rig.onGround(x, y), jump };
@@ -166,13 +168,15 @@ class Game {
     place.step(dt);
     const card = you.card;
     if (!m.locked) {
-      card.anim = !m.onGround ? "jump" : m.speed > 0.5 ? "run" : "idle";
+      card.anim = !m.onGround ? "jump" : m.speed > 0.3 ? (m.speed < 2 ? "walk" : "run") : "idle";
       card.frameOverride = !m.onGround ? (m.vel.y > 0 ? 0 : 1) : null;
-      card.rate = card.anim === "run" ? clamp((m.speed / 4.3) * 1.9, 0.8, 1.9) : 1;   // about two and a half strides a second flat out
+      // the legs go at the pace the ground does: cycles a second = speed over the ground / what one cycle covers
+      const gait = card.sheet.meta.anims[card.anim];
+      card.rate = gait?.stride && m.onGround ? clamp(m.speed / (gait.stride * card.scale), 0.8, 2.1) * gait.seconds : 1;
     }
     card.pos.copy(m.pos); card.facing = m.facing;
     card.floor = place.ground.top(m.pos.x, m.pos.z, m.pos.y + 0.05, 0.18);
-    this.rig.update(dt, place.focus(), m.facing, !m.locked && m.speed > 1);
+    this.rig.update(dt, place.focus(), m.facing, !m.locked && m.speed > 0.6);
     place.frame(dt, this.stage.camera);
   }
 

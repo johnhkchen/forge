@@ -37,6 +37,14 @@ function arm(b, side, down, fwd = 0, bend = 0, across = 0) {
   turn(b, "forearm_" + side, X, -bend);
 }
 const wave = (k, n) => Math.sin((k / n) * Math.PI * 2);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+// The run. One leg's ankle through the twelve frames: [forward, in half-lengths of the stride on the ground; up, in leg
+// lengths; toes let down, in degrees]. Frames 0 to 2 are on the ground and go back by one half-length each frame.
+const RUN = {
+  half: 0.4,
+  ankle: [[1, 0, -8], [0, 0, 0], [-1, 0.02, 20], [-1.6, 0.14, 44], [-1.6, 0.42, 62], [-1.0, 0.55, 52], [-0.2, 0.52, 30], [0.7, 0.42, 12], [1.4, 0.36, 0], [1.8, 0.28, -10], [1.85, 0.17, -14], [1.55, 0.07, -12]],
+  body: [-0.1, -0.115, -0.095, -0.05, -0.02, -0.055],   // the hips ride a little low; lowest as the leg takes the weight, highest in the air
+};
 // an arm held up beside the head from the T-pose: the upper arm `up` degrees above level, the forearm `fore` degrees from level (90 is straight up)
 function raise(b, side, up, fore) {
   const s = side === "l" ? 1 : -1;
@@ -51,17 +59,41 @@ function raise(b, side, up, fore) {
 // name: [frames, seconds for the loop, (bones, frame, frames, rest) => void, uses the walk clip]
 export const POSES = {
   walk: [8, 0, null, true],
-  // the walk's own swing made bigger: longer strides, knees up, elbows bent and pumping, a lean (the baker lifts it off the ground at full stride)
-  run: [8, 0, (b, k, n, rest, more) => {
-    // how far each arm swings in the walk at this moment, from hanging; then the arms are put back and swung three times as far, elbows bent
-    const at = new THREE.Vector3(), to = new THREE.Vector3();
-    const swing = (side) => { b["upper_arm_" + side].getWorldPosition(at); b["forearm_" + side].getWorldPosition(to); return Math.atan2(to.z - at.z, at.y - to.y) * 180 / Math.PI; };
-    const l = swing("l"), r = swing("r");
-    more(2.3, "thigh_l", "thigh_r"); more(1.9, "shin_l", "shin_r");
-    rest("upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "shoulder_l", "shoulder_r", "hand_l", "hand_r");
-    arm(b, "l", 80, l * 3, 80); arm(b, "r", 80, r * 3, 80);
-    turn(b, "spine", X, 11); turn(b, "head", X, -5);
-  }, true],
+  // the run, twelve frames, made from the rest pose (not from the walk): each ankle is put where a runner's is, and
+  // the knee follows. A step is six frames: three on the ground (the foot lands ahead, passes under, pushes off
+  // behind, going back the same distance each frame, so the ground can pass under it without sliding) and three in
+  // the air. The arms swing against the legs with the elbows bent. Returns how far the whole figure is lifted.
+  run: [12, 0.64, (b, k, n) => {
+    const at = (name) => b[name].getWorldPosition(new THREE.Vector3());
+    const tilt = (from, to) => Math.atan2(to.z - from.z, from.y - to.y), far = (from, to) => Math.hypot(to.z - from.z, to.y - from.y);
+    const hip0 = at("thigh_l"), knee0 = at("shin_l"), ankle0 = at("foot_l"), leg = hip0.y - ankle0.y, half = leg * RUN.half;
+    const step = k % 6, body = leg * RUN.body[step];
+    const lean = [];
+    for (const [side, shift] of [["l", 0], ["r", 6]]) {
+      const hip = at("thigh_" + side), knee = at("shin_" + side), ankle = at("foot_" + side);
+      const l1 = far(hip, knee), l2 = far(knee, ankle), t1 = tilt(hip, knee), t2 = tilt(knee, ankle);
+      const [z, up, toe] = RUN.ankle[(k + shift) % 12];
+      // where the ankle goes, from the hip: forward, and down
+      let dz = z * half, dy = -(hip.y - ankle.y) + up * leg - body;
+      const reach = Math.hypot(dz, dy), most = (l1 + l2) * 0.985;
+      if (reach > most) { dz *= most / reach; dy *= most / reach; }
+      const d = Math.hypot(dz, dy), a1 = Math.atan2(dz, -dy) + Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));   // the thigh: the knee leads
+      const kz = Math.sin(a1) * l1, ky = -Math.cos(a1) * l1, a2 = Math.atan2(dz - kz, ky - dy);                                    // the shin, from the knee to the ankle
+      const deg = 180 / Math.PI;
+      turn(b, "thigh_" + side, X, -(a1 - t1) * deg);
+      turn(b, "shin_" + side, X, -((a2 - t2) - (a1 - t1)) * deg);
+      turn(b, "foot_" + side, X, (a2 - t2) * deg + toe);   // the foot level again, then the toes let down
+      lean.push(z);
+    }
+    // the arms against the legs: the left arm is forward when the left leg is back
+    for (const [side, legZ] of [["l", lean[0]], ["r", lean[1]]]) {
+      const f = clamp(-legZ / 1.6, -1, 1);   // 1: this arm forward; -1: back
+      arm(b, side, 79, 4 + 34 * f, 78 + 10 * f, 5 * Math.max(0, f));
+    }
+    const twist = clamp(-lean[0] / 1.6, -1, 1) * 7;   // the shoulders turn with the arms
+    turn(b, "spine", X, 9); turn(b, "chest", Y, -twist); turn(b, "head", Y, twist); turn(b, "head", X, -6);
+    return body;
+  }, false, true],
   // walking with something held against the chest in both arms
   carry: [8, 0, (b, k, n, rest) => { rest("upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "shoulder_l", "shoulder_r", "hand_l", "hand_r"); arm(b, "l", 80, 24, 58, 6); arm(b, "r", 80, 24, 58, 6); }, true],
   idle: [2, 2.6, (b, k) => { arm(b, "l", 74); arm(b, "r", 74); if (k) { turn(b, "chest", X, 2.5); turn(b, "head", X, 2.5); } }],
@@ -149,15 +181,11 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
     if (walks && action) { action.play(); mixer.setTime((k / n) * clip.duration); } else if (action) action.stop();
     if (!walks) reset();
     // a pose over the walk puts the named bones back as they rest first, so the walk's own swing does not add to it
-    if (fn) fn(bones, k, n,
+    const up = fn ? fn(bones, k, n,
       (...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.copy(r[2]); } root.updateMatrixWorld(true); },
       // more(times, ...names): those bones turned that many times as far from rest as the walk has them
-      (times, ...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.slerpQuaternions(r[2], r[0].quaternion.clone(), times); } root.updateMatrixWorld(true); });
-    if (name === "run" && bones.foot_l && bones.foot_r) {
-      root.updateMatrixWorld(true);
-      const apart = Math.abs(bones.foot_l.getWorldPosition(new THREE.Vector3()).z - bones.foot_r.getWorldPosition(new THREE.Vector3()).z);
-      root.position.y += Math.min(0.11, apart * 0.16) * (tall / 1.6);   // both feet off the ground at full stride
-    }
+      (times, ...names) => { for (const nm of names) { const r = restOf[nm]; if (r) r[0].quaternion.slerpQuaternions(r[2], r[0].quaternion.clone(), times); } root.updateMatrixWorld(true); }) : 0;
+    if (typeof up === "number") root.position.y += up;
     if (name === "sit") root.position.y -= hipsRest.y - knee - 0.02;
     if (name === "jump") root.position.y += 0;
     if (head !== 1 && bones.head) bones.head.scale.setScalar(head);
@@ -181,6 +209,7 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
   const gl = renderer.getContext(), big = new Uint8Array(roomW * S * roomH * S * 4);
   const list = anims.map((name) => [name, POSES[name][0], POSES[name][1]]), perView = list.reduce((sum, a) => sum + a[1], 0);
   const frames = [];   // { rgb: Float32Array(roomW * roomH * 3), solid: Uint8Array }
+  const limbs = {};    // pose: { feet: [[left forward, left up, right forward, right up] a frame], hands: [[left forward, right forward] a frame] }, in metres
   for (let view = 0; view < 2; view++) {
     // from the figure's right, a quarter round: in front of it, or behind it
     const az = view ? Math.PI - QUARTER : QUARTER;
@@ -194,6 +223,11 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
     for (const [name, count] of list) {
       for (let k = 0; k < count; k++) {
         pose(name, k, count);
+        if (!view && (POSES[name][3] || POSES[name][4]) && bones.foot_l && bones.foot_r && bones.hand_l && bones.hand_r) {
+          const at = (nm) => bones[nm].getWorldPosition(new THREE.Vector3()), fl = at("foot_l"), fr = at("foot_r"), r3 = (v) => +v.toFixed(3);
+          (limbs[name] ||= { feet: [], hands: [] }).feet.push([r3(fl.z), r3(fl.y), r3(fr.z), r3(fr.y)]);
+          limbs[name].hands.push([r3(at("hand_l").z), r3(at("hand_r").z)]);
+        }
         renderer.render(scene, camera);
         gl.readPixels(0, 0, roomW * S, roomH * S, gl.RGBA, gl.UNSIGNED_BYTE, big);
         const rgbs = new Float32Array(roomW * roomH * 3), solid = new Uint8Array(roomW * roomH);
@@ -294,9 +328,34 @@ export async function bakeCards({ url, id, height = null, ppm = 128, sample = 3,
     views: ["front", "back"], quarter_deg: 35, above_deg: 12, mirrored: true, frames: perView, anims: {}, sheet: [sheetW, sheetH], cols,
     palette: ["#000000", "#fff6e6", hexOf(line), ...centres.map(hexOf)], walk: { seconds: clip ? +clip.duration.toFixed(3) : 1, scale: +scale.toFixed(4) }, memory_mb: +((sheetW * sheetH) / 1e6).toFixed(3) };
   let col = 0;
-  for (const [name, count, seconds] of list) { meta.anims[name] = { col, frames: count, seconds: POSES[name][3] ? meta.walk.seconds : seconds }; col += count; }
+  for (const [name, count, seconds] of list) {
+    meta.anims[name] = { col, frames: count, seconds: POSES[name][3] ? meta.walk.seconds : seconds };
+    if (limbs[name]) Object.assign(meta.anims[name], gait(limbs[name]), { limbs: limbs[name] });
+    col += count;
+  }
   const first = drawn.find((d) => d);
   return { png: canvas.toDataURL("image/png"), meta, faces: first ? first.shots : null, found: first ? first.found : null };
 }
 
 const clampByte = (v) => Math.min(255, Math.max(0, v));
+
+/**
+ * What a cycle of steps covers, read off the feet: { stride, phase }.
+ * stride: how far the ground goes by in one cycle if the foot on the ground is not to slide: how far that foot goes
+ * back from one frame to the next while it is down, times the frames. phase: where in the cycle (0 to 1) the left
+ * foot is furthest ahead of the right, so two gaits can be kept in step.
+ */
+export function gait(limbs) {
+  const feet = limbs.feet, n = feet.length;
+  const low = Math.min(...feet.map((f) => Math.min(f[1], f[3]))), down = (y) => y - low < 0.03;
+  let back = 0, count = 0;
+  for (let k = 0; k < n; k++) {
+    const a = feet[k], b = feet[(k + 1) % n];
+    for (const [z, y] of [[0, 1], [2, 3]]) if (down(a[y]) && down(b[y]) && a[z] > b[z]) { back += a[z] - b[z]; count++; }
+  }
+  // the first wave of (left forward - right forward) round the cycle: where it peaks
+  let re = 0, im = 0;
+  feet.forEach((f, k) => { const d = f[0] - f[2], t = (k / n) * Math.PI * 2; re += d * Math.cos(t); im += d * Math.sin(t); });
+  const phase = ((Math.atan2(im, re) / (Math.PI * 2)) % 1 + 1) % 1;
+  return { stride: count ? +((back / count) * n).toFixed(3) : 0, phase: +phase.toFixed(3) };
+}

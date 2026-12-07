@@ -12,6 +12,11 @@ It starts a gallery of its own on a free port (or uses the one on --port) and op
   hands    W runs the visitor, the space bar jumps, a thumb low on the left pushes a stick that runs them, and a drag
            elsewhere turns the eye
   quiet    nothing is written on the page: no captions, no numbers
+  legs     the baked frames of every walk and run have their limbs in step (one cycle to the loop, the two legs the
+           same half a cycle apart, the arms swinging against the legs, a stride that agrees with the walk's own
+           speed); and played live, with a key held and with a thumb pushed gently, the visitor's legs go at the pace
+           the ground does (no sliding), at a jog's beat and not a scramble, and the frames come in order; so do the
+           legs of everyone else seen walking
   run      the walk done for you goes the whole way by itself: pavilion, tram, district, in at the door, and along
            the rooms; every place is reached in order. Saved as a recording (run.mp4) and as stills
 
@@ -25,6 +30,8 @@ import subprocess
 import sys
 import time
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "scripts", "world"))
@@ -156,6 +163,74 @@ def hands(page):
     check("nothing is written anywhere on the screen", words == "", words[:80])
 
 
+def baked_legs():
+    """Every sheet's walk and run, as the baker wrote the limbs down: in step, in order, the right way round."""
+    print("legs, as baked")
+    cards = os.path.join(REPO, "resort", "cards")
+    for name in sorted(os.listdir(cards)):
+        if not name.endswith(".json"):
+            continue
+        meta = json.load(open(os.path.join(cards, name)))
+        for pose, a in meta["anims"].items():
+            if not a.get("limbs"):
+                continue
+            who, feet, hands, n = "%s's %s" % (meta["id"], pose), a["limbs"]["feet"], a["limbs"]["hands"], a["frames"]
+            lead = [f[0] - f[2] for f in feet]   # how far the left foot is ahead of the right
+            flips = sum(1 for k in range(n) if (lead[k] > 0) != (lead[(k + 1) % n] > 0))
+            check("%s is one cycle of steps, in order" % who, n % 2 == 0 and len(feet) == n and flips == 2, (n, [round(v, 2) for v in lead]))
+            # half a cycle on, the right leg is where the left was
+            half, reach = n // 2, max(abs(v) for v in lead) or 1
+            apart = max(max(abs(feet[k][0] - feet[(k + half) % n][2]), abs(feet[k][1] - feet[(k + half) % n][3])) for k in range(n))
+            check("%s has its two legs half a cycle apart" % who, apart < 0.5 * reach, (round(apart, 3), round(reach, 3)))
+            swing = [h[0] - h[1] for h in hands]
+            if max(swing) - min(swing) > 0.08:   # arms that swing (not ones holding a parcel) swing against the legs
+                ml, ms = sum(lead) / n, sum(swing) / n
+                top = sum((x - ml) * (y - ms) for x, y in zip(lead, swing))
+                size = (sum((x - ml) ** 2 for x in lead) * sum((y - ms) ** 2 for y in swing)) ** 0.5 or 1
+                check("%s swings each arm against its leg" % who, top / size < -0.5, round(top / size, 2))
+            check("%s says how far a cycle goes" % who, a.get("stride", 0) > 0.2, a.get("stride"))
+            if pose == "walk" and meta["walk"].get("speed"):
+                known = meta["walk"]["speed"] * meta["walk"]["seconds"]   # how the walk was made: its speed times its cycle
+                check("%s covers the ground the walk was made to" % who, abs(a["stride"] - known) < 0.02 * known, (a["stride"], round(known, 3)))
+                # read off the ankles it comes out a little short (the ball of the foot is what is planted): a rough second opinion
+                check("%s: the stride read off its ankles agrees, roughly" % who, abs(a.get("stride_read", 0) - known) < 0.3 * known, (a.get("stride_read"), round(known, 3)))
+
+
+def live_legs(page):
+    """Played live: the legs go at the pace the ground does, at a jog's beat, in order; and a turned card keeps its feet."""
+    import record
+    print("legs, live")
+    page.open("#/resort")
+    ready(page, "pavilion")
+    time.sleep(0.6)
+    got = record.take(page, "-:0.3,w:2.4,-:0.5,t0.45:2.4,-:0.4")
+    stretches = {r["pose"]: r for r in record.measure(got) if r["pose"] in ("walk", "run")}
+    check("a held key runs the visitor and a gentle thumb walks them", set(stretches) == {"walk", "run"}, list(stretches))
+    for pose, r in stretches.items():
+        check("the visitor's %s covers the ground its feet say (no sliding)" % pose, abs(r["metres_a_cycle"] - r["stride"]) < 0.1 * r["stride"], r)
+    run_beat, walk_beat = stretches["run"]["cycles_a_second"] * 2, stretches["walk"]["cycles_a_second"] * 2
+    check("the run is a jog's beat, not a scramble (under 3.6 steps a second)", 2.4 < run_beat < 3.6, run_beat)
+    check("the walk is a walk's beat (under 3.6 steps a second)", 1.6 < walk_beat < 3.6, walk_beat)
+    # the frames come one after another: never back, never skipping
+    for pose, part in record.stretches(got["log"]):
+        n = (got["anims"].get(pose) or {}).get("frames")
+        if pose not in ("walk", "run") or len(part) < 20:
+            continue
+        jumps = [(b[5] - a[5]) % n for a, b in zip(part, part[1:])]
+        check("the %s's frames come in order" % pose, all(j in (0, 1) for j in jumps), sorted(set(jumps)))
+    turned = page.value("(() => { const c = window.forgeResort.game.place.you.card, was = c.anim; c.anim = 'run'; const n = c.sheet.meta.anims.run.frames, d = (c.frame(0, true)[1] - c.frame(0, false)[1] + n) % n; c.anim = was; return [d, n]; })()")
+    check("a card turned over is half a cycle on, so it keeps the same foot forward", turned[0] * 2 == turned[1], turned)
+    # everyone else seen walking, in the district and inside
+    for beat, seconds in (("district", 9), ("forge", 14)):
+        page.open("#/resort/" + beat)
+        ready(page, beat)
+        time.sleep(7 if beat == "district" else 1)
+        seen = record.others(record.take(page, "-:%d" % seconds))
+        for r in seen:
+            check("in the %s, %s's %s covers the ground its feet say" % (beat, r["who"], r["pose"]), abs(r["metres_a_cycle"] - r["stride"]) < 0.15 * r["stride"], r)
+        check("someone is seen walking in the %s" % beat, len(seen) > 0, seen)
+
+
 def run(page, out):
     """The walk done for you, the whole way; recorded."""
     print("run")
@@ -220,6 +295,8 @@ def main():
         budget = fits(page, out)
         beats(page, out)
         hands(page)
+        baked_legs()
+        live_legs(page)
         seen = [] if "--no-run" in sys.argv else run(page, out)
         print("RESORT ok: %s" % ", ".join("%s %d draws %.0f MB" % (b, v["draws"], v["memory_mb"]) for b, v in budget.items()) + ("; the whole way in %.0f s" % seen[-1][1] if seen else ""))
     finally:

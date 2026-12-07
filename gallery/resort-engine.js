@@ -424,11 +424,15 @@ export class Card {
     this.frameOverride = null;
   }
 
-  /** The frame of the sheet being shown: [view, index among every frame of that view]. */
-  frame(view) {
+  /**
+   * The frame of the sheet being shown: [view, index among every frame of that view].
+   * A gait shown the other way round is half a cycle on: the picture is a mirror, so its near leg is the other leg,
+   * and half a cycle on that is the leg that is really forward. So a card turning over does not change feet.
+   */
+  frame(view, mirror = false) {
     const m = this.sheet.meta, a = m.anims[this.anim] || m.anims.idle || Object.values(m.anims)[0];
     let k = this.frameOverride;
-    if (k === null || k === undefined) k = Math.floor((this.time / (a.seconds || 1)) * a.frames);
+    if (k === null || k === undefined) k = Math.floor((this.time / (a.seconds || 1)) * a.frames) + (mirror && a.stride ? a.frames >> 1 : 0);
     k = a.once ? Math.min(a.frames - 1, k) : ((k % a.frames) + a.frames) % a.frames;
     return [view, a.col + k];
   }
@@ -516,9 +520,11 @@ export class CardBatch {
     for (const c of this.cards) {
       if (!c.show || n >= this.max) continue;
       if (c.anim !== c.was) {
-        // a new pose starts at its beginning, unless both are the walk under another name (walk, run, carry keep step)
-        const A = c.sheet.meta.anims, stride = c.sheet.meta.walk?.seconds, steps = (n) => A[n] && A[n].seconds === stride;
-        if (!(steps(c.anim) && steps(c.was))) c.time = 0;
+        // a new pose starts at its beginning; but going from one gait to another (walk, run, carry) the legs keep
+        // step: the same foot stays forward, though the two cycles may be of different lengths
+        const A = c.sheet.meta.anims, a = A[c.anim], b = A[c.was];
+        if (a && b && a.stride && b.stride) c.time = (((c.time / b.seconds - (b.phase || 0) + (a.phase || 0)) % 1 + 1) % 1) * a.seconds;
+        else c.time = 0;
         c.was = c.anim;
       }
       c.time += dt * c.rate;
@@ -541,7 +547,7 @@ export class CardBatch {
         const dx = eye.x - c.pos.x, dz = eye.z - c.pos.z, len = Math.hypot(dx, dz) || 1;
         ax = dz / len; az = -dx / len;      // the card's across: square on to the eye, upright
       }
-      const [v, f] = c.frame(view), perView = m.frames, at = v * perView + f, strip = c.sheet.strips[Math.floor(at / c.sheet.cols)];
+      const [v, f] = c.frame(view, mirror), perView = m.frames, at = v * perView + f, strip = c.sheet.strips[Math.floor(at / c.sheet.cols)];
       if (!strip) continue;
       const u0 = (at % c.sheet.cols) * cw, v0 = strip.y, o = n * 12;
       const ul = mirror ? u0 + cw : u0, ur = mirror ? u0 : u0 + cw;
@@ -657,6 +663,8 @@ export class Ground {
 }
 
 /** A body that runs, jumps and stops at walls. */
+export const RUN = 3.6, WALK = 1.0;   // metres a second: flat out, and at a stroll
+
 export class Mover {
   constructor(x = 0, z = 0) {
     this.pos = new THREE.Vector3(x, 0, z); this.vel = new THREE.Vector3(); this.facing = Math.PI; this.radius = 0.3;
@@ -665,7 +673,7 @@ export class Mover {
 
   /** move: where to go, in world x and z, up to length 1; jump: pressed this step. */
   step(dt, move, jump, ground) {
-    const RUN = 4.3, UP = 6.4, FALL = 19;
+    const UP = 6.4, FALL = 19;
     if (this.locked) { this.vel.set(0, 0, 0); this.speed = 0; return; }
     const want = Math.min(1, Math.hypot(move.x, move.z));
     const tx = move.x * RUN, tz = move.z * RUN, grip = this.onGround ? 14 : 5;

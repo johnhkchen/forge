@@ -117,6 +117,41 @@ To try a change without touching the real cards:
     python3 scripts/resort/preview_cards.py sculptor out.png --cards /tmp/try --anim sculpt
     python3 scripts/resort/evidence_round2.py      # the before-and-after pictures in evidence/resort/round2/
 
+## The run, and feet that do not slide (round 2b)
+
+John played it and said the run was wrong: "The limbs move oddly and the animation moves too fast." Three causes.
+
+- The run was the walk stretched: thighs and arms pushed further, so the legs crossed and the arms swung stiff.
+- It was played at up to 1.9 times its speed: 4.9 steps a second at 4.3 m/s.
+- The evidence showed the front of the card at the baked speed. The game shows the back, at the game's speed.
+
+What it is now:
+
+- The run is built from where each foot should be (`RUN` in `gallery/resort-bake.js`): twelve frames, three on the
+  ground and three in the air for each step, the knee leading, elbows bent, each arm against its leg.
+- The baker writes down where feet and hands are in every frame of a walk or run (`limbs`), how far one cycle carries
+  the figure with no sliding (`stride`), and where in the cycle the left foot leads (`phase`).
+- The game plays a walk or run at ground speed divided by the stride. Going from walk to run keeps the same foot
+  forward, and so does a card turning over.
+- The visitor has two gears: a gentle push on the stick walks at 1.0 m/s, a full push or a key runs at 3.6 m/s
+  (it was 4.3). At 3.6 the run is 3.3 steps a second, an easy jog. 4.3 would need 3.8, or a longer leap.
+- `scripts/resort/record.py` films the live game at real speed with real keys and thumbs, and says for each stretch
+  how fast the visitor went, how many cycles a second the legs made, and how far the feet say a cycle goes.
+- `just resort-test` has a `legs` part: limb phase on the baked frames of every sheet, and live, the cycle rate
+  against the ground speed for the visitor and for everyone else seen walking.
+
+## The sculptor's forms, whole (round 2b)
+
+John saw the sculptor make "a weirdly incomplete mesh" that the finisher then completed. The stand-ins of the raw
+meshes were made by reducing the raw file as it comes. A raw TRELLIS file is a thousand loose pieces (split along
+every seam of its picture), each piece shrank on its own, and the form fell to shards with holes.
+
+`scripts/resort/standin.py` now skins the shape as one closed surface first, the same way the clean-up does
+(`scripts/cottage/clean.py`, "lumps": the voxel skin when it is sound, else the flood-filled one), then reduces it to
+2,400 triangles, and prints how much open edge is left (none on all fourteen) and how far the raw surface stands
+from it. So the rooms now read: a flat picture; a whole lumpy grey form that grows on the stand; the same thing
+clean, then painted from the foot up. Pictures of every piece in every room: `evidence/resort/round2b/rooms-*.png`.
+
 ## To make it again
 
     python3 resort/pieces.py --draw            # free: the pictures
@@ -125,7 +160,7 @@ To try a change without touching the real cards:
     python3 resort/pieces.py --figures         # clean and rig the people (Blender, two at a time)
     python3 resort/pieces.py --clean           # clean the things
     just resort-cards                          # bake everyone's cards (the gallery must be running)
-    just resort-rough                          # the light stand-ins of the raw meshes
+    just resort-rough                          # the light stand-ins of the raw meshes (one Blender at a time)
     just resort-manifest                       # what the page may load
     just resort-test                           # the phone test, the pictures and the recording
 
