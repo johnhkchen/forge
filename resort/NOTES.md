@@ -117,6 +117,44 @@ To try a change without touching the real cards:
     python3 scripts/resort/preview_cards.py sculptor out.png --cards /tmp/try --anim sculpt
     python3 scripts/resort/evidence_round2.py      # the before-and-after pictures in evidence/resort/round2/
 
+## The ride's countryside (round three)
+
+The ride used to be flat grass with five coloured rectangles, props stood on each, and 150 trees and rocks thrown
+about at random. Now it is farmland, and each of the five places is a small landmark with edges of its own.
+
+- **Where the eye looks.** From the tram the eye looks forward and to the left (north). On a phone held upright
+  nothing on the right of the track is ever in the picture unless you turn round, so all five places now stand on
+  the left, one after another, some near the line and some set back. The right is quieter: the pond, an orchard,
+  hedged fields, for whoever turns round.
+- **The track** runs on a low grass bank, half a metre above the land: ballast with a shoulder each side, a
+  sleeper every metre, rails with bright tops. A fence runs along each side. Telegraph poles go along the left
+  and then up and over the tunnel's hill (the power comes that way to the Forge). There is a signal at each end,
+  a small teal bridge where the stream goes under, and a level crossing with white gates where the farm lane
+  crosses.
+- **The camp** is a ragged clearing of trodden earth in a ring of firs, the fire in a ring of stones, a path in
+  from a stile in the lineside fence. The troll is by the fire.
+- **The winter yard** is snow behind a low snow-capped stone wall, with drifts, a red plank barn with a snowy roof
+  and a loft door, the reindeer's stable, sleigh tracks from the gate. Santa is with the reindeer.
+- **The pottery** is a walled brick yard, tiled, with a gateway off the lane (a pot on each pier), a kiln shed with
+  a tall chimney that smokes, racks of small pots drying, and the big pots standing in the yard.
+- **The joinery** is a sawdust yard behind a picket fence; its gateway is the carved arbour top on two posts. A
+  lean-to shed with a copper roof holds the bench and the tool wall; stacks of boards dry with sticks between the
+  layers, logs are piled with their cut ends out, the figurehead stands on a block. The deckhand is in the yard.
+- **The terrace** is raised on a stone wall with steps up, paved, with a balustrade, a pergola, the hot tub in a
+  timber surround and palms in planters. The lizard-man is on it.
+- **Between them:** a stream from the far hills under the track into the pond, a hedge behind the places with
+  fields beyond (hay, ploughed land, kale, lavender), a lane to a farm, a wood line, and a windmill whose sails
+  turn. At the end the track runs into a cutting between rising stone walls to a stone tunnel mouth with a lamp
+  each side; the roof of the Forge shows beyond the hill's shoulder, its glass lit.
+- **How it is drawn.** Everything new is plain crisp shapes (boxes, slabs, cones cut from a few faces), so it costs
+  triangles but no draws and no pictures: the ride is still four draws. The trees between the places are cut from
+  a few faces too; the library's painted trees stand only in small groups near the places.
+
+Files: `gallery/resort-overworld.js` (the ride's land and places), `gallery/resort-land.js` (the countryside
+helpers: `detailedTrack`, fences, hedges, fields, trees, poles, signals, the level crossing, the tunnel mouth; the
+station may use `detailedTrack`, it puts the rails where `Place.track` does). `python3 scripts/resort/evidence_ride.py
+LABEL` takes the ride's pictures from fixed places on the track and a real-time recording into `evidence/resort/ride/`.
+
 ## To make it again
 
     python3 resort/pieces.py --draw            # free: the pictures
@@ -132,7 +170,7 @@ To try a change without touching the real cards:
 ## Stand-in, for now
 
 - The troll and Santa (old cast) keep the faces TRELLIS gave them.
-- The far scenery on the ride is plain hills; the baked far views of the existing levels are not in yet.
+- The far hills on the ride are still plain; the baked far views of the existing levels are not in yet.
 - The poses other than the walk are made by hand from the rest pose (see above), not captured motion.
 - The supporting buildings in the district (gatehouse, power house, depot) are plain huts with the made things
   beside them; the proving yard and the site office are not there yet.
