@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "scripts", "cottage"))
 import meshes  # noqa: E402
-from draw import CAST_CLAY, GREY, HEAD, SHEET, draw  # noqa: E402
+from draw import CAST_CLAY, GREY, HEAD, SHEET, STYLES, draw  # noqa: E402
 
 PROMPTS = os.path.join(HERE, "prompts")
 PICTURES = os.path.join(REPO, "cottage", "pictures")
@@ -222,7 +222,87 @@ THINGS = {
 TURNED = {"res-pixelartist": -90, "res-archivist": -90}
 
 
+# ---- the trial of the world's second style, "built" (scripts/cottage/draw.py STYLES): angular, open, with modelled
+# detail. Each is a new piece beside the old one, under a new name, so the old pictures and meshes stay as they are.
+# John decides whether the rest are redrawn this way.
+BUILT = STYLES["built"]
+BUILT_BODY = BODY.replace("Big fat hands, fingers together like mittens.", "Big square hands, fingers together.").replace("stocky, ", "sturdy, ")
+BUILT_THINGS = {
+    "res-tram-built": ("the tram, tried in the built style: open-topped, ridden inside", 7000,
+        "A small open-topped tram car for a resort, a people mover with NO ROOF at all, like an open tourist wagon: long and low, "
+        "seen from above so the whole inside shows. A flat passenger deck of copper-brown planks laid across it, with a clear gap "
+        "between planks. Low side walls only knee-high, made of framed cream panels with a pale sage-green band along the top "
+        "rail, and a wide doorway gap in the middle of each long side with one broad step below it. Inside, two long slatted "
+        "copper-brown benches run along the side walls, facing each other across an open aisle, each with a low slatted back. "
+        "At the front end a waist-high square cream dash panel with one big round sun-yellow headlamp on its outer face and a "
+        "short square deep-teal control post behind it; at the back end a plain low panel with one small tomato-red lamp. "
+        "Under the deck a deep-teal underframe with a row of large bolt heads, and four small dark wheels half hidden behind "
+        "a copper-brown skirt board. Square buffer blocks at both ends. No roof, no canopy, no posts above the side walls, no "
+        "driver, no passengers, no rails, no overhead wires. Seen at a three-quarter angle from above so its whole length and "
+        "the benches inside show."),
+    "res-handcart-built": ("the producer's trolley, tried in the built style", 900,
+        "A flat platform hand trolley, the kind a workshop moves work on: a low rectangular deck of six copper-brown planks "
+        "with clear gaps between them, in a deep-teal steel frame with a bolt head at each corner, on four small cream wheels "
+        "in square brackets. At one end an upright push handle: two square deep-teal posts joined by one square cross bar at "
+        "the top and a second halfway up. A low cream lip along the two long edges of the deck. Empty: nothing on it."),
+    # The first two briefs for the crates and the transformer each FAILED on TRELLIS, twice (the worker ended with no
+    # error given, as it did five times on the chart cabinet): an open box with hand slots cut through its walls, and
+    # rows of thin fins with gaps between. Kept here, under these names, with their pictures, as what not to ask for.
+    "res-crates-built-open": ("the crates, first brief: open-topped, with hand slots (TRELLIS failed on it twice)", 900,
+        "A stack of three wooden shipping crates: two side by side and one on top, set slightly askew. Each crate is built "
+        "of warm copper-brown planks with clear gaps, framed with cream battens along every edge and one diagonal cream brace "
+        "across each side, square corner plates in deep teal with a bolt head in each, and one broad pale sage-green band "
+        "painted round the middle. The top crate has NO lid: it is open, and its plank floor and the inside of its walls can "
+        "be seen. Rope handles are left out; each crate has a cut-out hand slot in two sides."),
+    "res-transformer-built-fins": ("the transformer, first brief: rows of thin fins (TRELLIS failed on it twice)", 1500,
+        "An electricity transformer for a small power house: a tall rectangular deep-teal steel tank made of flat riveted "
+        "plates, standing on a cream concrete plinth with a chamfered edge. Along both long sides a row of flat, square-edged "
+        "cooling fins like the leaves of a radiator, with clear gaps between them. On its flat top three cream insulators, "
+        "each a short stack of four square-edged discs on a square base, in a row. On the front a square cream control box "
+        "with a hinged door, a square handle, and one round dial with a sun-yellow hand, painted flat; below it a tomato-red "
+        "square warning plate with nothing written on it. A copper-brown lifting lug at each top corner."),
+    "res-crates-built": ("the staging yard's crates, tried in the built style", 900,
+        "A stack of three wooden shipping crates: two side by side and one on top, set slightly askew. Each crate is a "
+        "solid closed box built of warm copper-brown planks with a clear groove between planks, framed with cream battens "
+        "along every edge and one diagonal cream brace across each side, a square deep-teal corner plate with one bolt "
+        "head at every corner, and one broad pale sage-green band painted round the middle. Every crate has its lid on: a "
+        "flat plank lid with two cream battens across it. No holes, no slots, no openings anywhere: every side is solid."),
+    "res-transformer-built": ("the power house's transformer, tried in the built style", 1500,
+        "An electricity transformer for a small power house: a tall rectangular deep-teal steel tank made of flat riveted "
+        "plates, standing on a cream concrete plinth with a chamfered edge. On each long side five thick, square-edged "
+        "cooling ribs stand proud of the tank like fat steps, each as thick as a brick, with only a shallow groove between "
+        "them: solid ribs, not thin fins, no deep gaps. On its flat top three cream insulators in a row, each a short solid "
+        "stack of three thick square-edged discs on a square base. On the front a square cream control box with a hinged "
+        "door, a square handle, and one round dial with a sun-yellow hand, painted flat; below it a tomato-red square "
+        "plate with nothing written on it. A solid copper-brown lifting block at each top corner, with no hole through it."),
+}
+BUILT_PEOPLE = {
+    "res-sculptor-built": ("the sculptor, tried in the built style", 1.8,
+        "A sculptor as a carved wooden figure: a broad, strong, gentle man with a bald head and a thick square-cut grey moustache. "
+        "A heavy bib apron in terracotta orange from chest to knee, with a square chest pocket, two straps over the shoulders "
+        "that cross at the back, and a tie at the waist, and two pale clay-grey smears painted on it; under it a mid-blue shirt "
+        "with a collar and the sleeves rolled above the elbow in a thick cuff, so his strong forearms are bare; plain dark "
+        "chocolate-brown trousers with a turn-up; tan work boots with thick soles. His bald head and face are a big pale peach "
+        "block, the lightest thing on him."),
+}
+# How a piece is cleaned when the usual way does not suit it. The usual way (a skin a 120th of the piece fine, smoothed)
+# was tuned on fat shapes: on the open tram's thin knee-high walls it leaves them wavy and the paint smeared. A finer
+# skin, left unsmoothed, with twice the triangles and a 512 px picture keeps them flat and crisp (measured 2026-12-07:
+# evidence/resort/style-trial/). Small solid things (the handcart, at 900 triangles) are better the usual way: their
+# plank gaps read as paint, and carving them costs triangles and tears.
+# A solid angular thing with broad faces (the transformer) keeps its edges crisper with the finer, unsmoothed skin at
+# the same triangles and the same picture.
+CLEAN_AS = {"res-tram-built": ["--voxels", "220", "--shape", "lumps", "--tex", "512", "--bake", "2048"],
+            "res-transformer-built": ["--voxels", "220", "--shape", "lumps"]}
+THINGS.update(BUILT_THINGS)
+PEOPLE.update(BUILT_PEOPLE)
+
+
 def prompt_for(name: str) -> str:
+    if name in BUILT_PEOPLE:
+        return HEAD + SHEET_H.replace("hands level", "square hands level") + PEOPLE[name][2] + " " + BUILT_BODY + BUILT["figure"] + GREY
+    if name in BUILT_THINGS:
+        return HEAD + BUILT["things"] + THINGS[name][2] + BUILT["rules"]
     return HEAD + (person(PEOPLE[name][2]) if name in PEOPLE else TOY + THINGS[name][2] + RULES)
 
 
@@ -299,6 +379,7 @@ def clean_thing(name: str) -> None:
     os.makedirs(MESHES, exist_ok=True)
     out = os.path.join(MESHES, name + ".glb")
     done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, out,
+                           *CLEAN_AS.get(name, []),   # (clean.py takes the first of a repeated option, so these come first)
                            "--tris", str(THINGS[name][1]), "--tex", "256", "--bake", "1024", "--look", "painted", "--skin", "auto", "--shape", "smooth",
                            "--unwrap", "89", "--margin", "1.5", "--picture", os.path.join(PICTURES, name + ".png")], capture_output=True, text=True)
     line = next((l for l in done.stdout.splitlines() if l.startswith("CLEAN ")), None)

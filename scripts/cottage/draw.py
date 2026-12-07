@@ -41,6 +41,44 @@ RULES = ("\n\nRules for the whole picture: ONE solid object, alone, whole and ce
          "and rounded. Nothing transparent: glass is painted opaque. No stray small items beside it. No text, "
          "letters, numbers or logos. Sharp focus, flat saturated colours.")
 
+# ---- the world's second style: "built" (2026-12-07) ----
+# STYLE and RULES above are the first style, "toy": chunky, fat and rounded, detail painted and not modelled. It is kept
+# word for word, so every older picture can be made again. John on what it did to the resort's tram: the briefs "reach
+# for rounded, low detail clay ... rough, improbably smooth and bulky props"; he asked for "something more angular and
+# open topped, with sufficient detail so that the detailed paint step has things to work with". Clay stays for the
+# site's own pages; the world is built. What stays from "toy" is what TRELLIS cannot do, not a taste: nothing
+# hair-thin, glass painted opaque, one object, a plain ground, shadowless light.
+BUILT_PALETTE = "cream, pale sage green, warm copper-brown and deep teal, with a little tomato red or sun yellow"
+BUILT = ("A photo of ONE finely made scale model from a model-maker's bench, built the way the real thing is built, from "
+         "separate flat parts joined together: boards, frames, panels and plates. Crisp straight edges with a small neat "
+         "chamfer, flat planes that meet at clear corners. Nothing puffy, nothing inflated, nothing melted together, no "
+         "soft pillow shapes. It has real modelled detail at a readable size: framed panels, planks with a clear gap "
+         "between them, trim strips, steps, brackets, hinges, handles and a few large bolt heads, each one standing "
+         "clearly proud of the surface or cut clearly into it. Where the real thing is open it is open: anything people "
+         "sit in, stand in or look into has no lid and no roof in the way, so its floor, its seats and the inside of "
+         "its walls are all seen from above. Painted by hand in flat matte colours with clean edges between them: "
+         + BUILT_PALETTE + "; neighbouring parts differ clearly in brightness. Sturdy, sincere, made with care. ")
+BUILT_RULES = ("\n\nRules for the whole picture: ONE object, alone, whole and centred, with an empty margin on every side, "
+               "filling about 75% of the square image, seen from a three-quarter view from above (about 30 degrees down), "
+               "so its top, its insides and its depth all read. Plain, flat, mid-grey background (a neutral 50% grey), the "
+               "same grey all over. Soft, even, shadowless studio light: no cast shadows, no dark side, no ground plane, no "
+               "reflections. Every surface matte, like painted wood and painted sheet metal. Nothing hair-thin: no wires, "
+               "no cords, no chains, no mesh, no loose strands; every rail, post, leg and handle is a sturdy square bar, "
+               "slim but never thinner than a broom handle would be at this size. Nothing transparent: glass is painted "
+               "opaque. No people, no animals. No text, letters, numbers or logos. No stray small items beside it. Sharp focus.")
+# and for a person's T-pose sheet, in place of CAST_CLAY (which is defined further down)
+BUILT_FIGURE = ("Finish: a hand-carved, hand-painted wooden figure, cut with a knife in clear flat facets: the planes meet at "
+                "crisp edges along the jaw, the shoulders, the cuffs, the hems and the boots. Not smooth clay, not inflated, "
+                "not puffy. The clothes have real modelled parts that stand proud of the body: a collar, pocket flaps, a "
+                "belt with a square buckle, straps, turned-back cuffs, big buttons, thick boot soles, a clear step where "
+                "one garment lies over another. Flat matte colours with clean edges. Each part is its own clearly "
+                "different VALUE, light, mid or dark, so the figure reads as a few big contrasting blocks from far away; "
+                "no two neighbouring parts are close in brightness. Nothing hair-thin, no loose strands, nothing held. ")
+STYLES = {
+    "toy": {"things": STYLE, "rules": RULES},
+    "built": {"things": BUILT, "rules": BUILT_RULES, "figure": BUILT_FIGURE},
+}
+
 MOTIF = "pale sage-green and cream stripes (the resort's house pattern)"
 
 # name: what it is. Long, low shapes over exaggerated height.

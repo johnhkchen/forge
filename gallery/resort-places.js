@@ -18,6 +18,14 @@ export const C = {
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return [lerp(p[0], q[0], t), lerp(p[1], q[1], t), lerp(p[2], q[2], t)]; };
 const M4 = () => new THREE.Matrix4();
 
+// The open tram (res-tram-built): its deck and its bench top as shares of its height, how far across from the middle the
+// bench is (a share of its width), how far along (a share of its length), and which way the visitor faces sitting on it.
+// The ride's eye looks forward and to the left (north, -z), where the past places stand: so the visitor sits on the
+// south bench (+z) and looks north across the car, the way the eye does.
+// long: its length in metres (shorter than the first tram: it is taller for its length); turn: turned end for end, so
+// its lamp leads; front: where the conductor stands, a share of its length ahead of the middle.
+const OPEN_TRAM = { long: 6.4, turn: 0, deck: 0.36, bench: 0.55, across: 0.27, along: -0.12, faces: Math.PI, front: 0.3 };
+
 export class Place {
   constructor(game, o = {}) {
     this.game = game; this.assets = game.assets; this.manifest = game.manifest;
@@ -39,9 +47,14 @@ export class Place {
   /** Fetch what the place needs: small meshes by name, and people's sheets of cards. */
   async load({ meshes = [], cards = [], rough = [] } = {}) {
     await Promise.all([
-      ...meshes.map(async (n) => { const url = this.manifest.meshes[n]; this.m[n] = url ? await this.assets.mesh(url) : null; }),
+      // a style on trial (game.style, e.g. "built"): a piece that has been made again in it stands in for the first one
+      ...meshes.map(async (n) => {
+        const again = this.game.style && this.manifest.meshes[`${n}-${this.game.style}`] ? `${n}-${this.game.style}` : n, url = this.manifest.meshes[again];
+        this.m[n] = url ? await this.assets.mesh(url) : null;
+        if (again !== n) (this.again ??= {})[n] = again;
+      }),
       ...rough.map(async (n) => { this.m["rough:" + n] = this.manifest.rough.includes(n) ? await this.assets.mesh(`resort/rough/${n}.glb`) : null; }),
-      ...cards.map(async (n) => { this.sheets[n] = this.manifest.cards.includes(n) ? await this.assets.sheet(n) : null; }),
+      ...cards.map(async (n) => { const again = this.game.style && this.manifest.cards.includes(`${n}-${this.game.style}`) ? `${n}-${this.game.style}` : n; this.sheets[n] = this.manifest.cards.includes(again) ? await this.assets.sheet(again) : null; }),
     ]);
   }
 
@@ -152,11 +165,22 @@ export class Place {
   floor(x0, x1, z0, z1, y, colour, o = {}) { this.b.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], colour, o); }
 
   /** The tram: a moving piece 7.4 m long, lying along the track (x). Returns what the place needs to drive it. */
+  // (OPEN_TRAM, at the top of this file: where the visitor sits in the open tram, as shares of its height, width and length)
   tramAt(x, z, y = 0.2) {
-    const a = this.m["res-tram"], long = a ? Math.max(a.size.x, a.size.z) : 1, slot = this.b.slot();
-    this.put("res-tram", { slot, w: 7.4, ry: a && a.size.z > a.size.x ? Math.PI / 2 : 0, gw: 7.4, gd: 2.3, h: a ? undefined : 2.9, proxy: C.cream });
-    const tram = { slot, x, z, y, deck: y + (a ? (7.4 / long) * a.size.y * 0.2 : 0.55), top: y + (a ? (7.4 / long) * a.size.y : 2.9) - 0.1, speed: 0 };
+    const a = this.m["res-tram"], long = a ? Math.max(a.size.x, a.size.z) : 1, slot = this.b.slot(), open = !!this.again?.["res-tram"], L = open ? OPEN_TRAM.long : 7.4;
+    this.put("res-tram", { slot, w: L, ry: (a && a.size.z > a.size.x ? Math.PI / 2 : 0) + (open ? OPEN_TRAM.turn : 0), gw: L, gd: 2.3, h: a ? undefined : 2.9, proxy: C.cream });
+    const tram = { slot, x, z, y, deck: y + (a ? (L / long) * a.size.y * 0.2 : 0.55), top: y + (a ? (L / long) * a.size.y : 2.9) - 0.1, speed: 0, front: 2.3 };
     tram.seat = tram.top - 0.12;   // sitting on the roof: the card's knees are at the roof, the shins behind it
+    tram.back = -0.6; tram.side = 0; tram.faces = Math.PI / 2;
+    if (open) {
+      // the open tram: no roof, so the visitor rides inside, on a bench along the wall, turned to look across the car
+      const s = L / long;
+      tram.inside = true;
+      tram.deck = y + a.size.y * s * OPEN_TRAM.deck;
+      tram.seat = y + a.size.y * s * OPEN_TRAM.bench;
+      tram.side = Math.min(a.size.x, a.size.z) * s * OPEN_TRAM.across;
+      tram.back = OPEN_TRAM.along * L; tram.faces = OPEN_TRAM.faces; tram.front = OPEN_TRAM.front * L;
+    }
     for (const dx of [-2.2, 0, 2.2]) this.blobs.push(() => [tram.x + dx, 0.06, tram.z, 1.7, 0.22]);
     return tram;
   }
@@ -345,8 +369,8 @@ export class Pavilion extends Place {
       // a hop from the platform onto the tram's deck
       this.since += dt;
       const k = clamp(this.since / 0.7, 0, 1);
-      you.mover.pos.set(lerp(this.from.x, tram.x - 0.6, k), lerp(this.from.y, tram.seat, k) + Math.sin(k * Math.PI) * 1.1, lerp(this.from.z, tram.z, k));   // up onto the roof, where the view is
-      you.mover.facing = Math.PI / 2;
+      you.mover.pos.set(lerp(this.from.x, tram.x + tram.back, k), lerp(this.from.y, tram.seat, k) + Math.sin(k * Math.PI) * (tram.inside ? 0.5 : 1.1), lerp(this.from.z, tram.z + tram.side, k));   // up onto the roof, where the view is (or in at the doorway, if the tram is the open one)
+      you.mover.facing = tram.faces;
       you.card.anim = k < 1 ? "jump" : "sit"; you.card.frameOverride = k < 1 ? (k < 0.5 ? 0 : 1) : null;
       if (this.since > 1.3) { this.state = "leaving"; this.since = 0; }
     } else if (this.state === "leaving") {
@@ -354,7 +378,7 @@ export class Pavilion extends Place {
       tram.speed = Math.min(9, tram.speed + dt * 2.6);
       tram.x += tram.speed * dt;
       this.moveTram(tram, t);
-      you.mover.pos.set(tram.x - 0.6, tram.seat, tram.z);
+      you.mover.pos.set(tram.x + tram.back, tram.seat, tram.z + tram.side);
       you.card.anim = "sit";
       if (this.since > 2.6 && !this.left) { this.left = true; this.game.go("ride"); }
     }

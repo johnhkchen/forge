@@ -81,6 +81,9 @@ Used: **34 jobs** (33 first tries and one retry: the transformer failed once). T
 **166 of the 200 are left.** No other paid service was used: the pictures are Codex drawings, the walks are the
 in-house walk, the other poses are made by the card baker.
 
+The style trial (7 December, below) used **9 more**: 4 came back with a mesh, 5 ended "FAILED: no error given". The
+ledger stands at 216. **157 of the 200 are left.**
+
 Every paid output went into the store on the NUC as it landed (`meshes.py trellis` now refuses to send if the store
 cannot be reached, and stops if a `put` fails): each job's `mesh.glb`, `mesh.json`, picture and brief are in
 `forge-sources` and listed in `store/sources.jsonl`. `draw.py` keeps each new picture and its brief the same way.
@@ -151,6 +154,32 @@ every seam of its picture), each piece shrank on its own, and the form fell to s
 2,400 triangles, and prints how much open edge is left (none on all fourteen) and how far the raw surface stands
 from it. So the rooms now read: a flat picture; a whole lumpy grey form that grows on the stand; the same thing
 clean, then painted from the foot up. Pictures of every piece in every room: `evidence/resort/round2b/rooms-*.png`.
+
+## The world's second style, on trial: "built"
+
+John, on the tram: "the in house style did it dirty ... the image and trellis stages get told to create a low polygon
+image and reaches for rounded, low detail clay. What I'd rather see is something more angular and open topped, with
+sufficient detail so that the detailed paint step has things to work with." Clay stays for the site's own pages.
+
+- The first style ("toy": chunky, fat, rounded, detail painted on) is untouched in `scripts/cottage/draw.py`, so old
+  pictures can be made again. The new one is beside it: `STYLES["built"]` (things, rules, and a figure's finish).
+  Flat parts with crisp chamfered edges, open where the real thing is open, modelled detail at a readable size.
+  What it keeps from "toy" is only what TRELLIS cannot do: nothing hair-thin, glass painted opaque, one object, a
+  plain grey ground, shadowless light.
+- Five trial briefs in `resort/pieces.py` (`BUILT_THINGS`, `BUILT_PEOPLE`), each a new piece under a new name
+  (`res-tram-built`, `res-handcart-built`, `res-transformer-built`, `res-crates-built`, `res-sculptor-built`), so the
+  toy ones stay as they are.
+- The game shows them only when the trial is switched on: `forgeResort.game.style = "built"`, then go to a place
+  again. A piece or a card named `<name>-built` then stands in for `<name>` (`Place.load`). Off, nothing changes.
+- The open tram: 6.4 m long, no roof. The visitor sits inside on the south bench and looks north across the car,
+  the way the ride's eye looks (the past places are on the north side). `OPEN_TRAM` in `gallery/resort-places.js`.
+- The sheet: `evidence/resort/style-trial/index.html` (and `sheet.jpg`): pictures, raw meshes and in-game pieces
+  side by side, the tram from the ride's eye, what failed, what the clean-up needs, and which measured rules held.
+
+What it found, in short: the pictures and raw meshes are much better. The clean-up's usual settings were tuned on
+fat shapes and spoil thin flat walls: the tram needs a finer skin, no smoothing, 7,000 triangles and a 512 px picture
+(`CLEAN_AS` in `resort/pieces.py`); small solid pieces are fine as they are. "Paint, not carve" still holds for small
+detail. TRELLIS failed five times of nine, never saying why. Nothing else has been redrawn: John decides.
 
 ## To make it again
 

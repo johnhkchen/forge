@@ -65,6 +65,11 @@
    "who": "the line worker: the rented GPUs, the power coming in from outside",
    "height_m": 1.78,
    "picture": "res-lineworker-sheet"
+  },
+  "res-sculptor-built": {
+   "who": "the sculptor, tried in the built style",
+   "height_m": 1.8,
+   "picture": "res-sculptor-built-sheet"
   }
  },
  "things": {
@@ -147,6 +152,30 @@
   "res-mail-sack": {
    "where": "the archivist's hall: the copy that is sent away each night",
    "triangles": 700
+  },
+  "res-tram-built": {
+   "where": "the tram, tried in the built style: open-topped, ridden inside",
+   "triangles": 7000
+  },
+  "res-handcart-built": {
+   "where": "the producer's trolley, tried in the built style",
+   "triangles": 900
+  },
+  "res-crates-built-open": {
+   "where": "the crates, first brief: open-topped, with hand slots (TRELLIS failed on it twice)",
+   "triangles": 900
+  },
+  "res-transformer-built-fins": {
+   "where": "the transformer, first brief: rows of thin fins (TRELLIS failed on it twice)",
+   "triangles": 1500
+  },
+  "res-crates-built": {
+   "where": "the staging yard's crates, tried in the built style",
+   "triangles": 900
+  },
+  "res-transformer-built": {
+   "where": "the power house's transformer, tried in the built style",
+   "triangles": 1500
   }
  }
 }

@@ -76,10 +76,10 @@ export class Ride extends Place {
 
   seat() {
     const t = this.tram, you = this.you;
-    you.mover.pos.set(t.x - 0.6, t.seat, t.z);   // the visitor rides on the roof
-    you.mover.facing = Math.PI / 2;
+    you.mover.pos.set(t.x + t.back, t.seat, t.z + t.side);   // the visitor rides on the roof (or, in the open tram, inside on a bench)
+    you.mover.facing = t.faces;
     you.card.anim = "sit";
-    this.conductor.pos.set(t.x + 2.3, t.deck, t.z + 0.1);
+    this.conductor.pos.set(t.x + t.front, t.deck, t.z + 0.1);
     this.at.set(t.x + 5, 0.6, t.z);
   }
 
@@ -281,8 +281,8 @@ export class District extends Place {
       tram.speed = clamp(left * 1.1, 1.4, 11);
       tram.x = Math.min(stop, tram.x + tram.speed * dt);
       this.moveTram(tram, t);
-      you.mover.pos.set(tram.x - 0.6, tram.seat, tram.z); you.mover.facing = Math.PI / 2; you.card.anim = "sit";
-      this.conductor.pos.set(tram.x + 2.3, tram.deck, tram.z + 0.1);
+      you.mover.pos.set(tram.x + tram.back, tram.seat, tram.z + tram.side); you.mover.facing = tram.faces; you.card.anim = "sit";
+      this.conductor.pos.set(tram.x + tram.front, tram.deck, tram.z + 0.1);
       if (left < 0.01) { this.state = "stepping"; this.since = 0; this.from = you.mover.pos.clone(); tram.speed = 0; }
     } else if (this.state === "stepping") {
       this.since += dt;

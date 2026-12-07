@@ -179,6 +179,7 @@
   "res-crates": "resort/meshes/res-crates.glb",
   "res-finish-bench": "resort/meshes/res-finish-bench.glb",
   "res-handcart": "resort/meshes/res-handcart.glb",
+  "res-handcart-built": "resort/meshes/res-handcart-built.glb",
   "res-joint-bench": "resort/meshes/res-joint-bench.glb",
   "res-kiosk": "resort/meshes/res-kiosk.glb",
   "res-light-table": "resort/meshes/res-light-table.glb",
@@ -190,7 +191,9 @@
   "res-sapling": "resort/meshes/res-sapling.glb",
   "res-stage-light": "resort/meshes/res-stage-light.glb",
   "res-tram": "resort/meshes/res-tram.glb",
+  "res-tram-built": "resort/meshes/res-tram-built.glb",
   "res-transformer": "resort/meshes/res-transformer.glb",
+  "res-transformer-built": "resort/meshes/res-transformer-built.glb",
   "res-van": "resort/meshes/res-van.glb"
  },
  "cards": [
@@ -209,6 +212,7 @@
   "puppeteer",
   "santa",
   "sculptor",
+  "sculptor-built",
   "troll",
   "visitor"
  ],
@@ -290,6 +294,10 @@
   "sculptor": {
    "walk": "resort/figures/sculptor/sculptor-walk.glb",
    "still": "resort/figures/sculptor/lowpoly.glb"
+  },
+  "sculptor-built": {
+   "walk": "resort/figures/sculptor-built/sculptor-built-walk.glb",
+   "still": "resort/figures/sculptor-built/lowpoly.glb"
   },
   "troll": {
    "walk": "cottage/figures/troll/troll-walk.glb",

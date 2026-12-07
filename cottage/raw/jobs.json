@@ -4239,5 +4239,148 @@
       "sha256/5f/5f342e5d6418183adc04451ed7f70b11c9966cc75f5d9a15cb0bfc6e09a4e107.txt",
       "sha256/5f/5f342e5d6418183adc04451ed7f70b11c9966cc75f5d9a15cb0bfc6e09a4e107.txt"
     ]
+  },
+  {
+    "name": "res-tram-built",
+    "queued": "2026-12-07T08:03:00",
+    "ok": true,
+    "wall_seconds": 322,
+    "job_id": "2b2bc0fb-d405-4a7c-b04c-777a8a6b0d68-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 12326392,
+    "seconds": {
+      "export": 13.6,
+      "generate": 43.2,
+      "load_at_boot": 159.6
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/12/12fb38026d8a7b97be144a7c2b00c9034faef29361272747b1f45c2fc8cea088.glb",
+      "sha256/de/de28b5e5fb9979bc04f2304a492a93aef40b7e51873bbc17e48c6c28159f4e05.json",
+      "sha256/8f/8f1fb14d1e08d769da951ae8106ba9164b6afe1b5e8ea1e867caf8627f2e987a.png",
+      "sha256/d4/d4f863812ab45c4b79271a0222db679498715a07a49e6c28bd117f3dadc9f5f1.txt",
+      "sha256/d4/d4f863812ab45c4b79271a0222db679498715a07a49e6c28bd117f3dadc9f5f1.txt"
+    ]
+  },
+  {
+    "name": "res-handcart-built",
+    "queued": "2026-12-07T08:08:23",
+    "ok": true,
+    "wall_seconds": 67,
+    "job_id": "ab69c9c4-5ca8-4943-ade4-d6f654c5719f-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10886840,
+    "seconds": {
+      "export": 19.4,
+      "generate": 33.2,
+      "load_at_boot": 159.6
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/37/3779ccf9e82867801ec5001d1e5716993c92ef82ac79b9d0639596060cd01a6e.glb",
+      "sha256/14/148214100a2b77b294409e1ed4c70f94b776e8346ff2d4618b2511f176472014.json",
+      "sha256/c4/c4abf341bcc0227e380533fe0d8a1b6b8370995f5be7337b90f420606cb0334f.png",
+      "sha256/c9/c9bee932b5a044d55c64b860458023848c251fa73a29417681c90448a9bd4b39.txt",
+      "sha256/c9/c9bee932b5a044d55c64b860458023848c251fa73a29417681c90448a9bd4b39.txt"
+    ]
+  },
+  {
+    "name": "res-crates-built",
+    "queued": "2026-12-07T08:09:31",
+    "ok": false,
+    "wall_seconds": 167,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job 6d252d53-ac3f-4c88-a52d-a1ab02a3eb79-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-transformer-built",
+    "queued": "2026-12-07T08:12:18",
+    "ok": false,
+    "wall_seconds": 152,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job d27711a4-b2b9-4e00-9431-c3c216bad42e-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-sculptor-built-sheet",
+    "queued": "2026-12-07T08:14:50",
+    "ok": true,
+    "wall_seconds": 296,
+    "job_id": "215e5017-2ea9-48c5-a3c4-94bc5cc3f8b5-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10372100,
+    "seconds": {
+      "export": 18.2,
+      "generate": 28.4,
+      "load_at_boot": 79.3
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/b4/b425cc4a4f7c7d599d903e5ac4a4d111ebe650876da7c08c05ed118b6de64765.glb",
+      "sha256/ee/eec8186fe2b7c69c3c0a3a17216245df2a11d2c93d2411bfa939e917fa9d2610.json",
+      "sha256/19/197037dee7cada109f3294a454ce6310617481f6a2e1357a504bc8ee873cb2c0.png",
+      "sha256/53/53ce496aed907dc4953d31e25b879b38842a2d26b81dc7b0efb35906fe086b09.txt",
+      "sha256/53/53ce496aed907dc4953d31e25b879b38842a2d26b81dc7b0efb35906fe086b09.txt"
+    ]
+  },
+  {
+    "name": "res-crates-built",
+    "queued": "2026-12-07T08:20:36",
+    "ok": false,
+    "wall_seconds": 168,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job be2734be-32f4-46c6-9ff3-2bd752398cfb-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-transformer-built",
+    "queued": "2026-12-07T08:23:24",
+    "ok": false,
+    "wall_seconds": 152,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job dad970a9-3420-4222-979f-0f56a88fc544-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-crates-built",
+    "queued": "2026-12-07T08:27:48",
+    "ok": false,
+    "wall_seconds": 226,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job 197142f8-fb72-4523-b9e6-7d4a598110b7-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-transformer-built",
+    "queued": "2026-12-07T08:31:34",
+    "ok": true,
+    "wall_seconds": 114,
+    "job_id": "589516b6-79d1-47ff-a11f-cef84a5f8b70-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10530296,
+    "seconds": {
+      "export": 23.2,
+      "generate": 75.7,
+      "load_at_boot": 66.8
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/58/587d23d273fabb529be8aa5edaaf86719cc422d3bb4b5f858b571e64825839c2.glb",
+      "sha256/a1/a125a2b217516f0a29b73f5edc36dc96e042381c4c2f3731fcb2f5470d9687e7.json",
+      "sha256/24/2453f2326b7351ce2bb334a73d01f1bcb0e6f28bd20f810ad66c592ac5c82e51.png",
+      "sha256/a1/a18d375de3f4d3a4c03ee20d4868b961a10c1fa7ccd0ef9f7f97ec81ac825e10.txt",
+      "sha256/a1/a18d375de3f4d3a4c03ee20d4868b961a10c1fa7ccd0ef9f7f97ec81ac825e10.txt"
+    ]
   }
 ]

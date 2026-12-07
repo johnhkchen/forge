@@ -40,6 +40,7 @@ JOBS = {
     "producer": ["walk", "idle", "carry", "hand", "point"],
     "lineworker": ["walk", "idle", "fit", "wave"],
 }
+JOBS["sculptor-built"] = JOBS["sculptor"]   # the sculptor made again in the style on trial
 # the cottage's walkers, who come through the building as work in progress and walk out
 PAST = {"santa": 1.78, "troll": 2.3, "lizardkin": 1.9, "pirate-deckhand": 1.78}
 
