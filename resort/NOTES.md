@@ -52,7 +52,7 @@ the line worker, a lizard-man.
 ## How it is drawn
 
 - A real 3D world with a free eye; people are flat cards baked from the rigged, walking figure, two views each,
-  mirrored for the other sides, and they flip like paper when they turn.
+  mirrored for the other sides, and they flip like paper when they turn. The visitor has eight directions (below).
 - One place at a time. Each place is one draw for everything solid (built pieces and the small painted meshes
   share one sheet of pictures), one for the people, one for soft shadows, one for glass; inside the Forge, one more
   for the puppet on the stage.
@@ -151,6 +151,29 @@ every seam of its picture), each piece shrank on its own, and the form fell to s
 2,400 triangles, and prints how much open edge is left (none on all fourteen) and how far the raw surface stands
 from it. So the rooms now read: a flat picture; a whole lumpy grey form that grows on the stand; the same thing
 clean, then painted from the foot up. Pictures of every piece in every room: `evidence/resort/round2b/rooms-*.png`.
+
+## The visitor seen from behind and side-on (eight directions)
+
+John: "It feels weird seeing them always run diagonally but moving in a skewed direction." Cards were pictured only a
+quarter turned, so running straight away showed a three-quarter back, and running across showed it too.
+
+- The visitor is now pictured from five sides: a quarter in front, a quarter behind, dead front, the right side and
+  dead back (`VIEWS` in `scripts/resort/bake_cards.py`: degrees round from the front towards the figure's right). The
+  quarters and the side are mirrored for the left, so that is eight directions round the figure, 45 degrees apart.
+  Same palette, paper edge and drawn faces; from behind there is no face, side-on the hat brim hides most of it.
+- The game shows the direction nearest to how the visitor is turned to the eye (`Card.look` in
+  `gallery/resort-engine.js`): running away shows the back, across shows the side, towards shows the front. It keeps
+  the one shown until the turn is 8 degrees past halfway to the next, and never changes twice within a tenth of a
+  second, so it does not flicker at a boundary. A step to the next direction is a cut, like an eight-way sprite; only
+  a jump right across to the mirror side (more than 60 degrees at once) turns over like paper.
+- Everyone else keeps two sides; their cards behave as before. To give someone more, list them in `VIEWS` and bake.
+  Each side is a whole set of frames: the visitor's sheet went from 2.0 to 5.6 MB in memory (the side-on run is also
+  wider, so every cell grew from 166 to 200 pixels across).
+- The motion is the same: the same frames, limbs, stride and phase as before; the feet keep pace in every direction.
+
+    python3 scripts/resort/directions.py strips OUT       # a row for each of the eight directions, for each pose
+    python3 scripts/resort/directions.py clips OUT --tag after --port 8098    # the live game, running every way
+    python3 scripts/resort/directions.py sweep OUT --tag after --port 8098    # the flicker check
 
 ## To make it again
 

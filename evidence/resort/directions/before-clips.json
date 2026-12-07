@@ -1,0 +1,55 @@
+{
+ "away": {
+  "shown_s": {
+   "145": 3.23
+  },
+  "changes": 0,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 35.0
+ },
+ "across-right": {
+  "shown_s": {
+   "145": 3.22
+  },
+  "changes": 0,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 50.7
+ },
+ "across-left": {
+  "shown_s": {
+   "-145": 2.7,
+   "145": 0.52
+  },
+  "changes": 1,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 53.7
+ },
+ "towards": {
+  "shown_s": {
+   "35": 2.45,
+   "145": 0.47
+  },
+  "changes": 1,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 33.5
+ },
+ "circle": {
+  "shown_s": {
+   "-145": 1.98,
+   "-35": 1.5,
+   "35": 1.9,
+   "145": 2.48
+  },
+  "changes": 7,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 28.3
+ },
+ "circle-eye-follows": {
+  "shown_s": {
+   "145": 5.02
+  },
+  "changes": 0,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 3.9
+ }
+}

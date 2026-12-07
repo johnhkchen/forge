@@ -1,0 +1,64 @@
+{
+ "away": {
+  "shown_s": {
+   "180": 3.23
+  },
+  "changes": 0,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 0.0
+ },
+ "across-right": {
+  "shown_s": {
+   "90": 2.67,
+   "135": 0.12,
+   "180": 0.42
+  },
+  "changes": 2,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 3.6
+ },
+ "across-left": {
+  "shown_s": {
+   "-135": 0.12,
+   "-90": 2.67,
+   "180": 0.42
+  },
+  "changes": 2,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 3.6
+ },
+ "towards": {
+  "shown_s": {
+   "0": 2.4,
+   "135": 0.12,
+   "180": 0.4
+  },
+  "changes": 2,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 4.6
+ },
+ "circle": {
+  "shown_s": {
+   "-135": 1.44,
+   "-90": 0.85,
+   "-45": 0.8,
+   "0": 0.87,
+   "45": 0.87,
+   "90": 0.85,
+   "135": 0.85,
+   "180": 1.33
+  },
+  "changes": 15,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 5.3
+ },
+ "circle-eye-follows": {
+  "shown_s": {
+   "135": 4.52,
+   "180": 0.5
+  },
+  "changes": 1,
+  "undone_within_0.3s": 0,
+  "mean_off_deg_while_moving": 6.6
+ }
+}
