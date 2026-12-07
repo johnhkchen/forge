@@ -197,12 +197,20 @@ async function cataloguePage(m) {
   ] }] };
 }
 
+// ---------- the resort ----------
+// One place, walked through in parts: where to start, and the walk done for you.
+function resort(wanted) {
+  const parts = [["", "At the pavilion"], ["tour", "The whole way, walked for you"], ["ride", "On the tram"], ["district", "The Forge District"], ["forge", "Inside the Forge building"]];
+  return { title: "Resort", groups: [{ label: "Start", main: true, entries: parts.map(([id, label]) => ({ label, hash: id ? `#/resort/${id}` : "#/resort", current: (wanted || "") === id })) }] };
+}
+
 // ---------- the address to its family ----------
 
 export async function variantsFor(hash, data) {
   const { comics, dioramas, videos } = data;
   const families = [
     [/^#\/cottage(?:\/([^/]+))?$/, (m) => cottage(dec(m[1]))],
+    [/^#\/resort(?:\/([^/]+))?$/, (m) => resort(dec(m[1]))],
     [/^#\/run\/([^/]+)(?:\/([a-z]+))?$/, (m) => runPage(m, data)],
     [/^#\/set\/([^/]+)(?:\/([^/]+))?(?:\/([a-z_]+))?$/, (m) => setPage(m, data)],
     [/^#\/world(?:\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/, (m) => worldPage(m, data)],

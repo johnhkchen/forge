@@ -923,3 +923,24 @@ store-key file="~/forge.env" *flags:
 store-check:
     python3 scripts/store/forge_store.py selftest
     python3 scripts/store/forge_store.py check
+
+# The resort (#/resort: the pavilion, the tram, the Forge District, inside the Forge building). See resort/NOTES.md.
+# Free: the resort on a phone-sized screen in a headless Chrome: each place against the phone budget, a picture of each beat, real keys and thumbs, and a recording of the walk done for you, into evidence/resort/ (starts a gallery of its own unless given a port)
+resort-test port="0":
+    python3 scripts/resort/test_resort.py --port {{port}}
+
+# Free: bake the resort's people as cards (resort/cards/), from their rigged walking figures (the gallery must be running on that port; needs Chrome)
+resort-cards port="8028" *who:
+    python3 scripts/resort/bake_cards.py {{who}} --port {{port}}
+
+# Free: light stand-ins of raw TRELLIS meshes for the sculptor's room (resort/rough/; Blender, two at a time; reads the raw meshes where they are)
+resort-rough *names:
+    python3 scripts/resort/standin.py {{names}}
+
+# Free: list what the resort page may load (resort/manifest.json)
+resort-manifest:
+    python3 scripts/resort/manifest.py
+
+# What the resort's TRELLIS.2 jobs would cost, and how much of its grant is used. Sends nothing. (PAID: python3 resort/pieces.py --trellis NAME…)
+resort-plan *names:
+    python3 resort/pieces.py --plan {{names}}

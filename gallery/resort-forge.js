@@ -28,6 +28,7 @@ import { clamp, lerp, ease, rgb, fit } from "./resort-engine.js";
 import { Place, C } from "./resort-places.js";
 
 const M4 = () => new THREE.Matrix4();
+const SET = { m: new THREE.Matrix4(), p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0) };   // kept, so a step makes no rubbish
 const seg = (age, a, b) => clamp((age - a) / (b - a), 0, 1);
 const RW = 4.4, DEEP = 4.6, HALL = 3.5, TALL = 4.2, RAIL = -0.9;
 const PROPS = ["pot-vase-painted", "carp-figurehead", "snowman", "sleigh", "studio-kiln", "pot-teapot", "reindeer-standing", "res-postbox"];
@@ -244,7 +245,7 @@ export class Forge extends Place {
   focus() { const p = this.you.mover.pos; return this.at.set(p.x, 0, 0.3); }
 
   set(slot, p, ry = 0, sx = 1, sy = sx) {
-    this.world.place(slot, M4().compose(new THREE.Vector3(p[0], p[1], p[2]), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(sx, sy, sx)));
+    this.world.place(slot, SET.m.compose(SET.p.set(p[0], p[1], p[2]), SET.q.setFromAxisAngle(SET.up, ry), SET.s.set(sx, sy, sx)));
   }
 
   /** A drawing of a character's walk, on a sheet of paper at (x, y, z). */

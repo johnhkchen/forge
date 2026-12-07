@@ -23,7 +23,7 @@ const BESIDE = [
   ["snowman", 71.5, 7.4, 2.2, -0.5], ["tree-fir", 68, 14, 7.8, 0], ["tree-fir", 74, 19, 9, 1], ["tree-fir", 95, 18, 8.2, 2], ["tree-fir", 100, 11, 7, 3], ["lantern-santa", 78.6, 6.4, 1.5, 0], ["hay-bales", 91, 16.5, 1.4, 0.4],
   // the pottery: pots as big as houses, the kiln and the wheel
   ["pot-vase-painted", 122, -11, 6.2, 0.4], ["pot-urn-three", 131, -14, 5.2, 0], ["pot-teapot", 139, -9.5, 3.6, -0.7], ["pot-jar-scales", 146, -13, 4.6, 0.3], ["pot-gourd-painted", 127.5, -7.2, 2.6, 0],
-  ["pot-jar-drips", 134.6, -6.6, 2.2, 1], ["studio-kiln", 152, -8.5, 3.4, -0.3], ["studio-wheel", 117, -7, 1.7, 0.5], ["pot-plate-painted", 143, -6.4, 1.5, 0.2], ["pot-jug-thick", 150, -15.5, 3.8, 0.9],
+  ["pot-jar-drips", 134.6, -6.6, 2.2, 1], ["studio-kiln", 152, -8.5, 3.4, -0.3], ["studio-wheel", 117, -7, 1.7, 0.5], ["pot-jar-speckle", 143, -6.4, 2.0, 0.2], ["pot-jug-thick", 150, -15.5, 3.8, 0.9],
   // the joinery: carved things, tall
   ["carp-figurehead", 172, 11, 7, -2.2], ["carp-ships-wheel", 181, 13, 5.4, Math.PI], ["carp-barrel", 166.5, 7.6, 1.6, 0], ["carp-barrel", 168.4, 8.4, 1.6, 1], ["carp-capstan", 188, 9, 2.6, 0], ["workbench", 177, 7.4, 1.4, Math.PI],
   ["tool-wall", 193, 12.5, 3.2, Math.PI], ["carp-chair-carved", 185, 6.8, 2.0, 2.7], ["carp-arbor-top", 197, 8, 3.4, Math.PI / 2],
@@ -56,6 +56,7 @@ export class Ride extends Place {
     for (let i = 0; i < 150; i++) {
       const x = -40 + rnd() * 285, z = (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * rnd() * 60), [name, tall] = WILD[Math.floor(rnd() * WILD.length)];
       if (taken(x, z) || (x > 62 && x < 106 && z > 3 && z < 25 && !name.startsWith("tree"))) continue;
+      if (z > 0 && z < 11 && tall > 2) continue;   // nothing tall between the eye and the tram
       this.put(name, { x, z, h: tall * (0.8 + rnd() * 0.45), ry: rnd() * 6.28, solid: false });
     }
     this.tunnel(246, 0, 1);
@@ -75,9 +76,9 @@ export class Ride extends Place {
 
   seat() {
     const t = this.tram, you = this.you;
-    you.mover.pos.set(t.x - 0.5, t.deck, t.z + 0.15);
+    you.mover.pos.set(t.x - 0.6, t.seat, t.z);   // the visitor rides on the roof
     you.mover.facing = Math.PI / 2;
-    you.card.anim = "idle";
+    you.card.anim = "sit";
     this.conductor.pos.set(t.x + 2.3, t.deck, t.z + 0.1);
     this.at.set(t.x + 5, 0.6, t.z);
   }
@@ -107,7 +108,7 @@ export class District extends Place {
   async build() {
     await this.load({
       meshes: ["res-tram", "res-postbox", "res-noticeboard", "res-transformer", "res-cable-drum", "res-crates", "res-van", "res-mail-sack", "res-handcart", "res-clock", "res-kiosk",
-        "oak", "tree-broadleaf", "tree-birch", "shrub-round", "shrub-flowering", "flower-bed", "path-lamp", "bench", "planter-tall", "way-post", "lantern-post", "rock-cluster"],
+        "oak", "tree-broadleaf", "tree-birch", "shrub-round", "shrub-flowering", "flower-bed", "lantern", "bench", "planter-tall", "way-post", "lantern-post", "rock-cluster"],
       cards: ["visitor", "conductor", "postie", "lineworker", "illustrator", "sculptor", "finisher", "puppeteer", "pixelartist", "producer"],
     });
     const b = this.b, g = this.ground, rnd = seeded(5);
@@ -154,8 +155,8 @@ export class District extends Place {
         if (z1 > z + 0.01) b.box(X0 + 0.3, y0, (z + z1) / 2, 0.6, y1 - y0, z1 - z, C.cream, { side: C.cream });
         z = zc + w / 2;
       }
-      for (const [zc, w] of gaps) {   // a sill under each, a head over it
-        b.box(X0 + 0.12, y0 - 0.12, zc, 0.9, 0.14, w + 0.3, C.copper);
+      for (const [zc, w] of gaps) {   // a sill under each window, a head over it
+        if (r || zc !== ROAD) b.box(X0 + 0.12, y0 - 0.12, zc, 0.9, 0.14, w + 0.3, C.copper);
         b.box(X0 + 0.12, y1, zc, 0.9, 0.12, w + 0.2, C.copper);
       }
     }
@@ -227,7 +228,7 @@ export class District extends Place {
     this.put("res-handcart", { x: 31.4, z: 1.6, w: 1.5, ry: 0.6, solid: 0.6, proxy: C.copper });
     this.put("res-cable-drum", { x: 27.6, z: -3.4, h: 1.3, ry: 1.9, solid: 0.55, proxy: C.copper });
     // green things, lamps down the road
-    for (const x of [-10, 0, 10, 20, 30]) for (const s of [-1, 1]) this.put("path-lamp", { x: x + (s > 0 ? 5 : 0), z: ROAD + s * 3.2, h: 1.5, solid: 0.2 });
+    for (const x of [-10, 0, 10, 20, 30]) for (const s of [-1, 1]) this.put("lantern", { x: x + (s > 0 ? 5 : 0), z: ROAD + s * 3.2, h: 1.0, solid: 0.25 });
     for (const [x, z] of [[-12, -9], [8, -11.5], [29, -11], [-9, 19.5], [23, 19.5], [-22, -2], [-33, 2], [31.5, 19.5]]) this.put(["oak", "tree-broadleaf", "tree-birch"][Math.floor(rnd() * 3)], { x, z, h: 5 + rnd() * 2, ry: rnd() * 6, solid: 0.45 });
     for (const z of [-3, 15]) this.put("planter-tall", { x: X0 - 1.3, z, w: 3.2, ry: Math.PI / 2, solid: "box" });
     for (const [x, z] of [[-13, 3], [-13, 9], [3.5, -2.6], [33, 13]]) this.put(rnd() > 0.5 ? "shrub-round" : "shrub-flowering", { x, z, h: 1.2, ry: rnd() * 6, solid: 0.5 });
@@ -277,13 +278,13 @@ export class District extends Place {
       tram.speed = clamp(left * 1.1, 1.4, 11);
       tram.x = Math.min(stop, tram.x + tram.speed * dt);
       this.moveTram(tram, t);
-      you.mover.pos.set(tram.x - 0.5, tram.deck, tram.z + 0.15); you.mover.facing = Math.PI / 2; you.card.anim = "idle";
+      you.mover.pos.set(tram.x - 0.6, tram.seat, tram.z); you.mover.facing = Math.PI / 2; you.card.anim = "sit";
       this.conductor.pos.set(tram.x + 2.3, tram.deck, tram.z + 0.1);
       if (left < 0.01) { this.state = "stepping"; this.since = 0; this.from = you.mover.pos.clone(); tram.speed = 0; }
     } else if (this.state === "stepping") {
       this.since += dt;
       const k = clamp((this.since - 0.4) / 0.5, 0, 1);
-      you.mover.pos.set(lerp(this.from.x, this.from.x + 0.6, k), lerp(this.from.y, P, k) + Math.sin(k * Math.PI) * 0.45, lerp(this.from.z, 11.2, k));
+      you.mover.pos.set(lerp(this.from.x, this.from.x + 0.6, k), lerp(this.from.y, P, k) + Math.sin(k * Math.PI) * 0.6, lerp(this.from.z, 11.0, k));
       you.mover.facing = lerp(Math.PI / 2, Math.PI * 0.75, k);
       you.card.anim = k > 0 && k < 1 ? "jump" : "idle"; you.card.frameOverride = k > 0 && k < 1 ? (k < 0.5 ? 0 : 1) : null;
       if (this.since > 1.1) { this.state = "free"; you.mover.locked = false; you.mover.onGround = true; this.conductor.anim = "wave"; this.game.hold(false); }

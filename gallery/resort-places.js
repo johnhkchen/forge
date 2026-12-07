@@ -155,7 +155,8 @@ export class Place {
   tramAt(x, z, y = 0.2) {
     const a = this.m["res-tram"], long = a ? Math.max(a.size.x, a.size.z) : 1, slot = this.b.slot();
     this.put("res-tram", { slot, w: 7.4, ry: a && a.size.z > a.size.x ? Math.PI / 2 : 0, gw: 7.4, gd: 2.3, h: a ? undefined : 2.9, proxy: C.cream });
-    const tram = { slot, x, z, y, deck: y + (a ? (7.4 / long) * a.size.y * 0.2 : 0.55), speed: 0 };
+    const tram = { slot, x, z, y, deck: y + (a ? (7.4 / long) * a.size.y * 0.2 : 0.55), top: y + (a ? (7.4 / long) * a.size.y : 2.9) - 0.1, speed: 0 };
+    tram.seat = tram.top - 0.12;   // sitting on the roof: the card's knees are at the roof, the shins behind it
     for (const dx of [-2.2, 0, 2.2]) this.blobs.push(() => [tram.x + dx, 0.06, tram.z, 1.7, 0.22]);
     return tram;
   }
@@ -292,8 +293,7 @@ export class Pavilion extends Place {
     for (const [x, z] of [[-4.6, 8.3], [4.6, 8.3], [-4.6, -8.3], [4.6, -8.3]]) this.put("lantern", { x, y: 0, z, h: 1.05, solid: 0.3 });
     for (const x of [-13.4, 13.4]) for (const z of [-5, 0, 5]) this.put("planter-tall", { x, z, w: 3.4, ry: Math.PI / 2, solid: "box" });
     // the way in
-    this.put("rose-arch", { x: 0, z: 15.5, h: 3.6, solid: false });
-    for (const x of [-1.9, 1.9]) g.post(x, 15.5, 0.3, 3);
+    for (const x of [-3.3, 3.3]) this.put("lantern", { x, z: 15.5, h: 1.05, solid: 0.3 });
     this.put("way-post", { x: 3.3, z: 12.2, h: 2.3, solid: 0.25 });
     this.put("bird-bath", { x: -6.4, z: 12.6, h: 1.15, solid: 0.5 });
     for (const [x, z] of [[-3.6, 19], [3.6, 19], [-3.4, 11.2], [6.3, 10.4], [-9.2, 10.2]]) this.put("flower-bed", { x, z, w: 2.4, solid: false });
@@ -312,24 +312,20 @@ export class Pavilion extends Place {
     g.block(0, -15.5, 21, 4.8, P);
     b.box(0, 0, -12.9, 6, 0.3, 0.4, C.stoneDark, { top: C.stone }); g.block(0, -12.9, 6, 0.4, 0.3);
     b.box(0, 0, -12.5, 6, 0.15, 0.4, C.stoneDark, { top: C.stone }); g.block(0, -12.5, 6, 0.4, 0.15);
-    for (const x of [-8.4, -2.8, 2.8, 8.4]) for (const z of [-13.7, -17.0]) this.post(x, P, z, 3.5, { thick: 0.28, cap: C.teal });
-    for (const z of [-13.7, -17.0]) b.box(0, P + 3.5, z, 18.4, 0.24, 0.24, C.copper);
-    b.roof(0, P + 3.74, -15.35, 20, 5.2, 1.0, C.sage, { gable: C.cream });
-    for (const s of [-1, 1]) b.quad([-10, P + 3.5, -15.35 + s * 2.62], [10, P + 3.5, -15.35 + s * 2.62], [10, P + 3.74, -15.35 + s * 2.62], [-10, P + 3.74, -15.35 + s * 2.62], C.cream, { both: true });
+    for (const x of [-8.4, -2.8, 2.8, 8.4]) this.post(x, P, -13.6, 4.3, { thick: 0.28, cap: C.teal });
+    b.box(0, P + 4.3, -13.6, 18.4, 0.24, 0.24, C.copper);   // an open frame, like the pavilion: nothing between the eye and the tram
+    for (const [x0, x1] of [[-8.4, -2.8], [-2.8, 2.8], [2.8, 8.4]]) this.bunting([x0, P + 4.0, -13.6], [x1, P + 4.0, -13.6], 9, [C.tomato, C.sun, C.cream, C.sage, C.teal]);
     this.put("res-kiosk", { x: -6.2, y: P, z: -14.5, h: 2.9, solid: 0.95, proxy: C.cream });
     this.put("res-clock", { x: 6.4, y: P, z: -14.0, h: 3.0, solid: 0.45, proxy: C.teal });
     for (const x of [-4.2, 4.4]) this.put("bench", { x, y: P, z: -13.75, w: 1.8, ry: Math.PI, solid: "box", stand: 0.55 });
     this.track(-90, 110, -19.6);
     // the tram, waiting with its doorway at the middle of the platform
-    const tram = this.m["res-tram"], long = tram ? Math.max(tram.size.x, tram.size.z) : 1;
-    this.tram = { slot: b.slot(), x: 0, z: -19.6, y: 0.2, deck: 0.2 + (tram ? (7.4 / long) * tram.size.y * 0.2 : 0.55), speed: 0 };
-    this.put("res-tram", { slot: this.tram.slot, w: 7.4, ry: tram && tram.size.z > tram.size.x ? Math.PI / 2 : 0, gw: 7.4, gd: 2.3, h: tram ? undefined : 2.9, proxy: C.cream });
+    this.tram = this.tramAt(0, -19.6);
     g.box(-3.7, 3.7, -20.9, -18.05, 3.2);
     g.bounds = [-40, 40, -17.92, 30];
-    this.blobs.push(() => [this.tram.x, 0.05, this.tram.z + 0.2, 0, 0]);
 
     this.finish();
-    this.world.place(this.tram.slot, M4().makeTranslation(this.tram.x, this.tram.y, this.tram.z));
+    this.moveTram(this.tram);
     this.conductor = this.person("conductor", { x: 2.6, y: P, z: -16.6, facing: 0.5, anim: "wave" });
     this.arrive(0, 21.5, Math.PI);
     this.eye = { yaw: 0, pitch: 0.2, dist: 8.2, height: 1.5, follow: 1.6, fov: 50, shiftY: 1.0 };
@@ -346,18 +342,18 @@ export class Pavilion extends Place {
     } else if (this.state === "boarding") {
       // a hop from the platform onto the tram's deck
       this.since += dt;
-      const k = clamp(this.since / 0.55, 0, 1);
-      you.mover.pos.set(lerp(this.from.x, tram.x, k), lerp(this.from.y, tram.deck, k) + Math.sin(k * Math.PI) * 0.5, lerp(this.from.z, tram.z + 0.15, k));
+      const k = clamp(this.since / 0.7, 0, 1);
+      you.mover.pos.set(lerp(this.from.x, tram.x - 0.6, k), lerp(this.from.y, tram.seat, k) + Math.sin(k * Math.PI) * 1.1, lerp(this.from.z, tram.z, k));   // up onto the roof, where the view is
       you.mover.facing = Math.PI / 2;
-      you.card.anim = k < 1 ? "jump" : "idle"; you.card.frameOverride = k < 1 ? (k < 0.5 ? 0 : 1) : null;
+      you.card.anim = k < 1 ? "jump" : "sit"; you.card.frameOverride = k < 1 ? (k < 0.5 ? 0 : 1) : null;
       if (this.since > 1.3) { this.state = "leaving"; this.since = 0; }
     } else if (this.state === "leaving") {
       this.since += dt;
       tram.speed = Math.min(9, tram.speed + dt * 2.6);
       tram.x += tram.speed * dt;
-      this.world.place(tram.slot, M4().makeTranslation(tram.x, tram.y + Math.sin(t * 9) * 0.008, tram.z));
-      you.mover.pos.set(tram.x, tram.deck, tram.z + 0.15);
-      you.card.anim = "idle";
+      this.moveTram(tram, t);
+      you.mover.pos.set(tram.x - 0.6, tram.seat, tram.z);
+      you.card.anim = "sit";
       if (this.since > 2.6 && !this.left) { this.left = true; this.game.go("ride"); }
     }
   }
