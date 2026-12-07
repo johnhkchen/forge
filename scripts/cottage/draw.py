@@ -300,7 +300,21 @@ def draw(name: str, attach: list[str] | None = None, prompt: str | None = None, 
         raise RuntimeError(f"{name}: codex drew nothing (thread {thread}): {out.stdout[-400:]}")
     target = target or os.path.join(PICTURES, name + ".png")
     shutil.copyfile(made[-1], target)
+    keep_drawn(target, os.path.join(PROMPTS, name + ".txt"))
     return target
+
+
+def keep_drawn(picture: str, words: str | None = None) -> None:
+    """A picture (and the words it was drawn from) into the NUC's store as soon as it exists (scripts/store/keep.py).
+    A picture is free to draw again, but never the same twice, so it is kept; if the store cannot be reached the
+    picture is still on this Mac, and it says so."""
+    sys.path.insert(0, os.path.join(REPO, "scripts", "store"))
+    import keep as store
+    files = [(picture, "picture")] + ([(words, "brief")] if words and os.path.isfile(words) else [])
+    try:
+        store.keep([f for f in files if os.path.relpath(f[0], REPO)[:2] != ".."], quiet=True)
+    except (store.StoreError, SystemExit) as error:
+        print(f"NOT KEPT {os.path.relpath(picture, REPO)}: {error} (it is on this Mac only; scripts/store/sync_sources.py stores it later)", flush=True)
 
 
 def main() -> None:

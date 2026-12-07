@@ -1,8 +1,9 @@
 """The cottage's meshes: pictures to TRELLIS.2 (PAID), raw meshes to small game pieces (free), and the list the page reads.
 
     python3 scripts/cottage/meshes.py plan [names]                    # what sending would cost; sends nothing
-    python3 scripts/cottage/meshes.py trellis [--env /path/.env] names  # PAID: one TRELLIS.2 job a picture, never more than the cap
-                                                                      # (--env: this checkout's .env, else the main checkout's)
+    python3 scripts/cottage/meshes.py trellis [--env /path/.env] [--limit N] names  # PAID: one TRELLIS.2 job a picture, never more than the cap
+                                                                      # (--env: this checkout's .env, else the main checkout's;
+                                                                      #  --limit: stop once the ledger holds N jobs, for a grant smaller than the cap)
     python3 scripts/cottage/meshes.py clean [names] [--profile visit] # free: cottage/raw/<name>/mesh.glb -> cottage/meshes/<name>.glb (visit: meshes/visit/)
     python3 scripts/cottage/meshes.py stand-ins                       # free: a few meshes from runs/ cleaned the same way, to stand in
     python3 scripts/cottage/meshes.py list                            # rewrite cottage/meshes/manifest.json from what is there
@@ -13,11 +14,17 @@ A picture is cottage/pictures/<name>.png (scripts/cottage/draw.py). The paid ste
 command's environment only; they are never printed or copied. Every job ever queued from here is in
 cottage/raw/jobs.json, whether or not it gave a mesh, and the cap counts them all.
 
+Every paid output is put into the NUC's store as soon as it exists (scripts/store/keep.py): the raw mesh, its job
+record, the picture it was made from and the words that picture was drawn from, each under its content hash in
+forge-sources and listed in store/sources.jsonl. Nothing is sent if the store cannot be reached, and sending stops
+if a job's files could not be stored.
+
 Clean-up is scripts/cottage/clean.py in a background Blender, two at a time at most. How small each piece is made
 (triangles, picture size, colours, and the turn that brings its front round to the south) is in cottage/pipeline.json.
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import subprocess
@@ -26,6 +33,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(REPO, "scripts", "store"))
+import keep as store  # noqa: E402  (every paid output into the NUC's store the moment it exists)
 COTTAGE = os.path.join(REPO, "cottage")
 RAW, MESHES, PICTURES = os.path.join(COTTAGE, "raw"), os.path.join(COTTAGE, "meshes"), os.path.join(COTTAGE, "pictures")
 LEDGER = os.path.join(RAW, "jobs.json")
@@ -82,17 +91,29 @@ def plan(names: list[str]) -> None:
     print("PLAN nothing was sent")
 
 
-def trellis(names: list[str], env_path: str) -> None:
+def sources_of(name: str) -> list:
+    """What a job leaves that could not be had again for free: (file, kind), for the store."""
+    folder = os.path.join(RAW, name)
+    files = [(os.path.join(folder, "mesh.glb"), "trellis-raw"), (os.path.join(folder, "mesh.json"), "trellis-job"), (os.path.join(PICTURES, name + ".png"), "picture")]
+    # the words the picture was drawn from: every studio keeps them as <somewhere>/prompts/<name>.txt
+    files += [(p, "brief") for p in sorted(glob.glob(os.path.join(REPO, "*", "prompts", name + ".txt")) + glob.glob(os.path.join(REPO, "evidence", "*", "prompts", name + ".txt")))]
+    return [(p, kind) for p, kind in files if os.path.isfile(p) and not os.path.islink(p)]
+
+
+def trellis(names: list[str], env_path: str, limit: int = CAP) -> None:
     env = env_from(env_path)
     jobs = ledger()
     os.makedirs(RAW, exist_ok=True)
+    limit = min(limit, CAP)
+    if not store.ready():
+        raise SystemExit("the store on the NUC cannot be reached (python3 scripts/store/forge_store.py check): nothing was sent, because a paid mesh would have nowhere safe to go")
     for name in names:
         folder = os.path.join(RAW, name)
         if os.path.exists(os.path.join(folder, "mesh.glb")):
             print(f"MESH {name} already made", flush=True)
             continue
-        if len(jobs) >= CAP:
-            raise SystemExit(f"the cap is {CAP} TRELLIS jobs and {len(jobs)} are used: not sending {name}")
+        if len(jobs) >= limit:
+            raise SystemExit(f"the cap is {limit} TRELLIS jobs and {len(jobs)} are used: not sending {name}")
         entry = {"name": name, "queued": time.strftime("%Y-%m-%dT%H:%M:%S"), "ok": False}
         jobs.append(entry)
         json.dump(jobs, open(LEDGER, "w"), indent=2)  # counted before it is sent
@@ -107,7 +128,16 @@ def trellis(names: list[str], env_path: str) -> None:
         else:
             entry["error"] = (done.stderr or done.stdout)[-600:]
         json.dump(jobs, open(LEDGER, "w"), indent=2)
-        print(f"MESH {name} ok={entry['ok']} wall={entry['wall_seconds']}s jobs={len(jobs)}/{CAP}", flush=True)
+        print(f"MESH {name} ok={entry['ok']} wall={entry['wall_seconds']}s jobs={len(jobs)}/{limit}", flush=True)
+        if entry["ok"]:
+            try:
+                entry["stored"] = [r["key"] for r in store.keep(sources_of(name))]
+            except store.StoreError as error:
+                entry["stored"] = False
+                json.dump(jobs, open(LEDGER, "w"), indent=2)
+                raise SystemExit(f"{name} was made but could NOT be put in the store ({error}): stopping here, nothing more is sent. "
+                                 f"Its files are in {folder}; `python3 scripts/store/sync_sources.py` stores them once the store is back")
+            json.dump(jobs, open(LEDGER, "w"), indent=2)
 
 
 def clean_one(name: str, raw: str, stand_in: str | None = None, profile: str = "plan") -> dict | None:
@@ -201,14 +231,14 @@ def main() -> None:
     if "--env" in rest and rest.index("--env") + 1 >= len(rest):
         raise SystemExit("--env needs a file after it (or leave it out: this checkout's .env is used, else the main checkout's)")
     env_path = rest[rest.index("--env") + 1] if "--env" in rest else next((p for p in (os.path.join(REPO, ".env"), os.path.join(MAIN, ".env")) if os.path.exists(p)), None)
-    names = [a for i, a in enumerate(rest) if not a.startswith("--") and (i == 0 or rest[i - 1] != "--env")]
+    names = [a for i, a in enumerate(rest) if not a.startswith("--") and (i == 0 or rest[i - 1] not in ("--env", "--limit"))]
     every = sorted(f[:-4] for f in os.listdir(PICTURES) if f.endswith(".png") and "sheet" not in f and "-v1-" not in f) if os.path.isdir(PICTURES) else []
     if step == "plan":
         plan(names or every)
     elif step == "trellis":
         if not env_path or not names:
             raise SystemExit("trellis needs the names to send and a .env with the keys (none found here or in the main checkout; or pass --env FILE). It is PAID; `plan` says what it would cost")
-        trellis(names, env_path)
+        trellis(names, env_path, int(rest[rest.index("--limit") + 1]) if "--limit" in rest else CAP)
     elif step == "clean":
         profile = rest[rest.index("--profile") + 1] if "--profile" in rest else "plan"
         names = [n for n in names if n != profile]

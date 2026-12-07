@@ -1,0 +1,152 @@
+{
+ "about": "The resort's people and things made by TRELLIS (resort/pieces.py). The gallery's #/resort reads the made ones from resort/manifest.json.",
+ "people": {
+  "res-visitor": {
+   "who": "the visitor: whoever is playing",
+   "height_m": 1.55,
+   "picture": "res-visitor-sheet"
+  },
+  "res-conductor": {
+   "who": "the conductor: runs the tram to the district",
+   "height_m": 1.7,
+   "picture": "res-conductor-sheet"
+  },
+  "res-postie": {
+   "who": "the postie: brings each brief to the door",
+   "height_m": 1.65,
+   "picture": "res-postie-sheet"
+  },
+  "res-illustrator": {
+   "who": "the illustrator: the picture model, at an easel",
+   "height_m": 1.62,
+   "picture": "res-illustrator-sheet"
+  },
+  "res-sculptor": {
+   "who": "the sculptor: TRELLIS, roughing a form out of clay",
+   "height_m": 1.8,
+   "picture": "res-sculptor-sheet"
+  },
+  "res-finisher": {
+   "who": "the finisher: the clean-up, closing cracks, trimming and painting",
+   "height_m": 1.66,
+   "picture": "res-finisher-sheet"
+  },
+  "res-puppeteer": {
+   "who": "the puppet maker: rigging, fitting joints",
+   "height_m": 1.6,
+   "picture": "res-puppeteer-sheet"
+  },
+  "res-performer": {
+   "who": "the performer: the text-to-motion model, on a little capture stage",
+   "height_m": 1.72,
+   "picture": "res-performer-sheet"
+  },
+  "res-inbetweener": {
+   "who": "the in-betweener: the in-betweening model, at a light table",
+   "height_m": 1.58,
+   "picture": "res-inbetweener-sheet"
+  },
+  "res-pixelartist": {
+   "who": "the pixel artist: sprites, drawing frames onto sheets",
+   "height_m": 1.6,
+   "picture": "res-pixelartist-sheet"
+  },
+  "res-archivist": {
+   "who": "the archivist: the store and its backup, filing finished pieces",
+   "height_m": 1.64,
+   "picture": "res-archivist-sheet"
+  },
+  "res-producer": {
+   "who": "the producer: the agents, moving between the stations",
+   "height_m": 1.68,
+   "picture": "res-producer-sheet"
+  },
+  "res-lineworker": {
+   "who": "the line worker: the rented GPUs, the power coming in from outside",
+   "height_m": 1.78,
+   "picture": "res-lineworker-sheet"
+  }
+ },
+ "things": {
+  "res-tram": {
+   "where": "the tram that runs from the station to the Forge District",
+   "triangles": 3500
+  },
+  "res-kiosk": {
+   "where": "the station: the ticket kiosk on the platform",
+   "triangles": 1500
+  },
+  "res-clock": {
+   "where": "the station: the platform clock",
+   "triangles": 900
+  },
+  "res-sapling": {
+   "where": "the pavilion: the young tree at its middle",
+   "triangles": 1500
+  },
+  "res-van": {
+   "where": "the depot: the van that takes the nightly copy away",
+   "triangles": 2500
+  },
+  "res-postbox": {
+   "where": "the gatehouse post office: where a brief is posted",
+   "triangles": 800
+  },
+  "res-noticeboard": {
+   "where": "the gatehouse post office: the message board",
+   "triangles": 1200
+  },
+  "res-transformer": {
+   "where": "the power house: where the power comes in",
+   "triangles": 1500
+  },
+  "res-cable-drum": {
+   "where": "the staging yard: a big cable drum, to jump on",
+   "triangles": 700
+  },
+  "res-crates": {
+   "where": "the staging yard: crates, to jump on",
+   "triangles": 900
+  },
+  "res-paint-cart": {
+   "where": "the illustrator's room: her paints",
+   "triangles": 1200
+  },
+  "res-clay-bench": {
+   "where": "the sculptor's room: his clay",
+   "triangles": 1500
+  },
+  "res-finish-bench": {
+   "where": "the finisher's room: her paints and tools",
+   "triangles": 1500
+  },
+  "res-joint-bench": {
+   "where": "the puppet maker's room: his joints",
+   "triangles": 1500
+  },
+  "res-stage-light": {
+   "where": "the performer's stage: a lamp",
+   "triangles": 800
+  },
+  "res-light-table": {
+   "where": "the in-betweeners' room: a light table",
+   "triangles": 1200
+  },
+  "res-pixel-desk": {
+   "where": "the pixel artist's room: the desk",
+   "triangles": 1500
+  },
+  "res-card-cabinet": {
+   "where": "the archivist's hall: the cabinet everything is filed in",
+   "triangles": 2000
+  },
+  "res-handcart": {
+   "where": "the producer's trolley: how work is carried from room to room",
+   "triangles": 900
+  },
+  "res-mail-sack": {
+   "where": "the archivist's hall: the copy that is sent away each night",
+   "triangles": 700
+  }
+ }
+}
