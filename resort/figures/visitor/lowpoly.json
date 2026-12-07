@@ -10,11 +10,11 @@
   },
   "low": null,
   "stages": {
-    "skin": 1.118,
-    "reduce": 0.136,
-    "unwrap": 0.691,
-    "bake": 2.233,
-    "export": 0.019
+    "skin": 1.534,
+    "reduce": 0.169,
+    "unwrap": 0.887,
+    "bake": 4.481,
+    "export": 0.025
   },
   "reducer": "collapse",
   "raw_triangles": 288066,

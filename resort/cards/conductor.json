@@ -1,0 +1,83 @@
+{
+ "format": "forge-cards/1",
+ "id": "conductor",
+ "source": "resort/figures/conductor/conductor-walk.glb",
+ "ppm": 128,
+ "height_m": 1.7,
+ "cell": [
+  175,
+  233
+ ],
+ "feet": [
+  92,
+  13
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 14,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.7
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "wave": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sheet": [
+  875,
+  1398
+ ],
+ "cols": 5,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#161c2b",
+  "#bc7822",
+  "#01261d",
+  "#a2936e",
+  "#d0b687",
+  "#e3c996",
+  "#e6cb98",
+  "#7c4119",
+  "#2e442f",
+  "#005043",
+  "#01372a",
+  "#98603a",
+  "#c57964",
+  "#d8be8d",
+  "#012f24",
+  "#013427",
+  "#183929",
+  "#012c21",
+  "#e0c694",
+  "#341e0d",
+  "#4b462a",
+  "#3c2411",
+  "#695635",
+  "#39210f",
+  "#412813",
+  "#ddc291",
+  "#012a1f",
+  "#003c2e",
+  "#014235"
+ ],
+ "walk": {
+  "seconds": 0.7
+ },
+ "memory_mb": 1.223,
+ "png_bytes": 82312
+}

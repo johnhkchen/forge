@@ -215,6 +215,7 @@ export class WorldBuilder {
     this.P = []; this.N = []; this.U = []; this.C = []; this.A = []; this.I = [];
     this.slots = 1;      // slot 0 never moves
     this.count = 0;
+    this.rects = new Map(); this.tile = 128;   // a piece's picture on the sheet: 128 pixels square is plenty at this size of screen
   }
 
   slot() { return this.slots++; }
@@ -233,7 +234,7 @@ export class WorldBuilder {
     const [wu, wv] = this.atlas.white, r = o.rect;
     const uv = r ? [this.atlas.at(r, 0, 1), this.atlas.at(r, 1, 1), this.atlas.at(r, 1, 0), this.atlas.at(r, 0, 0)] : [[wu, wv], [wu, wv], [wu, wv], [wu, wv]];
     const cs = o.colours || [col, col, col, col];
-    const i = [a, b, c, d].map((p, k) => this.vert(p[0], p[1], p[2], nx, ny, nz, uv[k][0], uv[k][1], typeof cs[k] === "number" ? rgb(cs[k]) : cs[k], o.glow || 0, o.slot || 0, o.h ?? 0));
+    const i = [a, b, c, d].map((p, k) => this.vert(p[0], p[1], p[2], nx, ny, nz, uv[k][0], uv[k][1], typeof cs[k] === "number" ? rgb(cs[k]) : cs[k], o.glow || 0, o.slot || 0, o.hs ? o.hs[k] : o.h ?? 0));
     this.I.push(i[0], i[1], i[2], i[0], i[2], i[3]);
     if (o.both) this.I.push(i[0], i[2], i[1], i[0], i[3], i[2]);
     return this;
@@ -288,7 +289,9 @@ export class WorldBuilder {
   /** A small painted mesh from the pipeline, moved by `matrix`. o.slot: it moves; o.tint; o.glow; o.rect: its picture's tile (laid once, shared). */
   mesh(asset, matrix, o = {}) {
     if (!asset) return this;
-    if (asset.image && !asset.rect) asset.rect = this.atlas.add(asset.image, o.tile || asset.image.width, o.tile || asset.image.height);
+    // its picture is laid on this scene's sheet once, however many times the piece stands in the scene
+    if (asset.image && !this.rects.has(asset)) { const t = Math.min(o.tile || this.tile, asset.image.width); this.rects.set(asset, this.atlas.add(asset.image, t, t)); }
+    const rect = this.rects.get(asset);
     const tint = o.tint ? rgb(o.tint) : [1, 1, 1], v = new THREE.Vector3(), nm = new THREE.Matrix3().getNormalMatrix(matrix), base = this.count;
     const lo = asset.box.min.y, tall = asset.size.y || 1, [wu, wv] = this.atlas.white;
     for (let i = 0; i < asset.P.length / 3; i++) {
@@ -296,7 +299,7 @@ export class WorldBuilder {
       v.set(asset.P[i * 3], asset.P[i * 3 + 1], asset.P[i * 3 + 2]).applyMatrix4(matrix);
       const px = v.x, py = v.y, pz = v.z;
       v.set(asset.N[i * 3], asset.N[i * 3 + 1], asset.N[i * 3 + 2]).applyMatrix3(nm).normalize();
-      const [u, w] = asset.rect ? this.atlas.at(asset.rect, asset.U[i * 2], asset.U[i * 2 + 1]) : [wu, wv];
+      const [u, w] = rect ? this.atlas.at(rect, asset.U[i * 2], asset.U[i * 2 + 1]) : [wu, wv];
       const c = asset.coloured ? [asset.C[i * 3] * tint[0], asset.C[i * 3 + 1] * tint[1], asset.C[i * 3 + 2] * tint[2]] : tint;
       this.vert(px, py, pz, v.x, v.y, v.z, u, w, c, o.glow || 0, o.slot || 0, h);
     }

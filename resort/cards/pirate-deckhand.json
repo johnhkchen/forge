@@ -1,0 +1,78 @@
+{
+ "format": "forge-cards/1",
+ "id": "pirate-deckhand",
+ "source": "cottage/figures/pirate-deckhand/pirate-deckhand-walk.glb",
+ "ppm": 128,
+ "height_m": 1.78,
+ "cell": [
+  138,
+  240
+ ],
+ "feet": [
+  66,
+  12
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 10,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  }
+ },
+ "sheet": [
+  966,
+  720
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#1e1526",
+  "#2a235d",
+  "#8b1222",
+  "#5e4a5f",
+  "#723e14",
+  "#e1946c",
+  "#b77250",
+  "#583011",
+  "#dd926a",
+  "#d6875f",
+  "#c14333",
+  "#a3602d",
+  "#e3966d",
+  "#131312",
+  "#ae2d24",
+  "#052078",
+  "#291b17",
+  "#884914",
+  "#041255",
+  "#cf7820",
+  "#141413",
+  "#541d3e",
+  "#8a4a13",
+  "#032482",
+  "#141413",
+  "#874813",
+  "#021a6c",
+  "#be1920",
+  "#3c1d02"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 0.696,
+ "png_bytes": 66857
+}

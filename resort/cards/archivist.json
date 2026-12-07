@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "archivist",
+ "source": "resort/figures/archivist/archivist-walk.glb",
+ "ppm": 128,
+ "height_m": 1.64,
+ "cell": [
+  128,
+  221
+ ],
+ "feet": [
+  48,
+  10
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 22,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.7
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "file": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 2.4
+  },
+  "carry": {
+   "col": 14,
+   "frames": 8,
+   "seconds": 0.7
+  }
+ },
+ "sheet": [
+  1024,
+  1326
+ ],
+ "cols": 8,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#191020",
+  "#3d2b35",
+  "#1b2920",
+  "#e1c8ab",
+  "#c07852",
+  "#b5987e",
+  "#4b3c33",
+  "#cb835b",
+  "#36272e",
+  "#d48c63",
+  "#3f2c36",
+  "#ab6b40",
+  "#634d3e",
+  "#7d6d59",
+  "#cdd6d7",
+  "#31372b",
+  "#1c2b23",
+  "#9c5c29",
+  "#080504",
+  "#9ba6a7",
+  "#7e2e18",
+  "#aab6b7",
+  "#392832",
+  "#ccb090",
+  "#3b2a34",
+  "#1a271e",
+  "#c2cdce",
+  "#1e2a21",
+  "#b7c2c3"
+ ],
+ "walk": {
+  "seconds": 0.7
+ },
+ "memory_mb": 1.358,
+ "png_bytes": 126219
+}

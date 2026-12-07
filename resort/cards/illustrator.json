@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "illustrator",
+ "source": "resort/figures/illustrator/illustrator-walk.glb",
+ "ppm": 128,
+ "height_m": 1.62,
+ "cell": [
+  116,
+  219
+ ],
+ "feet": [
+  44,
+  11
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 16,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.6
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "paint": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.5
+  },
+  "hand": {
+   "col": 14,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  928,
+  876
+ ],
+ "cols": 8,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#171b3b",
+  "#e6d2ab",
+  "#08335c",
+  "#643815",
+  "#af1e1a",
+  "#faa637",
+  "#f2a176",
+  "#e18d68",
+  "#02284b",
+  "#5c3314",
+  "#b2211d",
+  "#7b190f",
+  "#9f715b",
+  "#e4d0aa",
+  "#e8d4ad",
+  "#d1bc98",
+  "#e2cea8",
+  "#032442",
+  "#961a15",
+  "#54270d",
+  "#dfcca6",
+  "#dac6a0",
+  "#2b2b33",
+  "#495864",
+  "#ab1f1a",
+  "#a81d19",
+  "#a11c18",
+  "#c1a989",
+  "#ddcaa4"
+ ],
+ "walk": {
+  "seconds": 0.6
+ },
+ "memory_mb": 0.813,
+ "png_bytes": 81690
+}

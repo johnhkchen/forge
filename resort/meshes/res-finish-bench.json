@@ -1,0 +1,47 @@
+{
+  "skin": "voxel",
+  "skin_check": {
+    "pieces": 7,
+    "non_manifold_edges": 0,
+    "edges_under_1e-4": 52,
+    "squashed_pct": 8.0,
+    "from_raw_mean_pct": 0.017,
+    "from_raw_p95_pct": 0.067
+  },
+  "low": null,
+  "stages": {
+    "skin": 2.785,
+    "reduce": 0.294,
+    "unwrap": 1.473,
+    "bake": 3.904,
+    "export": 0.033
+  },
+  "reducer": "collapse",
+  "raw_triangles": 296317,
+  "triangles": 1500,
+  "vertices": 758,
+  "picture": [
+    256,
+    256
+  ],
+  "colours": 65536,
+  "shape": "smooth",
+  "paint": "texture",
+  "patches": null,
+  "bake": 1024,
+  "unwrap_deg": 89.0,
+  "islands": 165,
+  "mode": 2,
+  "look": "painted",
+  "palette": "bake",
+  "regions_repainted": 0,
+  "projected": null,
+  "yaw": 0.0,
+  "squared_deg": 0.0,
+  "size": [
+    1.0015,
+    0.6902,
+    0.6506
+  ],
+  "bytes": 152416
+}

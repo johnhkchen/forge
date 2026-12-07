@@ -1,0 +1,83 @@
+{
+ "format": "forge-cards/1",
+ "id": "performer",
+ "source": "resort/figures/performer/performer-walk.glb",
+ "ppm": 128,
+ "height_m": 1.72,
+ "cell": [
+  189,
+  233
+ ],
+ "feet": [
+  90,
+  12
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 14,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.667
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "pose": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.6
+  }
+ },
+ "sheet": [
+  945,
+  1398
+ ],
+ "cols": 5,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#181020",
+  "#1f0833",
+  "#220937",
+  "#210934",
+  "#624341",
+  "#200933",
+  "#dec48d",
+  "#220935",
+  "#200935",
+  "#3c233f",
+  "#8d6e58",
+  "#c47146",
+  "#3b291d",
+  "#070605",
+  "#1c140f",
+  "#060606",
+  "#050505",
+  "#d67a49",
+  "#210936",
+  "#1e0830",
+  "#1f0933",
+  "#210935",
+  "#230a39",
+  "#270e39",
+  "#1e0831",
+  "#220936",
+  "#200934",
+  "#1f0932",
+  "#230a37"
+ ],
+ "walk": {
+  "seconds": 0.667
+ },
+ "memory_mb": 1.321,
+ "png_bytes": 108688
+}

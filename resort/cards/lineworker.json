@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "lineworker",
+ "source": "resort/figures/lineworker/lineworker-walk.glb",
+ "ppm": 128,
+ "height_m": 1.78,
+ "cell": [
+  179,
+  243
+ ],
+ "feet": [
+  92,
+  11
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 18,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "fit": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.4
+  },
+  "wave": {
+   "col": 14,
+   "frames": 4,
+   "seconds": 1
+  }
+ },
+ "sheet": [
+  895,
+  1944
+ ],
+ "cols": 5,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#251422",
+  "#4d4954",
+  "#e49821",
+  "#364863",
+  "#8d715b",
+  "#ea9c23",
+  "#dab97a",
+  "#572b12",
+  "#6f4a3a",
+  "#e69379",
+  "#944e1b",
+  "#e5c382",
+  "#f4a325",
+  "#29150b",
+  "#c65d0a",
+  "#c57c59",
+  "#f2a124",
+  "#bf5706",
+  "#303f56",
+  "#d99024",
+  "#33445e",
+  "#344660",
+  "#4a2923",
+  "#43251e",
+  "#b95406",
+  "#c5a16c",
+  "#ee9f24",
+  "#241108",
+  "#31425b"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 1.74,
+ "png_bytes": 114277
+}

@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "postie",
+ "source": "resort/figures/postie/postie-walk.glb",
+ "ppm": 128,
+ "height_m": 1.65,
+ "cell": [
+  122,
+  224
+ ],
+ "feet": [
+  49,
+  12
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 20,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "carry": {
+   "col": 10,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "hand": {
+   "col": 18,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  976,
+  1120
+ ],
+ "cols": 8,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#181020",
+  "#041b35",
+  "#8d3436",
+  "#603827",
+  "#164776",
+  "#1e5c97",
+  "#dfbe82",
+  "#c10619",
+  "#15314d",
+  "#ba5d2d",
+  "#742904",
+  "#050505",
+  "#02162b",
+  "#1f5f9d",
+  "#7e6e66",
+  "#021931",
+  "#b28d63",
+  "#3f2419",
+  "#060606",
+  "#02172f",
+  "#2164a4",
+  "#2368ab",
+  "#201819",
+  "#c39d6f",
+  "#02172d",
+  "#445783",
+  "#1b548b",
+  "#246cb2",
+  "#5b4357"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 1.093,
+ "png_bytes": 127785
+}

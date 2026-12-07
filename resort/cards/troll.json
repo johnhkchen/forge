@@ -1,0 +1,78 @@
+{
+ "format": "forge-cards/1",
+ "id": "troll",
+ "source": "cottage/figures/troll/troll-walk.glb",
+ "ppm": 128,
+ "height_m": 2.3,
+ "cell": [
+  270,
+  314
+ ],
+ "feet": [
+  127,
+  15
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 10,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 1
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  }
+ },
+ "sheet": [
+  810,
+  2198
+ ],
+ "cols": 3,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#1f293e",
+  "#1d5251",
+  "#b1b375",
+  "#86905a",
+  "#74673c",
+  "#164b4a",
+  "#7d8b56",
+  "#d8c89e",
+  "#9ea371",
+  "#828e57",
+  "#617b58",
+  "#fbf2ea",
+  "#174d4c",
+  "#818d56",
+  "#839059",
+  "#849159",
+  "#939c65",
+  "#7e8a54",
+  "#8c965f",
+  "#85925a",
+  "#6b4625",
+  "#3c6452",
+  "#828f58",
+  "#89935c",
+  "#684323",
+  "#bfbf7b",
+  "#7d8853",
+  "#808c55",
+  "#85925a"
+ ],
+ "walk": {
+  "seconds": 1
+ },
+ "memory_mb": 1.78,
+ "png_bytes": 197805
+}

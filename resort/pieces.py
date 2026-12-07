@@ -218,6 +218,10 @@ THINGS = {
 }
 
 
+# TRELLIS stood these two side-on: turned back to face the front before the skeleton goes in (degrees, clean.py --yaw).
+TURNED = {"res-pixelartist": -90, "res-archivist": -90}
+
+
 def prompt_for(name: str) -> str:
     return HEAD + (person(PEOPLE[name][2]) if name in PEOPLE else TOY + THINGS[name][2] + RULES)
 
@@ -312,7 +316,8 @@ def figure(name: str) -> None:
     low = os.path.join(folder, "lowpoly.glb")
     done = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(REPO, "scripts", "cottage", "clean.py"), "--", raw, low,
                            "--tris", "3000", "--tex", "256", "--bake", "1024", "--look", "painted", "--painted-light", "0.35", "--skin", "auto", "--shape", "smooth",
-                           "--unwrap", "89", "--margin", "1.5", "--height", str(PEOPLE[name][1]), "--picture", os.path.join(PICTURES, sheet_name(name) + ".png")],
+                           "--unwrap", "89", "--margin", "1.5", "--height", str(PEOPLE[name][1]), "--yaw", str(TURNED.get(name, 0)),
+                           "--picture", os.path.join(PICTURES, sheet_name(name) + ".png")],
                           capture_output=True, text=True)
     line = next((l for l in done.stdout.splitlines() if l.startswith("CLEAN ")), None)
     print(f"CLEAN {name} " + (line[6:200] if line else "FAILED " + (done.stdout[-300:] + done.stderr[-300:])), flush=True)

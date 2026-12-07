@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "inbetweener",
+ "source": "resort/figures/inbetweener/inbetweener-walk.glb",
+ "ppm": 128,
+ "height_m": 1.58,
+ "cell": [
+  129,
+  215
+ ],
+ "feet": [
+  57,
+  13
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 16,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "draw": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.1
+  },
+  "hand": {
+   "col": 14,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  903,
+  1075
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#291623",
+  "#aa7d68",
+  "#5b5653",
+  "#34190e",
+  "#cd9a45",
+  "#e1c6a4",
+  "#df9271",
+  "#534d4b",
+  "#86685c",
+  "#5e5855",
+  "#361b10",
+  "#a66242",
+  "#4c6e5b",
+  "#cea77f",
+  "#cf8267",
+  "#461d2f",
+  "#553b3d",
+  "#2d160c",
+  "#8b501c",
+  "#431a2c",
+  "#d9bb99",
+  "#57514f",
+  "#595351",
+  "#30170d",
+  "#91541e",
+  "#854c1b",
+  "#755141",
+  "#e8ceac",
+  "#462d30"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 0.971,
+ "png_bytes": 89094
+}

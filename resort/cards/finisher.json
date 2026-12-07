@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "finisher",
+ "source": "resort/figures/finisher/finisher-walk.glb",
+ "ppm": 128,
+ "height_m": 1.66,
+ "cell": [
+  129,
+  226
+ ],
+ "feet": [
+  47,
+  11
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 16,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.7
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "finish": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.2
+  },
+  "hand": {
+   "col": 14,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  903,
+  1130
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#1b1223",
+  "#d09e8d",
+  "#cdcdcb",
+  "#eeeded",
+  "#0e0e0e",
+  "#1a5760",
+  "#aa1f11",
+  "#d5d5d3",
+  "#698286",
+  "#d0d0cf",
+  "#df881a",
+  "#cf8166",
+  "#391907",
+  "#fa9d07",
+  "#541e02",
+  "#c9c9c8",
+  "#a0a7a7",
+  "#d1b5ad",
+  "#9e5437",
+  "#0c0c0c",
+  "#ec1b23",
+  "#5d2304",
+  "#c6c6c4",
+  "#d68218",
+  "#cd7313",
+  "#0e0d0c",
+  "#ee9507",
+  "#211209",
+  "#c0c0be"
+ ],
+ "walk": {
+  "seconds": 0.7
+ },
+ "memory_mb": 1.02,
+ "png_bytes": 76179
+}

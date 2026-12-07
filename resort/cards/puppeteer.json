@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "puppeteer",
+ "source": "resort/figures/puppeteer/puppeteer-walk.glb",
+ "ppm": 128,
+ "height_m": 1.6,
+ "cell": [
+  125,
+  218
+ ],
+ "feet": [
+  51,
+  12
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 16,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.7
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "fit": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.4
+  },
+  "hand": {
+   "col": 14,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  1000,
+  872
+ ],
+ "cols": 8,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#292525",
+  "#535625",
+  "#5d3a1d",
+  "#3e2f22",
+  "#bf8729",
+  "#dc8b4c",
+  "#cbb886",
+  "#776936",
+  "#5f3a1e",
+  "#473619",
+  "#54331a",
+  "#413324",
+  "#c8975f",
+  "#cf8146",
+  "#d9c58f",
+  "#d4c08c",
+  "#324412",
+  "#57351b",
+  "#c98e2b",
+  "#c5b181",
+  "#d0bd8a",
+  "#2e4010",
+  "#5b371c",
+  "#59371c",
+  "#3a2c20",
+  "#b17c29",
+  "#948c5e",
+  "#e59251",
+  "#bda777"
+ ],
+ "walk": {
+  "seconds": 0.7
+ },
+ "memory_mb": 0.872,
+ "png_bytes": 88764
+}

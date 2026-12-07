@@ -1,0 +1,88 @@
+{
+ "format": "forge-cards/1",
+ "id": "pixelartist",
+ "source": "resort/figures/pixelartist/pixelartist-walk.glb",
+ "ppm": 128,
+ "height_m": 1.6,
+ "cell": [
+  139,
+  221
+ ],
+ "feet": [
+  59,
+  11
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 16,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  },
+  "draw": {
+   "col": 10,
+   "frames": 4,
+   "seconds": 1.1
+  },
+  "hand": {
+   "col": 14,
+   "frames": 2,
+   "seconds": 0.9
+  }
+ },
+ "sheet": [
+  973,
+  1105
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#301c2b",
+  "#d78a5d",
+  "#cd9161",
+  "#025899",
+  "#4473a1",
+  "#9288a9",
+  "#72406d",
+  "#b66e58",
+  "#c4895d",
+  "#bf865a",
+  "#d4d4d4",
+  "#0164ad",
+  "#e39262",
+  "#5c2276",
+  "#3d271e",
+  "#521d6a",
+  "#c98e60",
+  "#0161a7",
+  "#37377f",
+  "#7f6590",
+  "#975c59",
+  "#d19465",
+  "#c7c6c7",
+  "#b2acb8",
+  "#0f4b8e",
+  "#015da2",
+  "#60247a",
+  "#5a2173",
+  "#561f6f"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 1.075,
+ "png_bytes": 91848
+}

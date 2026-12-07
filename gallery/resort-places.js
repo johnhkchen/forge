@@ -29,7 +29,7 @@ export class Place {
     this.glass = new Quads(o.panes || 48);
     this.ground = new Ground();
     this.m = {}; this.sheets = {};
-    this.light = { sun: [0.5, 0.8, 0.35], sunColour: 0x858070, sky: 0x808a99, ground: 0x66605a, fog: C.haze, fogRange: [70, 320] };
+    this.light = { sun: [0.38, 0.72, 0.58], sunColour: 0x858070, sky: 0x808a99, ground: 0x66605a, fog: C.haze, fogRange: [70, 320] };
     this.blobs = [];          // moving things that cast a round shadow: () => [x, y, z, r]
     this.route = [];          // the tour's way through: [{ x, z, jump, wait, yaw }]
     this.eye = { yaw: 0, pitch: 0.3, dist: 7.5, height: 1.15 };
@@ -93,7 +93,7 @@ export class Place {
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     for (let i = 0; i < clouds; i++) {
-      const a = rnd() * Math.PI * 2, e = 0.16 + rnd() * 0.3, w = 50 + rnd() * 60, h = 9 + rnd() * 8, d = 330;
+      const a = rnd() * Math.PI * 2, e = 0.2 + rnd() * 0.34, w = 26 + rnd() * 30, h = 6 + rnd() * 4, d = 330;
       const cx = Math.cos(a) * d, cz = Math.sin(a) * d, cy = Math.sin(e) * d, tx = -Math.sin(a), tz = Math.cos(a);
       for (const [dx, dy, s] of [[0, 0, 1], [-0.34, -0.25, 0.62], [0.36, -0.2, 0.7]]) {
         const ox = cx + tx * dx * w, oz = cz + tz * dx * w, oy = cy + dy * h, hw = (w * s) / 2, hh = (h * s) / 2;
@@ -148,6 +148,51 @@ export class Place {
     if (o.solid !== false) this.ground.post(x, z, t * 0.62, y + tall);
   }
 
+  /** A flat piece of ground or floor. */
+  floor(x0, x1, z0, z1, y, colour, o = {}) { this.b.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], colour, o); }
+
+  /** The tram: a moving piece 7.4 m long, lying along the track (x). Returns what the place needs to drive it. */
+  tramAt(x, z, y = 0.2) {
+    const a = this.m["res-tram"], long = a ? Math.max(a.size.x, a.size.z) : 1, slot = this.b.slot();
+    this.put("res-tram", { slot, w: 7.4, ry: a && a.size.z > a.size.x ? Math.PI / 2 : 0, gw: 7.4, gd: 2.3, h: a ? undefined : 2.9, proxy: C.cream });
+    const tram = { slot, x, z, y, deck: y + (a ? (7.4 / long) * a.size.y * 0.2 : 0.55), speed: 0 };
+    for (const dx of [-2.2, 0, 2.2]) this.blobs.push(() => [tram.x + dx, 0.06, tram.z, 1.7, 0.22]);
+    return tram;
+  }
+
+  moveTram(tram, t = 0) { this.world.place(tram.slot, M4().makeTranslation(tram.x, tram.y + Math.sin(t * 9) * 0.008 * Math.min(1, tram.speed), tram.z)); }
+
+  /** A tunnel the track goes into, under a hill: its mouth at x, the hill beyond it to the east (dir 1) or west (-1). */
+  tunnel(x, z, dir, colour = 0x86b97a) {
+    const b = this.b;
+    this.hill(x + dir * 31, z, 30, 44, 17, colour);
+    for (const s of [-1, 1]) b.box(x - dir * 0.3, 0, z + s * 2.9, 1.2, 5.2, 1.3, C.stone, { side: C.stoneDark });
+    b.box(x - dir * 0.3, 4.6, z, 1.3, 1.1, 7.6, C.cream, { top: C.stone });
+    b.box(x - dir * 0.3, 5.7, z, 1.5, 0.3, 8.2, C.copper);
+    b.box(x + dir * 9.4, 0.03, z, 18, 4.7, 4.6, 0x241f33, { glow: 2, skip: "b" });   // the dark inside
+  }
+
+  /** People who walk a round of their own: { card, pts: [[x, z, wait, anim]], speed }. */
+  stroll(card, pts, speed = 1.1, y = 0) {
+    if (!card) return null;
+    const s = { card, pts, i: 0, wait: 0, speed, y, walk: "walk" };
+    card.pos.set(pts[0][0], y, pts[0][1]);
+    (this.strolls ||= []).push(s);
+    return s;
+  }
+
+  strollAll(dt) {
+    for (const s of this.strolls || []) {
+      const c = s.card, to = s.pts[s.i], dx = to[0] - c.pos.x, dz = to[1] - c.pos.z, far = Math.hypot(dx, dz);
+      if (s.wait > 0) { s.wait -= dt; c.anim = s.rest || "idle"; continue; }
+      if (far < 0.08) { s.wait = to[2] || 0; s.rest = to[3] || "idle"; if (to[4]) s.walk = to[4]; s.i = (s.i + 1) % s.pts.length; continue; }
+      const step = Math.min(far, s.speed * dt);
+      c.pos.x += (dx / far) * step; c.pos.z += (dz / far) * step;
+      c.facing += turnTo(c.facing, Math.atan2(dx, dz)) * Math.min(1, dt * 10);
+      c.anim = s.walk;
+    }
+  }
+
   /** Close the building: everything solid becomes one draw. */
   finish() {
     this.world = this.b.build(this.light);
@@ -158,10 +203,14 @@ export class Place {
     this.glass.done();
   }
 
-  /** One step of the place, then everything that moves is placed for this eye. */
+  /** One step of the place: what it does on its own, and what it does to the visitor. */
+  step(dt) { this.clock += dt; this.update?.(dt, this.clock); }
+
+  /** Where the eye looks: the visitor, unless the place says otherwise. */
+  focus() { return this.you.mover.pos; }
+
+  /** Everything that moves is placed for this eye. */
   frame(dt, camera) {
-    this.clock += dt;
-    this.update?.(dt, this.clock);
     const s = this.shadows;
     s.clear();
     for (const c of this.cards.cards) {

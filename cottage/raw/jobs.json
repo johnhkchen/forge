@@ -3912,6 +3912,332 @@
   {
     "name": "res-light-table",
     "queued": "2026-12-06T23:29:43",
-    "ok": false
+    "ok": true,
+    "wall_seconds": 98,
+    "job_id": "562ac9c5-d142-4ec1-9c44-edbf2e7a877e-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9939948,
+    "seconds": {
+      "export": 18.9,
+      "generate": 63.8,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/1a/1aba1e047c515676a81e413927e2bea1986a7062321b1cc02ef10e3b59ef86eb.glb",
+      "sha256/4f/4f870505e85a9fb0a6d4543fd1c7a4d83b05c52e546a9c1e57afe0ff74e01b5f.json",
+      "sha256/0b/0bad179e30a52202a795a1e4cfb4b0750759cd953e9124e314f53219a15c3f09.png",
+      "sha256/06/06bca78272b9c1f9f580355fc78779d2cf48bdd3bf581b848a1fb3e79020767b.txt",
+      "sha256/06/06bca78272b9c1f9f580355fc78779d2cf48bdd3bf581b848a1fb3e79020767b.txt"
+    ]
+  },
+  {
+    "name": "res-pixel-desk",
+    "queued": "2026-12-06T23:31:22",
+    "ok": true,
+    "wall_seconds": 68,
+    "job_id": "44fa63c8-f9ab-466d-b8b2-6b45a5d5ad2c-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9090216,
+    "seconds": {
+      "export": 12.7,
+      "generate": 44.0,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/75/757e4341645436be6ed1eaa90942266419f0cf0a7ec18d1619e4f734283da255.glb",
+      "sha256/99/99efc5a57c48d2cfe61dca9da4506b91f232e0263b1b714deea240ebeacb890f.json",
+      "sha256/f7/f7aeea8d60e8112c745d242f50686d6f9087d49e2f8ae493809ce85a9ced58c5.png",
+      "sha256/c8/c8ea3732b7545c14200e36860c72c5f813f54c49be0b7706d287a306a37376d8.txt",
+      "sha256/c8/c8ea3732b7545c14200e36860c72c5f813f54c49be0b7706d287a306a37376d8.txt"
+    ]
+  },
+  {
+    "name": "res-mail-sack",
+    "queued": "2026-12-06T23:32:31",
+    "ok": true,
+    "wall_seconds": 85,
+    "job_id": "e49e798b-8258-4c72-bb66-555c8f128d44-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9516056,
+    "seconds": {
+      "export": 19.0,
+      "generate": 51.8,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/37/37d0dbf9ad3a087bbc32ff39f679a502c6a2f1f450e8889f5ea66ef8261dcbea.glb",
+      "sha256/f6/f630055a1b68b1df533fd1d4677897e077e2669b0b28ce45d6bd942f989fa649.json",
+      "sha256/fe/fe4dbbb66cc2dc6ae2b32b4a66eaf72558bc82394d6e17148abb4a31c2246784.png",
+      "sha256/32/325ff60e068a9c1ecf4b4b1e955c0b03086c008cea63b0ccebe9038833652060.txt",
+      "sha256/32/325ff60e068a9c1ecf4b4b1e955c0b03086c008cea63b0ccebe9038833652060.txt"
+    ]
+  },
+  {
+    "name": "res-kiosk",
+    "queued": "2026-12-06T23:33:56",
+    "ok": true,
+    "wall_seconds": 64,
+    "job_id": "e07a4e8c-893e-487f-bf3d-44763e47510a-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9602616,
+    "seconds": {
+      "export": 12.0,
+      "generate": 36.8,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/20/209eda6ecc2cd2338679f2651ddea224a45eea690ed20ab69447742472f7cc43.glb",
+      "sha256/49/49338fe74bfbbe0c072793766029cab6212f3a24bf7a8881b26ef05b7e2767f7.json",
+      "sha256/c3/c39ef4519216eecbc68aa1eeb609cfbf23afdac86c145a76dbe2f79b99295a3e.png",
+      "sha256/63/63d67840423a1165b48d909cd3292726b97ac115928ef2cb6bd689ac0b798b81.txt",
+      "sha256/63/63d67840423a1165b48d909cd3292726b97ac115928ef2cb6bd689ac0b798b81.txt"
+    ]
+  },
+  {
+    "name": "res-clock",
+    "queued": "2026-12-06T23:35:00",
+    "ok": true,
+    "wall_seconds": 62,
+    "job_id": "4d87de47-3df1-4a46-bff9-b9245873c301-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9721152,
+    "seconds": {
+      "export": 13.7,
+      "generate": 29.1,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/87/876ee60e878a6055f98a865400f1b0db6b9b67b33018fe8b13a2abc2aef6fd1b.glb",
+      "sha256/39/3942a88bfda19c4514a686373af1b14a717c0b346ee2ee0d99a064407c9caf24.json",
+      "sha256/b8/b8596b5963f5ce114a6e776493ec2f227cac6634c4d614ff659429dab327e122.png",
+      "sha256/0c/0ca40d7f560709326cd31d195fd589396084f5ff7f3a02b272d84b23cae54235.txt",
+      "sha256/0c/0ca40d7f560709326cd31d195fd589396084f5ff7f3a02b272d84b23cae54235.txt"
+    ]
+  },
+  {
+    "name": "res-sapling",
+    "queued": "2026-12-06T23:36:03",
+    "ok": true,
+    "wall_seconds": 50,
+    "job_id": "1ed1d693-1549-4842-83ec-069830a3a482-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 8918712,
+    "seconds": {
+      "export": 10.4,
+      "generate": 27.3,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/05/059d9c48393d9ec0c29873f2ddce68a853bcc273ffc4853cd198ace5446c7866.glb",
+      "sha256/d9/d949fa1d9ed67868abd46a191dbe38e13596b01810b6bea546ef58bd1787adc0.json",
+      "sha256/e3/e34ea5f966c9d4e0da3079fc803fdd9774bd387a741aedc30b981a439413aee5.png",
+      "sha256/aa/aa7285b719e80f0d778101f96f909df3c82e3095ecfb2a0270ee1135c687ce28.txt",
+      "sha256/aa/aa7285b719e80f0d778101f96f909df3c82e3095ecfb2a0270ee1135c687ce28.txt"
+    ]
+  },
+  {
+    "name": "res-van",
+    "queued": "2026-12-06T23:36:53",
+    "ok": true,
+    "wall_seconds": 81,
+    "job_id": "4f5219ad-976d-4387-abe4-7e5aacb49d3f-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10092108,
+    "seconds": {
+      "export": 33.4,
+      "generate": 36.5,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/d2/d2654d3cb948e4d0fb358e98bfb2d1b8bde36dac3358b1264d9e4ff3032db093.glb",
+      "sha256/c2/c2b8b20ad67f9c0d45a5f8dd994439d46cf05adbc1a20b58005c79c056557730.json",
+      "sha256/23/232946b51234302f7f397e6f38c8d14fa21749c3f4357d6f9068199dcd1d1c67.png",
+      "sha256/bb/bbdda7d6909d40fc98a1cce4a6b478c7acbb0556d5abe133c26cdeebc0c19b9f.txt",
+      "sha256/bb/bbdda7d6909d40fc98a1cce4a6b478c7acbb0556d5abe133c26cdeebc0c19b9f.txt"
+    ]
+  },
+  {
+    "name": "res-postbox",
+    "queued": "2026-12-06T23:38:15",
+    "ok": true,
+    "wall_seconds": 54,
+    "job_id": "bdcf2cfe-4452-488b-949f-da7fa9022c3c-u2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9780056,
+    "seconds": {
+      "export": 10.4,
+      "generate": 25.8,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/9f/9fc3664cd8048aa859a3ca9bc091b97dd07ab9da0408943fab72109a18968ca1.glb",
+      "sha256/a1/a1e95b1a0170deff7087a17f1c622fea6ec133e80983ec3f58d59922fc33e561.json",
+      "sha256/b7/b73e44d0d14336a5fdef45c920a0a36b2f6d4329b1b06f2eb820a45379f138fc.png",
+      "sha256/f0/f0b4ac28c4183ed00ca5d30864e9360d05b23747b6fd82481c12497b032fcde4.txt",
+      "sha256/f0/f0b4ac28c4183ed00ca5d30864e9360d05b23747b6fd82481c12497b032fcde4.txt"
+    ]
+  },
+  {
+    "name": "res-noticeboard",
+    "queued": "2026-12-06T23:39:09",
+    "ok": true,
+    "wall_seconds": 63,
+    "job_id": "3c5fd572-3dc2-43e1-9c11-37de2d7c4d2b-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10381956,
+    "seconds": {
+      "export": 16.3,
+      "generate": 36.1,
+      "load_at_boot": 148.1
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/9a/9a702b3fa02ac58c21bcabaa5371805af214fe6e81c56ea019c91276c00b0a28.glb",
+      "sha256/03/0347d1883aba76eaaed745e625858f68ced6fc64dfa1576623a0c7dcb0dad325.json",
+      "sha256/b9/b9fee367bb06988ccc8a96acdfc81accd6316a934007b2bccea1de1f6affa120.png",
+      "sha256/4c/4c44a632ac310c3bfb328656523a223b1b6d7157a87fd3c4c99a87521faa8e5c.txt",
+      "sha256/4c/4c44a632ac310c3bfb328656523a223b1b6d7157a87fd3c4c99a87521faa8e5c.txt"
+    ]
+  },
+  {
+    "name": "res-transformer",
+    "queued": "2026-12-06T23:40:13",
+    "ok": false,
+    "wall_seconds": 108,
+    "error": "warning: code is unformatted; run `baml fmt`\nerror: Traceback (most recent call last):\n  File \"baml_src/3_mesh/one_picture.baml\", line 30, in user.mesh_one_picture\n  File \"baml_src/3_mesh/trellis.baml\", line 148, in user.Trellis.collect\nuncaught throw: user.MeshFailed {reason: \"job 51bc966f-820e-4dfd-a500-bfd3d1acef8b-u2 ended FAILED: no error given\"}\n"
+  },
+  {
+    "name": "res-cable-drum",
+    "queued": "2026-12-06T23:42:02",
+    "ok": true,
+    "wall_seconds": 402,
+    "job_id": "d837f7b9-799a-4766-89db-76811909e95e-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9648976,
+    "seconds": {
+      "export": 24.0,
+      "generate": 87.1,
+      "load_at_boot": 135.5
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/fe/feb6178e3a6b18101ebdd499b15914236e4cc3d231136a6fc1d910bc27210043.glb",
+      "sha256/e8/e894a12b2f09bc6c72a67d40f6f560a63969da26d4218079435c0db1cb5590fc.json",
+      "sha256/bb/bb839ce8ae303a975359c78129494b3819fb72a4f8cb1bc17aa1c4c841249119.png",
+      "sha256/69/696f95e91f0b6f24d9d5c0c9ab14d49770ee3ccda2b41c102a38a09d130129c5.txt",
+      "sha256/69/696f95e91f0b6f24d9d5c0c9ab14d49770ee3ccda2b41c102a38a09d130129c5.txt"
+    ]
+  },
+  {
+    "name": "res-crates",
+    "queued": "2026-12-06T23:48:45",
+    "ok": true,
+    "wall_seconds": 87,
+    "job_id": "12f33d8c-7aef-4452-870e-4ab54e4f74f1-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 9751384,
+    "seconds": {
+      "export": 36.0,
+      "generate": 39.8,
+      "load_at_boot": 135.5
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/6a/6a11e716f48ec93e3aee9f619b8c4b1c0e75a2f2d1139185db73101931632758.glb",
+      "sha256/71/71c803dd65063ec5e71c5b2f9d23e702b2c4cf85671045be31927787ce4c8b95.json",
+      "sha256/75/75b933de89976296e421b4a2ff94354dc807f54819014604808ea3bba8151ffd.png",
+      "sha256/9d/9dd99e8f82b333e7791ebcf3e514cdfca461de212be2a1c53db0a79ad7116f75.txt",
+      "sha256/9d/9dd99e8f82b333e7791ebcf3e514cdfca461de212be2a1c53db0a79ad7116f75.txt"
+    ]
+  },
+  {
+    "name": "res-transformer",
+    "queued": "2026-12-06T23:50:29",
+    "ok": true,
+    "wall_seconds": 138,
+    "job_id": "7de73326-8827-410d-a5ef-91144c20467d-u1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "bytes": 10217140,
+    "seconds": {
+      "export": 22.3,
+      "generate": 101.3,
+      "load_at_boot": 135.5
+    },
+    "settings": {
+      "seed": 42,
+      "pipeline_type": "1024_cascade",
+      "decimation_target": 300000,
+      "texture_size": 2048
+    },
+    "stored": [
+      "sha256/88/88c647cfef3258d94285148b94cfea6ddfae16b7c3070a6771487ab25921ae3d.glb",
+      "sha256/63/630d40192fc440e4613b328a8908b5800064a2154120f8965583381a5865044d.json",
+      "sha256/ab/ab6de404756ded46b96ef87e3a2aa0abb3e9e04928171cf39c5a021be61070ca.png",
+      "sha256/5f/5f342e5d6418183adc04451ed7f70b11c9966cc75f5d9a15cb0bfc6e09a4e107.txt",
+      "sha256/5f/5f342e5d6418183adc04451ed7f70b11c9966cc75f5d9a15cb0bfc6e09a4e107.txt"
+    ]
   }
 ]

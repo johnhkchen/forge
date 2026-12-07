@@ -1,0 +1,78 @@
+{
+ "format": "forge-cards/1",
+ "id": "lizardkin",
+ "source": "cottage/figures/lizardkin/lizardkin-walk.glb",
+ "ppm": 128,
+ "height_m": 1.9,
+ "cell": [
+  141,
+  280
+ ],
+ "feet": [
+  57,
+  15
+ ],
+ "views": [
+  "front",
+  "back"
+ ],
+ "quarter_deg": 35,
+ "above_deg": 12,
+ "mirrored": true,
+ "frames": 10,
+ "anims": {
+  "walk": {
+   "col": 0,
+   "frames": 8,
+   "seconds": 0.733
+  },
+  "idle": {
+   "col": 8,
+   "frames": 2,
+   "seconds": 2.6
+  }
+ },
+ "sheet": [
+  987,
+  840
+ ],
+ "cols": 7,
+ "palette": [
+  "#000000",
+  "#fff6e6",
+  "#341922",
+  "#962011",
+  "#736d18",
+  "#509618",
+  "#5aa41c",
+  "#8a4b17",
+  "#5aa51c",
+  "#579f1b",
+  "#c27411",
+  "#c4d157",
+  "#a6ad1f",
+  "#b01c17",
+  "#59a31c",
+  "#eed502",
+  "#481e09",
+  "#58a11b",
+  "#5ba61c",
+  "#559d1a",
+  "#628a19",
+  "#b21c17",
+  "#7eac22",
+  "#5ba61c",
+  "#da9c09",
+  "#a53117",
+  "#59a31c",
+  "#b31d18",
+  "#b44c14",
+  "#d4bd05",
+  "#b41d18"
+ ],
+ "walk": {
+  "seconds": 0.733
+ },
+ "memory_mb": 0.829,
+ "png_bytes": 81229
+}

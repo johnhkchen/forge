@@ -1,0 +1,47 @@
+{
+  "skin": "solid",
+  "skin_check": {
+    "pieces": 1097,
+    "non_manifold_edges": 0,
+    "edges_under_1e-4": 11795,
+    "squashed_pct": 35.7,
+    "from_raw_mean_pct": 0.021,
+    "from_raw_p95_pct": 0.085
+  },
+  "low": null,
+  "stages": {
+    "skin": 7.743,
+    "reduce": 0.22,
+    "unwrap": 0.832,
+    "bake": 4.345,
+    "export": 0.023
+  },
+  "reducer": "collapse",
+  "raw_triangles": 293819,
+  "triangles": 1199,
+  "vertices": 602,
+  "picture": [
+    256,
+    256
+  ],
+  "colours": 65536,
+  "shape": "smooth",
+  "paint": "texture",
+  "patches": null,
+  "bake": 1024,
+  "unwrap_deg": 89.0,
+  "islands": 134,
+  "mode": 2,
+  "look": "painted",
+  "palette": "bake",
+  "regions_repainted": 0,
+  "projected": null,
+  "yaw": 0.0,
+  "squared_deg": 0.0,
+  "size": [
+    0.9326,
+    0.6085,
+    1.003
+  ],
+  "bytes": 131064
+}
