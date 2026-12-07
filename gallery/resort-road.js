@@ -5,66 +5,25 @@
 import * as THREE from "three";
 import { clamp, lerp, ease, rgb } from "./resort-engine.js";
 import { Place, C } from "./resort-places.js";
+import { overworld, OVERWORLD_MESHES } from "./resort-overworld.js";
 
 const M4 = () => new THREE.Matrix4();
 const seeded = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
 // ---------------------------------------------------------------- the ride
 
-// What stands beside the track, in the order the tram passes it: [piece, x, z, tall (or -long), turn].
-// Each cluster is a place the pipeline has already furnished: the camp, the winter yard, the pottery, the joinery, the terrace.
-const BESIDE = [
-  // the camp
-  ["pup-tent", 26, -9, 1.9, 0.5], ["pup-tent", 33, -13, 1.9, -0.4], ["campfire", 30, -7.5, 0.8, 0], ["log-bench", 27.5, -6.2, -2.2, 0.2], ["log-bench", 32.6, -6.4, -2.2, -0.3],
-  ["camp-lantern", 24.5, -6.5, 0.7, 0], ["woodpile", 37, -8.5, 1.3, 0.3], ["camp-trunk", 35.4, -6.6, 0.8, 0.4], ["pine", 22, -15, 7.5, 0], ["pine", 29, -18, 8.6, 1], ["pine", 37, -16, 7.2, 2], ["pine", 42, -11, 6.8, 3],
-  ["tree-stump", 40.5, -6.8, 0.7, 0], ["chuck-box", 23.2, -9.6, 1.2, 0.6],
-  // the winter yard, on its own patch of snow
-  ["stable", 84, 15, 5.2, Math.PI], ["sleigh", 76, 8.5, 2.0, 0.3], ["reindeer-standing", 80.5, 8, 2.1, -0.6], ["reindeer-eating", 88, 9, 1.9, 0.5], ["reindeer-resting", 92, 12, 1.3, 2.4],
-  ["snowman", 71.5, 7.4, 2.2, -0.5], ["tree-fir", 68, 14, 7.8, 0], ["tree-fir", 74, 19, 9, 1], ["tree-fir", 95, 18, 8.2, 2], ["tree-fir", 100, 11, 7, 3], ["lantern-santa", 78.6, 6.4, 1.5, 0], ["hay-bales", 91, 16.5, 1.4, 0.4],
-  // the pottery: pots as big as houses, the kiln and the wheel
-  ["pot-vase-painted", 122, -11, 6.2, 0.4], ["pot-urn-three", 131, -14, 5.2, 0], ["pot-teapot", 139, -9.5, 3.6, -0.7], ["pot-jar-scales", 146, -13, 4.6, 0.3], ["pot-gourd-painted", 127.5, -7.2, 2.6, 0],
-  ["pot-jar-drips", 134.6, -6.6, 2.2, 1], ["studio-kiln", 152, -8.5, 3.4, -0.3], ["studio-wheel", 117, -7, 1.7, 0.5], ["pot-jar-speckle", 143, -6.4, 2.0, 0.2], ["pot-jug-thick", 150, -15.5, 3.8, 0.9],
-  // the joinery: carved things, tall
-  ["carp-figurehead", 172, 11, 7, -2.2], ["carp-ships-wheel", 181, 13, 5.4, Math.PI], ["carp-barrel", 166.5, 7.6, 1.6, 0], ["carp-barrel", 168.4, 8.4, 1.6, 1], ["carp-capstan", 188, 9, 2.6, 0], ["workbench", 177, 7.4, 1.4, Math.PI],
-  ["tool-wall", 193, 12.5, 3.2, Math.PI], ["carp-chair-carved", 185, 6.8, 2.0, 2.7], ["carp-arbor-top", 197, 8, 3.4, Math.PI / 2],
-  // the terrace
-  ["hot-tub", 214, -8.5, 1.5, 0], ["patio-lounger", 209, -6.6, -2.2, 0.4], ["patio-lounger", 219, -6.8, -2.2, -0.5], ["bistro-set", 224, -10, 1.4, 0], ["patio-table", 205.5, -10.5, 1.2, 0],
-  ["tree-palm", 207, -14, 7, 0], ["tree-palm", 216, -15.5, 8, 1], ["tree-palm", 226, -14, 6.6, 2], ["rose-arch", 221.5, -6.2, 3, Math.PI / 2], ["flower-bed", 211.5, -5.6, -2.6, 0], ["flower-bed", 227, -6, -2.6, 0],
-];
-const WILD = [["oak", 6.2], ["tree-broadleaf", 5.6], ["tree-birch", 6], ["tree-apple", 4], ["shrub-round", 1.4], ["shrub-flowering", 1.5], ["rock-cluster", 1.2], ["boulder", 1.6], ["fern-clump", 0.9], ["grass-tuft", 0.6]];
-
 export class Ride extends Place {
   constructor(game) { super(game, { atlas: [2048, 1024], cards: 16 }); this.name = "ride"; }
 
   async build() {
-    const names = [...new Set([...BESIDE.map((p) => p[0]), ...WILD.map((p) => p[0]), "res-tram", "way-post", "path-lamp"])];
-    await this.load({ meshes: names, cards: ["visitor", "conductor", "santa", "troll", "lizardkin", "pirate-deckhand"] });
-    const b = this.b, rnd = seeded(23);
+    await this.load({ meshes: [...OVERWORLD_MESHES, "res-tram"], cards: ["visitor", "conductor", "santa", "troll", "lizardkin", "pirate-deckhand"] });
     this.sky();
-    this.floor(-140, 420, -220, 220, 0, C.grass);
-    // far hills either side, and the hill the tunnel goes under
-    for (const [x, z, rx, rz, h, c] of [[-40, -150, 110, 60, 40, 0x86b97a], [90, -170, 120, 70, 52, 0x7fb07c], [230, -150, 100, 60, 38, 0x8cbd80], [20, 150, 120, 60, 36, 0x88b97e], [150, 165, 110, 70, 48, 0x80b27c], [-110, 20, 60, 110, 34, 0x82b47c], [340, 130, 90, 80, 30, 0x8fbf82], [360, -120, 80, 90, 34, 0x84b67c]]) this.hill(x, z, rx, rz, h, c);
-    // patches of ground under each place: trodden earth, snow, a yard of tiles, sawdust, a terrace
-    for (const [x0, x1, z0, z1, c] of [[20, 44, -20, -4.4, 0xc7b98f], [64, 104, 4.6, 24, C.snow], [113, 157, -19, -4.6, 0xdccdb0], [162, 201, 4.6, 17, 0xd9c49a], [202, 231, -18, -4.4, 0xeadfc6]]) this.floor(x0, x1, z0, z1, 0.015, c);
-    this.floor(204.5, 230, -12.5, -4.4, 0.03, C.cream);
-    // a pond the track goes round
-    b.cyl(52, 0.01, 12, 8.5, 0.02, 0xbfe3ef, { seg: 16 }); b.cyl(52, 0.02, 12, 7.6, 0.02, C.water, { seg: 16 });
-    this.track(-70, 252, 0);
-    for (const [name, x, z, size, ry] of BESIDE) this.put(name, { x, z, ry, ...(size < 0 ? { w: -size } : { h: size }), solid: false });
-    // everything that grows between: kept off the track and out of the places
-    const taken = (x, z) => Math.abs(z) < 4.6 || BESIDE.some((p) => Math.hypot(p[1] - x, p[2] - z) < 4.5) || Math.hypot(x - 52, z - 12) < 9.5;
-    for (let i = 0; i < 150; i++) {
-      const x = -40 + rnd() * 285, z = (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * rnd() * 60), [name, tall] = WILD[Math.floor(rnd() * WILD.length)];
-      if (taken(x, z) || (x > 62 && x < 106 && z > 3 && z < 25 && !name.startsWith("tree"))) continue;
-      if (z > 0 && z < 11 && tall > 2) continue;   // nothing tall between the eye and the tram
-      this.put(name, { x, z, h: tall * (0.8 + rnd() * 0.45), ry: rnd() * 6.28, solid: false });
-    }
-    this.tunnel(246, 0, 1);
+    this.land = overworld(this);   // the farmland on its bank, the track, the five places, the cutting and the hill (resort-overworld.js)
     this.tram = this.tramAt(-34, 0);
     this.finish();
     this.moveTram(this.tram);
     // who lives out here
-    for (const [who, x, z, facing, scale] of [["troll", 30.4, -10.4, 0.5, 1], ["santa", 82, 9.6, Math.PI, 1], ["pirate-deckhand", 175, 8.6, Math.PI, 1], ["lizardkin", 216.6, -6.4, 0, 1]]) this.person(who, { x, z, facing, scale });
+    for (const [who, x, y, z, facing] of this.land.people) this.person(who, { x, y, z, facing });
     this.conductor = this.person("conductor", { facing: Math.PI / 2 });
     this.arrive(this.tram.x, this.tram.z, Math.PI / 2, this.tram.deck);
     this.you.mover.locked = true;
@@ -84,6 +43,8 @@ export class Ride extends Place {
   }
 
   focus() { return this.at; }
+
+  frame(dt, camera) { this.land.turn(this.world, this.clock); super.frame(dt, camera); }
 
   update(dt, t) {
     const tram = this.tram;
