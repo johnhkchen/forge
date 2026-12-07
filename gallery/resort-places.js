@@ -144,18 +144,19 @@ export class Place {
    *  rails and loose stones (a station); o.gap: sleeper spacing. The rail heads are at y + 0.23, as track()'s are. */
   railway(x0, x1, z, y = 0, o = {}) {
     const b = this.b, len = x1 - x0, mid = (x0 + x1) / 2, half = 1.6, foot = 2.15, top = y + 0.05, [da, db] = o.detail || [0, 0];
-    b.quad([x0, top, z + half], [x1, top, z + half], [x1, top, z - half], [x0, top, z - half], C.gravel);
-    b.quad([x0, y + 0.006, z + foot], [x1, y + 0.006, z + foot], [x1, top, z + half], [x0, top, z + half], 0xa79d8c);
-    b.quad([x1, y + 0.006, z - foot], [x0, y + 0.006, z - foot], [x0, top, z - half], [x1, top, z - half], 0xa79d8c);
+    // the colours are the ride's (resort-land.js `L`), so the line looks the same on both sides of the journey
+    b.quad([x0, top, z + half], [x1, top, z + half], [x1, top, z - half], [x0, top, z - half], 0xb3a995);
+    b.quad([x0, y + 0.006, z + foot], [x1, y + 0.006, z + foot], [x1, top, z + half], [x0, top, z + half], 0x9a907f);
+    b.quad([x1, y + 0.006, z - foot], [x0, y + 0.006, z - foot], [x0, top, z - half], [x1, top, z - half], 0x9a907f);
     let k = 0;
     for (let x = x0 + 0.35; x < x1 - 0.1; x += o.gap || 0.7, k++) {
-      b.box(x, top - 0.03, z, 0.26, 0.1, 2.5, k % 3 ? C.wood : 0x744a31, { skip: "b", top: k % 3 ? 0x96644a : 0x7f553b });
+      b.box(x, top - 0.03, z, 0.26, 0.1, 2.5, k % 3 ? 0x6e4a33 : 0x7a5440, { skip: "b", top: k % 3 ? 0x7f5a42 : 0x8a634a });
       if (x > da && x < db) for (const dz of [-0.75, 0.75]) for (const s of [-1, 1]) b.box(x, top + 0.07, z + dz + s * 0.12, 0.18, 0.08, 0.07, 0x4a4450, { skip: "b" });
     }
     for (const dz of [-0.75, 0.75]) {
       b.box(mid, top + 0.07, z + dz, len, 0.03, 0.2, 0x5a5460, { skip: "b" });
       b.box(mid, top + 0.1, z + dz, len, 0.04, 0.055, C.rail, { skip: "bt" });
-      b.box(mid, top + 0.14, z + dz, len, 0.04, 0.1, C.rail, { skip: "b", top: 0xcfcad3 });
+      b.box(mid, top + 0.14, z + dz, len, 0.04, 0.1, C.rail, { skip: "b", top: 0xa39dab });
     }
     // loose stones on the bed, light and dark, where it is seen close
     let seed = 5;
@@ -163,7 +164,7 @@ export class Place {
     for (let x = Math.max(x0, da); x < Math.min(x1, db); x += 0.32) for (let i = 0; i < 3; i++) {
       const sx = x + rnd() * 0.3, sz = z + (rnd() * 2 - 1) * 1.9, s = 0.05 + rnd() * 0.06, onBed = Math.abs(sz - z) < half;
       const sy = onBed ? top + 0.004 : y + 0.006 + (top - y) * (foot - Math.abs(sz - z)) / (foot - half) + 0.004;
-      this.lay([[sx - s, sz], [sx + s, sz - s * 0.4], [sx + s * 0.6, sz + s], [sx - s * 0.7, sz + s * 0.8]], sy, rnd() > 0.5 ? 0xd2c9b9 : 0x968c7c);
+      this.lay([[sx - s, sz], [sx + s, sz - s * 0.4], [sx + s * 0.6, sz + s], [sx - s * 0.7, sz + s * 0.8]], sy, rnd() > 0.5 ? 0xcdc3b0 : 0x8f8574);
     }
   }
 
@@ -508,7 +509,7 @@ export class Pavilion extends Place {
     }
 
     // ---- the gate: two piers and a lintel with the way drawn on it, the clock over it ----
-    const GZ = -9.95, GX = 2.35, LY = 5.1;
+    const GZ = -9.95, GX = 2.6, LY = 5.1;
     for (const s of [-1, 1]) {
       const x = s * GX;
       b.box(x, 0, GZ, 1.05, 0.6, 1.05, C.stone, { top: C.stoneDark });
@@ -524,7 +525,7 @@ export class Pavilion extends Place {
     }
     b.box(0, LY - 0.14, GZ, 2 * GX + 0.6, 0.14, 0.8, C.copperDark);
     b.box(0, LY, GZ, 2 * GX + 0.9, 1.3, 0.7, C.cream, { side: 0xe6dcc8, top: C.copper });
-    this.picture(routeMap(), 0, LY + 0.65, GZ + 0.36, 2 * GX - 0.3, 1.0, { glow: 0.3 });
+    this.picture(routeMap(), 0, LY + 0.65, GZ + 0.36, 2 * GX - 0.3, (2 * GX - 0.3) / 4.4, { glow: 0.3 });
     b.box(0, LY + 1.3, GZ, 2 * GX + 1.3, 0.2, 0.9, C.copper, { top: C.copperDark });
     const PY = LY + 1.5;
     b.roof(0, PY, GZ, 3.4, 0.7, 1.35, C.teal, { alongZ: true, gable: C.cream });
@@ -675,12 +676,13 @@ export class Pavilion extends Place {
     const PZ = -25.3, poles = [];
     for (let x = -19; x < 112; x += 11.5) poles.push(x);
     for (const x of poles) {
-      b.box(x, 0, PZ, 0.2, 6.3, 0.2, C.wood, { side: 0x744a31 });
-      b.box(x, 5.75, PZ, 0.14, 0.14, 1.5, C.wood);
-      for (const dz of [-0.6, 0.6]) b.box(x, 5.89, PZ + dz, 0.09, 0.14, 0.09, C.cream);
+      // as the ride's poles (resort-land.js `pole`): a square post, a cross-arm, three white pots
+      b.box(x, 0, PZ, 0.22, 6.8, 0.22, 0x6b4c36, { top: 0x8a6a50 });
+      b.box(x, 6.25, PZ, 0.14, 0.14, 1.7, 0x5c4130);
+      for (const dz of [-0.7, 0, 0.7]) b.box(x, 6.39 + (dz ? 0 : 0.22), PZ + dz, 0.11, 0.16, 0.11, C.cream, { top: 0xffffff });
     }
-    for (let i = 0; i < poles.length - 1; i++) for (const dz of [-0.6, 0.6]) {
-      const at = (t) => [lerp(poles[i], poles[i + 1], t), 6.0 - 0.45 * 4 * t * (1 - t), PZ + dz];
+    for (let i = 0; i < poles.length - 1; i++) for (const dz of [-0.7, 0.7]) {
+      const at = (t) => [lerp(poles[i], poles[i + 1], t), 6.52 - 0.45 * 4 * t * (1 - t), PZ + dz];
       for (let k = 0; k < 5; k++) this.plank(at(k / 5), at((k + 1) / 5), 0.04, C.ink);
     }
     // the signal, east of the platform, its arm raised: the way is clear
