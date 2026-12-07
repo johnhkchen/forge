@@ -54,11 +54,11 @@ RUN pip install -c /constraints.txt --only-binary=torch-scatter,torch-cluster \
 
 # What P3-SAM and X-Part import (their requirements.txt and the official
 # Space's pins where they give one), plus the RunPod SDK and our decimator.
-RUN pip install -c /constraints.txt \
+RUN pip install --prefer-binary -c /constraints.txt \
       "numpy==2.1.2" "scipy==1.15.3" "trimesh==4.4.7" "pymeshlab==2023.12.post3" \
       "spconv-cu124==2.3.8" "diffusers==0.30.0" "safetensors>=0.4.4" \
       "einops==0.8.0" "omegaconf==2.3.0" "pyyaml" "tqdm" "timm" "addict" "easydict" \
-      "numba>=0.61" "fpsample" "scikit-learn" "scikit-image" \
+      "numba>=0.61" "fpsample==0.3.3" "scikit-learn" "scikit-image" \
       "fast-simplification>=0.1.9" "huggingface_hub>=0.34" "hf_xet" "runpod>=1.7"
 
 # The model code, pinned, without its sample meshes and pictures.
