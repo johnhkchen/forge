@@ -71,7 +71,7 @@ export const POSES = {
   }],
   sit: [1, 1, (b) => { turn(b, "thigh_l", X, -84); turn(b, "thigh_r", X, -84); turn(b, "shin_l", X, 84); turn(b, "shin_r", X, 84); arm(b, "l", 66, 10, 50); arm(b, "r", 66, 10, 50); }],
   // a hand-off: both hands held out with it, and a little bow
-  hand: [4, 1.6, (b, k, n) => { const t = [0, 0.7, 1, 0.7][k]; arm(b, "l", 80, 44 + 14 * t, 30 - 10 * t, -8); arm(b, "r", 80, 44 + 14 * t, 30 - 10 * t, -8); turn(b, "chest", X, 4 + 6 * t); turn(b, "head", X, -3 * t); }],
+  hand: [4, 1.6, (b, k, n) => { const t = [0, 0.7, 1, 0.7][k]; arm(b, "l", 80, 32 + 12 * t, 42 - 8 * t, -8); arm(b, "r", 80, 32 + 12 * t, 42 - 8 * t, -8); turn(b, "chest", X, 3 + 5 * t); turn(b, "head", X, -4 * t); }],
   // a wave: the near arm up beside the head, the forearm upright and swinging from the elbow like a windscreen wiper
   wave: [6, 1.1, (b, k, n) => { const w = wave(k, n); arm(b, "l", 76); raise(b, "r", 30 + 4 * w, 76 + 22 * w); turn(b, "hand_r", Z, 8 * w); turn(b, "chest", Z, 2.5); turn(b, "head", Z, 5); }],
   // the producer: the far arm pointing the way, the clipboard held to the chest in the near one

@@ -61,7 +61,7 @@ the line worker, a lizard-man.
 
 Files: `gallery/resort.js` (the page and the game), `resort-engine.js` (the drawing), `resort-places.js` (the
 pavilion), `resort-road.js` (the ride and the district), `resort-forge.js` (inside), `resort-bake.js` (the card
-baker). `resort/pieces.py` lists every person and thing and makes them; `scripts/resort/` has the card baker, the
+baker and the poses), `resort-faces.js` (the drawn faces and the tools in the crew's hands). `resort/pieces.py` lists every person and thing and makes them; `scripts/resort/` has the card baker, the
 rough stand-ins, the manifest, a look tool and the test.
 
 ## Paid work: the TRELLIS plan and what was used
@@ -85,6 +85,38 @@ Every paid output went into the store on the NUC as it landed (`meshes.py trelli
 cannot be reached, and stops if a `put` fails): each job's `mesh.glb`, `mesh.json`, picture and brief are in
 `forge-sources` and listed in `store/sources.jsonl`. `draw.py` keeps each new picture and its brief the same way.
 
+## Faces, tools and poses (round two)
+
+- **Faces are drawn by hand, not taken from TRELLIS.** When a figure is baked, the baker looks at its head straight
+  on, finds the skin and the old eyes and mouth, paints the old features over with skin, and draws new ones: round
+  eyes with a glint, brows, cheeks, a mouth. The drawing sits on a thin copy of the front of the head that turns
+  with it, so the figure's own small picture is never touched. It is the same idea as the tidy-mesh skill's
+  `face_swap`: a drawing laid on the front of the head.
+- **Three expressions**, picked by what the person is doing (`FACE_OF`): a plain smile at rest and walking; eyes
+  down on the work, brows a little together and the tip of the tongue out, while working; eyes shut in a wide smile
+  when handing on, waving or jumping.
+- **Where the finder needs telling** is one small table, `FACE_FIX`: the producer's fringe (her face is given a
+  clean shape under it and her hair is made one colour), the conductor's eyes (they were up under his cap), the
+  finisher's (her cheeks were taken for eyes), the pixel artist's chin (the hat hid it). The troll and Santa keep
+  their own faces: one has no head to find, the other is all beard.
+- **Tools** are made of plain shapes and held in the hand: brush and palette, mallet, wide brush and tin, spanner,
+  pencil, a card to file, a parcel, a box of cards, a clipboard.
+- **The poses.** The cards are pictured from the figure's right-front, so the far arm (the left) is the one that
+  shows clear of the body. The work is done with that arm, held out to the side and below the chin; an arm held
+  out level at mouth height reads as a long nose, and the near arm held forward hides the face. In the back view
+  it is the other way round, which is why the archivist files with her right hand.
+- **The wave** is a raised arm with the forearm swinging from the elbow, six frames. Whoever is waving keeps the
+  front of the card to you and does not turn over while you walk round them.
+- **Feet do not slide**: a walking card's pace follows how fast the figure really covers the ground.
+- **Hand-offs**: when a piece leaves a room its maker holds both hands out, pleased, for a moment and a half.
+- In the Forge the crew stand turned towards the corridor, so their faces and hands are what you see.
+
+To try a change without touching the real cards:
+
+    python3 scripts/resort/bake_cards.py sculptor --port 8094 --out /tmp/try --anims sculpt,hand --faces /tmp/heads
+    python3 scripts/resort/preview_cards.py sculptor out.png --cards /tmp/try --anim sculpt
+    python3 scripts/resort/evidence_round2.py      # the before-and-after pictures in evidence/resort/round2/
+
 ## To make it again
 
     python3 resort/pieces.py --draw            # free: the pictures
@@ -99,9 +131,9 @@ cannot be reached, and stops if a `put` fails): each job's `mesh.glb`, `mesh.jso
 
 ## Stand-in, for now
 
-- The producer's and a few others' card faces are rough where hair overhangs the face.
+- The troll and Santa (old cast) keep the faces TRELLIS gave them.
 - The far scenery on the ride is plain hills; the baked far views of the existing levels are not in yet.
-- The poses other than the walk (painting, sculpting, fitting, filing) are simple made poses, not captured motion.
+- The poses other than the walk are made by hand from the rest pose (see above), not captured motion.
 - The supporting buildings in the district (gatehouse, power house, depot) are plain huts with the made things
   beside them; the proving yard and the site office are not there yet.
 - There is no way back out of the Forge building other than the back arrow.

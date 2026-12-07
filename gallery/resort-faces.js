@@ -240,13 +240,19 @@ export function paintFaces(mesh, bones, fix = {}) {
         ctx.lineWidth = d * 0.09;
         ctx.beginPath(); ctx.arc(x, ey - d * 0.2, d * 0.3, Math.PI * 1.3, Math.PI * 1.7); ctx.stroke();
       } else {
-        if (dark) { ctx.fillStyle = pale; ctx.beginPath(); ctx.ellipse(x, ey, d * 0.215, d * (kind === "focus" ? 0.225 : 0.27), 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#1a0f10"; }
-        ctx.beginPath(); ctx.ellipse(x, ey, d * 0.17, d * (kind === "focus" ? 0.19 : 0.23), 0, 0, Math.PI * 2); ctx.fill();
+        // an open eye; on dark skin it has its white, wider than tall, so it shows
+        const low = kind === "focus" ? d * 0.05 : 0;   // at work the eyes look down at it
+        if (dark) { ctx.fillStyle = pale; ctx.beginPath(); ctx.ellipse(x, ey + low, d * 0.27, d * 0.22, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#0c0708"; }
+        ctx.beginPath(); ctx.ellipse(x, ey + low, d * (dark ? 0.15 : 0.17), d * (dark ? 0.19 : 0.23), 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.beginPath(); ctx.arc(x - d * 0.06, ey - d * 0.09, d * 0.06, 0, Math.PI * 2); ctx.fill();
-        if (kind === "focus") {   // brows drawn down towards the nose
-          ctx.lineWidth = d * 0.14;
-          ctx.beginPath(); ctx.moveTo(x + s * d * 0.3, ey - d * 0.46); ctx.lineTo(x - s * d * 0.22, ey - d * 0.33); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x - d * 0.06, ey + low - d * (kind === "focus" ? 0.0 : 0.09), d * 0.06, 0, Math.PI * 2); ctx.fill();
+        if (kind === "focus") {   // concentrating: eyes down on the work under the edge of the lid, brows drawn a little together
+          ctx.fillStyle = `rgb(${mean.map(Math.round).join(",")})`;
+          ctx.fillRect(x - d * 0.3, ey - d * 0.32, d * 0.6, d * 0.2);
+          ctx.lineWidth = d * 0.07;
+          ctx.beginPath(); ctx.moveTo(x - d * 0.2, ey - d * 0.12); ctx.lineTo(x + d * 0.2, ey - d * 0.12); ctx.stroke();
+          ctx.lineWidth = d * 0.1;
+          ctx.beginPath(); ctx.moveTo(x + s * d * 0.28, ey - d * 0.45); ctx.lineTo(x - s * d * 0.2, ey - d * 0.33); ctx.stroke();
         } else {
           ctx.lineWidth = d * 0.09;
           ctx.beginPath(); ctx.arc(x, ey - d * 0.12, d * 0.32, Math.PI * 1.3, Math.PI * 1.7); ctx.stroke();
@@ -256,7 +262,10 @@ export function paintFaces(mesh, bones, fix = {}) {
     if (mouth) {
       ctx.strokeStyle = dark ? pale : ink; ctx.lineWidth = d * 0.11;
       if (kind === "smile") { ctx.beginPath(); ctx.arc(ex, my - d * 0.26, d * 0.34, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke(); }
-      else if (kind === "focus") { ctx.beginPath(); ctx.moveTo(ex - d * 0.14, my + d * 0.02); ctx.lineTo(ex + d * 0.18, my - d * 0.03); ctx.stroke(); }
+      else if (kind === "focus") {   // the mouth shut, and the tip of the tongue out at its corner
+        ctx.beginPath(); ctx.moveTo(ex - d * 0.16, my); ctx.lineTo(ex + d * 0.16, my); ctx.stroke();
+        ctx.fillStyle = "#f2707c"; ctx.beginPath(); ctx.ellipse(ex + d * 0.17, my + d * 0.07, d * 0.1, d * 0.09, 0, 0, Math.PI * 2); ctx.fill();
+      }
       else {   // an open smile
         ctx.fillStyle = lip;
         ctx.beginPath(); ctx.moveTo(ex - d * 0.34, my - d * 0.12); ctx.lineTo(ex + d * 0.34, my - d * 0.12); ctx.arc(ex, my - d * 0.12, d * 0.34, 0, Math.PI); ctx.closePath(); ctx.fill();

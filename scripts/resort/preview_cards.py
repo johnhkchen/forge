@@ -41,12 +41,14 @@ def cells(meta, raw, anim, view):
     return out
 
 
-def strip(cards, who, anim, view=0, head=False, ground=GROUND, gap=4):
-    """One pose's frames in a row: (width, height, rgb)."""
+def strip(cards, who, anim, view=0, head=False, ground=GROUND, gap=4, only=None):
+    """One pose's frames in a row (or just the frames numbered in `only`): (width, height, rgb)."""
     meta, raw = load(cards, who)
     if anim not in meta["anims"]:
         return None
     frames, pal = cells(meta, raw, anim, view), colours(meta, ground)
+    if only is not None:
+        frames = [frames[k % len(frames)] for k in only]
     cw, ch = meta["cell"]
     x0, x1, y0, y1 = 0, cw, 0, ch
     if head:   # from the top of the figure down a third of it, and as wide as the figure is there
@@ -97,6 +99,19 @@ def beside(imgs, ground=GROUND, gap=10):
     for j in range(h):
         rows.append((back * gap).join(i[2][j * i[0] * 3:(j + 1) * i[0] * 3] for i in imgs))
     return len(rows[0]) // 3, h, b"".join(rows)
+
+
+def clip(cards, who, anim, out, view=0, scale=3, ground=GROUND):
+    """One pose as a short looping picture (a .gif), at the pace the resort plays it."""
+    meta, raw = load(cards, who)
+    a = meta["anims"][anim]
+    frames, pal = cells(meta, raw, anim, view), colours(meta, ground)
+    cw, ch = meta["cell"]
+    rgb = b"".join(b"".join(pal[v] for v in row) for f in frames for row in f)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (cw, ch), "-r", "%.3f" % (a["frames"] / (a["seconds"] or 1)), "-i", "-",
+                    "-vf", "scale=iw*%d:ih*%d:flags=neighbor,split[a][b];[a]palettegen=reserve_transparent=0[p];[b][p]paletteuse=dither=none" % (scale, scale), "-loop", "0", out], input=rgb, check=True)
+    return out
 
 
 def save(img, out, scale=1):
