@@ -121,6 +121,14 @@ def load_xpart():
         verbose=False,
     )
     pipe.to(device="cuda", dtype=torch.float32)
+    # The official demo holds everything in float32, but the DiT ships as
+    # 3.3B bf16 parameters: 13.3 GB in float32, which with the rest of X-Part
+    # leaves a 24 GB card no room to run. Its sampling already runs under bf16
+    # autocast, so keeping its weights in bf16 (as shipped) loses nothing and
+    # frees 6.6 GB. The VAE and conditioner (which has float32 weights) stay.
+    if os.environ.get("XPART_DIT_DTYPE", "bf16") == "bf16":
+        pipe.model.to(dtype=torch.bfloat16)
+    torch.cuda.empty_cache()
     XPART = pipe
     XPART_LOAD_SECONDS = round(time.time() - t0, 1)
     print(f"[hunyuan] X-Part ready in {XPART_LOAD_SECONDS}s", flush=True)
