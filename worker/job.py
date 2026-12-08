@@ -428,7 +428,13 @@ def make(pipe, images: list, wanted: dict, pipeline_type: str, out_path: str, st
     if extra.get("compare_exports"):
         yield {"stage": "comparing", "compare": compare_exports(mesh, glb, wanted, state)}
     state.stage = "write"
-    glb.export(out_path, extension_webp=True)
+    # The kept file appears whole or not at all: it is written beside its place and moved in. A job that dies
+    # while writing leaves nothing that a later "resend" could take for a finished mesh.
+    writing = os.path.join(os.path.dirname(out_path), ".writing")
+    os.makedirs(writing, exist_ok=True)
+    part = os.path.join(writing, os.path.basename(out_path))
+    glb.export(part, extension_webp=True)
+    os.replace(part, out_path)
     del mesh, glb
     lean.free()
     state.seconds = {"generate": round(sampled - started, 1), "export": round(time.time() - sampled, 1)}

@@ -79,10 +79,18 @@ class FakeMesh:
 
 
 class FakeGlb:
+    written_to = []
+    dies_writing = False
+
     def __init__(self, payload):
         self.payload = payload
 
     def export(self, path, extension_webp=False):
+        FakeGlb.written_to.append(path)
+        if FakeGlb.dies_writing:
+            with open(path, "wb") as f:
+                f.write(self.payload[:3])
+            raise OSError("the worker was stopped while writing")
         with open(path, "wb") as f:
             f.write(self.payload)
 
@@ -256,6 +264,32 @@ def test_send_again():
         }.items():
             items, error = send(path)
             check(f"resend refuses {name}", isinstance(error, job.Failure) and error.kind == "bad_input" and error.stage == "resend" and not items, repr(error))
+
+
+def test_kept_whole():
+    """The kept file appears whole or not at all, so a later resend never finds half a mesh."""
+    import job
+
+    with tempfile.TemporaryDirectory() as folder:
+        out = os.path.join(folder, "job-1.glb")
+        with pretend({}):
+            FakeGlb.written_to.clear()
+            for _ in job.make(FakePipe({}, 1000), [PNG], job.settings({"image": PNG}), "512", out, job.State(), {}):
+                pass
+            check("a finished mesh is written beside its place and then moved in", os.path.isfile(out) and FakeGlb.written_to == [os.path.join(folder, ".writing", "job-1.glb")] and os.listdir(os.path.join(folder, ".writing")) == [], repr(FakeGlb.written_to))
+            os.remove(out)
+            FakeGlb.dies_writing = True
+            try:
+                died = raises(lambda: [None for _ in job.make(FakePipe({}, 1000), [PNG], job.settings({"image": PNG}), "512", out, job.State(), {})])
+            finally:
+                FakeGlb.dies_writing = False
+            check("a job that dies while writing leaves no kept file", died is not None and not os.path.exists(out), repr(died))
+            items, error = [], None
+            try:
+                items = list(job.run(None, "job-2", {"resend": out}, 1.0, folder))
+            except Exception as caught:
+                error = caught
+            check("so asking for it again says it is not there, and never sends half a mesh", isinstance(error, job.Failure) and error.kind == "not_kept" and not items, repr(error))
 
 
 def test_job():
@@ -643,6 +677,7 @@ def test_multiview():
 
 if __name__ == "__main__":
     test_send_again()
+    test_kept_whole()
     test_job()
     if real_torch is None:
         print("NOTE no torch in this Python: the several-pictures arithmetic (worker/multiview.py) was not tried")
