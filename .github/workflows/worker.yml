@@ -1,6 +1,11 @@
 # Builds worker/ into ghcr.io/<owner>/trellis2-worker on every push that
 # touches it. Nothing compiles (prebuilt wheels), but the CUDA base image is
 # ~10 GB, so free the runner's disk first.
+#
+# Every build is tagged with its commit. Only a build of main also moves
+# :latest, so a branch can be built and tried without changing what any
+# endpoint that follows :latest would pull. The live endpoint is pinned to a
+# commit tag (scripts/trellis-endpoint-image.sh), so nothing moves it at all.
 name: worker image
 
 on:
@@ -29,14 +34,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: image
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trellis2-worker" >> "$GITHUB_OUTPUT"
+        run: |
+          name="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trellis2-worker"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            echo "tags=$name:$GITHUB_SHA,$name:latest" >> "$GITHUB_OUTPUT"
+          else
+            echo "tags=$name:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
       - uses: docker/build-push-action@v6
         with:
           context: worker
           platforms: linux/amd64
           push: true
-          tags: |
-            ${{ steps.image.outputs.name }}:${{ github.sha }}
-            ${{ steps.image.outputs.name }}:latest
+          tags: ${{ steps.image.outputs.tags }}
+          build-args: WORKER_VERSION=${{ github.sha }}
           cache-from: type=registry,ref=${{ steps.image.outputs.name }}:buildcache
           cache-to: type=registry,ref=${{ steps.image.outputs.name }}:buildcache,mode=max

@@ -57,6 +57,10 @@ RUN git clone https://github.com/microsoft/TRELLIS.2.git /tmp/trellis \
 RUN python -c "import torch, transformers, flash_attn, runpod, trimesh; print('torch', torch.__version__, 'cuda', torch.version.cuda)" \
  && python -c "import importlib.util as u; missing=[m for m in ('cumesh','o_voxel','flex_gemm','nvdiffrast','trellis2') if u.find_spec(m) is None]; assert not missing, missing"
 
-COPY handler.py /app/handler.py
+# The worker's own code last, so a change to it rebuilds only this. WORKER_VERSION (the commit, from the build)
+# comes back in every job's done item, so a mesh's record says which worker made it.
+ARG WORKER_VERSION=dev
+ENV WORKER_VERSION=${WORKER_VERSION}
+COPY handler.py job.py lean.py multiview.py /app/
 WORKDIR /app
 CMD ["python", "-u", "handler.py"]
