@@ -3,7 +3,7 @@
     python3 scripts/worker/try_endpoint.py ENDPOINT_ID OUT_DIR --picture FRONT.png [--picture BACK.png ...]
         [--views front back] [--mode multidiffusion|stochastic|sided] [--front-first N] [--front-weight W]
         [--pipeline 1024_cascade] [--seed 42] [--tris 300000] [--texture 2048] [--smaller]
-        [--dev job lean multiview] [--plain-modules] [--compare] [--upstream-remesh] [--wait-minutes 45]
+        [--dev job lean multiview] [--plain-modules] [--compare] [--upstream-remesh] [--extra KEY=JSON] [--wait-minutes 45]
 
 For trying a worker image on the test endpoint (scripts/trellis-staging.sh) before the live endpoint gets it, and
 for asking the live one a question by hand. The key is read from RUNPOD_API_KEY in the environment and is never
@@ -72,6 +72,7 @@ def main() -> int:
     parser.add_argument("--compare", action="store_true")
     parser.add_argument("--upstream-remesh", action="store_true")
     parser.add_argument("--old-worker", action="store_true", help="send only what the old worker knew (image, seed, pipeline_type, decimation_target, texture_size)")
+    parser.add_argument("--extra", action="append", default=[], metavar="KEY=JSON", help="another input field, for trials (a test endpoint reads sharpness, weigh_steps, probe)")
     parser.add_argument("--wait-minutes", type=float, default=45)
     args = parser.parse_args()
     key = os.environ.get("RUNPOD_API_KEY")
@@ -101,6 +102,9 @@ def main() -> int:
             job_input["compare_exports"] = True
         if args.upstream_remesh:
             job_input["remesh"] = "upstream"
+        for pair in args.extra:
+            field, _, value = pair.partition("=")
+            job_input[field] = json.loads(value)
 
     os.makedirs(args.out, exist_ok=True)
     base = f"https://api.runpod.ai/v2/{args.endpoint}"

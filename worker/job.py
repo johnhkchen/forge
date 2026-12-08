@@ -25,7 +25,7 @@ VERSION = os.environ.get("WORKER_VERSION", "dev")
 DEV = os.environ.get("TRELLIS_DEV") == "1"
 PIPELINE_TYPES = ("512", "1024", "1024_cascade", "1536_cascade")
 VIEWS = ("front", "back", "left", "right")
-MODES = ("multidiffusion", "stochastic", "sided")
+MODES = ("multidiffusion", "stochastic", "sided", "weighed")
 CHUNK_BYTES = 512 * 1024  # base64 grows it to ~700 KB, under /stream's 1 MB per item
 MOST_PICTURES = 4
 FRONT_FIRST_STEPS = 0     # how many opening steps look at the front picture alone, when the job does not say
@@ -69,49 +69,128 @@ class Failure(Exception):
 
 
 class State:
-    """What a job knows about itself as it goes: the step it is on, what it had to do differently, how big the
-    mesh was at each step, and the most memory in use on the card during each step."""
+    """What a job knows about itself as it goes: the step it is on (and when each step began), what it had to do
+    differently, how big the mesh was at each step, and the most memory in use on the card during each step."""
 
     def __init__(self):
-        self.stage = "read_pictures"
+        self._stage = "read_pictures"
+        self.changes: list = [(time.time(), "read_pictures")]
         self.notes: list[str] = []
         self.sizes: dict = {}
         self.peaks: dict = {}
         self.multi: dict = {}
         self.seconds: dict = {}
 
+    @property
+    def stage(self) -> str:
+        return self._stage
+
+    @stage.setter
+    def stage(self, name: str) -> None:
+        if name != self._stage:
+            self._stage = name
+            self.changes.append((time.time(), name))
+
+
+def seconds_by_stage(changes: list, ended: float) -> dict:
+    """How long each step took, from the steps' starting times (a step done twice is added up)."""
+    spent: dict = {}
+    for (began, stage), (until, _) in zip(changes, changes[1:] + [(ended, "")]):
+        spent[stage] = spent.get(stage, 0.0) + max(0.0, until - began)
+    return {stage: round(seconds, 1) for stage, seconds in spent.items()}
+
+
+def peaks_by_stage(samples: list, changes: list) -> dict:
+    """The most memory in use during each step, from readings (when, GB) and the steps' starting times."""
+    peaks: dict = {}
+    at = 0
+    for moment, used in sorted(samples):
+        while at + 1 < len(changes) and changes[at + 1][0] <= moment:
+            at += 1
+        stage = changes[at][1]
+        if used > peaks.get(stage, 0.0):
+            peaks[stage] = used
+    return peaks
+
 
 class Watch(threading.Thread):
-    """Looks at the card five times a second and keeps the most memory seen in use during each step. This counts
-    everything on the card, PyTorch's and CuMesh's alike, which PyTorch's own counters do not."""
+    """Keeps the most memory seen in use on the card during each step. This counts everything on the card,
+    PyTorch's and CuMesh's alike, which PyTorch's own counters do not.
+
+    The readings come from nvidia-smi running beside the job, ten a second, each with its own time: CuMesh's
+    steps hold Python while they run, so a reading taken from inside the job would miss the very moments that
+    matter. If nvidia-smi is not there, the job reads the card itself between steps (a lower bound)."""
 
     def __init__(self, state: State):
         super().__init__(daemon=True)
         self.state, self.halt, self.card_gb = state, threading.Event(), 0.0
+        self.samples: list = []
+        self.process = None
+        self.source = "none"
 
     def run(self):
-        import torch
+        if not self.read_nvidia_smi():
+            self.read_from_here()
 
+    def read_nvidia_smi(self) -> bool:
+        import subprocess
+
+        try:
+            self.process = subprocess.Popen(
+                ["nvidia-smi", "--query-gpu=timestamp,memory.used,memory.total", "--format=csv,noheader,nounits", "-lms", "100"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+            )
+        except OSError:
+            return False
+        for line in self.process.stdout:
+            try:
+                stamp, used, total = [part.strip() for part in line.split(",")]
+                moment = time.mktime(time.strptime(stamp[:19], "%Y/%m/%d %H:%M:%S")) + float("0" + stamp[19:])
+                self.samples.append((moment, float(used) / 1024))
+                self.card_gb = float(total) / 1024
+                self.source = "nvidia-smi"
+            except ValueError:
+                continue
+            if self.halt.is_set():
+                break
+        return bool(self.samples)
+
+    def read_from_here(self):
+        self.source = "between steps"
         while not self.halt.is_set():
             try:
+                import torch
+
                 free_bytes, total_bytes = torch.cuda.mem_get_info()
             except Exception:
                 return
             self.card_gb = total_bytes / 2**30
-            used = (total_bytes - free_bytes) / 2**30
-            stage = self.state.stage
-            if used > self.state.peaks.get(stage, 0.0):
-                self.state.peaks[stage] = used
+            self.samples.append((time.time(), (total_bytes - free_bytes) / 2**30))
             self.halt.wait(0.2)
 
+    def stop(self):
+        self.halt.set()
+        if self.process is not None:
+            try:
+                self.process.terminate()
+                self.process.wait(timeout=2)
+            except Exception:
+                pass
+
+    def peaks(self) -> dict:
+        """Brings state.peaks up to date and returns it."""
+        self.state.peaks = peaks_by_stage(list(self.samples), list(self.state.changes))
+        return self.state.peaks
+
     def report(self) -> dict:
-        peaks = self.state.peaks
+        peaks = self.peaks()
         worst = max(peaks, key=peaks.get) if peaks else None
         return {
             "card_gb": round(self.card_gb, 1),
             "peak_gb": round(peaks[worst], 1) if worst else 0.0,
             "peak_stage": worst,
             "by_stage_gb": {stage: round(gb, 1) for stage, gb in peaks.items()},
+            "read_by": self.source,
         }
 
 
@@ -182,6 +261,8 @@ def settings(params: dict) -> dict:
         "decimation_target": whole("decimation_target", 300000, 1000),
         "texture_size": whole("texture_size", 2048, 64),
         "front_differs": bool(params.get("image")) and params["image"] != pictures[0],
+        # for trials on the test endpoint only: settings of the several-pictures modes that are not part of the contract
+        "trial": {name: params[key] for key, name in (("sharpness", "sharpness"), ("weigh_steps", "weigh_steps"), ("measure", "probe")) if DEV and key in params},
     }
 
 
@@ -279,7 +360,7 @@ def mesh_from(pipe, images: list, wanted: dict, pipeline_type: str, state: State
         return pipe.run(images[0], seed=wanted["seed"], pipeline_type=pipeline_type, preprocess_image=False)[0]
     shape_slat, tex_slat, resolution = multiview.sample(
         pipe, images, wanted["views"], wanted["seed"], pipeline_type, wanted["multi_mode"],
-        front_first=wanted["front_first_steps"], front_weight=wanted["front_weight"], record=state.multi,
+        front_first=wanted["front_first_steps"], front_weight=wanted["front_weight"], record=state.multi, **wanted["trial"],
     )
     torch.cuda.empty_cache()
     return pipe.decode_latent(shape_slat, tex_slat, resolution)[0]
@@ -335,42 +416,90 @@ def make(pipe, images: list, wanted: dict, pipeline_type: str, out_path: str, st
 
 
 def compare_exports(mesh, glb, wanted: dict, state: State) -> dict:
-    """A test, for the staging endpoint only: the same mesh through o_voxel's to_glb exactly as shipped, set
-    beside the careful one just made. Says whether the two meshes and their paint are the same."""
+    """A test, for the staging endpoint only: is the careful export the shipped one? Three answers.
+
+      remesh               cumesh's remesh and the sliced copy in lean.py, given the same mesh: the same triangles?
+      ours_and_shipped     the export just made, beside o_voxel's to_glb exactly as shipped, on the same mesh
+      shipped_and_shipped  o_voxel's to_glb as shipped, run twice: how far it is from itself (its thinning is
+                           not the same twice), which is the yardstick for the line above
+    """
     import numpy as np
     import o_voxel
+    import torch
 
     import lean
 
     stage = state.stage
-    lean.free()
-    try:
-        plain = o_voxel.postprocess.to_glb(
+    report: dict = {}
+
+    def shipped():
+        lean.free()
+        return o_voxel.postprocess.to_glb(
             vertices=mesh.vertices, faces=mesh.faces, attr_volume=mesh.attrs.cuda(), coords=mesh.coords.cuda(),
             attr_layout=mesh.layout, voxel_size=mesh.voxel_size, aabb=[[-0.5, -0.5, -0.5], [0.5, 0.5, 0.5]],
             decimation_target=wanted["decimation_target"], texture_size=wanted["texture_size"],
             remesh=True, remesh_band=1, remesh_project=0,
         )
-    except Exception as error:
-        state.stage = stage
+
+    def beside(ours, theirs) -> dict:
+        out = {"vertices": [int(len(ours.vertices)), int(len(theirs.vertices))], "faces": [int(len(ours.faces)), int(len(theirs.faces))]}
+        same = ours.vertices.shape == theirs.vertices.shape and ours.faces.shape == theirs.faces.shape
+        out["identical"] = bool(same and np.array_equal(ours.vertices, theirs.vertices) and np.array_equal(ours.faces, theirs.faces))
+        a = np.asarray(ours.visual.material.baseColorTexture).astype(np.int16)
+        b = np.asarray(theirs.visual.material.baseColorTexture).astype(np.int16)
+        out["paint_mean"] = [[round(float(v), 2) for v in a.reshape(-1, a.shape[-1]).mean(axis=0)], [round(float(v), 2) for v in b.reshape(-1, b.shape[-1]).mean(axis=0)]]
+        out["size"] = [[round(float(v), 5) for v in np.ptp(np.asarray(ours.vertices), axis=0)], [round(float(v), 5) for v in np.ptp(np.asarray(theirs.vertices), axis=0)]]
+        return out
+
+    def triangles(vertices, faces):
+        """Every triangle as its nine numbers, sorted, so two meshes can be compared whatever order they list things in."""
+        return torch.unique(vertices[faces.long()].reshape(-1, 9), dim=0)
+
+    try:
+        import cumesh
+
         lean.free()
-        return {"shipped_export": "failed", "out_of_memory": out_of_memory(error), "error": f"{type(error).__name__}: {str(error).strip()[:400]}"}
+        resolution = int(round(1.0 / float(mesh.voxel_size)))
+        handle = cumesh.CuMesh()
+        handle.init(mesh.vertices.cuda(), mesh.faces.cuda())
+        handle.fill_holes(max_hole_perimeter=3e-2)
+        vertices, faces = handle.read()
+        handle.clear_cache()
+        tree = cumesh.cuBVH(vertices, faces)
+        centre = torch.zeros(3, device=vertices.device)
+        how = dict(center=centre, scale=(resolution + 3) / resolution * 1.0, resolution=resolution, band=1, project_back=0, bvh=tree)
+        made = {}
+        for name, function in (("shipped", cumesh.remeshing.remesh_narrow_band_dc), ("shipped again", cumesh.remeshing.remesh_narrow_band_dc), ("sliced", lean.remesh_narrow_band_dc)):
+            lean.free()
+            v, f = function(vertices, faces, **how)
+            made[name] = (v.cpu(), f.cpu())
+            del v, f
+        lean.free()
+        sv, sf = (t.cuda() for t in made["shipped"])
+        remesh = {"grid": resolution, "vertices": {k: int(v.shape[0]) for k, (v, f) in made.items()}, "faces": {k: int(f.shape[0]) for k, (v, f) in made.items()}}
+        reference = triangles(sv, sf)
+        for name in ("shipped again", "sliced"):
+            v, f = (t.cuda() for t in made[name])
+            remesh[f"{name}: same lists in the same order"] = bool(v.shape == sv.shape and f.shape == sf.shape and torch.equal(v, sv) and torch.equal(f, sf))
+            other = triangles(v, f)
+            remesh[f"{name}: same triangles"] = bool(other.shape == reference.shape and torch.equal(other, reference))
+            if other.shape == reference.shape:
+                remesh[f"{name}: most apart"] = float((other - reference).abs().max())
+            del v, f, other
+        del sv, sf, reference, made, tree, vertices, faces, handle
+        report["remesh"] = remesh
+    except Exception as error:
+        report["remesh"] = {"failed": f"{type(error).__name__}: {str(error).strip()[:300]}", "out_of_memory": out_of_memory(error)}
+
+    try:
+        first = shipped()
+        report["ours_and_shipped"] = beside(glb, first)
+        second = shipped()
+        report["shipped_and_shipped"] = beside(first, second)
+        del first, second
+    except Exception as error:
+        report["shipped_export"] = {"failed": f"{type(error).__name__}: {str(error).strip()[:300]}", "out_of_memory": out_of_memory(error)}
     state.stage = stage
-    report = {"shipped_export": "ok", "vertices": [int(len(glb.vertices)), int(len(plain.vertices))], "faces": [int(len(glb.faces)), int(len(plain.faces))]}
-    same_shape = glb.vertices.shape == plain.vertices.shape and glb.faces.shape == plain.faces.shape
-    report["same_counts"] = bool(same_shape)
-    if same_shape:
-        report["vertices_identical"] = bool(np.array_equal(glb.vertices, plain.vertices))
-        report["faces_identical"] = bool(np.array_equal(glb.faces, plain.faces))
-        report["vertices_most_apart"] = float(np.abs(np.asarray(glb.vertices) - np.asarray(plain.vertices)).max())
-        report["uv_identical"] = bool(np.array_equal(glb.visual.uv, plain.visual.uv))
-        ours = np.asarray(glb.visual.material.baseColorTexture).astype(np.int16)
-        theirs = np.asarray(plain.visual.material.baseColorTexture).astype(np.int16)
-        report["paint_identical"] = bool(ours.shape == theirs.shape and np.array_equal(ours, theirs))
-        if ours.shape == theirs.shape:
-            report["paint_most_apart"] = int(np.abs(ours - theirs).max())
-            report["paint_pixels_differing"] = int((np.abs(ours - theirs).max(axis=-1) > 0).sum())
-    del plain
     lean.free()
     return report
 
@@ -411,6 +540,7 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
                         yield info(**note)
                     break
                 except Exception as error:
+                    watch.peaks()
                     problem = failure(error, state, watch.card_gb)
                     if problem.kind != "out_of_memory" or number == len(tries) - 1:
                         raise problem from error
@@ -424,6 +554,7 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
         except Failure:
             raise
         except Exception as error:
+            watch.peaks()
             raise failure(error, state, watch.card_gb) from error
 
         with open(volume_path, "rb") as f:
@@ -444,16 +575,18 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
             "multi_mode": wanted["multi_mode"] if many else None,
             "front_first_steps": wanted["front_first_steps"] if many else None,
             "looked_at": state.multi.get("looked_at") if many else None,
+            **({"probe": state.multi["probe"]} if state.multi.get("probe") else {}),
             "pipeline_type": pipeline_type,
             "asked_pipeline_type": wanted["pipeline_type"],
             "route": "upstream remesh" if extra.get("remesh") == "upstream" else "lean",
             "notes": state.notes,
             "memory": watch.report(),
+            "seconds_by_step": seconds_by_stage(state.changes, time.time()),
             "mesh": state.sizes,
         }
     except BaseException:
         lean.put_away(pipe)   # a failed step can leave its model on the card; the next job must not inherit it
         raise
     finally:
-        watch.halt.set()
+        watch.stop()
         lean.free()

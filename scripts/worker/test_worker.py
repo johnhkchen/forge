@@ -249,6 +249,12 @@ def test_job():
     state = job.State()
     state.stage = "fill_holes"
     state.peaks["fill_holes"] = 23.4
+    check("a step's start is written down once, when the step changes", [name for _, name in state.changes] == ["read_pictures", "fill_holes"] and not setattr(state, "stage", "fill_holes") and len(state.changes) == 2)
+    readings = [(10.0, 3.0), (11.0, 9.5), (12.0, 22.9), (12.5, 8.0), (13.0, 14.0), (9.0, 1.0)]
+    steps = [(0.0, "read_pictures"), (10.5, "decode"), (11.5, "fill_holes"), (12.75, "remesh")]
+    check("each reading counts for the step that was running when it was taken", job.peaks_by_stage(readings, steps) == {"read_pictures": 3.0, "decode": 9.5, "fill_holes": 22.9, "remesh": 14.0}, repr(job.peaks_by_stage(readings, steps)))
+    check("no readings, no peaks", job.peaks_by_stage([], steps) == {})
+    check("each step's time, a step done twice added up", job.seconds_by_stage(steps + [(13.0, "decode")], 15.0) == {"read_pictures": 10.5, "decode": 3.0, "fill_holes": 1.2, "remesh": 0.2}, repr(job.seconds_by_stage(steps + [(13.0, "decode")], 15.0)))
     for where in ("torch", "cumesh", "nvdiffrast"):
         problem = job.failure(out_of_memory_like(where), state, 24.0)
         check(f"out of memory from {where} is named", problem.kind == "out_of_memory" and problem.stage == "fill_holes" and "[stage=fill_holes kind=out_of_memory]" in str(problem) and "24 GB" in str(problem) and "23.4 GB" in str(problem) and "on_out_of_memory" in str(problem), str(problem))
@@ -406,6 +412,41 @@ def test_multiview():
     out = multiview.ManyPictures(Flow(), "sided", ["front", "back"])(dense, None, pictures)
     check("sided, before the shape is known: the grid's front half is the front's, its back half the back's", bool((out[:, :, :, :2] == 1.0).all()) and bool((out[:, :, :, -2:] == 3.0).all()) and out.shape == dense.shape)
 
+    # weighed: each voxel listens most to the picture that has the most to say about it
+    class Sees(torch.nn.Module):
+        """The front picture (all 1s) has an answer for the front half only, the back picture (all 3s) for the back
+        half only; where a picture sees nothing it answers as the empty picture does (0)."""
+
+        def __init__(self):
+            super().__init__()
+            self.calls = []
+
+        def forward(self, x_t, t, cond):
+            which = float(cond.mean())
+            self.calls.append(which)
+            out = torch.zeros_like(x_t)
+            if which == 1.0:
+                out[:, :, :, :4] = 1.0
+            elif which == 3.0:
+                out[:, :, :, 4:] = 3.0
+            return out
+
+    sees = Sees()
+    many = multiview.ManyPictures(sees, "weighed", ["front", "back"], weigh_steps=2)
+    out = many(dense, torch.tensor([900.0]), pictures)
+    check("weighed: each half takes the answer of the picture that sees it", bool((out[:, :, :, :4] == 1.0).all()) and bool((out[:, :, :, 4:] == 3.0).all()), repr(out[0, 0, 0, :, 0]))
+    check("weighed: the no-picture answer is worked out once and handed to the guidance when it asks", sees.calls == [1.0, 3.0, 0.0] and bool((many(dense, torch.tensor([900.0]), empty) == 0).all()) and sees.calls == [1.0, 3.0, 0.0], repr(sees.calls))
+    many(dense, torch.tensor([800.0]), pictures)
+    many(dense.clone(), torch.tensor([800.0]), empty)      # another sample: not the kept answer, so the model is asked
+    check("weighed: a different sample is not given a kept answer", sees.calls == [1.0, 3.0, 0.0, 1.0, 3.0, 0.0, 0.0], repr(sees.calls))
+    many(dense, torch.tensor([700.0]), pictures)
+    check("weighed: after the weighing steps the shares are settled and nothing more is asked", sees.calls[-2:] == [1.0, 3.0] and len(sees.calls) == 9, repr(sees.calls))
+    probed = multiview.ManyPictures(Sees(), "multidiffusion", ["front", "back"], probe=True)
+    probed(dense, torch.tensor([900.0]), pictures)
+    check("the probe says where the back picture's say lies", probed.probe == [{"t": 900.0, "back_say": {"front": 0.0, "middle": 0.5, "back": 1.0}}], repr(probed.probe))
+    sparse_sees = multiview.ManyPictures(Flow(), "weighed", ["front", "back"])
+    check("weighed works on a sparse sample", sparse_sees(sparse, None, pictures).feats.shape == sparse.feats.shape)
+
     # the samplers' own guidance, in miniature: the interval, the classifier-free guidance and its rescale, as
     # TRELLIS.2's FlowEulerGuidanceIntervalSampler does them (pipelines/samplers). The stand-in must leave all
     # of it alone: two copies of one picture have to give exactly what the one picture gives.
@@ -461,6 +502,9 @@ def test_multiview():
         net.calls = 0
         mixed = sampled(multiview.ManyPictures(net, "multidiffusion", ["front", "back"]), both, none)
         check("multidiffusion: one more model call a step for the second picture", net.calls == calls_alone + 12, f"{net.calls} against {calls_alone}")
+        net.calls = 0
+        sampled(multiview.ManyPictures(net, "weighed", ["front", "back"]), both, none)
+        check("weighed costs no more model calls than multidiffusion while the guidance is on", net.calls == calls_alone + 12, f"{net.calls} against {calls_alone + 12}")
         check("two different pictures give something else", not torch.equal(mixed, alone))
         led = sampled(multiview.ManyPictures(net, "multidiffusion", ["front", "back"], front_first=12), both, none)
         check("front first for every step is the front picture alone", torch.equal(led, alone))

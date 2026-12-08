@@ -66,8 +66,8 @@ def decode_latent(pipe, shape_slat, tex_slat, resolution: int, state) -> list:
     state.sizes["decoded_vertices"] = int(parked[0][0].vertices.shape[0])
     state.sizes["decoded_faces"] = int(parked[0][0].faces.shape[0])
     state.sizes["paint_voxels"] = int(parked[0][1].shape[0])
-    state.stage = "fill_holes"
     free()
+    state.stage = "fill_holes"   # named after the card is cleared, so the decoders' memory is not counted as the hole-fill's
     out_mesh = []
     for m, coords, attrs, voxel_shape in parked:
         m.fill_holes()
@@ -263,8 +263,8 @@ def careful(state, coarser: int = 1, lean_remesh: bool = True):
     original_bvh = cuBVH.__init__
 
     def remesh(vertices, faces, center, scale, resolution, band=1, project_back=0, verbose=False, bvh=None):
-        state.stage = "remesh"
         free()
+        state.stage = "remesh"
         make = remesh_narrow_band_dc if lean_remesh else original_remesh
         plain_scale = scale * resolution / (resolution + 3 * band)   # to_glb passes (resolution + 3 band) / resolution * scale
         grids = [resolution // coarser] if coarser > 1 else [resolution, resolution // 2]
@@ -286,28 +286,28 @@ def careful(state, coarser: int = 1, lean_remesh: bool = True):
             free()
 
     def fill_holes(self, *args, **kwargs):
-        state.stage = "fill_holes"
         free()
+        state.stage = "fill_holes"
         out = original["fill_holes"](self, *args, **kwargs)
         self.clear_cache()   # its edge and boundary tables: nothing after reads them, and the remesh wants the room
         return out
 
     def simplify(self, *args, **kwargs):
-        state.stage = "simplify"
         free()
+        state.stage = "simplify"
         return original["simplify"](self, *args, **kwargs)
 
     def uv_unwrap(self, *args, **kwargs):
-        state.stage = "unwrap"
         state.sizes["faces"], state.sizes["vertices"] = int(self.num_faces), int(self.num_vertices)
         free()
+        state.stage = "unwrap"
         out = original["uv_unwrap"](self, *args, **kwargs)
         state.stage = "bake"
         return out
 
     def bvh_init(self, *args, **kwargs):
-        state.stage = "remesh"   # the remesh's first need: a tree over the mesh to measure distances to
         free()
+        state.stage = "remesh"   # the remesh's first need: a tree over the mesh to measure distances to
         return original_bvh(self, *args, **kwargs)
 
     cumesh.remeshing.remesh_narrow_band_dc = remesh

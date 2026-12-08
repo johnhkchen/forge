@@ -14,6 +14,12 @@ How the pictures are combined at each sampling step (`mode`):
                      can see it. A voxel at the front of its column (a line through the object from front to
                      back) takes the front picture's answer, one at the back takes the back picture's, and the
                      ones between are blended. New here.
+    weighed          each voxel listens most to the picture that has the most to say about it. A picture that
+                     shows a part of the object gives a definite answer there; a picture that cannot see it
+                     gives a vague guess, close to what the model says with no picture at all. So the distance
+                     between a picture's answer and the no-picture answer, voxel by voxel, measures how much
+                     that picture knows about that voxel, and the answers are mixed in that proportion. It needs
+                     no idea of where each camera stood, so it works for pictures from any side. New here.
 
 `front_first` (new here): the first so-many steps of every stage look at the front picture alone. At the start
 a sample is all noise, each picture's answer is a guess with its own idea of which way the object faces, and
@@ -31,7 +37,8 @@ import contextlib
 import torch
 import torch.nn as nn
 
-MODES = ("multidiffusion", "stochastic", "sided")
+MODES = ("multidiffusion", "stochastic", "sided", "weighed")
+WEIGH_STEPS = 6   # weighed: how many opening steps of a stage the weighing goes on for; after that it is settled
 VIEWS = ("front", "back", "left", "right")
 
 
@@ -61,7 +68,8 @@ class ManyPictures(nn.Module):
     picture (asked for exactly once a step), or the empty picture's single row (the other side of the
     guidance), which goes straight through."""
 
-    def __init__(self, model: nn.Module, mode: str, views: list[str], front_first: int = 0, front_weight: float | None = None):
+    def __init__(self, model: nn.Module, mode: str, views: list[str], front_first: int = 0, front_weight: float | None = None,
+                 sharpness: float = 1.0, weigh_steps: int = WEIGH_STEPS, probe: bool = False):
         super().__init__()
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -70,9 +78,14 @@ class ManyPictures(nn.Module):
         self.views = list(views)
         self.front_first = int(front_first)
         self.front_weight = front_weight
+        self.sharpness = float(sharpness)
+        self.weigh_steps = int(weigh_steps)
         self.step = 0
         self.used = []          # which pictures each step looked at, for the record
         self._sided = None      # the back picture's share for each voxel, worked out once a stage
+        self._said = None       # weighed: how much each picture has said about each voxel so far
+        self._empty = None      # weighed: the no-picture answer already worked out for this step
+        self.probe = [] if probe else None
 
     def __getattr__(self, name):
         # in_channels, resolution and the like are the wrapped model's
@@ -84,6 +97,9 @@ class ManyPictures(nn.Module):
     def forward(self, x_t, t, cond, **kwargs):
         count = cond.shape[0]
         if count == 1:
+            kept, self._empty = self._empty, None
+            if kept is not None and kept[0] is x_t:
+                return kept[1]   # the guidance asks for the no-picture answer right after: it is already worked out
             return self.model(x_t, t, cond, **kwargs)
         step, self.step = self.step, self.step + 1
         if step < self.front_first:
@@ -95,19 +111,65 @@ class ManyPictures(nn.Module):
             return self.model(x_t, t, cond[turn:turn + 1], **kwargs)
         self.used.append(list(range(count)))
         answers = [self.model(x_t, t, cond[i:i + 1], **kwargs) for i in range(count)]
+        if self.mode == "weighed" or self.probe is not None:
+            self.weigh(x_t, t, cond, answers, kwargs, step)
         return blend(answers, self.shares(x_t, count))
 
+    def weigh(self, x_t, t, cond, answers: list, kwargs: dict, step: int) -> None:
+        """Adds this step to what each picture has said about each voxel: the squared distance between its
+        answer and the no-picture answer. Done for the opening steps of a stage, where the sample is still
+        mostly noise and a picture that cannot see a voxel has nothing definite to say about it."""
+        if step - self.front_first >= self.weigh_steps and self.probe is None:
+            return
+        empty = self.model(x_t, t, torch.zeros_like(cond[:1]), **kwargs)
+        self._empty = (x_t, empty)
+        nothing = values(empty)
+        said = [(values(answer) - nothing).float().pow(2).sum(dim=1, keepdim=True) for answer in answers]
+        if step - self.front_first < self.weigh_steps:
+            self._said = said if self._said is None else [a + b for a, b in zip(self._said, said)]
+        if self.probe is not None:
+            self.probe.append(probe_step(x_t, float(t.flatten()[0]), said, self.views))
+
     def shares(self, x_t, count: int) -> list:
-        """Each picture's share of the answer: a number each, or for `sided` a number for every voxel."""
+        """Each picture's share of the answer: a number each, or a number for every voxel."""
         if self.mode == "sided":
             if self._sided is None:
                 self._sided = back_share(x_t)
             back = self.views.index("back")
             return [self._sided if i == back else 1.0 - self._sided for i in range(count)]
+        if self.mode == "weighed":
+            loud = [said.clamp(min=1e-20).pow(self.sharpness) for said in self._said]
+            total = sum(loud)
+            return [(one / total).to(values(x_t).dtype) for one in loud]
         if self.front_weight is not None and count > 1:
             rest = (1.0 - self.front_weight) / (count - 1)
             return [self.front_weight] + [rest] * (count - 1)
         return [1.0 / count] * count
+
+
+def values(sample):
+    """A sample's numbers: a SparseTensor's rows, or a plain tensor as it is."""
+    return sample.feats if hasattr(sample, "feats") else sample
+
+
+def probe_step(x_t, t: float, said: list, views: list) -> dict:
+    """For the record of a trial: how the pictures' say is spread from the front of the object to the back at
+    one step. `back_say` is the last picture's part of everything said, averaged over the voxels at the front
+    of their columns, in the middle, and at the back. If a picture knows most about the side it shows, the
+    back picture's part is small at the front and large at the back."""
+    last = said[-1] / sum(said).clamp(min=1e-20)
+    if hasattr(x_t, "coords"):
+        depth = column_depth(x_t.coords)
+        last = last.flatten()
+    else:
+        size = x_t.shape[3]
+        depth = ((torch.arange(size, device=x_t.device, dtype=torch.float32) + 0.5) / size).reshape(1, 1, 1, size, 1).expand_as(last).flatten()
+        last = last.flatten()
+
+    def mean(mask):
+        return round(float(last[mask].mean()), 3) if bool(mask.any()) else None
+
+    return {"t": round(t, 1), "back_say": {"front": mean(depth < 0.25), "middle": mean((depth >= 0.25) & (depth <= 0.75)), "back": mean(depth > 0.75)}}
 
 
 def back_share(x_t) -> torch.Tensor:
@@ -154,13 +216,14 @@ def features(pipe, images: list, resolution: int) -> dict:
 
 @torch.no_grad()
 def sample(pipe, images: list, views: list[str], seed: int, pipeline_type: str, mode: str, front_first: int = 0,
-           front_weight: float | None = None, max_num_tokens: int = 49152, record: dict | None = None):
+           front_weight: float | None = None, max_num_tokens: int = 49152, record: dict | None = None,
+           sharpness: float = 1.0, weigh_steps: int = WEIGH_STEPS, probe: bool = False):
     """Trellis2ImageTo3DPipeline.run for several pictures, up to the latents: the same stages in the same order
     with the same noise for a seed, each flow model answering through ManyPictures. `images` are already
     prepared (background gone, cropped), the front first. Returns (shape_slat, tex_slat, resolution), ready
     for decode_latent."""
     def many(model):
-        stand_in = ManyPictures(model, mode, views, front_first, front_weight)
+        stand_in = ManyPictures(model, mode, views, front_first, front_weight, sharpness, weigh_steps, probe)
         stand_ins.append(stand_in)
         return stand_in
 
@@ -193,4 +256,6 @@ def sample(pipe, images: list, views: list[str], seed: int, pipeline_type: str, 
     if record is not None:
         record["steps"] = [len(s.used) for s in stand_ins]
         record["looked_at"] = [s.used for s in stand_ins]
+        if probe:
+            record["probe"] = [s.probe for s in stand_ins]
     return shape_slat, tex_slat, res
