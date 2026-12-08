@@ -172,7 +172,7 @@ The first job on a fresh endpoint downloads whichever weights the volume doesn't
 
 What the trials of 2026-12-08 showed (`evidence/overnight-2026-12-07/`):
 
-- **A figure with a straight-on back view gains from it.** The tram conductor, whose back of the head came out bare from one picture, gets his hair, and his front is closer to its picture than before. `sided` did best on both sides, `weighed` second, v1's two ways last.
+- **A figure with a straight-on back view gains from it.** The tram conductor, whose back of the head came out bare from one picture, gets his hair, and his front is closer to its picture than before. `sided` did best on both sides; `weighed` and v1's mean of the pictures gained about half as much; v1's one picture a step gained nothing.
 - **A hut with a back view from the opposite corner gets worse, in every mode.** TRELLIS.2 has no camera input: it works out which way an object faces from what a picture shows, and two blank walls could be any walls. Shown that back picture alone it makes a blank hut and guesses a doorway onto the wall it cannot see. Mixed with the front, both pictures' guesses land on the piece: two windows, two doors.
 - **A hut with two quarter-turn views, each sharing a wall with the front, comes back right.** The framed kiosk, which one picture gave a second door, came back with one window, one door and two blank walls from its front and a quarter turn to each side (`view_names` front, left, right; `weighed`). One piece, one seed: a result to build on, not yet a rule.
 

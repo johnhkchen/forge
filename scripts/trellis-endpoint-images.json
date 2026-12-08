@@ -1,0 +1,5 @@
+{
+  "live": "ghcr.io/johnhkchen/trellis2-worker:91507140baa7713f944780ff38c71b728bad7f4e",
+  "before": "ghcr.io/johnhkchen/trellis2-worker:15afd4ed5a5bb622a4a2d5ea52841a92c9705a53",
+  "changed": "2026-12-08T01:36:43"
+}

@@ -1,9 +1,10 @@
 """Send one job to a TRELLIS.2 endpoint and keep everything it said. PAID: one RunPod job a call.
 
     python3 scripts/worker/try_endpoint.py ENDPOINT_ID OUT_DIR --picture FRONT.png [--picture BACK.png ...]
-        [--views front back] [--mode multidiffusion|stochastic|sided] [--front-first N] [--front-weight W]
+        [--views front back] [--mode sided|weighed|multidiffusion|stochastic] [--front-first N] [--front-weight W]
         [--pipeline 1024_cascade] [--seed 42] [--tris 300000] [--texture 2048] [--smaller]
         [--dev job lean multiview] [--plain-modules] [--compare] [--upstream-remesh] [--extra KEY=JSON] [--wait-minutes 45]
+    python3 scripts/worker/try_endpoint.py ENDPOINT_ID OUT_DIR --resend /runpod-volume/trellis2/outputs/JOB_ID.glb
 
 For trying a worker image on the test endpoint (scripts/trellis-staging.sh) before the live endpoint gets it, and
 for asking the live one a question by hand. The key is read from RUNPOD_API_KEY in the environment and is never
@@ -13,6 +14,9 @@ OUT_DIR gets mesh.glb (when the job gave one) and job.json: what was asked (the 
 their bytes), every info item, the done item, RunPod's own times, the cost at $/second, and the error when it
 failed. Exit 0 when a mesh came back and its sha256 matched, 1 when the job failed (job.json says why), 2 for a
 wrong call.
+
+--resend asks for a mesh an earlier job kept on the volume: nothing is made, the same bytes come back in a few
+seconds. It is still one RunPod job.
 
 --dev sends the named modules' source from worker/ with the job (test endpoint only: it has TRELLIS_DEV=1).
 --plain-modules tells a test worker to go back to the modules in its image. --compare asks the worker to also run
@@ -57,7 +61,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("endpoint")
     parser.add_argument("out")
-    parser.add_argument("--picture", action="append", required=True)
+    parser.add_argument("--picture", action="append", default=[])
+    parser.add_argument("--resend", metavar="VOLUME_PATH", help="ask for a kept GLB again (the volume_path of an earlier job's done item); nothing is made, no picture is sent")
     parser.add_argument("--views", nargs="+")
     parser.add_argument("--mode")
     parser.add_argument("--front-first", type=int)
@@ -79,14 +84,24 @@ def main() -> int:
     if not key:
         print("RUNPOD_API_KEY is not set in the environment", file=sys.stderr)
         return 2
+    if bool(args.picture) == bool(args.resend):
+        print("give --picture (one or more) to make a mesh, or --resend VOLUME_PATH to have a kept one sent again", file=sys.stderr)
+        return 2
 
     pictures = []
     for path in args.picture:
         with open(path, "rb") as f:
             raw = f.read()
         pictures.append({"path": os.path.abspath(path), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "base64": base64.b64encode(raw).decode()})
-    job_input = {"image": pictures[0]["base64"], "seed": args.seed, "pipeline_type": args.pipeline, "decimation_target": args.tris, "texture_size": args.texture}
-    if not args.old_worker:
+    if args.resend:
+        job_input = {"resend": args.resend}
+        if args.plain_modules:
+            job_input["dev_modules"] = {}
+        if args.dev:
+            job_input["dev_modules"] = {name: open(os.path.join(WORKER, f"{name}.py")).read() for name in args.dev}
+    else:
+        job_input = {"image": pictures[0]["base64"], "seed": args.seed, "pipeline_type": args.pipeline, "decimation_target": args.tris, "texture_size": args.texture}
+    if not args.old_worker and not args.resend:
         if len(pictures) > 1:
             job_input["images"] = [p["base64"] for p in pictures]
         for name, value in (("view_names", args.views), ("multi_mode", args.mode), ("front_first_steps", args.front_first), ("front_weight", args.front_weight)):
@@ -178,6 +193,9 @@ def main() -> int:
         f.write(data)
     save()
     memory = done.get("memory") or {}
+    if done.get("resent"):
+        print(f"OK {len(data) / 1e6:.1f} MB sent again, ran {ran:.0f} s (waited {record['waited_seconds']:.0f} s), about ${record['usd_estimate']:.3f}; sha256 {done['sha256']}")
+        return 0
     print(f"OK {len(data) / 1e6:.1f} MB, ran {ran:.0f} s (waited {record['waited_seconds']:.0f} s), about ${record['usd_estimate']:.3f}; "
           f"setting {done.get('pipeline_type', args.pipeline)}, pictures {done.get('pictures', 1)}, "
           f"most memory {memory.get('peak_gb', '?')} GB of {memory.get('card_gb', '?')} during {memory.get('peak_stage', '?')}")
