@@ -25,7 +25,7 @@ body=$(cat <<JSON
   "type": "QUEUE",
   "image": "${TRELLIS_IMAGE}",
   "gpu": { "pools": ["ADA_24", "AMPERE_80"], "count": 1, "minCudaVersion": "12.4" },
-  "workers": { "min": 0, "max": 1, "idleTimeout": 60, "initTimeout": 1800 },
+  "workers": { "min": 0, "max": 2, "idleTimeout": 60, "initTimeout": 1800 },
   "scaling": { "type": "QUEUE_DELAY", "queueDelay": 4 },
   "dataCenterIds": ["EU-RO-1"],
   "mounts": { "network": [{ "volumeId": "${RUNPOD_VOLUME_ID}" }] },
