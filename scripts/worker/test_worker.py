@@ -161,7 +161,12 @@ def fake_modules(plan):
         state.sizes["faces"] = decimation_target
         return FakeGlb(b"glTF" + bytes(range(256)) * 9000)   # 2.3 MB: five chunks
 
-    lean.free, lean.careful, lean.to_glb = free, careful, to_glb
+    lean.put_away_calls = [0]
+
+    def put_away(pipe):
+        lean.put_away_calls[0] += 1
+
+    lean.free, lean.careful, lean.to_glb, lean.put_away = free, careful, to_glb, put_away
     lean.decode_latent = lambda pipe, shape_slat, tex_slat, resolution, state: [FakeMesh(1000, plan)]
     multiview = types.ModuleType("multiview")
     multiview.calls = []
@@ -303,9 +308,11 @@ def test_job():
     # out of memory where nothing smaller can be tried in place: fail in plain words, or the smaller setting if asked
     items, error, pipe, fakes = run_job(job, {"image": PNG}, {"bake": True})
     check("out of memory with nothing to fall back to fails in plain words", isinstance(error, job.Failure) and error.kind == "out_of_memory" and error.stage == "bake" and not any(i["kind"] == "done" for i in items), repr(error))
+    check("a failed job puts the models away, so the next job starts with a clear card", fakes["lean"].put_away_calls[0] == 1, repr(fakes["lean"].put_away_calls))
     items, error, pipe, fakes = run_job(job, {"image": PNG, "on_out_of_memory": "smaller"}, {"sample": "big only"})
     done = items[-1]
     check("asked for smaller: made again at 512 in the same job", error is None and [c[1] for c in pipe.calls] == ["1024_cascade", "512"] and done["pipeline_type"] == "512" and done["asked_pipeline_type"] == "1024_cascade", repr((error, pipe.calls)))
+    check("the models are put away before the smaller try", fakes["lean"].put_away_calls[0] == 1, repr(fakes["lean"].put_away_calls))
     check("and the job says it is the smaller setting, and why", len(done["notes"]) == 1 and "512" in done["notes"][0] and "ran out of GPU memory" in done["notes"][0] and any(i["kind"] == "info" and i["stage"] == "smaller" for i in items), repr(done["notes"]))
     items, error, pipe, fakes = run_job(job, {"image": PNG, "pipeline_type": "512", "on_out_of_memory": "smaller"}, {"sample": "cumesh"})
     check("already at 512: nothing smaller to try, so it fails", isinstance(error, job.Failure) and error.kind == "out_of_memory" and len(pipe.calls) == 1)

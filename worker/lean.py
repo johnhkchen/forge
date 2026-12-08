@@ -37,6 +37,19 @@ def free() -> None:
     torch.cuda.empty_cache()
 
 
+def put_away(pipe) -> None:
+    """After a step has failed: every model back in ordinary memory and the card cleared. The pipeline keeps its
+    models off the card and brings each one on for its own stage; a stage that fails part-way leaves its model
+    there, where it would crowd the next try or the next job."""
+    if getattr(pipe, "low_vram", False):
+        for model in [*pipe.models.values(), getattr(pipe, "image_cond_model", None), getattr(pipe, "rembg_model", None)]:
+            try:
+                model.cpu()
+            except Exception:
+                pass
+    free()
+
+
 @torch.no_grad()
 def decode_latent(pipe, shape_slat, tex_slat, resolution: int, state) -> list:
     """Trellis2ImageTo3DPipeline.decode_latent with the card cleared before the hole-fill: the same decoders, the

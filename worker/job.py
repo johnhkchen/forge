@@ -414,7 +414,8 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
                     problem = failure(error, state, watch.card_gb)
                     if problem.kind != "out_of_memory" or number == len(tries) - 1:
                         raise problem from error
-                lean.free()
+                    del error
+                lean.put_away(pipe)
                 state.notes.append(
                     f"At the {pipeline_type} setting the job {problem.what} The job asked for the smaller setting in that case, "
                     "so the whole piece was made again at the 512 setting: the same shape with less fine detail."
@@ -450,6 +451,9 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
             "memory": watch.report(),
             "mesh": state.sizes,
         }
+    except BaseException:
+        lean.put_away(pipe)   # a failed step can leave its model on the card; the next job must not inherit it
+        raise
     finally:
         watch.halt.set()
         lean.free()
