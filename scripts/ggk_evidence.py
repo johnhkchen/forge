@@ -181,6 +181,85 @@ def strips():
         print("sheet:", len(rows), "rows")
 
 
+def table():
+    """One row per case: the ggk job's numbers, then the official job's for the same front picture."""
+    rows = []
+    for case, spec in CASES.items():
+        path = os.path.join(OUT, "runs", case, "job.json")
+        if not os.path.exists(path):
+            continue
+        j = json.load(open(path))
+        gpu, sec, job, eng = j.get("gpu") or {}, j.get("seconds") or {}, j.get("job") or {}, j.get("engine") or {}
+        clean_path = os.path.join(OUT, "clean", case + "--ggk.json")
+        cleaned = json.load(open(clean_path)) if os.path.exists(clean_path) else {}
+        rows.append({
+            "case": case, "pictures": len(spec["pictures"]), "ok": j.get("ok"), "gpu": gpu.get("name"),
+            "peak_job_gb": round((gpu.get("peak_job_mb") or 0) / 1024, 2), "peak_used_gb": round((gpu.get("peak_used_mb") or 0) / 1024, 2),
+            "engine_s": sec.get("engine_total"), "run_s": sec.get("run"), "billed_s": round((job.get("execution_ms") or 0) / 1000, 1),
+            "queue_s": round((job.get("delay_ms") or 0) / 1000, 1), "usd": job.get("usd_estimate"),
+            "mb": round((j.get("bytes") or 0) / 1e6, 1), "vertices": eng.get("vertices"), "triangles": eng.get("triangles"),
+            "cpu_fallbacks": len(eng.get("cpu_fallbacks") or []), "masks": eng.get("subject_masks"),
+            "stages": {k: v for k, v in sec.items() if k not in ("run", "engine_total")},
+            "clean_skin": cleaned.get("skin"), "clean_triangles": cleaned.get("triangles"),
+        })
+    return rows
+
+
+def page():
+    """evidence/ggk/index.html: the numbers from every job.json, the strips, and the judgement in notes.json."""
+    import html
+
+    notes = json.load(open(os.path.join(OUT, "notes.json")))
+    rows = table()
+    esc = html.escape
+    cell = lambda v: "" if v is None else esc(str(v))
+    out = [f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(notes['title'])}</title>
+<style>
+ body {{ font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 1240px; padding: 24px; color: #222; background: #fafafa; }}
+ h1 {{ font-size: 24px; margin-bottom: 4px; }} h2 {{ font-size: 19px; margin-top: 36px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }}
+ h3 {{ font-size: 16px; margin: 22px 0 6px; }} p.lede {{ color: #555; margin-top: 0; }}
+ table {{ border-collapse: collapse; margin: 10px 0; font-size: 13px; }} th, td {{ border: 1px solid #ddd; padding: 4px 7px; text-align: left; vertical-align: top; }}
+ th {{ background: #f0f0f0; }} td.n {{ text-align: right; font-variant-numeric: tabular-nums; }}
+ .strip {{ display: grid; grid-template-columns: 150px 1fr; gap: 8px; align-items: center; margin: 4px 0; }}
+ .strip img {{ width: 100%; display: block; background: #ddd; }} .strip span {{ font-size: 13px; color: #444; }}
+ .pics {{ display: flex; gap: 6px; }} .pics img {{ width: 180px; }}
+ .verdict {{ background: #fff; border-left: 4px solid #888; padding: 6px 12px; margin: 8px 0; }}
+ code {{ font-size: 13px; background: #eee; padding: 1px 3px; }}
+</style></head><body>
+<h1>{esc(notes['title'])}</h1>
+<p class="lede">{notes['lede']}</p>
+<h2>Short answer</h2><ul>{''.join('<li>' + x + '</li>' for x in notes['short'])}</ul>
+<h2>Jobs</h2>
+<table><tr><th>case</th><th>pictures</th><th>result</th><th>GPU</th><th>peak GPU memory (job / device)</th><th>engine</th><th>billed</th><th>queue</th><th>cost</th><th>GLB</th><th>triangles</th><th>stages (s)</th></tr>"""]
+    for r in rows:
+        stages = ", ".join(f"{k} {v:g}" for k, v in r["stages"].items())
+        out.append(f"<tr><td>{esc(r['case'])}</td><td class=n>{r['pictures']}</td><td>{'fit' if r['ok'] else '<b>failed</b>'}</td>"
+                   f"<td>{cell(r['gpu'])}</td><td class=n>{r['peak_job_gb']} / {r['peak_used_gb']} GB</td><td class=n>{cell(r['engine_s'])} s</td>"
+                   f"<td class=n>{r['billed_s']} s</td><td class=n>{r['queue_s']} s</td><td class=n>${cell(r['usd'])}</td><td class=n>{r['mb']} MB</td>"
+                   f"<td class=n>{cell(r['triangles'])}</td><td>{esc(stages)}</td></tr>")
+    out.append("</table>")
+    out.append("".join("<p>" + x + "</p>" for x in notes.get("jobs_notes", [])))
+    out.append('<h2>The comparison sheet</h2><p><a href="sheet.jpg"><img src="sheet.jpg" alt="" style="width:100%"></a></p>')
+    for piece in notes["pieces"]:
+        out.append(f"<h2>{esc(piece['title'])}</h2>")
+        out.append('<div class="pics">' + "".join(f'<figure style="margin:0"><img src="strips/{esc(p)}" alt=""><figcaption>{esc(c)}</figcaption></figure>'
+                                                  for p, c in piece["pictures"]) + "</div>")
+        for name, label in piece["strips"]:
+            if os.path.exists(os.path.join(OUT, "strips", name + ".jpg")):
+                out.append(f'<div class="strip"><span>{esc(label)}</span><img src="strips/{esc(name)}.jpg" alt=""></div>')
+        out.append("".join(f'<div class="verdict">{x}</div>' for x in piece["verdict"]))
+    for section in notes.get("sections", []):
+        out.append(f"<h2>{esc(section['title'])}</h2>" + "".join("<p>" + x + "</p>" for x in section["paragraphs"]))
+    out.append("<p style='color:#888;font-size:12px'>Views: front, right, back, left (Workbench, studio light, the mesh's own colour: "
+               "texture for the official worker and clean.py, colour per vertex for ggk). Made by scripts/ggk_evidence.py.</p></body></html>")
+    with open(os.path.join(OUT, "index.html"), "w") as f:
+        f.write("\n".join(out))
+    print("page:", os.path.join(OUT, "index.html"))
+
+
 if __name__ == "__main__":
     step = sys.argv[1]
-    {"jobs": lambda: jobs(sys.argv[2:]), "clean": clean, "render": render, "strips": strips}[step]()
+    {"jobs": lambda: jobs(sys.argv[2:]), "clean": clean, "render": render, "strips": strips,
+     "table": lambda: print(json.dumps(table(), indent=1)), "page": page}[step]()

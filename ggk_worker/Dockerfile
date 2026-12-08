@@ -19,7 +19,11 @@
 # sm_89 (RTX 4090, ADA_24) and sm_80 (A100, AMPERE_80). The engine embeds PTX
 # for the newest of them. CMAKE_CUDA_ARCHITECTURES is set too, because the
 # quantizer library otherwise asks for sm_100/sm_120, which CUDA 12.4's nvcc
-# can't build. Apple's build needed -Dvtbl2q_u8=vqtbl2_u8; that code is
+# can't build. gk builds for the building CPU by default (-march=native); the
+# GitHub runner's CPU has instructions RunPod's hosts lack (the first image
+# died with SIGILL before printing a line), so GK_NATIVE is off and the C/C++
+# code targets x86-64-v3 (AVX2, FMA, F16C: any server CPU since about 2015).
+# Only C and C++ get the flag: nvcc doesn't take -march. Apple's build needed -Dvtbl2q_u8=vqtbl2_u8; that code is
 # arm64-only, so x86-64 Linux doesn't.
 #
 # Stages: `build` (CUDA devel image, compiles the engine), `weights` (the two
@@ -53,7 +57,7 @@ RUN mkdir -p /src && cd /src \
 
 ENV GGK_CUDA=1 CMAKE_BUILD_PARALLEL_LEVEL=4 PATH=/opt/build/bin:$PATH
 RUN cd /src/ggk-${GGK_VERSION} \
- && CMAKE_ARGS="-DGK_CUDA_ARCHITECTURES=${CUDA_ARCHS} -DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCHS}" \
+ && CMAKE_ARGS="-DGK_CUDA_ARCHITECTURES=${CUDA_ARCHS} -DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCHS} -DGK_NATIVE=OFF -DCMAKE_C_FLAGS=-march=x86-64-v3 -DCMAKE_CXX_FLAGS=-march=x86-64-v3" \
     /opt/build/bin/python -m build --wheel --no-isolation --outdir /wheels . \
  && ls -la /wheels
 
