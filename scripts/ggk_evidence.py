@@ -42,6 +42,7 @@ KIOSK_L4 = PARTS + "/kiosk-framed-l4/framed.png"
 LOWPOLY_KIOSK = SWEEP + "/ticket-kiosk.lowpoly-flat.shapes.codex/image.png"
 
 # case -> pictures, the official worker's mesh of the same front picture (and what it is), the front view's azimuth:
+# (dec_slabs: the big objects' first try, without it, failed in ggk's last decoder level: evidence/ggk/failed/)
 # 0 for the conductor (a straight front picture), the picture's own camera for the three-quarter ones (-45 for the
 # kiosks, -135 for the tram: read off the official meshes),
 # so "back" shows the two walls the picture hides
@@ -50,14 +51,14 @@ CASES = {
                       "official_is": "full (1024_cascade)", "az0": 0},
     "conductor-two": {"pictures": [CONDUCTOR, CONDUCTOR_BACK], "official": None, "az0": 0},
     "kiosk-one": {"pictures": [KIOSK], "official": PARTS + "/kiosk-closed-l5/trellis-draft/mesh.glb",
-                  "official_is": "draft (512): its full-quality job ran out of memory", "az0": -45},
-    "kiosk-two": {"pictures": [KIOSK, KIOSK_BACK], "official": None, "az0": -45},
+                  "official_is": "draft (512): its full-quality job ran out of memory", "dec_slabs": 16, "az0": -45},
+    "kiosk-two": {"pictures": [KIOSK, KIOSK_BACK], "official": None, "dec_slabs": 16, "az0": -45},
     "tram-one": {"pictures": [TRAM], "official": SWEEP + "/open-tram.angular-painted-wood.shapes.codex/mesh.glb",
-                 "official_is": "full (1024_cascade)", "az0": -135},
+                 "official_is": "full (1024_cascade)", "dec_slabs": 16, "az0": -135},
     "kiosk-l4-one": {"pictures": [KIOSK_L4], "official": PARTS + "/kiosk-framed-l4/trellis-draft/mesh.glb",
-                     "official_is": "draft (512): its full-quality job ran out of memory", "az0": -45},
+                     "official_is": "draft (512): its full-quality job ran out of memory", "dec_slabs": 16, "az0": -45},
     "lowpoly-kiosk-one": {"pictures": [LOWPOLY_KIOSK], "official": None,
-                          "official_is": "none: both full-quality jobs ran out of memory", "az0": -45},
+                          "official_is": "none: both full-quality jobs ran out of memory", "dec_slabs": 16, "az0": -45},
 }
 
 
@@ -97,7 +98,7 @@ def jobs(names):
             print("have", case, "ok" if json.load(open(record)).get("ok") else "FAILED")
             continue
         try:
-            ggk_client.run(CASES[case]["pictures"], out, "1024_cascade", 42, env_file=ENV)
+            ggk_client.run(CASES[case]["pictures"], out, "1024_cascade", 42, dec_slabs=CASES[case].get("dec_slabs"), env_file=ENV)
         except ggk_client.WorkerFailed as error:
             print(f"{case}: {error}")
 

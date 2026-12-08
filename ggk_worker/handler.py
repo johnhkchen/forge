@@ -13,6 +13,11 @@ Input (job["input"]):
     steps          int, optional (the model's own: 12 a stage)
     mesh_grid      int, optional: GGK_TRELLIS2_MESH_GRID (the 1024 pipelines weld onto 512^3;
                    0 keeps every vertex)
+    dec_slabs      int 1-64, optional: GGK_TRELLIS2_DEC_SLABS, the slabs every decoder level starts
+                   from (ggk adds more when a level doesn't fit). ggk 1.2.9's last decoder level
+                   fails with "invalid configuration argument" (a CUDA launch too big) once a
+                   slab holds more than somewhere between 2.1M and 4.9M voxels: the cascade on a
+                   big object (a hut, the tram) needs 8-16 here
     timeout_s      int, default 1500: the engine is stopped after this
 
 Output: a generator, as worker/handler.py. Poll /stream/{job_id}:
@@ -188,12 +193,16 @@ def handler(job):
         env.pop("GGK_TRELLIS2_MULTI_IMAGE", None)
         if multi_mode == "multidiffusion":
             env["GGK_TRELLIS2_MULTI_IMAGE"] = "multidiffusion"
+        env.pop("GGK_TRELLIS2_DEC_SLABS", None)
+        if params.get("dec_slabs"):
+            env["GGK_TRELLIS2_DEC_SLABS"] = str(max(1, min(64, int(params["dec_slabs"]))))
         if params.get("mesh_grid") is not None:
             env["GGK_TRELLIS2_MESH_GRID"] = str(int(params["mesh_grid"]))
 
         gpu = gpu_about()
         yield {"kind": "info", "stage": "starting", "gpu": gpu, "pictures": len(images),
-               "mesh_pipeline": pipeline, "multi_mode": multi_mode, "threads": threads}
+               "mesh_pipeline": pipeline, "multi_mode": multi_mode, "threads": threads,
+               "dec_slabs": env.get("GGK_TRELLIS2_DEC_SLABS")}
 
         sampler = PeakSampler()
         sampler.start()
@@ -237,6 +246,7 @@ def handler(job):
             "ggk_version": GGK_VERSION,
             "model": os.path.basename(GGK_MODEL),
             "command": [os.path.basename(c) if c.startswith(work) else c for c in command],
+            "dec_slabs": env.get("GGK_TRELLIS2_DEC_SLABS"),
             "gpu": {**gpu, **memory},
             "seconds": {"run": run_seconds, **stage_seconds(lines)},
             "engine": notes(lines),

@@ -2,7 +2,7 @@
 """Client for the ggk TRELLIS.2 worker (ggk_worker/) on RunPod Serverless.
 
     ggk_client.py FRONT.png [BACK.png ...] --out DIR [--pipeline 1024_cascade] [--seed 42]
-                  [--multi-mode stochastic|multidiffusion] [--background auto|plain|keep]
+                  [--multi-mode stochastic|multidiffusion] [--background auto|plain|keep] [--dec-slabs N]
 
 Sends 1 to 8 pictures of one object (the first is the front), waits, and writes
 in --out:
@@ -85,13 +85,15 @@ def price_per_hour(gpu_name: str) -> float:
 
 
 def run(pictures: list[str], out: str, pipeline: str = "1024_cascade", seed: int = 42, multi_mode: str | None = None,
-        background: str | None = None, env_file: str | None = None, dry_run: bool = False, log=print) -> dict:
+        background: str | None = None, dec_slabs: int | None = None, env_file: str | None = None, dry_run: bool = False, log=print) -> dict:
     payload = {"images": [base64.b64encode(open(p, "rb").read()).decode() for p in pictures],
                "mesh_pipeline": pipeline, "seed": seed}
     if multi_mode:
         payload["multi_mode"] = multi_mode
     if background:
         payload["background"] = background
+    if dec_slabs:
+        payload["dec_slabs"] = dec_slabs
     size = len(json.dumps({"input": payload}))
     log(f"ggk: {len(pictures)} picture(s), {pipeline}, seed {seed}, job {size / 1e6:.1f} MB")
     if size > MAX_JOB_BYTES:
@@ -142,7 +144,7 @@ def run(pictures: list[str], out: str, pipeline: str = "1024_cascade", seed: int
     summary["request"] = {"pictures": [os.path.abspath(p) for p in pictures],
                           "pictures_sha256": [hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pictures],
                           "mesh_pipeline": pipeline, "seed": seed, "multi_mode": multi_mode or "stochastic",
-                          "background": background or "auto"}
+                          "background": background or "auto", "dec_slabs": dec_slabs}
     summary.pop("kind", None)
     summary["ok"] = False
 
@@ -175,13 +177,14 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--multi-mode", choices=["stochastic", "multidiffusion"])
     ap.add_argument("--background", choices=["auto", "plain", "keep"])
+    ap.add_argument("--dec-slabs", type=int, help="slabs every decoder level starts from (8-16 for a big object; see ggk_worker/handler.py)")
     ap.add_argument("--env", help="a .env file to read RUNPOD_API_KEY and GGK_ENDPOINT_ID from")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     if not 1 <= len(args.pictures) <= 8:
         ap.error("1 to 8 pictures")
     try:
-        run(args.pictures, args.out, args.pipeline, args.seed, args.multi_mode, args.background, args.env, args.dry_run)
+        run(args.pictures, args.out, args.pipeline, args.seed, args.multi_mode, args.background, args.dec_slabs, args.env, args.dry_run)
     except WorkerFailed as error:
         print(f"ggk: {error}", file=sys.stderr)
         return 1
