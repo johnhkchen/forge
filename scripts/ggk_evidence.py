@@ -185,16 +185,19 @@ def strips():
 def table():
     """One row per case: the ggk job's numbers, then the official job's for the same front picture."""
     rows = []
-    for case, spec in CASES.items():
-        path = os.path.join(OUT, "runs", case, "job.json")
+    for case, spec in [(c, s) for c, s in CASES.items()]:
+      for where in ("runs", "failed"):
+        path = os.path.join(OUT, where, case, "job.json")
         if not os.path.exists(path):
             continue
         j = json.load(open(path))
         gpu, sec, job, eng = j.get("gpu") or {}, j.get("seconds") or {}, j.get("job") or {}, j.get("engine") or {}
         clean_path = os.path.join(OUT, "clean", case + "--ggk.json")
         cleaned = json.load(open(clean_path)) if os.path.exists(clean_path) else {}
+        tail = j.get("log_tail") or []
+        cause = next((l for l in tail if "invalid configuration" in l), "") or next((l for l in tail if "[X]" in l), "")
         rows.append({
-            "case": case, "pictures": len(spec["pictures"]), "ok": j.get("ok"), "gpu": gpu.get("name"),
+            "case": case, "cause": cause.strip()[:160], "job_id": (j.get("job") or {}).get("job_id"), "pictures": len(spec["pictures"]), "ok": j.get("ok"), "gpu": gpu.get("name"),
             "peak_job_gb": round((gpu.get("peak_job_mb") or 0) / 1024, 2), "peak_used_gb": round((gpu.get("peak_used_mb") or 0) / 1024, 2),
             "engine_s": sec.get("engine_total"), "run_s": sec.get("run"), "billed_s": round((job.get("execution_ms") or 0) / 1000, 1),
             "queue_s": round((job.get("delay_ms") or 0) / 1000, 1), "usd": job.get("usd_estimate"),

@@ -1,0 +1,23 @@
+22:19:38 | INFO: Data are loaded, start creating Blender stuff
+22:19:38 | INFO: Blender create Mesh node mesh
+22:19:39 | INFO: glTF import finished in 0.71s
+/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/scripts/cottage/clean.py:302: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+/Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/scripts/cottage/clean.py:333: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  tree = slot.material.node_tree if slot.material and slot.material.use_nodes else None
+Info: Removed 0 vertices
+Info: Removed 0 vertices
+Info: No degenerate geometry found
+Info: Circular dependency for image "piece" from object "piece"
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+22:19:42 | INFO: Starting glTF 2.0 export
+22:19:42 | INFO: Extracting primitive: mesh.001
+22:19:42 | INFO: Primitives created: 1
+22:19:42 | INFO: Finished glTF 2.0 export in 0.0026140213012695312 s
+
+CLEAN {"skin": "voxel", "skin_check": {"pieces": 1, "non_manifold_edges": 0, "edges_under_1e-4": 0, "squashed_pct": 11.3, "from_raw_mean_pct": 0.029, "from_raw_p95_pct": 0.12}, "low": null, "stages": {"skin": 2.342, "reduce": 0.083, "unwrap": 0.316, "bake": 0.936, "export": 0.018}, "reducer": "collapse", "raw_triangles": 1025734, "triangles": 1500, "vertices": 752, "picture": [128, 128], "colours": 15, "shape": "smooth", "paint": "texture", "patches": null, "bake": 512, "unwrap_deg": 89.0, "islands": 132, "mode": 2, "look": "flat", "palette": "bake", "regions_repainted": 0, "projected": null, "yaw": 0.0, "squared_deg": 0.0, "size": [0.9949, 0.2999, 0.9504], "bytes": 64932}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

@@ -1,0 +1,8 @@
+ggk: 1 picture(s), 1024_cascade, seed 42, job 2.2 MB
+ggk: queued as job 9d9127c2-97a7-4e19-a4be-315222060983-u1
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 9d9127c2-97a7-4e19-a4be-315222060983-u1 in_progress (141s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 2106, "stage": "running"}
+ggk: job 9d9127c2-97a7-4e19-a4be-315222060983-u1 completed (188s)
+ggk: done on NVIDIA GeForce RTX 4090: peak 6060 MB for the job, 36.1 s in the engine, 40 s billed (~$0.0149), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/conductor-one
+end

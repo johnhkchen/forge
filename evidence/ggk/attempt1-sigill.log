@@ -1,0 +1,14 @@
+ggk: 1 picture(s), 1024_cascade, seed 42, job 2.2 MB
+ggk: queued as job 7e44ae61-6475-4ed2-b83d-fe396dcc1780-u2
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 7e44ae61-6475-4ed2-b83d-fe396dcc1780-u2 in_progress (126s)
+ggk: job 7e44ae61-6475-4ed2-b83d-fe396dcc1780-u2 failed (149s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 0 MB for the job, 1 s in the engine, 1 s billed (~$0.0005), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/conductor-one
+conductor-one: job 7e44ae61-6475-4ed2-b83d-fe396dcc1780-u2 ended FAILED: handler: ggk exit -4:  
+traceback: Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/runpod/serverless/modules/rp_job.py", line 363, in run_job_generator
+    for output_partial in job_output:
+  File "/app/handler.py", line 250, in handler
+    raise RuntimeError(f"ggk {why}{' (out of memory)' if oom else ''}: " + " | ".join(lines[-12:])[-2500:])
+RuntimeError: ggk exit -4: 
+

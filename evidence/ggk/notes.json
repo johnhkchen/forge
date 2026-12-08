@@ -1,0 +1,48 @@
+{
+ "title": "ggk (4-bit TRELLIS.2 GGUF) on a RunPod 4090: front + back, and the huts",
+ "lede": "2026-12-07. A capped test, stopped early by John's decision (below). Endpoint <code>ruv9ye7tfjlgxx</code> (<code>ggk-trellis</code>: ADA_24 with AMPERE_80 as fallback, any datacentre, max 1 worker, now max 0). Image <code>ghcr.io/johnhkchen/ggk-worker:69724355</code>, 7.5 GB compressed: ggk 1.2.9 compiled with CUDA for sm_80/sm_89, <code>trellis2-4b-nvfp4.gguf</code> and BiRefNet baked in. Every job ran on an RTX 4090 at <code>1024_cascade</code>, seed 42.",
+ "short": [
+  "<b>Small objects work and are fast.</b> The conductor ran the full cascade in 35-36 s of engine time with a 6 GB peak (official worker: about 38 s generate + export on the same card). The 4-bit weights are not slow on a 4090: the 12-step sparse-structure stage takes 3.8 s.",
+  "<b>Every big object failed</b>: both kiosks (one and two pictures), the framed kiosk, the low-poly ticket kiosk and even the open tram, which the official worker makes fine. Not for memory (peaks 11.5-19.3 GB of 24): ggk 1.2.9's last shape-decoder level launches one matmul over 4.9M-8.5M voxel rows, and CUDA refuses it (<code>invalid configuration argument</code>, a launch past the grid limit). The conductor's 2.1M rows went through. So the huts do <b>not</b> fit under ggk as shipped.",
+  "A likely workaround, <code>GGK_TRELLIS2_DEC_SLABS=16</code> (ggk's own hook: start every decoder level in 16 slabs), was added to the worker but <b>never built or run</b>: John stopped the test first.",
+  "<b>Front + back on the conductor:</b> the back of the head got hair (dark, not the back view's brown), but the front lost most of its moustache and the colours drifted. At 1024, ggk's one-picture back was already plain (no copied buttons, unlike the Mac's 512 run), so the second picture fixed less than on the Mac.",
+  "<b>Quality against the official worker:</b> shape about the same; colour visibly duller and drifted (orange moustache turns khaki, skin greyer), detail softer. The raw GLB is 29-30 MB with 1M triangles and colour per vertex, against the official 10.5 MB with 288k triangles and a 2048 texture."
+ ],
+ "jobs_notes": [
+  "Peak GPU memory is NVML's device memory in use, sampled every 0.2 s, less what was in use before the engine started. Billed is RunPod's execution time at $1.34/h. Queue is the wait before the job ran: 140 s on the first job (a cold start: the 7.5 GB image pull and boot), near 0 when warm. The failed jobs' stage list stops where they died.",
+  "Not in the table: the first image's one job (7e44ae61), which died at once with SIGILL (exit -4) and about 1 s billed. gk compiles with <code>-march=native</code> by default, so the engine built on GitHub's runner used instructions the RunPod host lacks. Rebuilt with <code>GK_NATIVE=OFF</code> and <code>-march=x86-64-v3</code>. Its log is <code>attempt1-sigill.log</code>.",
+  "In all, 8 jobs were sent (1 SIGILL, 2 worked, 5 failed), about $0.33 of execution time, plus boot and 60 s idle windows: under $0.50. Failed runs' records and log tails are in <code>failed/CASE/</code>."
+ ],
+ "pieces": [
+  {"title": "The papercraft conductor",
+   "pictures": [["conductor-two-picture-1.jpg", "front (Codex, first sweep)"], ["conductor-two-picture-2.jpg", "back (Klein's edit, Mac trial)"]],
+   "strips": [["conductor--official", "official TRELLIS, 1024_cascade, raw"], ["conductor-one--ggk", "ggk, front only, raw"], ["conductor-two--ggk", "ggk, front + back, raw"],
+              ["conductor--official--clean", "official, clean.py"], ["conductor-one--ggk--clean", "ggk front only, clean.py"], ["conductor-two--ggk--clean", "ggk front + back, clean.py"]],
+   "verdict": [
+    "<img src=\"heads.jpg\" alt=\"\" style=\"width:100%\"><br>Heads, left to right: the picture; official front, back; ggk one picture front, back; ggk front + back front, back.",
+    "<b>Back:</b> official and ggk-one both leave the back of the head bare skin, and both have a plain coat back. ggk front + back puts dark hair there, which is right in kind (the back view has brown hair) and wrong in colour. No copied buttons in any of the three.",
+    "<b>Front:</b> the second picture cost the front: the moustache is nearly gone and the mouth smaller, because each sampling step looks at one picture in turn and the back view has no face. <code>multidiffusion</code> (every step looks at both) wasn't tried.",
+    "<b>Colour:</b> ggk's colours are duller and drift from the picture in places (moustache khaki rather than orange, skin greyer); its cap band is nearer the picture's yellow than the official's orange-brown. Partly per-vertex colour on a 512 weld against a 2048 texture, partly the 4-bit model.",
+    "<b>clean.py</b> took both ggk meshes at its defaults (1,500 triangles). All three clean pieces lose the face detail at 128 px; the front + back piece has speckles on the legs."
+   ]},
+  {"title": "The closed kiosk (l5): no ggk mesh",
+   "pictures": [["kiosk-two-picture-1.jpg", "front (the framed picture)"], ["kiosk-two-picture-2.jpg", "back (Codex's edit, this test)"]],
+   "strips": [["kiosk--official", "official TRELLIS, draft (512): its full job ran out of memory"], ["kiosk--official--clean", "official draft, clean.py"]],
+   "verdict": ["Both ggk jobs (one picture, and front + back) failed in the last shape-decoder level (7.3M and 6.2M rows in one matmul). So whether the plain back view removes the phantom door (the red door-like panel on the official draft's hidden long wall, the 'right' and 'back' views above) is <b>not answered</b>. Codex's back view is good and plain: <code>text-to-glb/outputs/ggk-worker-test/kiosk-back/image.png</code>."]},
+  {"title": "The open tram (parity): no ggk mesh",
+   "pictures": [["tram-one-picture-1.jpg", "picture"]],
+   "strips": [["tram--official", "official TRELLIS, 1024_cascade"], ["tram--official--clean", "official, clean.py"]],
+   "verdict": ["The parity piece failed too (4.9M rows, peak 11.5 GB): the official worker makes this tram at full quality, so ggk 1.2.9 as built here can't replace it even for ordinary pieces of this size."]},
+  {"title": "The framed kiosk (l4) and the low-poly ticket kiosk: no ggk mesh",
+   "pictures": [["kiosk-l4-one-picture-1.jpg", "framed kiosk (l4)"], ["lowpoly-kiosk-one-picture-1.jpg", "low-poly ticket kiosk"]],
+   "strips": [["kiosk-l4--official", "official framed kiosk, draft (512): its full job ran out of memory"], ["kiosk-l4--official--clean", "official draft, clean.py"]],
+   "verdict": ["Same failure (7.0M and 8.5M rows; peaks 15.6 and 19.3 GB). The low-poly ticket kiosk has no official mesh at all: both its full-quality jobs ran out of memory."]}
+ ],
+ "sections": [
+  {"title": "Why the big objects failed", "paragraphs": [
+   "The last lines of every failure (<code>failed/*/log-tail.txt</code>): shape_dec levels 0-2 run; at level 2 ggk asks for a 27-36 GB buffer, is refused, and splits level 3 into 2 slabs, as designed (that refusal is the 'out of memory' the worker flagged). Level 3 succeeds. Level 4 then fails in <code>node_116, op mul_mat, ne = [7, N]</code>, N = 4.9M (tram) to 8.5M (low-poly kiosk), with <code>invalid configuration argument</code>. That's CUDA rejecting a launch's shape, not memory. The conductor's N was 2.1M and ran, so the limit sits between (4.19M = 65,535 x 64 would fit the numbers, a guess). It's a ggk bug worth telling the friend: the final 7-channel projection should be tiled or its grid made 1-D.",
+   "Untested workaround: <code>GGK_TRELLIS2_DEC_SLABS=16</code>, which starts every level in 16 slabs, so level 4's rows are split 16 ways. It's in <code>ggk_worker/handler.py</code> as the <code>dec_slabs</code> input (commit b859117), but its image build was cancelled."]},
+  {"title": "What was built", "paragraphs": [
+   "<code>ggk_worker/</code> (Dockerfile, handler.py), <code>.github/workflows/ggk-worker.yml</code>, <code>scripts/create-ggk-endpoint.sh</code>, <code>scripts/ggk_client.py</code>, <code>scripts/ggk_render.py</code> (four views, texture or vertex colour) and <code>scripts/ggk_evidence.py</code> (jobs, clean.py, renders, strips, sheet, this page). The CUDA compile takes about 15 minutes on GitHub's runner. Known small gap: the handler's stage timings miss the two shape passes (their log line reads 'sampling shape latents (1024) completed'); the conductor's 1024 shape pass took 8.1 s."]}
+ ]
+}

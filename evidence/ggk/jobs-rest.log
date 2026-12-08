@@ -1,0 +1,81 @@
+ggk: 2 picture(s), 1024_cascade, seed 42, job 2.8 MB
+ggk: queued as job 2d4d368c-b5a0-46bf-a28b-f8f56128cf62-u2
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 2, "stage": "starting", "threads": 16}
+ggk: job 2d4d368c-b5a0-46bf-a28b-f8f56128cf62-u2 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 2442, "stage": "running"}
+ggk: job 2d4d368c-b5a0-46bf-a28b-f8f56128cf62-u2 completed (50s)
+ggk: done on NVIDIA GeForce RTX 4090: peak 5926 MB for the job, 37.1 s in the engine, 41 s billed (~$0.0151), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/conductor-two
+ggk: 1 picture(s), 1024_cascade, seed 42, job 1.6 MB
+ggk: queued as job 987fcdd4-1e16-41f5-bf13-1f542e301b23-u1
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 987fcdd4-1e16-41f5-bf13-1f542e301b23-u1 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1993 - shape_dec level 1: 43440 voxels x 512 channels on GPU (0.78s)", "peak_job_mb": 4886, "stage": "running"}
+ggk: {"elapsed": 40, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 60, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 80, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 100, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 120, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 140, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 160, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 6498, "stage": "running"}
+ggk: {"elapsed": 181, "last": "[i] trellis2.hpp:1993 - shape_dec level 2: 858606 voxels x 256 channels on GPU (5.33s)", "peak_job_mb": 16536, "stage": "running"}
+ggk: {"elapsed": 201, "last": "[i] trellis2.hpp:1993 - shape_dec level 3: 3594777 voxels x 128 channels on GPU, in 2 slabs (16.55s)", "peak_job_mb": 17696, "stage": "running"}
+ggk: job 987fcdd4-1e16-41f5-bf13-1f542e301b23-u1 failed (212s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 17696 MB for the job, 206.7 s in the engine, 207 s billed (~$0.077), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/kiosk-one
+kiosk-one: job 987fcdd4-1e16-41f5-bf13-1f542e301b23-u1 ended FAILED: handler: ggk exit 1 (out of memory): [D] trellis2.hpp:834  - shape_dec: compute buffer 6854.4 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 1: 202826 voxels x 512 channels on GPU (3.62s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 14552.3 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 2: 858606 voxels x 256 channels on GPU (5.33s) | gk CUDA: failed to allocate 32137307648 bytes on CUDA0: out of memory | [D] trellis2.hpp:834  - shape_dec: compute buffer 15713.9 MB (VRAM) | [D] trellis2.hpp:834  - shape_dec: compute buffer 15676.4 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 3: 3594777 voxels x 128 channels on GPU, in 2 slabs (16.55s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 10176.1 MB (VRAM) | gk CUDA: invalid configuration argument (node node_116, op mu
+ggk: 2 picture(s), 1024_cascade, seed 42, job 3.7 MB
+ggk: queued as job 8b2d186f-e6d9-46d0-b7b3-82507155356b-u1
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 2, "stage": "starting", "threads": 16}
+ggk: job 8b2d186f-e6d9-46d0-b7b3-82507155356b-u1 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1993 - shape_dec level 2: 170393 voxels x 256 channels on GPU (1.15s)", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 40, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 60, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 80, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 100, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 120, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 5994, "stage": "running"}
+ggk: {"elapsed": 140, "last": "[i] trellis2.hpp:1993 - shape_dec level 1: 172796 voxels x 512 channels on GPU (2.90s)", "peak_job_mb": 14262, "stage": "running"}
+ggk: {"elapsed": 160, "last": "[i] trellis2.hpp:1993 - shape_dec level 3: 3039729 voxels x 128 channels on GPU, in 2 slabs (13.28s)", "peak_job_mb": 15172, "stage": "running"}
+ggk: job 8b2d186f-e6d9-46d0-b7b3-82507155356b-u1 failed (166s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 15172 MB for the job, 162.5 s in the engine, 163 s billed (~$0.0606), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/kiosk-two
+kiosk-two: job 8b2d186f-e6d9-46d0-b7b3-82507155356b-u1 ended FAILED: handler: ggk exit 1 (out of memory): [D] trellis2.hpp:834  - shape_dec: compute buffer 5839.5 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 1: 172796 voxels x 512 channels on GPU (2.90s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 12378.5 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 2: 730350 voxels x 256 channels on GPU (4.39s) | gk CUDA: failed to allocate 27175179392 bytes on CUDA0: out of memory | [D] trellis2.hpp:834  - shape_dec: compute buffer 13303.2 MB (VRAM) | [D] trellis2.hpp:834  - shape_dec: compute buffer 13222.9 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 3: 3039729 voxels x 128 channels on GPU, in 2 slabs (13.28s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 8618.4 MB (VRAM) | gk CUDA: invalid configuration argument (node node_116, op mul
+ggk: 1 picture(s), 1024_cascade, seed 42, job 2.5 MB
+ggk: queued as job 3ccabdbd-433a-4dcd-9aaf-145ea3042bfd-u1
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 3ccabdbd-433a-4dcd-9aaf-145ea3042bfd-u1 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 3298, "stage": "running"}
+ggk: {"elapsed": 40, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 3298, "stage": "running"}
+ggk: job 3ccabdbd-433a-4dcd-9aaf-145ea3042bfd-u1 failed (59s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 11810 MB for the job, 54.2 s in the engine, 54 s billed (~$0.0203), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/tram-one
+tram-one: job 3ccabdbd-433a-4dcd-9aaf-145ea3042bfd-u1 ended FAILED: handler: ggk exit 1: [D] trellis2.hpp:834  - shape_dec: compute buffer 942.3 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 0: 14142 voxels x 1024 channels on GPU (0.31s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 2180.7 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 1: 64527 voxels x 512 channels on GPU (1.18s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 4800.7 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 2: 283249 voxels x 256 channels on GPU (1.86s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 10128.7 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 3: 1188004 voxels x 128 channels on GPU (3.04s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 6817.5 MB (VRAM) | gk CUDA: invalid configuration argument (node node_116, op mul_mat, ne = [7 49
+ggk: 1 picture(s), 1024_cascade, seed 42, job 1.6 MB
+ggk: queued as job 200a06e3-d7c3-4139-93da-bf373b663b91-u2
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 200a06e3-d7c3-4139-93da-bf373b663b91-u2 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 40, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 60, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 80, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 100, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 120, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 6468, "stage": "running"}
+ggk: {"elapsed": 140, "last": "[i] trellis2.hpp:1993 - shape_dec level 1: 178895 voxels x 512 channels on GPU (3.03s)", "peak_job_mb": 14964, "stage": "running"}
+ggk: {"elapsed": 161, "last": "[i] trellis2.hpp:1993 - shape_dec level 3: 3239264 voxels x 128 channels on GPU, in 2 slabs (13.91s)", "peak_job_mb": 16008, "stage": "running"}
+ggk: job 200a06e3-d7c3-4139-93da-bf373b663b91-u2 failed (171s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 16008 MB for the job, 166.6 s in the engine, 167 s billed (~$0.0621), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/kiosk-l4-one
+kiosk-l4-one: job 200a06e3-d7c3-4139-93da-bf373b663b91-u2 ended FAILED: handler: ggk exit 1 (out of memory): [D] trellis2.hpp:834  - shape_dec: compute buffer 6045.7 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 1: 178895 voxels x 512 channels on GPU (3.03s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 13062.8 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 2: 770728 voxels x 256 channels on GPU (4.65s) | gk CUDA: failed to allocate 28959020672 bytes on CUDA0: out of memory | [D] trellis2.hpp:834  - shape_dec: compute buffer 14108.8 MB (VRAM) | [D] trellis2.hpp:834  - shape_dec: compute buffer 14044.4 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 3: 3239264 voxels x 128 channels on GPU, in 2 slabs (13.91s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 9648.8 MB (VRAM) | gk CUDA: invalid configuration argument (node node_116, op mul
+ggk: 1 picture(s), 1024_cascade, seed 42, job 1.9 MB
+ggk: queued as job 4caff094-1c06-4b82-9429-6e711484b5c1-u1
+ggk: {"gpu": {"driver": "595.112.07", "name": "NVIDIA GeForce RTX 4090", "total_mb": 24564}, "mesh_pipeline": "1024_cascade", "multi_mode": "stochastic", "pictures": 1, "stage": "starting", "threads": 16}
+ggk: job 4caff094-1c06-4b82-9429-6e711484b5c1-u1 in_progress (5s)
+ggk: {"elapsed": 20, "last": "[i] trellis2.hpp:1993 - shape_dec level 2: 205846 voxels x 256 channels on GPU (1.27s)", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 40, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 60, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 80, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 100, "last": "[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 120, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 141, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 161, "last": "[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]", "peak_job_mb": 7018, "stage": "running"}
+ggk: {"elapsed": 181, "last": "[i] trellis2.hpp:1993 - shape_dec level 1: 208242 voxels x 512 channels on GPU (3.50s)", "peak_job_mb": 9038, "stage": "running"}
+ggk: {"elapsed": 201, "last": "[i] trellis2.hpp:1993 - shape_dec level 2: 933453 voxels x 256 channels on GPU (5.64s)", "peak_job_mb": 19738, "stage": "running"}
+ggk: job 4caff094-1c06-4b82-9429-6e711484b5c1-u1 failed (220s)
+ggk: FAILED on NVIDIA GeForce RTX 4090: peak 19738 MB for the job, 215.8 s in the engine, 216 s billed (~$0.0804), written to /Users/johnchen/swe/ai/experiments/3d/runpod_trellis2_blender_claude/.claude/worktrees/ggk-worker/evidence/ggk/runs/lowpoly-kiosk-one
+lowpoly-kiosk-one: job 4caff094-1c06-4b82-9429-6e711484b5c1-u1 ended FAILED: handler: ggk exit 1 (out of memory): [D] trellis2.hpp:834  - shape_dec: compute buffer 7037.4 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 1: 208242 voxels x 512 channels on GPU (3.50s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 15820.8 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 2: 933453 voxels x 256 channels on GPU (5.64s) | gk CUDA: failed to allocate 36011742080 bytes on CUDA0: out of memory | [D] trellis2.hpp:834  - shape_dec: compute buffer 17737.5 MB (VRAM) | [D] trellis2.hpp:834  - shape_dec: compute buffer 17602.0 MB (VRAM) | [i] trellis2.hpp:1993 - shape_dec level 3: 4028159 voxels x 128 channels on GPU, in 2 slabs (17.97s) | [D] trellis2.hpp:834  - shape_dec: compute buffer 11714.1 MB (VRAM) | gk CUDA: invalid configuration argument (node node_116, op mu
+end

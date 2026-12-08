@@ -1,0 +1,32 @@
+[D] trellis2.hpp:834  - shape_dec: compute buffer 1631.5 MB (VRAM)
+[i] trellis2.hpp:1993 - shape_dec level 3: 268145 voxels x 128 channels on GPU (0.26s)
+[i] trellis2.cpp:726  - cascade: 14142 voxels at 64^3 for the 1024^3 pass
+[i] trellis2.hpp:927  - shape_dit_1024: 705 MB of weights on CUDA0 (0.22s)
+[i] trellis2.hpp:1414 - sampling shape latents (1024): 12 steps, guidance 7.50 in t=[0.60, 1.00]
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[D] trellis2.hpp:834  - shape_dit_1024: compute buffer 1081.2 MB (VRAM)
+[i] trellis2.hpp:1460 - sampling shape latents (1024) completed, taking 18.98s
+[i] trellis2.hpp:927  - tex_dit_1024: 705 MB of weights on CUDA0 (0.23s)
+[i] trellis2.hpp:1414 - sampling texture latents: 12 steps, guidance 1.00 in t=[0.60, 0.90]
+[D] trellis2.hpp:834  - tex_dit_1024: compute buffer 1083.0 MB (VRAM)
+[i] trellis2.hpp:1460 - sampling texture latents completed, taking 11.43s
+[i] trellis2.hpp:927  - shape_dec: 841 MB of weights on CUDA0 (0.56s)
+[D] trellis2.hpp:834  - shape_dec: compute buffer 942.3 MB (VRAM)
+[i] trellis2.hpp:1993 - shape_dec level 0: 14142 voxels x 1024 channels on GPU (0.31s)
+[D] trellis2.hpp:834  - shape_dec: compute buffer 2180.7 MB (VRAM)
+[i] trellis2.hpp:1993 - shape_dec level 1: 64527 voxels x 512 channels on GPU (1.18s)
+[D] trellis2.hpp:834  - shape_dec: compute buffer 4800.7 MB (VRAM)
+[i] trellis2.hpp:1993 - shape_dec level 2: 283249 voxels x 256 channels on GPU (1.86s)
+[D] trellis2.hpp:834  - shape_dec: compute buffer 10128.7 MB (VRAM)
+[i] trellis2.hpp:1993 - shape_dec level 3: 1188004 voxels x 128 channels on GPU (3.04s)
+[D] trellis2.hpp:834  - shape_dec: compute buffer 6817.5 MB (VRAM)
+gk CUDA: invalid configuration argument (node node_116, op mul_mat, ne = [7 4923292 1 1])
+[X] trellis2.cpp:970  - TRELLIS.2: shape_dec: graph compute failed
+[X] main.cpp:848  - generate failed
