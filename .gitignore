@@ -81,3 +81,7 @@ cottage/impostors/*/pieces/*-96/
 # Hunyuan3D-Part trials (scripts/hunyuan_client.py): the GLBs and per-face arrays stay on this Mac; git keeps renders and summaries
 evidence/hunyuan/**/*.glb
 evidence/hunyuan/**/*.npy
+# The ggk worker test: raw meshes (25-40 MB each) and the renders stay on this Mac; git keeps job.json, the clean-up's
+# records, the strips and the sheet
+evidence/ggk/**/*.glb
+evidence/ggk/views/
