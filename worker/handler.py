@@ -6,8 +6,15 @@ Input (job["input"]):
     images            optional: 2 to 4 base64 pictures of the SAME object from different sides, the front first
     view_names        optional: the side each picture shows, in order: "front" | "back" | "left" | "right"
                       (default: in that order)
-    multi_mode        optional: how several pictures are combined: "multidiffusion" (default) | "stochastic" |
-                      "sided" (see multiview.py)
+    multi_mode        optional: how several pictures are combined: "sided" | "weighed" | "multidiffusion" |
+                      "stochastic" (see multiview.py). Left out, the worker picks: "sided" for exactly a front
+                      and a back picture, "weighed" for anything else.
+    shape_from        optional: how much of the shape the front picture decides alone, with several pictures:
+                      "all" (nothing: every picture shapes the piece; the usual) | "front_rough" (the rough
+                      shape, which parts of space are filled, exactly as a one-picture job works it out, so
+                      another picture cannot add a part; the fine surface and the colours listen to every
+                      picture) | "front" (the whole shape, the same as a one-picture job for the seed; only the
+                      colours listen to every picture)
     front_first_steps optional: with several pictures, how many opening steps of each stage look at the front alone
     on_out_of_memory  optional: "fail" (default) | "smaller": make the piece again at the 512 setting, in the same
                       job, if the setting asked for does not fit in the card's memory, and say so
@@ -15,6 +22,9 @@ Input (job["input"]):
     pipeline_type     "512" | "1024" | "1024_cascade" | "1536_cascade", default "1024_cascade"
     decimation_target int, default 300000 triangles
     texture_size      int, default 2048
+  or, in place of all of that:
+    resend            the volume_path from an earlier job's done item: that kept GLB is sent again and nothing is
+                      made (a few seconds, no model). For a download that arrived damaged.
 
 Output: a GLB is 10-30 MB, over RunPod's inline result limit, so the handler
 is a generator and streams it. Poll /stream/{job_id} and you get, in order:
@@ -29,9 +39,10 @@ was asked), memory (the most in use on the card, and during which step) and mesh
 
 A job that cannot be done fails with a line a client can read and act on:
     TRELLIS worker: <what went wrong, in plain words> [stage=<stage> kind=<kind>]
-kind:  out_of_memory | bad_input | no_object (the background remover found nothing in a picture) | internal
+kind:  out_of_memory | bad_input | no_object (the background remover found nothing in a picture) |
+       not_kept (the file asked for with resend is not on the volume) | internal
 stage: read_pictures, remove_background, sample_structure, sample_shape, sample_texture, decode, fill_holes,
-       simplify, remesh, unwrap, bake, write
+       simplify, remesh, unwrap, bake, write, resend
 
 Weights live on the network volume (mounted at /runpod-volume):
   - TRELLIS.2-4B and TRELLIS-image-large checkpoints are used from

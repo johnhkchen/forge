@@ -47,6 +47,7 @@ check:
     python3 scripts/impostor/test_impostor.py | tail -1
     python3 scripts/test_fabric.py | tail -1
     python3 scripts/casting/test_casting.py | tail -1
+    python3 scripts/worker/test_worker.py 2>/dev/null | tail -1
     python3 scripts/casting/test_screen.py | tail -1
     python3 scripts/video/test_video.py 2>/dev/null | tail -1
     python3 scripts/sets/test_camera_path.py | tail -1
@@ -77,6 +78,14 @@ endpoint:
 # Is the TRELLIS.2 endpoint up? (workers, queue)
 health:
     curl -sS "https://api.runpod.ai/v2/$TRELLIS_ENDPOINT_ID/health" -H "Authorization: Bearer $RUNPOD_API_KEY"; echo
+
+# Which worker image the live TRELLIS.2 endpoint runs. `just trellis-image set <tag>` changes it (the tag is the commit the image was built from); `just trellis-image rollback` puts back the one before
+trellis-image *args:
+    scripts/trellis-endpoint-image.sh {{args}}
+
+# A second, temporary TRELLIS.2 endpoint to try a worker image on before the live one gets it: create <tag>, image <id> <tag>, show <id>, delete <id>
+trellis-staging *args:
+    scripts/trellis-staging.sh {{args}}
 
 # Create the MotionBricks serverless endpoint on RunPod (one time)
 motion-endpoint:

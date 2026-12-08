@@ -3,7 +3,7 @@
 TRELLIS.2 takes one picture and invents every side that picture hides. TRELLIS v1 had run_multi_image for this
 (trellis/pipelines/trellis_image_to_3d.py: inject_sampler_multi_image); TRELLIS.2 dropped it. This is that method
 brought over to TRELLIS.2's three sampling stages (the sparse structure, the shape latent with its low and high
-steps in a cascade, and the texture latent), with two things v1 did not have.
+steps in a cascade, and the texture latent), with some things v1 did not have.
 
 How the pictures are combined at each sampling step (`mode`):
 
@@ -16,19 +16,34 @@ How the pictures are combined at each sampling step (`mode`):
                      ones between are blended. New here.
     weighed          each voxel listens most to the picture that has the most to say about it. A picture that
                      shows a part of the object gives a definite answer there; a picture that cannot see it
-                     gives a vague guess, close to what the model says with no picture at all. So the distance
+                     gives a vaguer guess, nearer to what the model says with no picture at all. So the distance
                      between a picture's answer and the no-picture answer, voxel by voxel, measures how much
-                     that picture knows about that voxel, and the answers are mixed in that proportion. It needs
-                     no idea of where each camera stood, so it works for pictures from any side. New here.
+                     that picture says about that voxel. Each picture's say is set against its own average (a
+                     picture that is loud everywhere must not win everywhere, only where it says more than it
+                     usually does), and the voxel then goes mostly to the picture that says most. It needs no
+                     idea of where each camera stood, so it works for pictures from any side. New here.
 
 `front_first` (new here): the first so-many steps of every stage look at the front picture alone. At the start
 a sample is all noise, each picture's answer is a guess with its own idea of which way the object faces, and
 mixing two such guesses waters both down. A few steps with the front alone settle the pose and the main
 features; from then on the other pictures find their own place against what is already there.
 
+`shape_from` (new here): how much of the shape the front picture decides alone (see sample()). TRELLIS.2 has no
+camera input: it works out for itself which way an object faces from what a picture shows. A figure's back
+view shows a back, and is read as one. A hut's blank walls could be any of its walls, and two pictures read as
+facing different ways each cut their own openings into the rough shape: the trials of 2026-12-08 got a second
+window on the far gable of a kiosk every time more than one picture shaped it. With the rough shape taken from
+the front alone that cannot happen, and the other pictures still decide the fine surface and the colours of
+the sides they show.
+
 It works by standing a wrapper where the flow model stands. The samplers' own guidance code (the interval, the
 classifier-free guidance, its rescale) is left exactly as it is: it asks "the model" for the pictures' answer
 and for the empty picture's answer, and the wrapper answers the first from several pictures.
+
+What a second picture cannot do: say where its camera stood. Every picture comes with the model's own guesses
+about the sides it does not show, and no way of combining answers can tell a guess from a sighting for
+certain. Pictures that each show something the front also shows (a quarter turn, so one wall is shared) are
+read the right way round far more often than a picture of the far side alone.
 """
 from __future__ import annotations
 
@@ -38,7 +53,17 @@ import torch
 import torch.nn as nn
 
 MODES = ("multidiffusion", "stochastic", "sided", "weighed")
+SHAPE_FROM = ("all", "front_rough", "front")
 WEIGH_STEPS = 6   # weighed: how many opening steps of a stage the weighing goes on for; after that it is settled
+# weighed: how strongly the picture with the most to say wins. 1 mixes the answers in proportion to their say;
+# higher gives more of each voxel to the one picture that says most. And whether each picture's say is first set
+# against that picture's own average. Settled on the framed kiosk from three pictures, 2026-12-08
+# (evidence/overnight-2026-12-07): at 1 it came back with a second window on its far gable; at 3 with one
+# window but the real door washed pale, the say taken as it comes; at 3 with the say evened it came back right,
+# one window, one door in its own orange, two blank walls.
+SHAPE_SHARPNESS = 3.0
+PAINT_SHARPNESS = 3.0
+EVEN = True
 VIEWS = ("front", "back", "left", "right")
 
 
@@ -69,7 +94,7 @@ class ManyPictures(nn.Module):
     guidance), which goes straight through."""
 
     def __init__(self, model: nn.Module, mode: str, views: list[str], front_first: int = 0, front_weight: float | None = None,
-                 sharpness: float = 1.0, weigh_steps: int = WEIGH_STEPS, probe: bool = False):
+                 sharpness: float = 1.0, weigh_steps: int = WEIGH_STEPS, probe: bool = False, even: bool = False):
         super().__init__()
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -79,6 +104,7 @@ class ManyPictures(nn.Module):
         self.front_first = int(front_first)
         self.front_weight = front_weight
         self.sharpness = float(sharpness)
+        self.even = bool(even)
         self.weigh_steps = int(weigh_steps)
         self.step = 0
         self.used = []          # which pictures each step looked at, for the record
@@ -138,7 +164,10 @@ class ManyPictures(nn.Module):
             back = self.views.index("back")
             return [self._sided if i == back else 1.0 - self._sided for i in range(count)]
         if self.mode == "weighed":
-            loud = [said.clamp(min=1e-20).pow(self.sharpness) for said in self._said]
+            # each picture's say is set against its own average first: a picture that is loud everywhere (a
+            # confident guess is as loud as a sighting) must not win everywhere, only where it says more than usual
+            even = [said / said.mean().clamp(min=1e-20) for said in self._said] if self.even else self._said
+            loud = [said.clamp(min=1e-20).pow(self.sharpness) for said in even]
             total = sum(loud)
             return [(one / total).to(values(x_t).dtype) for one in loud]
         if self.front_weight is not None and count > 1:
@@ -208,49 +237,85 @@ def standing_in(models: dict, name: str, stand_in):
 
 
 def features(pipe, images: list, resolution: int) -> dict:
-    """The pictures' features, one row a picture, and ONE empty picture for the guidance to push away from."""
-    cond = pipe.get_cond(images, resolution)
-    cond["neg_cond"] = cond["neg_cond"][:1]
-    return cond
+    """The pictures' features, one row a picture, and ONE empty picture for the guidance to push away from.
+
+    Each picture is read on its own, the way a one-picture job reads its picture, so the front's row is exactly
+    what a one-picture job would work from. Read together in one batch the rows come out a hair different, and
+    a hair is enough to change which voxels end up filled, and with them the noise every later stage starts
+    from: a trial that read them together gave a conductor 2% wider than the one-picture one for the same seed."""
+    rows = [pipe.get_cond([image], resolution)["cond"] for image in images]
+    cond = torch.cat(rows, dim=0)
+    return {"cond": cond, "neg_cond": torch.zeros_like(cond[:1])}
+
+
+def front_alone(cond: dict) -> dict:
+    """The same features with only the front picture's row: what a one-picture job gives the samplers."""
+    return {"cond": cond["cond"][:1], "neg_cond": cond["neg_cond"][:1]}
 
 
 @torch.no_grad()
 def sample(pipe, images: list, views: list[str], seed: int, pipeline_type: str, mode: str, front_first: int = 0,
            front_weight: float | None = None, max_num_tokens: int = 49152, record: dict | None = None,
-           sharpness: float = 1.0, weigh_steps: int = WEIGH_STEPS, probe: bool = False):
+           shape_from: str = "all", sharpness: float | None = None, paint_sharpness: float | None = None,
+           weigh_steps: int = WEIGH_STEPS, probe: bool = False, even: bool = EVEN):
     """Trellis2ImageTo3DPipeline.run for several pictures, up to the latents: the same stages in the same order
     with the same noise for a seed, each flow model answering through ManyPictures. `images` are already
     prepared (background gone, cropped), the front first. Returns (shape_slat, tex_slat, resolution), ready
-    for decode_latent."""
-    def many(model):
-        stand_in = ManyPictures(model, mode, views, front_first, front_weight, sharpness, weigh_steps, probe)
+    for decode_latent.
+
+    shape_from says how much of the shape the front picture decides alone:
+      "all"          nothing: every stage listens to every picture.
+      "front_rough"  the rough shape (which parts of space are filled: the outline, the limbs, an opening as
+                     big as a window) is worked out from the front alone, exactly as a one-picture job works
+                     it out, so another picture cannot add a part. The fine surface and the colours listen to
+                     every picture.
+      "front"        the whole shape, rough and fine: the same shape as a one-picture job for the seed. Only the
+                     colours listen to every picture."""
+    def many(model, sharp=None):
+        sharp = (SHAPE_SHARPNESS if sharpness is None else sharpness) if sharp is None else sharp
+        stand_in = ManyPictures(model, mode, views, front_first, front_weight, sharp, weigh_steps, probe, even)
         stand_ins.append(stand_in)
         return stand_in
 
+    def painter(model):
+        return many(model, PAINT_SHARPNESS if paint_sharpness is None else paint_sharpness)
+
+    if shape_from not in SHAPE_FROM:
+        raise ValueError(f"shape_from must be one of {SHAPE_FROM}; got {shape_from!r}")
     stand_ins = []
     models = pipe.models
     torch.manual_seed(seed)
     cond_512 = features(pipe, images, 512)
     cond_1024 = features(pipe, images, 1024) if pipeline_type != "512" else None
+    def plain(model):
+        return model
+
+    # where the front decides alone, the sampler gets the front's features and the pipeline's own flow model: a one-picture job
+    rough_512, rougher = (cond_512, many) if shape_from == "all" else (front_alone(cond_512), plain)
+    if shape_from == "front":
+        shape_512, shape_1024 = front_alone(cond_512), front_alone(cond_1024) if cond_1024 is not None else None
+        shaper = plain
+    else:
+        shape_512, shape_1024, shaper = cond_512, cond_1024, many
     ss_res = {"512": 32, "1024": 64, "1024_cascade": 32, "1536_cascade": 32}[pipeline_type]
-    with standing_in(models, "sparse_structure_flow_model", many(models["sparse_structure_flow_model"])):
-        coords = pipe.sample_sparse_structure(cond_512, ss_res, 1, {})
+    with standing_in(models, "sparse_structure_flow_model", rougher(models["sparse_structure_flow_model"])):
+        coords = pipe.sample_sparse_structure(rough_512, ss_res, 1, {})
     if pipeline_type == "512":
-        shape_slat = pipe.sample_shape_slat(cond_512, many(models["shape_slat_flow_model_512"]), coords, {})
-        tex_slat = pipe.sample_tex_slat(cond_512, many(models["tex_slat_flow_model_512"]), shape_slat, {})
+        shape_slat = pipe.sample_shape_slat(shape_512, shaper(models["shape_slat_flow_model_512"]), coords, {})
+        tex_slat = pipe.sample_tex_slat(cond_512, painter(models["tex_slat_flow_model_512"]), shape_slat, {})
         res = 512
     elif pipeline_type == "1024":
-        shape_slat = pipe.sample_shape_slat(cond_1024, many(models["shape_slat_flow_model_1024"]), coords, {})
-        tex_slat = pipe.sample_tex_slat(cond_1024, many(models["tex_slat_flow_model_1024"]), shape_slat, {})
+        shape_slat = pipe.sample_shape_slat(shape_1024, shaper(models["shape_slat_flow_model_1024"]), coords, {})
+        tex_slat = pipe.sample_tex_slat(cond_1024, painter(models["tex_slat_flow_model_1024"]), shape_slat, {})
         res = 1024
     elif pipeline_type in ("1024_cascade", "1536_cascade"):
         shape_slat, res = pipe.sample_shape_slat_cascade(
-            cond_512, cond_1024,
-            many(models["shape_slat_flow_model_512"]), many(models["shape_slat_flow_model_1024"]),
+            shape_512, shape_1024,
+            shaper(models["shape_slat_flow_model_512"]), shaper(models["shape_slat_flow_model_1024"]),
             512, 1024 if pipeline_type == "1024_cascade" else 1536,
             coords, {}, max_num_tokens,
         )
-        tex_slat = pipe.sample_tex_slat(cond_1024, many(models["tex_slat_flow_model_1024"]), shape_slat, {})
+        tex_slat = pipe.sample_tex_slat(cond_1024, painter(models["tex_slat_flow_model_1024"]), shape_slat, {})
     else:
         raise ValueError(f"Invalid pipeline type: {pipeline_type}")
     if record is not None:

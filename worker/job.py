@@ -29,6 +29,8 @@ MODES = ("multidiffusion", "stochastic", "sided", "weighed")
 CHUNK_BYTES = 512 * 1024  # base64 grows it to ~700 KB, under /stream's 1 MB per item
 MOST_PICTURES = 4
 FRONT_FIRST_STEPS = 0     # how many opening steps look at the front picture alone, when the job does not say
+SHAPES_FROM = ("all", "front_rough", "front")
+SHAPE_FROM = "all"        # with several pictures, how much of the shape the front decides alone, when the job does not say
 NVDIFFRAST_MOST_FACES = 16777216
 
 DOING = {
@@ -60,7 +62,8 @@ class Failure(Exception):
 
         TRELLIS worker: <what went wrong> [stage=<stage> kind=<kind>]
 
-    kind: out_of_memory, bad_input, no_object (the background remover found nothing), internal."""
+    kind: out_of_memory, bad_input, no_object (the background remover found nothing), not_kept (a file asked
+    for again is not on the volume), internal."""
 
     def __init__(self, what: str, stage: str, kind: str, advice: str = ""):
         self.what, self.advice, self.stage, self.kind = what, advice, stage, kind
@@ -194,6 +197,16 @@ class Watch(threading.Thread):
         }
 
 
+def usual_mode(views: list[str]) -> str:
+    """How several pictures are combined when the job does not say. A front and a back picture taken straight
+    on: each voxel listens to the picture that can see it. Any other set: each voxel listens most to the picture
+    with the most to say about it, which needs no idea of where each camera stood. (Trials of 2026-12-08, in
+    evidence/overnight-2026-12-07: on the conductor "sided" kept the front closest to its picture and gave the
+    back the most of the back picture, twice; "weighed" came second; plain averaging and taking turns came
+    last. "weighed" is what made the framed kiosk right from a front and two quarter turns.)"""
+    return "sided" if views == ["front", "back"] else "weighed"
+
+
 def settings(params: dict) -> dict:
     """What the job asks for, checked, with a plain reason when it asks for something that cannot be."""
     def bad(words: str) -> Failure:
@@ -219,7 +232,7 @@ def settings(params: dict) -> dict:
     if views[0] != "front":
         raise bad(f"the first picture must be the front; input.view_names starts with {views[0]!r}")
 
-    mode = params.get("multi_mode") or "multidiffusion"
+    mode = params.get("multi_mode") or usual_mode(views)
     if mode not in MODES:
         raise bad(f"input.multi_mode must be one of {list(MODES)}; got {mode!r}")
     if mode == "sided" and len(pictures) > 1 and views != ["front", "back"]:
@@ -241,6 +254,10 @@ def settings(params: dict) -> dict:
             raise bad(f"input.{name} must be at least {least}; got {value}")
         return value
 
+    shape_from = params.get("shape_from") or SHAPE_FROM
+    if shape_from not in SHAPES_FROM:
+        raise bad(f"input.shape_from must be one of {list(SHAPES_FROM)}; got {shape_from!r}")
+
     front_weight = params.get("front_weight")
     if front_weight is not None:
         try:
@@ -255,6 +272,7 @@ def settings(params: dict) -> dict:
         "multi_mode": mode,
         "front_first_steps": whole("front_first_steps", FRONT_FIRST_STEPS, 0),
         "front_weight": front_weight,
+        "shape_from": shape_from,
         "pipeline_type": pipeline_type,
         "on_out_of_memory": on_out_of_memory,
         "seed": whole("seed", 42, -2**63),
@@ -262,7 +280,7 @@ def settings(params: dict) -> dict:
         "texture_size": whole("texture_size", 2048, 64),
         "front_differs": bool(params.get("image")) and params["image"] != pictures[0],
         # for trials on the test endpoint only: settings of the several-pictures modes that are not part of the contract
-        "trial": {name: params[key] for key, name in (("sharpness", "sharpness"), ("weigh_steps", "weigh_steps"), ("measure", "probe")) if DEV and key in params},
+        "trial": {name: params[key] for key, name in (("sharpness", "sharpness"), ("paint_sharpness", "paint_sharpness"), ("weigh_steps", "weigh_steps"), ("measure", "probe"), ("even", "even")) if DEV and key in params},
     }
 
 
@@ -360,7 +378,8 @@ def mesh_from(pipe, images: list, wanted: dict, pipeline_type: str, state: State
         return pipe.run(images[0], seed=wanted["seed"], pipeline_type=pipeline_type, preprocess_image=False)[0]
     shape_slat, tex_slat, resolution = multiview.sample(
         pipe, images, wanted["views"], wanted["seed"], pipeline_type, wanted["multi_mode"],
-        front_first=wanted["front_first_steps"], front_weight=wanted["front_weight"], record=state.multi, **wanted["trial"],
+        front_first=wanted["front_first_steps"], front_weight=wanted["front_weight"], shape_from=wanted["shape_from"],
+        record=state.multi, **wanted["trial"],
     )
     torch.cuda.empty_cache()
     return pipe.decode_latent(shape_slat, tex_slat, resolution)[0]
@@ -504,8 +523,51 @@ def compare_exports(mesh, glb, wanted: dict, state: State) -> dict:
     return report
 
 
+def chunks(data: bytes):
+    """A file as the stream's chunk items, each small enough for one /stream item."""
+    total = (len(data) + CHUNK_BYTES - 1) // CHUNK_BYTES
+    for index in range(total):
+        chunk = data[index * CHUNK_BYTES:(index + 1) * CHUNK_BYTES]
+        yield {"kind": "chunk", "index": index, "total": total, "data": base64.b64encode(chunk).decode()}
+
+
+def send_again(kept: object, boot_seconds: float, output_dir: str):
+    """A file an earlier job kept on the volume, sent again: nothing is made, no model runs. For a client whose
+    download arrived damaged (a chunk missing, a sha256 that does not match), so it need not pay for the piece
+    twice. Only a GLB inside this worker's own folder of kept files can be asked for."""
+    def bad(words: str) -> Failure:
+        return Failure(words, "resend", "bad_input", advice="Send the volume_path from an earlier job's done item, as it was given.")
+
+    if not isinstance(kept, str) or not kept.endswith(".glb"):
+        raise bad(f"input.resend must be the volume_path of a kept GLB; got {kept!r}.")
+    folder, path = os.path.realpath(output_dir), os.path.realpath(kept)
+    if os.path.dirname(path) != folder:
+        raise bad(f"input.resend must be a file in {output_dir}; got {kept!r}.")
+    if not os.path.isfile(path):
+        raise Failure(f"there is no kept file at {kept}: it was never written, or it has been cleared from the volume.", "resend", "not_kept",
+                      advice="Make the piece again.")
+    yield {"kind": "info", "stage": "resending", "worker": made_by(), "volume_path": kept}
+    with open(path, "rb") as f:
+        data = f.read()
+    yield from chunks(data)
+    yield {
+        "kind": "done",
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "volume_path": kept,
+        "seconds": {"load_at_boot": float(boot_seconds)},
+        "worker": made_by(),
+        "resent": True,
+        "notes": ["This is the file an earlier job kept, sent again. Nothing was made in this job."],
+    }
+
+
 def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
     """The whole job, as the items the stream carries: info notes, then the GLB in chunks, then done."""
+    if params.get("resend") is not None:
+        yield from send_again(params["resend"], boot_seconds, output_dir)
+        return
+
     import torch
 
     import lean
@@ -559,10 +621,7 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
 
         with open(volume_path, "rb") as f:
             data = f.read()
-        total = (len(data) + CHUNK_BYTES - 1) // CHUNK_BYTES
-        for index in range(total):
-            chunk = data[index * CHUNK_BYTES:(index + 1) * CHUNK_BYTES]
-            yield {"kind": "chunk", "index": index, "total": total, "data": base64.b64encode(chunk).decode()}
+        yield from chunks(data)
         yield {
             "kind": "done",
             "bytes": len(data),
@@ -574,6 +633,7 @@ def run(pipe, job_id: str, params: dict, boot_seconds: float, output_dir: str):
             "views": wanted["views"],
             "multi_mode": wanted["multi_mode"] if many else None,
             "front_first_steps": wanted["front_first_steps"] if many else None,
+            "shape_from": wanted["shape_from"] if many else None,
             "looked_at": state.multi.get("looked_at") if many else None,
             **({"probe": state.multi["probe"]} if state.multi.get("probe") else {}),
             "pipeline_type": pipeline_type,

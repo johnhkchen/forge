@@ -171,8 +171,8 @@ def fake_modules(plan):
     multiview = types.ModuleType("multiview")
     multiview.calls = []
 
-    def sample(pipe, images, views, seed, pipeline_type, mode, front_first=0, front_weight=None, record=None):
-        multiview.calls.append({"pictures": len(images), "views": views, "mode": mode, "front_first": front_first, "pipeline_type": pipeline_type})
+    def sample(pipe, images, views, seed, pipeline_type, mode, front_first=0, front_weight=None, shape_from="all", record=None):
+        multiview.calls.append({"pictures": len(images), "views": views, "mode": mode, "front_first": front_first, "pipeline_type": pipeline_type, "shape_from": shape_from})
         if record is not None:
             record["looked_at"] = [[[0], [0, 1]]]
         return "shape", "paint", 1024
@@ -219,6 +219,45 @@ def run_job(job, params, plan=None, faces=1000):
     return items, error, pipe, fakes
 
 
+def test_send_again():
+    """A kept file sent again: the same bytes, no model, and plain words for a file that cannot be sent."""
+    import job
+
+    with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as elsewhere:
+        data = bytes(range(256)) * 5000                     # 1.28 MB: three chunks
+        kept = os.path.join(folder, "job-0.glb")
+        open(kept, "wb").write(data)
+        open(os.path.join(elsewhere, "other.glb"), "wb").write(b"not ours")
+        open(os.path.join(folder, "notes.txt"), "w").write("not a mesh")
+
+        def send(path):
+            items, error = [], None
+            try:
+                for item in job.run(None, "job-2", {"resend": path}, 3.0, folder):   # no pipeline is needed
+                    items.append(item)
+            except Exception as caught:
+                error = caught
+            return items, error
+
+        items, error = send(kept)
+        got = b"".join(base64.b64decode(i["data"]) for i in items if i["kind"] == "chunk")
+        done = items[-1] if items else {}
+        check("a kept file is sent again whole", error is None and got == data and done.get("kind") == "done" and done["sha256"] == hashlib.sha256(data).hexdigest() and done["bytes"] == len(data), repr(error))
+        check("it says it is a file sent again, and from where", done.get("resent") is True and done.get("volume_path") == kept and "Nothing was made" in done["notes"][0])
+        check("the chunks are numbered as a new file's are", [(i["index"], i["total"]) for i in items if i["kind"] == "chunk"] == [(0, 3), (1, 3), (2, 3)])
+        items, error = send(os.path.join(folder, "job-9.glb"))
+        check("a file that is not there says so, and to make the piece again", isinstance(error, job.Failure) and (error.stage, error.kind) == ("resend", "not_kept") and "Make the piece again" in str(error) and not items, repr(error))
+        for name, path in {
+            "a file outside the worker's folder": os.path.join(elsewhere, "other.glb"),
+            "a path that climbs out of the folder": os.path.join(folder, "..", os.path.basename(elsewhere), "other.glb"),
+            "a file that is not a GLB": os.path.join(folder, "notes.txt"),
+            "something that is not a path": 7,
+            "a folder under the worker's folder": folder + "/sub/x.glb",
+        }.items():
+            items, error = send(path)
+            check(f"resend refuses {name}", isinstance(error, job.Failure) and error.kind == "bad_input" and error.stage == "resend" and not items, repr(error))
+
+
 def test_job():
     import job
 
@@ -226,8 +265,11 @@ def test_job():
     wanted = job.settings({"image": PNG})
     check("one picture: the defaults", (wanted["pipeline_type"], wanted["seed"], wanted["decimation_target"], wanted["texture_size"], wanted["on_out_of_memory"], wanted["views"]) == ("1024_cascade", 42, 300000, 2048, "fail", ["front"]))
     wanted = job.settings({"image": PNG, "images": [PNG, PNG]})
-    check("two pictures: front and back, multidiffusion", (wanted["views"], wanted["multi_mode"], len(wanted["pictures"])) == (["front", "back"], "multidiffusion", 2))
+    check("two pictures: front and back, each voxel listening to the picture that can see it", (wanted["views"], wanted["multi_mode"], len(wanted["pictures"])) == (["front", "back"], "sided", 2))
     check("images alone is enough", len(job.settings({"images": [PNG, PNG, PNG]})["pictures"]) == 3)
+    check("any other set of sides is weighed", [job.settings({"images": [PNG] * len(names), "view_names": names})["multi_mode"] for names in (["front", "left"], ["front", "back", "left"], ["front", "left", "right", "back"])] == ["weighed"] * 3)
+    check("a job that names its own way keeps it", job.settings({"images": [PNG, PNG], "multi_mode": "multidiffusion"})["multi_mode"] == "multidiffusion")
+    check("the shape listens to every picture unless the job says the front alone", (job.settings({"images": [PNG, PNG]})["shape_from"], job.settings({"images": [PNG, PNG], "shape_from": "front"})["shape_from"]) == (job.SHAPE_FROM, "front"))
     for name, params in {
         "no picture": {},
         "five pictures": {"images": [PNG] * 5},
@@ -241,6 +283,7 @@ def test_job():
         "an unknown memory answer": {"image": PNG, "on_out_of_memory": "retry"},
         "a seed that is not a number": {"image": PNG, "seed": "lucky"},
         "a front weight out of range": {"images": [PNG, PNG], "front_weight": 1.5},
+        "an unknown source for the shape": {"images": [PNG, PNG], "shape_from": "back"},
     }.items():
         error = raises(job.settings, params)
         check(f"refused: {name}", isinstance(error, job.Failure) and error.kind == "bad_input" and str(error).startswith("TRELLIS worker: ") and str(error).endswith("[stage=read_pictures kind=bad_input]"), repr(error))
@@ -294,9 +337,10 @@ def test_job():
     check("a small mesh skips the first thinning", done["mesh"]["faces_before_remesh"] == 1000)
 
     # several pictures
-    items, error, pipe, fakes = run_job(job, {"image": PNG, "images": [PNG, PNG], "multi_mode": "stochastic", "front_first_steps": 3})
+    items, error, pipe, fakes = run_job(job, {"image": PNG, "images": [PNG, PNG], "multi_mode": "stochastic", "front_first_steps": 3, "shape_from": "front"})
     done = items[-1]
-    check("two pictures go through multiview.sample", error is None and fakes["multiview"].calls == [{"pictures": 2, "views": ["front", "back"], "mode": "stochastic", "front_first": 3, "pipeline_type": "1024_cascade"}], repr(fakes["multiview"].calls))
+    check("two pictures go through multiview.sample", error is None and fakes["multiview"].calls == [{"pictures": 2, "views": ["front", "back"], "mode": "stochastic", "front_first": 3, "pipeline_type": "1024_cascade", "shape_from": "front"}], repr(fakes["multiview"].calls))
+    check("done says where the shape came from", done["shape_from"] == "front")
     check("done says how many pictures were used, and how", (done["pictures"], done["multi_mode"], done["views"], done["front_first_steps"]) == (2, "stochastic", ["front", "back"], 3))
 
     # the first thinning does not fit: skipped, said
@@ -444,6 +488,16 @@ def test_multiview():
     probed = multiview.ManyPictures(Sees(), "multidiffusion", ["front", "back"], probe=True)
     probed(dense, torch.tensor([900.0]), pictures)
     check("the probe says where the back picture's say lies", probed.probe == [{"t": 900.0, "back_say": {"front": 0.0, "middle": 0.5, "back": 1.0}}], repr(probed.probe))
+    # a picture that is loud everywhere must not win everywhere: each picture's say is set against its own average
+    loud = multiview.ManyPictures(Flow(), "weighed", ["front", "left", "right"], sharpness=3.0, even=True)
+    row = lambda *numbers: torch.tensor(numbers).reshape(1, 1, 1, 4, 1)   # noqa: E731
+    loud._said = [row(10.0, 10.0, 10.0, 10.0), row(4.0, 1.0, 1.0, 1.0), row(1.0, 1.0, 1.0, 1.0)]
+    shares = [share.flatten() for share in loud.shares(torch.zeros(1, 1, 1, 4, 1), 3)]
+    check("weighed, evened: the picture that says more than its own usual wins that voxel, however loud another is everywhere",
+          float(shares[1][0]) > 0.8 and float(shares[0][0]) < 0.1 and abs(float(shares[0][1]) - float(shares[2][1])) < 1e-6, repr([s.tolist() for s in shares]))
+    check("weighed, evened: the shares of a voxel add up to one", bool(torch.allclose(sum(shares), torch.ones(4))))
+    loud.even = False
+    check("weighed, not evened: the loud picture wins every voxel", float(loud.shares(torch.zeros(1, 1, 1, 4, 1), 3)[0].min()) > 0.9)
     sparse_sees = multiview.ManyPictures(Flow(), "weighed", ["front", "back"])
     check("weighed works on a sparse sample", sparse_sees(sparse, None, pictures).feats.shape == sparse.feats.shape)
 
@@ -514,8 +568,10 @@ def test_multiview():
         def __init__(self):
             self.models = {name: Flow() for name in ("sparse_structure_flow_model", "shape_slat_flow_model_512", "shape_slat_flow_model_1024", "tex_slat_flow_model_512", "tex_slat_flow_model_1024")}
             self.seen = []
+            self.read = []
 
         def get_cond(self, images, resolution):
+            self.read.append(list(images))
             cond = torch.ones(len(images), 4, 5) * resolution
             return {"cond": cond, "neg_cond": torch.zeros_like(cond)}
 
@@ -555,12 +611,38 @@ def test_multiview():
     pipe2 = Pipe()
     multiview.sample(pipe2, ["front", "back"], ["front", "back"], 42, "512", "multidiffusion")
     check("the same seed starts from the same noise", pipe2.seen[0][4] == first_noise and [s[0] for s in pipe2.seen] == ["structure", "shape", "paint"])
+    pipe4 = Pipe()
+    multiview.sample(pipe4, ["front", "back"], ["front", "back"], 42, "1024_cascade", "weighed", shape_from="front")
+    check("shape from the front: the shape stages get the pipeline's own models and the front picture alone, as a one-picture job does",
+          [(s[0], s[1][0], s[3]) for s in pipe4.seen] == [("structure", 1, ["Flow"]), ("shape low", 1, ["Flow"]), ("shape high", 1, ["Flow"]), ("paint", 2, ["ManyPictures"])], repr([(s[0], s[1][0], s[3]) for s in pipe4.seen]))
+    check("shape from the front starts from the same noise as every picture does", pipe4.seen[0][4] == first_noise)
+    check("each picture is read on its own, as a one-picture job reads its picture", pipe4.read == [["front"], ["back"], ["front"], ["back"]], repr(pipe4.read))
+    pipe5 = Pipe()
+    multiview.sample(pipe5, ["front", "back"], ["front", "back"], 42, "1024_cascade", "weighed", shape_from="front_rough")
+    check("rough shape from the front: only the first stage is a one-picture job's, the fine shape and the colours get every picture",
+          [(s[0], s[1][0], s[3]) for s in pipe5.seen] == [("structure", 1, ["Flow"]), ("shape low", 2, ["ManyPictures"]), ("shape high", 2, ["ManyPictures"]), ("paint", 2, ["ManyPictures"])], repr([(s[0], s[1][0], s[3]) for s in pipe5.seen]))
+    settled = multiview.ManyPictures.__init__
+    seen_settings = []
+
+    def spy(self, model, mode, views, front_first=0, front_weight=None, sharpness=1.0, weigh_steps=6, probe=False, even=False):
+        seen_settings.append((sharpness, even))
+        settled(self, model, mode, views, front_first, front_weight, sharpness, weigh_steps, probe, even)
+
+    multiview.ManyPictures.__init__ = spy
+    try:
+        multiview.sample(Pipe(), ["front", "left", "right"], ["front", "left", "right"], 42, "1024_cascade", "weighed")
+    finally:
+        multiview.ManyPictures.__init__ = settled
+    check("a job's weighing uses the settled sharpness, evened, for the shape and for the paint",
+          seen_settings == [(multiview.SHAPE_SHARPNESS, True)] * 3 + [(multiview.PAINT_SHARPNESS, True)] and multiview.SHAPE_SHARPNESS == 3.0, repr(seen_settings))
+    check("an unknown share for the front is refused", raises(lambda: multiview.sample(Pipe(), ["front", "back"], ["front", "back"], 42, "512", "weighed", shape_from="back")) is not None)
     pipe3 = Pipe()
     broken = raises(multiview.sample, pipe3, ["front", "back"], ["front", "back"], 42, "2048", "multidiffusion")
     check("an unknown setting is refused and leaves the pipeline as it was", broken is not None and pipe3.models["sparse_structure_flow_model"].__class__.__name__ == "Flow")
 
 
 if __name__ == "__main__":
+    test_send_again()
     test_job()
     if real_torch is None:
         print("NOTE no torch in this Python: the several-pictures arithmetic (worker/multiview.py) was not tried")

@@ -151,6 +151,36 @@ The first job on a fresh endpoint downloads whichever weights the volume doesn't
 | `just transcript <run folder> <step>` | read the Blender code Claude ran in a step (`polish`, `parts`, `lowpoly`) |
 | `just test-tools` | try the Blender scripts on real runs in a background Blender (your open Blender is left alone) |
 | `just check-safe` | check that the Blender scripts will get past the add-on's safe mode |
+| `just trellis-image`, `just trellis-image set <tag>`, `just trellis-image rollback` | which worker image the live TRELLIS.2 endpoint runs; change it (the tag is the commit the image was built from); put back the one before |
+| `just trellis-staging create <tag>` (then `image`, `show`, `delete` with its id) | a second, temporary endpoint to try a worker image on before the live one gets it |
+
+## The TRELLIS.2 worker
+
+`worker/` is the image the endpoint runs. `handler.py` loads the models once and states, at its top, everything a job may ask for and everything that comes back. The job itself is in three files: `job.py` (the steps, and what happens when one fails), `lean.py` (the mesh end, made to fit a 24 GB card) and `multiview.py` (several pictures into the samplers).
+
+**A full card.** A hollow piece (a hut, a kiosk, anything with an inside) decodes to 30 to 40 million triangles, and the old worker ran out of GPU memory on those at full quality: in filling holes, in thinning, or in the remesh. The cause was not the size of the work. PyTorch keeps the memory its last step used, and the mesh library (CuMesh) asks the card directly, so it was refused memory that was sitting idle. Now every mesh step starts with PyTorch's spare memory handed back, the remesh works through its voxels in slices, and a step that still does not fit is done a smaller way before the job is allowed to fail: the first thinning is skipped (the remesh does not need it), then the remesh runs on a grid half as fine, then, if the job says `"on_out_of_memory": "smaller"`, the whole piece is made again at the 512 setting. Whatever was done differently is said in the done item's `notes`, in plain sentences; nothing is downgraded quietly. The three huts that failed on 2026-12-07 (38, 32 and 35 million triangles decoded) are now made at full quality with no fallback. The tightest step is the decode, at up to 23.5 of the card's 24 GB, so a piece much bigger than those will need the smaller setting.
+
+**A job that fails says why.** The error is one line a client can read and act on: `TRELLIS worker: <what went wrong, in plain words> [stage=<stage> kind=<kind>]`. The kinds are `out_of_memory` (which step, how much was in use, and what to ask for instead), `bad_input`, `no_object` (the background remover found nothing in a picture), `not_kept` and `internal`. A failed job puts every model back and frees the card, so the next job starts clean.
+
+**Several pictures.** TRELLIS.2 takes one picture and invents every side it cannot see. A job can now send up to four pictures of the same object (`images`, the front first, with `view_names`). TRELLIS v1 had a way to do this (`run_multi_image`) that TRELLIS.2 dropped; `multiview.py` brings it over to TRELLIS.2's three sampling stages and adds two ways of its own. `multi_mode` picks one:
+
+- `sided`, for a front and a back picture taken straight on: each part of the object listens to the picture that can see it. The usual choice for exactly a front and a back.
+- `weighed`: each part listens most to the picture that has the most to say about it, each picture's say set against its own average. Needs no idea of where the cameras stood. The usual choice for any other set.
+- `multidiffusion` and `stochastic`: v1's two ways (the mean of the pictures' answers at every step; one picture a step, in turn).
+
+`shape_from` says how much of the shape the front picture decides alone: `"all"` (nothing; the usual), `"front_rough"` (which parts of space are filled, exactly as a one-picture job works it out) or `"front"` (the whole shape, the same as a one-picture job for the seed; the other pictures only colour it).
+
+What the trials of 2026-12-08 showed (`evidence/overnight-2026-12-07/`):
+
+- **A figure with a straight-on back view gains from it.** The tram conductor, whose back of the head came out bare from one picture, gets his hair, and his front is closer to its picture than before. `sided` did best on both sides, `weighed` second, v1's two ways last.
+- **A hut with a back view from the opposite corner gets worse, in every mode.** TRELLIS.2 has no camera input: it works out which way an object faces from what a picture shows, and two blank walls could be any walls. Shown that back picture alone it makes a blank hut and guesses a doorway onto the wall it cannot see. Mixed with the front, both pictures' guesses land on the piece: two windows, two doors.
+- **A hut with two quarter-turn views, each sharing a wall with the front, comes back right.** The framed kiosk, which one picture gave a second door, came back with one window, one door and two blank walls from its front and a quarter turn to each side (`view_names` front, left, right; `weighed`). One piece, one seed: a result to build on, not yet a rule.
+
+So: send a figure with its back, a thing with its front alone or with quarter turns, and never a thing with a far-side picture alone.
+
+**A file sent again.** Every GLB also stays on the network volume, and the done item says where (`volume_path`). A job with only `"resend": "<that path>"` sends the kept file again without making anything: for a download that arrived damaged.
+
+**Trying a new image safely.** The live endpoint is pinned to one image, named by the commit it was built from, so a push never changes what it runs. To change it: push a branch (the workflow builds `ghcr.io/<you>/trellis2-worker:<commit>`), `just trellis-staging create <commit>` for a second endpoint with that image, try real pieces on it with `scripts/worker/try_endpoint.py`, then `just trellis-image set <commit>` on the live one and `just trellis-staging delete <id>`. `just trellis-image rollback` puts back the image before. With `TRELLIS_DEV=1` in its settings (staging only) a job may carry new source for `job.py`, `lean.py` and `multiview.py`, so a change can be tried on the card without a build. `python3 scripts/worker/test_worker.py` (part of `just check`) tries the job's rules and its failures with stand-ins for the models, on any machine; run with a Python that has torch it also tries the several-pictures arithmetic, and without one it says that part was not tried.
 
 ## Profiles
 
